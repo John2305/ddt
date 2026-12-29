@@ -1,0 +1,12 @@
+title = "小胶"
+hp = 900
+speed = 255
+model = "glob_small"
+width = 0.7
+height = 0.6
+weak = [1,1,1]
+traits = []
+moves = [
+    {id="press",title="压人",description="压向两距内最近的人，小胶不会再分家。",effect="split",near=2,damage=365},
+    {id="spit",title="吐胶",description="向最近的人吐胶，沾上胶的人下一炮伤害降低三成。",effect="split",damage=335,scale=0.3}
+]

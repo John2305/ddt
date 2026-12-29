@@ -1,0 +1,134 @@
+clip idle
+length 92
+loop
+key 0 smooth
+  jaw_r rot 0 0 0
+  vine rot 0 0 0
+  jaw_l rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+key 18 smooth
+  jaw_r rot 0 0 5
+  vine rot 0 0 4
+key 35 smooth
+  jaw_r rot 0 0 -2
+  jaw_l rot 0 0 3
+key 47 smooth
+  vine rot 0 0 -4
+  jaw_l rot 0 0 -3
+key 56 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 59 smooth
+  eye_l scale 1 0.13 1
+  eye_r scale 1 0.13 1
+key 62 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 68 smooth
+  jaw_r rot 0 0 4
+  jaw_l rot 0 0 1
+key 92 smooth
+  jaw_r rot 0 0 0
+  vine rot 0 0 0
+  jaw_l rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+
+clip walk
+length 38
+loop
+key 0 smooth
+  letter rot 0 0 0
+  jaw_r rot 0 0 0
+  vine rot 0 0 0
+key 10 smooth
+  letter rot 0 0 -5
+  jaw_r rot 0 0 4
+  vine rot 0 0 5
+key 28 smooth
+  letter rot 0 0 4
+  vine rot 0 0 -5
+key 38 smooth
+  letter rot 0 0 0
+  jaw_r rot 0 0 0
+  vine rot 0 0 0
+
+clip bite
+length 43
+event release 21
+key 0 smooth
+  letter rot 0 0 0
+  jaw_r rot 0 0 0
+  jaw_l rot 0 0 0
+  vine rot 0 0 0
+key 11 smooth
+  letter rot 0 0 6
+  jaw_r rot 0 0 14
+  jaw_l rot 0 0 -14
+  vine rot 0 0 8
+key 17 smooth
+  letter rot 0 0 3
+  jaw_r rot 0 0 10
+  jaw_l rot 0 0 -10
+key 21 in
+  letter rot 0 0 -12
+  jaw_r rot 0 0 -5
+  jaw_l rot 0 0 7
+key 26 out
+  letter rot 0 0 -9
+  jaw_r rot 0 0 -3
+  jaw_l rot 0 0 5
+key 32 smooth
+  letter rot 0 0 -5
+  jaw_r rot 0 0 1
+  jaw_l rot 0 0 2
+key 43 smooth
+  letter rot 0 0 0
+  jaw_r rot 0 0 0
+  jaw_l rot 0 0 0
+  vine rot 0 0 0
+
+clip hurt
+length 21
+key 0 smooth
+  letter pos 0 0 0 rot 0 0 0 scale 1
+  eye_l scale 1
+  eye_r scale 1
+key 1 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 4 out
+  letter pos 0 -1 0 rot 5 -7 12 scale 1.11 0.89 1
+key 4 smooth
+  eye_l scale 1 0.13 1
+  eye_r scale 1 0.13 1
+key 7 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 11 smooth
+  letter pos 0 1 0 rot -3 2 -6 scale 0.95 1.06 1
+key 21 smooth
+  letter pos 0 0 0 rot 0 0 0 scale 1
+  eye_l scale 1
+  eye_r scale 1
+
+clip down
+length 40
+key 0 smooth
+  letter rot 0 0 0
+  root pos 0 0 0 scale 1
+key 5 smooth
+  letter rot -7 -6 -9
+key 12 smooth
+  letter rot 0 4 5
+  root pos 0 2 0 scale 0.92 1.04 0.94
+key 22 in
+  letter rot 0 0 0
+  root pos 0 0 0 scale 1.12 0.2 1.08
+key 27 out
+  root scale 1.04 0.32 1.03
+key 31 smooth
+  root scale 1 0.22 1
+key 40 in
+  root scale 0

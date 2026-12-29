@@ -1,0 +1,9 @@
+name="bowl"
+title="月牙湾"
+hint="从两边坑沿往下挖，越往深处越要抬高角度。"
+surface="clay"
+size=[24,12]
+ground=6
+players=[4.5,19.5]
+blocks=[[0,0,24,0.65,2]]
+shapes=[{kind="pit",x=4,y=6,width=16,height=4.5}]

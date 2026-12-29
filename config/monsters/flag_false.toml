@@ -1,0 +1,14 @@
+title="假旗"
+model="flag_false"
+width=0.32
+height=1.25
+hp=1
+speed=100
+weak=[0,0,0]
+role="object"
+fixed_hp=true
+passive=true
+passable=true
+hover=0
+traits=[{effect="gauntlet",title="咬人",description="布条跟风反着飘，走近会被咬倒。",radius=0.56}]
+moves=[{id="snap",title="咬人",description="布条跟风反着飘，走近会被咬倒。",effect="gauntlet"}]

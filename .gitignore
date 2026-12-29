@@ -1,0 +1,7 @@
+/dist/
+/target/
+/bots.local.toml
+/logs/
+/replays/
+/shots/
+/.worktrees/

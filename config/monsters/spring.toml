@@ -1,0 +1,15 @@
+title = "泉眼"
+role = "object"
+hp = 1
+fixed_hp = true
+speed = 1
+passive = true
+passable = true
+model = "spring"
+width = 0.7
+height = 0.35
+weak = [0,0,0]
+traits = [
+    {id="freeze_spring",title="冰封",description="冰弹命中泉眼，就地升起一堵冰墙。",effect="drake",kind="ice_wall"}
+]
+moves = []

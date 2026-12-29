@@ -1,0 +1,14 @@
+title = "美杜莎 M"
+hp = 4560
+speed = 134
+model = "medusa"
+width = 0.8
+height = 1.2
+weak = [1,1,1]
+boss = true
+traits = []
+moves = [
+    {id="call_snake",title="放蛇",description="在标记处放出一条蛇，留意身后。",effect="gaze",kind="snake",distance=2},
+    {id="spit_stone",title="闭眼吐石",description="闭着眼向最近的人吐出石头，下一招将睁眼。",effect="gaze",damage=180},
+    {id="gaze",title="下次睁眼",description="背对她或躲到掩体后。对视会石化，跳过一次行动，期间受伤加倍。",effect="gaze",params={eye_height=0.9}}
+]

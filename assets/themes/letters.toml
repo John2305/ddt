@@ -1,0 +1,116 @@
+style = "smooth"
+world = "letters"
+sky = "vault"
+
+[palette]
+zenith = 0x0e0c1c
+horizon = 0x2f2441
+far = 0x201931
+hills = 0x2c2842
+foliage = 0x22192f
+grass = 0x666182
+tips = 0xd19b6b
+root = 0x584059
+clay = 0x5b3e4b
+deep = 0x211728
+rock = 0x40394e
+fruit = 0xf3a049
+
+[light]
+sun = [-0.64, 0.51, 0.45]
+warm = [0.92, 0.65, 0.48]
+sky = [0.31, 0.27, 0.49]
+below = [0.28, 0.18, 0.24]
+clouds = 0.0
+wind = 0.003
+
+[ground]
+surface = "type_floor"
+grass = ["mushrooms"]
+embedded = ["worn_key","tonic","loose_brick"]
+strata = ["grass","root","clay","deep","rock"]
+
+[air]
+particle = "ember"
+fog = 0x4c2e3c
+density = 0.32
+
+[[layers]]
+depth = -55.0
+scroll = 0.06
+models = ["type_wall"]
+tone = "far"
+fog = 0.9
+layout = [
+  [0,2,-0.7,6.1],
+  [0,8.6,-0.7,6.1],
+  [0,15.2,-0.7,6.1],
+  [0,21.799999999999997,-0.7,6.1],
+  [0,2,4.9,6.1],
+  [0,8.6,4.9,6.1],
+  [0,15.2,4.9,6.1],
+  [0,21.799999999999997,4.9,6.1],
+]
+
+[[layers]]
+depth = -28.0
+scroll = 0.26
+models = ["vault_arch"]
+tone = "hills"
+fog = 0.61
+layout = [
+  [0,-1,-1,7.35],
+  [0,5.5,-0.5,7.5],
+  [0,12,-0.5,7.5],
+  [0,18.5,-0.5,7.5],
+  [0,25,-1,7.35],
+]
+
+[[layers]]
+depth = -13.0
+scroll = 0.53
+models = ["type_pier","wall_dash","door_plus","wall_bar","hall_hash"]
+tone = "foliage"
+fog = 0.57
+layout = [
+  [0,2.3,-0.6,9.7],
+  [0,21.7,-0.6,9.7],
+  [0,8.7,-0.7,9.35],
+  [0,15.3,-0.7,9.35],
+  [2,12,3.3,1.8],
+  [1,10.45,4.07,0.38],
+  [1,13.55,4.07,0.38],
+  [3,10.15,1.9,1.6],
+  [3,13.85,1.9,1.6],
+  [4,11.2,0.6,1.25],
+  [4,12.8,0.6,1.25],
+  [3,10.15,0.4,1.6],
+  [3,13.85,0.4,1.6],
+]
+
+[[layers]]
+depth = -4.0
+scroll = 1.0
+models = ["torch","stairs_gt","loose_brick","mushrooms"]
+tone = "horizon"
+fog = 0.07
+layout = [
+  [0,2.32,1.68,2.44],
+  [0,21.68,1.68,2.44],
+  [0,8.7,1.15,1.85],
+  [0,15.3,1.15,1.85],
+  [1,23.28,0.02,1.17],
+  [3,1,-0.2,1.1],
+  [2,1.6,-0.24,0.74],
+  [3,16,-0.1,0.74],
+  [2,19,-0.32,0.68],
+  [3,22,-0.1,0.86],
+]
+
+[tiles]
+"-" = "wall_dash"
+"|" = "wall_bar"
+"+" = "door_plus"
+"#" = "hall_hash"
+">" = "stairs_gt"
+brick = "loose_brick"

@@ -1,0 +1,9 @@
+title = "爆虫"
+hp = 100
+speed = 160
+model = "spark"
+width = 0.5
+height = 0.5
+weak = [1,1,1]
+traits = []
+moves = [{title="自爆",description="爬到人身边后炸开。",id="burst",effect="approach",distance=5,range=0.25,damage=325,radius=1.55}]

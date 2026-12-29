@@ -1,0 +1,87 @@
+title="字母地牢"
+order=3
+
+hard=[{kind="mirror",action="collapse",field="count",value=5,hint="每次多掉一块砖，留出躲避的空当。"}]
+
+[[stages]]
+name="ambush"
+title="第一层"
+hint="治疗箱的十字不转就是箱子怪，先开炮，别爬过去或飞过它。"
+surface="brick"
+size=[24,12]
+ground=3
+blocks=[[0,0,24,2.9,2],[0,3,1,2,2],[23,3,1,2,2]]
+players=[11.75,10.5,13]
+params={trio_damage=0.68,solo_damage=0.46,duo_damage=0.47}
+spawns=[
+    {kind="bat",x=3.5},{kind="bat",x=18.5},{kind="bat",x=21.5},
+    {kind="snake",x=5.5},{kind="snake",x=17.5},{kind="hob",x=7.5},
+    {kind="mimic",x=14.25}
+]
+duo_spawns=[
+    {kind="bat",x=3.5},{kind="bat",x=18.5},
+    {kind="snake",x=5.5},{kind="snake",x=17.5},{kind="hob",x=7.5},
+    {kind="mimic",x=14.25}
+]
+solo_spawns=[
+    {kind="bat",x=18.5},{kind="snake",x=5.5},{kind="hob",x=7.5},{kind="mimic",x=14.25}
+]
+clear="all"
+fail="party_down"
+
+[[stages]]
+name="thieves"
+title="小偷"
+hint="先拦住砸人的兽人，再盯着右侧楼梯截住小偷，打倒它就能拿回赃物。"
+surface="brick"
+size=[24,12]
+ground=3
+blocks=[[0,0,24,3,2],[0,3,1,2,2],[23,3,1,2,2]]
+players=[12,10.5,13.5]
+params={stairs_x=22,trio_damage=0.64,solo_damage=0.54,duo_damage=0.43}
+spawns=[{kind="nymph",x=8.5},{kind="leprechaun",x=15.5},{kind="orc",x=4},{kind="orc",x=20}]
+solo_spawns=[{kind="nymph",x=8.5},{kind="leprechaun",x=15.5},{kind="orc",x=20}]
+clear="empty"
+fail="party_down"
+
+[[stages]]
+name = "medusa"
+title = "别看她"
+hint = "看到「下次睁眼」就转身背对美杜莎，趁机打身后的蛇和捕蝇草，或躲到墙后高抛。"
+size = [24,12]
+surface = "brick"
+ground = 3
+blocks = [
+    [0,0,24,1.8,2],
+    [4.2,3,0.4,1.6,2],
+    [19.4,3,0.4,1.6,2],
+    [11.3,3,1.4,1.2,2]
+]
+players = [8,16,9.5]
+params = {trio_damage=0.84,solo_damage=0.32, duo_damage=0.48}
+spawns = [
+    {kind="medusa",id="boss",x=12},
+    {kind="flytrap",id="left_trap",x=7},
+    {kind="flytrap",id="right_trap",x=17}
+]
+solo_spawns = [{kind="medusa",id="boss",x=12},{kind="flytrap",id="left_trap",x=7}]
+clear = "boss"
+fail = "party_down"
+
+[[stages]]
+name = "mirror"
+title = "我自己"
+hint = "看行动顺序，让镜像怪前面的人用治疗弹收尾，别连用两次，塌顶前避开地上的影子。"
+surface = "brick"
+size = [24,12]
+ground = 3
+blocks = [
+    [0,0,24,2.7,2],
+    [0,2.7,1,1.8,2],
+    [23,2.7,1,1.8,2]
+]
+players = [8.2,6.2,7.2]
+params = {copy_cap=290, solo_damage=0.78, duo_damage=0.80, trio_damage=1.5}
+spawns = [{kind="mirror", id="boss", x=18.5}]
+clear = "boss"
+fail = "party_down"

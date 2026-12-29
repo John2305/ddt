@@ -1,0 +1,9 @@
+# Frame, key, gain, pan, [duration in frames, initial rate, final rate, final pan]
+0 jungle 0.275 0 240
+0 turn 0.63 -0.25
+45 charge 0.40 -0.25 36 0.72 0.9
+81 shoot_post 1.00 -0.25
+82 fly 0.32 -0.25 94 1.08 0.85 0.05
+176 earth 1.00 0.05
+184 debris 0.7 0.1
+178 turn 0.77 -0.44

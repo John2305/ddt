@@ -1,0 +1,9 @@
+title = "爬虫"
+hp = 300
+speed = 130
+model = "crawler"
+width = 0.65
+height = 0.5
+weak = [1,1,1]
+traits = []
+moves = [{title="咬一口",description="靠近最近的人，贴身撕咬。",id="bite",effect="approach",distance=3,range=0.1,damage=190}]

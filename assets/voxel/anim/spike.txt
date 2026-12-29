@@ -1,0 +1,132 @@
+clip buried
+length 24
+loop
+key 0 smooth
+  left scale 1 0.03 1
+  middle scale 1 0.03 1
+  right scale 1 0.03 1
+  base scale 1 0.12 1
+key 24 smooth
+  left scale 1 0.03 1
+  middle scale 1 0.03 1
+  right scale 1 0.03 1
+  base scale 1 0.12 1
+
+clip idle
+length 60
+loop
+key 0 smooth
+  left scale 1
+  middle scale 1
+  right scale 1
+key 10 smooth
+  left scale 1 0.88 1
+  middle scale 1
+key 20 smooth
+  left scale 1
+  middle scale 1 0.88 1
+  right scale 1
+key 30 smooth
+  middle scale 1
+  right scale 1 0.88 1
+key 40 smooth
+  right scale 1
+key 60 smooth
+  left scale 1
+  middle scale 1
+  right scale 1
+
+clip walk
+length 24
+loop
+key 0 smooth
+  left scale 1
+  middle scale 1
+  right scale 1
+key 4 smooth
+  left scale 1 0.88 1
+  middle scale 1
+key 8 smooth
+  left scale 1
+  middle scale 1 0.88 1
+  right scale 1
+key 12 smooth
+  middle scale 1
+  right scale 1 0.88 1
+key 16 smooth
+  right scale 1
+key 24 smooth
+  left scale 1
+  middle scale 1
+  right scale 1
+
+clip stab
+length 35
+event release 12
+key 0 smooth
+  base scale 1 0.12 1
+  left scale 1 0.03 1
+  middle scale 1 0.03 1
+  right scale 1 0.03 1
+key 7 smooth
+  base scale 1
+key 8 smooth
+  left scale 1 0.09 1
+  middle scale 1 0.09 1
+  right scale 1 0.09 1
+key 12 out
+  left scale 1 1.21 1
+  middle scale 1 1.21 1
+  right scale 1 1.21 1
+key 18 smooth
+  left scale 1 0.91 1
+  middle scale 1 0.91 1
+  right scale 1 0.91 1
+key 25 smooth
+  left scale 1 1.04 1
+  middle scale 1 1.04 1
+  right scale 1 1.04 1
+key 35 smooth
+  base scale 1
+  left scale 1
+  middle scale 1
+  right scale 1
+
+clip hurt
+length 18
+key 0 smooth
+  left scale 1 rot 0 0 0
+  middle scale 1
+  right scale 1 rot 0 0 0
+key 5 smooth
+  left scale 1 0.56 1 rot 0 0 16
+  middle scale 1 0.56 1
+  right scale 1 0.56 1 rot 0 0 -16
+key 11 smooth
+  left scale 1 1.07 1
+  middle scale 1 1.07 1
+  right scale 1 1.07 1
+key 18 smooth
+  left scale 1 rot 0 0 0
+  middle scale 1
+  right scale 1 rot 0 0 0
+
+clip down
+length 26
+key 0 smooth
+  left scale 1
+  middle scale 1
+  right scale 1
+  base scale 1
+key 6 smooth
+  left scale 1 1.1 1
+  middle scale 1 1.1 1
+  right scale 1 1.1 1
+key 15 in
+  left scale 1 0.03 1
+  middle scale 1 0.03 1
+  right scale 1 0.03 1
+key 15 smooth
+  base scale 1
+key 26 smooth
+  base scale 1 0.04 1

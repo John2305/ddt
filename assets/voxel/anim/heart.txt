@@ -1,0 +1,337 @@
+clip idle
+length 72
+loop
+key 0 smooth
+  core pos 0 0 0 rot 0 0 0 scale 1
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+  root scale 1.6
+key 8 smooth
+  core pos 0 -0.23 0 rot 0 3.82 1.27 scale 0.95
+  guard_l rot 0 0 -4.56
+  guard_r rot 0 0 4.56
+key 14 smooth
+  core pos 0 2.87 0 rot 0 5.58 1.86 scale 1.09
+  guard_l rot 0 0 8
+  guard_r rot 0 0 -8
+key 22 smooth
+  core pos 0 0.64 0 rot 0 5.58 1.86 scale 0.98
+  guard_l rot 0 0 -2.16
+  guard_r rot 0 0 2.16
+key 29 smooth
+  core pos 0 1.81 0 rot 0 3.53 1.18 scale 1.06
+  guard_l rot 0 0 5.04
+  guard_r rot 0 0 -5.04
+key 45 smooth
+  core pos 0 -0.87 0 rot 0 -4.37 -1.46 scale 1
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+key 72 smooth
+  core pos 0 -0 0 rot 0 -0 -0 scale 1
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+  root scale 1.6
+
+clip walk
+length 56
+loop
+key 0 smooth
+  core pos 0 0 0 rot 0 0 0 scale 1
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+  root scale 1.6
+key 6 smooth
+  core pos 0 -0.23 0 rot 0 3.82 1.27 scale 0.96
+  guard_l rot 0 0 -4.56
+  guard_r rot 0 0 4.56
+key 11 smooth
+  core pos 0 2.87 0 rot 0 5.58 1.86 scale 1.07
+  guard_l rot 0 0 8
+  guard_r rot 0 0 -8
+key 17 smooth
+  core pos 0 0.64 0 rot 0 5.58 1.86 scale 0.98
+  guard_l rot 0 0 -2.16
+  guard_r rot 0 0 2.16
+key 22 smooth
+  core pos 0 1.81 0 rot 0 3.53 1.18 scale 1.04
+  guard_l rot 0 0 5.04
+  guard_r rot 0 0 -5.04
+key 35 smooth
+  core pos 0 -0.87 0 rot 0 -4.37 -1.46 scale 1
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+key 56 smooth
+  core pos 0 -0 0 rot 0 -0 -0 scale 1
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+  root scale 1.6
+
+clip rage
+length 36
+loop
+key 0 smooth
+  core pos 0 0 0 rot 0 0 0 scale 1
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+  wave scale 0
+  root scale 1.6
+key 4 smooth
+  core pos 0 -0.23 0 rot 0 3.82 1.27 scale 0.93
+  guard_l rot 0 0 -4.56
+  guard_r rot 0 0 4.56
+key 7 smooth
+  core pos 0 2.87 0 rot 0 5.58 1.86 scale 1.12
+  guard_l rot 0 0 8
+  guard_r rot 0 0 -8
+key 8 smooth
+  wave scale 0.08
+key 11 smooth
+  core pos 0 0.64 0 rot 0 5.58 1.86 scale 0.97
+  guard_l rot 0 0 -2.16
+  guard_r rot 0 0 2.16
+key 14 smooth
+  core pos 0 1.81 0 rot 0 3.53 1.18 scale 1.08
+  guard_l rot 0 0 5.04
+  guard_r rot 0 0 -5.04
+key 18 smooth
+  wave scale 1.24
+key 22 smooth
+  wave scale 1.48
+key 23 smooth
+  core pos 0 -0.87 0 rot 0 -4.37 -1.46 scale 1
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+  wave scale 0
+key 36 smooth
+  core pos 0 -0 0 rot 0 -0 -0 scale 1
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+  wave scale 0
+  root scale 1.6
+
+clip limit
+length 90
+key 0 smooth
+  available scale 1
+  root scale 1.6
+key 90 linear
+  available scale 0 1 1
+key 90 smooth
+  root scale 1.6
+
+clip pulse
+length 54
+event release 24
+key 0 smooth
+  core scale 1 pos 0 0 0
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+  wave scale 0
+  root scale 1.6
+key 15 smooth
+  core scale 0.7
+  guard_l rot 0 0 -27
+  guard_r rot 0 0 27
+key 18 smooth
+  wave scale 0.2
+key 24 smooth
+  core scale 1.18 pos 0 4 0
+  guard_l rot 0 0 18
+  guard_r rot 0 0 -18
+  wave scale 1.23
+key 30 smooth
+  wave scale 1.62
+key 31 smooth
+  wave scale 0
+key 36 smooth
+  core scale 0.84
+key 54 smooth
+  core scale 1 pos 0 0 0
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+  wave scale 0
+  root scale 1.6
+
+clip spikes
+length 78
+event release 31
+key 0 smooth
+  core pos 0 0 0 scale 1
+  thorn_0 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_1 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_2 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_3 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_4 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_5 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_6 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_7 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_8 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_9 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_10 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_11 pos 0 0 0 rot 0 0 0 scale 0
+  root scale 1.6
+key 5 smooth
+  thorn_0 pos -21 1 14 rot 0 0 6.4 scale 0
+  thorn_1 pos -13 1 14 rot 0 0 3.84 scale 0
+  thorn_2 pos -5 1 14 rot 0 0 1.28 scale 0
+  thorn_3 pos 3 1 14 rot 0 0 -1.28 scale 0
+  thorn_4 pos 11 1 14 rot 0 0 -3.84 scale 0
+  thorn_5 pos 19 1 14 rot 0 0 -6.4 scale 0
+key 14 smooth
+  thorn_6 pos -18 1 -8 rot 0 0 6.4 scale 0
+  thorn_7 pos -10 1 -8 rot 0 0 3.84 scale 0
+  thorn_8 pos -2 1 -8 rot 0 0 1.28 scale 0
+  thorn_9 pos 6 1 -8 rot 0 0 -1.28 scale 0
+  thorn_10 pos 14 1 -8 rot 0 0 -3.84 scale 0
+  thorn_11 pos 22 1 -8 rot 0 0 -6.4 scale 0
+key 22 smooth
+  thorn_0 pos -21 17 14 rot 0 0 6.4 scale 1
+  thorn_1 pos -13 17 14 rot 0 0 3.84 scale 1
+  thorn_2 pos -5 17 14 rot 0 0 1.28 scale 1
+  thorn_3 pos 3 17 14 rot 0 0 -1.28 scale 1
+  thorn_4 pos 11 17 14 rot 0 0 -3.84 scale 1
+  thorn_5 pos 19 17 14 rot 0 0 -6.4 scale 1
+key 23 smooth
+  core pos 0 3 0 scale 0.74
+key 31 smooth
+  thorn_0 pos -21 19 14 rot 0 0 0 scale 1
+  thorn_1 pos -13 19 14 rot 0 0 0 scale 1
+  thorn_2 pos -5 19 14 rot 0 0 0 scale 1
+  thorn_3 pos 3 19 14 rot 0 0 0 scale 1
+  thorn_4 pos 11 19 14 rot 0 0 0 scale 1
+  thorn_5 pos 19 19 14 rot 0 0 0 scale 1
+  thorn_6 pos -18 17 -8 rot 0 0 6.4 scale 1
+  thorn_7 pos -10 17 -8 rot 0 0 3.84 scale 1
+  thorn_8 pos -2 17 -8 rot 0 0 1.28 scale 1
+  thorn_9 pos 6 17 -8 rot 0 0 -1.28 scale 1
+  thorn_10 pos 14 17 -8 rot 0 0 -3.84 scale 1
+  thorn_11 pos 22 17 -8 rot 0 0 -6.4 scale 1
+key 35 smooth
+  core pos 0 2 0 scale 1.07
+key 40 smooth
+  thorn_6 pos -18 19 -8 rot 0 0 0 scale 1
+  thorn_7 pos -10 19 -8 rot 0 0 0 scale 1
+  thorn_8 pos -2 19 -8 rot 0 0 0 scale 1
+  thorn_9 pos 6 19 -8 rot 0 0 0 scale 1
+  thorn_10 pos 14 19 -8 rot 0 0 0 scale 1
+  thorn_11 pos 22 19 -8 rot 0 0 0 scale 1
+key 43 smooth
+  thorn_0 pos -21 -13 14 rot 0 0 0 scale 1
+  thorn_1 pos -13 -13 14 rot 0 0 0 scale 1
+  thorn_2 pos -5 -13 14 rot 0 0 0 scale 1
+  thorn_3 pos 3 -13 14 rot 0 0 0 scale 1
+  thorn_4 pos 11 -13 14 rot 0 0 0 scale 1
+  thorn_5 pos 19 -13 14 rot 0 0 0 scale 1
+key 48 smooth
+  thorn_0 pos -21 -15 14 rot 0 0 0 scale 0
+  thorn_1 pos -13 -15 14 rot 0 0 0 scale 0
+  thorn_2 pos -5 -15 14 rot 0 0 0 scale 0
+  thorn_3 pos 3 -15 14 rot 0 0 0 scale 0
+  thorn_4 pos 11 -15 14 rot 0 0 0 scale 0
+  thorn_5 pos 19 -15 14 rot 0 0 0 scale 0
+key 52 smooth
+  thorn_6 pos -18 -13 -8 rot 0 0 0 scale 1
+  thorn_7 pos -10 -13 -8 rot 0 0 0 scale 1
+  thorn_8 pos -2 -13 -8 rot 0 0 0 scale 1
+  thorn_9 pos 6 -13 -8 rot 0 0 0 scale 1
+  thorn_10 pos 14 -13 -8 rot 0 0 0 scale 1
+  thorn_11 pos 22 -13 -8 rot 0 0 0 scale 1
+key 57 smooth
+  thorn_6 pos -18 -15 -8 rot 0 0 0 scale 0
+  thorn_7 pos -10 -15 -8 rot 0 0 0 scale 0
+  thorn_8 pos -2 -15 -8 rot 0 0 0 scale 0
+  thorn_9 pos 6 -15 -8 rot 0 0 0 scale 0
+  thorn_10 pos 14 -15 -8 rot 0 0 0 scale 0
+  thorn_11 pos 22 -15 -8 rot 0 0 0 scale 0
+key 78 smooth
+  core pos 0 0 0 scale 1
+  thorn_0 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_1 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_2 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_3 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_4 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_5 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_6 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_7 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_8 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_9 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_10 pos 0 0 0 rot 0 0 0 scale 0
+  thorn_11 pos 0 0 0 rot 0 0 0 scale 0
+  root scale 1.6
+
+clip shield
+length 64
+event release 27
+key 0 smooth
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+  shield_l pos 0 0 0 scale 0
+  shield_r pos 0 0 0 scale 0
+  root scale 1.6
+key 5 smooth
+  shield_l pos -3 0 0 scale 0
+  shield_r pos 3 0 0 scale 0
+key 15 smooth
+  guard_l rot 0 0 22
+  guard_r rot 0 0 -22
+key 20 smooth
+  shield_l pos -10 0 0 scale 0.75
+  shield_r pos 10 0 0 scale 0.75
+key 27 smooth
+  shield_l pos 0 0 0 scale 1.08
+  shield_r pos 0 0 0 scale 1.08
+key 33 smooth
+  shield_l pos 0 0 0 scale 1
+  shield_r pos 0 0 0 scale 1
+key 50 smooth
+  shield_l pos 0 0 0 scale 1
+  shield_r pos 0 0 0 scale 1
+key 61 smooth
+  shield_l pos -14 0 0 scale 0
+  shield_r pos 14 0 0 scale 0
+key 64 smooth
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+  shield_l pos 0 0 0 scale 0
+  shield_r pos 0 0 0 scale 0
+  root scale 1.6
+
+clip hurt
+length 24
+key 0 smooth
+  core pos 0 0 0 rot 0 0 0 scale 1
+  root scale 1.6
+key 4 out
+  core pos 0 3 -2 rot 12 -22 -17 scale 0.87 1.08 1
+key 12 smooth
+  core rot -5 6 7
+key 24 smooth
+  core pos 0 0 0 rot 0 0 0 scale 1
+  root scale 1.6
+
+clip spawn
+length 54
+key 0 smooth
+  core pos 0 -19 0 rot 0 -300 0 scale 0.01
+  root scale 1.6
+key 30 out
+  core pos 0 4 0 rot 0 17 0 scale 1.06
+key 42 smooth
+  core rot 0 -8 0
+key 54 smooth
+  core pos 0 0 0 rot 0 0 0 scale 1
+  root scale 1.6
+
+clip down
+length 54
+key 0 smooth
+  core pos 0 0 0 rot 0 0 0 scale 1
+  root scale 1.6
+key 13 smooth
+  core pos 0 5 0 rot 0 -12 17
+key 27 smooth
+  core pos 0 -7 0 rot -27 0 -32 scale 0.89 0.47 1.05
+key 34 smooth
+  core pos 0 -5 0 rot -21 0 -19 scale 0.85 0.61 0.9
+key 54 smooth
+  core pos 0 -18 0 rot -26 0 -61 scale 0.09

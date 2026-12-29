@@ -1,0 +1,9 @@
+# 155-frame view of the ancient tree releasing the stored sunlight.
+# All three health changes are simultaneous, with separate pan positions.
+0 jungle_boss 0.27 0 155
+0 old_tree_charge_light_prep 0.45 0.7 26 1.05 1.42 0.7
+17 old_tree_charge_light_cast 0.81 0.69 0 1 1 -0.68
+29 hit 0.39 -0.32 0 1.1
+29 hit 0.41 -0.53 0 1.02
+29 hit 0.39 -0.78 0 0.91
+82 turn 0.69 0

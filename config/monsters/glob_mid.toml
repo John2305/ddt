@@ -1,0 +1,13 @@
+title = "中胶"
+hp = 1800
+speed = 150
+model = "glob_mid"
+width = 1.2
+height = 1
+weak = [1,1,1]
+traits = [{effect="split",below=0.5}]
+moves = [
+    {id="split",title="分家",description="血量降到一半时准备分家。轮到它时，分出的两只小胶各有它当时的剩余血量。",effect="split",status="splitting",kind="glob_small",distance=1.3,count=2},
+    {id="press",title="压人",description="压向两距内最近的人。",effect="split",near=2,damage=315},
+    {id="spit",title="吐胶",description="向最近的人吐胶，沾上胶的人下一炮伤害降低三成。",effect="split",damage=280,scale=0.3}
+]

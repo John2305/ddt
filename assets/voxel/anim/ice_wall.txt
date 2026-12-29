@@ -1,0 +1,781 @@
+clip enter
+length 34
+key 0 linear
+  ice_0 scale 0 0 0
+  ice_1 scale 0 0 0
+  ice_2 scale 0 0 0
+  shard_0 pos -6 0 8 rot 0 0 0 scale 0
+  shard_1 pos 6 0 8 rot 0 0 9 scale 0
+  shard_2 pos -6 0 8 rot 0 0 -18 scale 0
+  shard_3 pos 6 0 8 rot 0 0 27 scale 0
+  shard_4 pos -6 0 8 rot 0 0 -36 scale 0
+  shard_5 pos 6 0 8 rot 0 0 45 scale 0
+  shard_6 pos -6 0 8 rot 0 0 -54 scale 0
+  shard_7 pos 6 0 8 rot 0 0 63 scale 0
+key 1 linear
+  ice_0 scale 0.35 0.18 0.35
+  ice_1 scale 0 0 0
+  ice_2 scale 0 0 0
+  shard_0 pos -6 0 8 rot 0 0 0 scale 0
+  shard_1 pos 6 0 8 rot 0 0 9 scale 0
+  shard_2 pos -6 0 8 rot 0 0 -18 scale 0
+  shard_3 pos 6 0 8 rot 0 0 27 scale 0
+  shard_4 pos -6 0 8 rot 0 0 -36 scale 0
+  shard_5 pos 6 0 8 rot 0 0 45 scale 0
+  shard_6 pos -6 0 8 rot 0 0 -54 scale 0
+  shard_7 pos 6 0 8 rot 0 0 63 scale 0
+key 2 linear
+  ice_0 scale 0.66 0.33 0.66
+  ice_1 scale 0 0 0
+  ice_2 scale 0 0 0
+  shard_0 pos -6 0 8 rot 0 0 0 scale 0
+  shard_1 pos 6 0 8 rot 0 0 9 scale 0
+  shard_2 pos -6 0 8 rot 0 0 -18 scale 0
+  shard_3 pos 6 0 8 rot 0 0 27 scale 0
+  shard_4 pos -6 0 8 rot 0 0 -36 scale 0
+  shard_5 pos 6 0 8 rot 0 0 45 scale 0
+  shard_6 pos -6 0 8 rot 0 0 -54 scale 0
+  shard_7 pos 6 0 8 rot 0 0 63 scale 0
+key 3 linear
+  ice_0 scale 0.93 0.46 0.93
+  ice_1 scale 0 0 0
+  ice_2 scale 0 0 0
+  shard_0 pos -6 0 8 rot 0 0 0 scale 0
+  shard_1 pos 6 0 8 rot 0 0 9 scale 0
+  shard_2 pos -6 0 8 rot 0 0 -18 scale 0
+  shard_3 pos 6 0 8 rot 0 0 27 scale 0
+  shard_4 pos -6 0 8 rot 0 0 -36 scale 0
+  shard_5 pos 6 0 8 rot 0 0 45 scale 0
+  shard_6 pos -6 0 8 rot 0 0 -54 scale 0
+  shard_7 pos 6 0 8 rot 0 0 63 scale 0
+key 4 linear
+  ice_0 scale 1 0.58 1
+  ice_1 scale 0.35 0.18 0.35
+  ice_2 scale 0 0 0
+  shard_0 pos -6.5 3.35 8 rot 0 0 -1.64 scale 0.14
+  shard_1 pos 6 0 8 rot 0 0 9 scale 0
+  shard_2 pos -6 0 8 rot 0 0 -18 scale 0
+  shard_3 pos 6 0 8 rot 0 0 27 scale 0
+  shard_4 pos -6 0 8 rot 0 0 -36 scale 0
+  shard_5 pos 6 0 8 rot 0 0 45 scale 0
+  shard_6 pos -6 0 8 rot 0 0 -54 scale 0
+  shard_7 pos 6 0 8 rot 0 0 63 scale 0
+key 5 linear
+  ice_0 scale 1 0.68 1
+  ice_1 scale 0.66 0.33 0.66
+  ice_2 scale 0 0 0
+  shard_0 pos -7 6.5 8 rot 0 0 -3.27 scale 0.28
+  shard_1 pos 6.55 3.88 8 rot 0 0 10.64 scale 0.14
+  shard_2 pos -6 0 8 rot 0 0 -18 scale 0
+  shard_3 pos 6 0 8 rot 0 0 27 scale 0
+  shard_4 pos -6 0 8 rot 0 0 -36 scale 0
+  shard_5 pos 6 0 8 rot 0 0 45 scale 0
+  shard_6 pos -6 0 8 rot 0 0 -54 scale 0
+  shard_7 pos 6 0 8 rot 0 0 63 scale 0
+key 6 linear
+  ice_0 scale 1 0.76 1
+  ice_1 scale 0.93 0.46 0.93
+  ice_2 scale 0 0 0
+  shard_0 pos -7.5 9.43 8 rot 0 0 -4.91 scale 0.42
+  shard_1 pos 7.09 7.54 8 rot 0 0 12.27 scale 0.28
+  shard_2 pos -6.59 4.42 8 rot 0 0 -19.64 scale 0.14
+  shard_3 pos 6 0 8 rot 0 0 27 scale 0
+  shard_4 pos -6 0 8 rot 0 0 -36 scale 0
+  shard_5 pos 6 0 8 rot 0 0 45 scale 0
+  shard_6 pos -6 0 8 rot 0 0 -54 scale 0
+  shard_7 pos 6 0 8 rot 0 0 63 scale 0
+key 7 linear
+  ice_0 scale 1 0.82 1
+  ice_1 scale 1 0.58 1
+  ice_2 scale 0.35 0.18 0.35
+  shard_0 pos -8 12.17 8 rot 0 0 -6.55 scale 0.54
+  shard_1 pos 7.64 10.96 8 rot 0 0 13.91 scale 0.42
+  shard_2 pos -7.18 8.58 8 rot 0 0 -21.27 scale 0.28
+  shard_3 pos 6.64 4.95 8 rot 0 0 28.64 scale 0.14
+  shard_4 pos -6 0 8 rot 0 0 -36 scale 0
+  shard_5 pos 6 0 8 rot 0 0 45 scale 0
+  shard_6 pos -6 0 8 rot 0 0 -54 scale 0
+  shard_7 pos 6 0 8 rot 0 0 63 scale 0
+key 8 linear
+  ice_0 scale 1 0.88 1
+  ice_1 scale 1 0.68 1
+  ice_2 scale 0.66 0.33 0.66
+  shard_0 pos -8.5 14.69 8 rot 0 0 -8.18 scale 0.65
+  shard_1 pos 8.18 14.15 8 rot 0 0 15.55 scale 0.54
+  shard_2 pos -7.77 12.48 8 rot 0 0 -22.91 scale 0.42
+  shard_3 pos 7.27 9.62 8 rot 0 0 30.27 scale 0.28
+  shard_4 pos -6.68 5.48 8 rot 0 0 -37.64 scale 0.14
+  shard_5 pos 6 0 8 rot 0 0 45 scale 0
+  shard_6 pos -6 0 8 rot 0 0 -54 scale 0
+  shard_7 pos 6 0 8 rot 0 0 63 scale 0
+key 9 linear
+  ice_0 scale 1 0.92 1
+  ice_1 scale 1 0.76 1
+  ice_2 scale 0.93 0.46 0.93
+  shard_0 pos -9 17.01 8 rot 0 0 -9.82 scale 0.76
+  shard_1 pos 8.73 17.11 8 rot 0 0 17.18 scale 0.65
+  shard_2 pos -8.36 16.13 8 rot 0 0 -24.55 scale 0.54
+  shard_3 pos 7.91 14.01 8 rot 0 0 31.91 scale 0.42
+  shard_4 pos -7.36 10.66 8 rot 0 0 -39.27 scale 0.28
+  shard_5 pos 6.73 6.02 8 rot 0 0 46.64 scale 0.14
+  shard_6 pos -6 0 8 rot 0 0 -54 scale 0
+  shard_7 pos 6 0 8 rot 0 0 63 scale 0
+key 10 linear
+  ice_0 scale 1 0.95 1
+  ice_1 scale 1 0.82 1
+  ice_2 scale 1 0.58 1
+  shard_0 pos -9.5 19.12 8 rot 0 0 -11.45 scale 0.84
+  shard_1 pos 9.27 19.83 8 rot 0 0 18.82 scale 0.76
+  shard_2 pos -8.95 19.52 8 rot 0 0 -26.18 scale 0.65
+  shard_3 pos 8.55 18.12 8 rot 0 0 33.55 scale 0.54
+  shard_4 pos -8.05 15.53 8 rot 0 0 -40.91 scale 0.42
+  shard_5 pos 7.45 11.7 8 rot 0 0 48.27 scale 0.28
+  shard_6 pos -6.77 6.55 8 rot 0 0 -55.64 scale 0.14
+  shard_7 pos 6 0 8 rot 0 0 63 scale 0
+key 11 linear
+  ice_0 scale 1 0.97 1
+  ice_1 scale 1 0.88 1
+  ice_2 scale 1 0.68 1
+  shard_0 pos -10 21.02 8 rot 0 0 -13.09 scale 0.91
+  shard_1 pos 9.82 22.33 8 rot 0 0 20.45 scale 0.84
+  shard_2 pos -9.55 22.66 8 rot 0 0 -27.82 scale 0.76
+  shard_3 pos 9.18 21.94 8 rot 0 0 35.18 scale 0.65
+  shard_4 pos -8.73 20.1 8 rot 0 0 -42.55 scale 0.54
+  shard_5 pos 8.18 17.06 8 rot 0 0 49.91 scale 0.42
+  shard_6 pos -7.55 12.74 8 rot 0 0 -57.27 scale 0.28
+  shard_7 pos 6.82 7.08 8 rot 0 0 64.64 scale 0.14
+key 12 linear
+  ice_0 scale 1 0.98 1
+  ice_1 scale 1 0.92 1
+  ice_2 scale 1 0.76 1
+  shard_0 pos -10.5 22.72 8 rot 0 0 -14.73 scale 0.96
+  shard_1 pos 10.36 24.6 8 rot 0 0 22.09 scale 0.91
+  shard_2 pos -10.14 25.54 8 rot 0 0 -29.45 scale 0.84
+  shard_3 pos 9.82 25.49 8 rot 0 0 36.82 scale 0.76
+  shard_4 pos -9.41 24.36 8 rot 0 0 -44.18 scale 0.65
+  shard_5 pos 8.91 22.08 8 rot 0 0 51.55 scale 0.54
+  shard_6 pos -8.32 18.58 8 rot 0 0 -58.91 scale 0.42
+  shard_7 pos 7.64 13.79 8 rot 0 0 66.27 scale 0.28
+key 13 linear
+  ice_0 scale 1 0.99 1
+  ice_1 scale 1 0.95 1
+  ice_2 scale 1 0.82 1
+  shard_0 pos -11 24.21 8 rot 0 0 -16.36 scale 0.99
+  shard_1 pos 10.91 26.63 8 rot 0 0 23.73 scale 0.96
+  shard_2 pos -10.73 28.17 8 rot 0 0 -31.09 scale 0.91
+  shard_3 pos 10.45 28.75 8 rot 0 0 38.45 scale 0.84
+  shard_4 pos -10.09 28.31 8 rot 0 0 -45.82 scale 0.76
+  shard_5 pos 9.64 26.78 8 rot 0 0 53.18 scale 0.65
+  shard_6 pos -9.09 24.07 8 rot 0 0 -60.55 scale 0.54
+  shard_7 pos 8.45 20.11 8 rot 0 0 67.91 scale 0.42
+key 14 linear
+  ice_0 scale 1 1 1
+  ice_1 scale 1 0.97 1
+  ice_2 scale 1 0.88 1
+  shard_0 pos -11.5 25.5 8 rot 0 0 -18 scale 1
+  shard_1 pos 11.45 28.43 8 rot 0 0 25.36 scale 0.99
+  shard_2 pos -11.32 30.53 8 rot 0 0 -32.73 scale 0.96
+  shard_3 pos 11.09 31.74 8 rot 0 0 40.09 scale 0.91
+  shard_4 pos -10.77 31.96 8 rot 0 0 -47.45 scale 0.84
+  shard_5 pos 10.36 31.14 8 rot 0 0 54.82 scale 0.76
+  shard_6 pos -9.86 29.19 8 rot 0 0 -62.18 scale 0.65
+  shard_7 pos 9.27 26.05 8 rot 0 0 69.55 scale 0.54
+key 15 linear
+  ice_0 scale 1 1 1
+  ice_1 scale 1 0.98 1
+  ice_2 scale 1 0.92 1
+  shard_0 pos -12 26.58 8 rot 0 0 -19.64 scale 0.99
+  shard_1 pos 12 30 8 rot 0 0 27 scale 1
+  shard_2 pos -11.91 32.64 8 rot 0 0 -34.36 scale 0.99
+  shard_3 pos 11.73 34.44 8 rot 0 0 41.73 scale 0.96
+  shard_4 pos -11.45 35.31 8 rot 0 0 -49.09 scale 0.91
+  shard_5 pos 11.09 35.17 8 rot 0 0 56.45 scale 0.84
+  shard_6 pos -10.64 33.97 8 rot 0 0 -63.82 scale 0.76
+  shard_7 pos 10.09 31.61 8 rot 0 0 71.18 scale 0.65
+key 16 linear
+  ice_0 scale 1 1 1
+  ice_1 scale 1 0.99 1
+  ice_2 scale 1 0.95 1
+  shard_0 pos -12.5 27.45 8 rot 0 0 -21.27 scale 0.96
+  shard_1 pos 12.55 31.34 8 rot 0 0 28.64 scale 0.99
+  shard_2 pos -12.5 34.5 8 rot 0 0 -36 scale 1
+  shard_3 pos 12.36 36.86 8 rot 0 0 43.36 scale 0.99
+  shard_4 pos -12.14 38.34 8 rot 0 0 -50.73 scale 0.96
+  shard_5 pos 11.82 38.88 8 rot 0 0 58.09 scale 0.91
+  shard_6 pos -11.41 38.38 8 rot 0 0 -65.45 scale 0.84
+  shard_7 pos 10.91 36.79 8 rot 0 0 72.82 scale 0.76
+key 17 linear
+  ice_0 scale 1 1 1
+  ice_1 scale 1 1 1
+  ice_2 scale 1 0.97 1
+  shard_0 pos -13 28.12 8 rot 0 0 -22.91 scale 0.91
+  shard_1 pos 13.09 32.45 8 rot 0 0 30.27 scale 0.96
+  shard_2 pos -13.09 36.1 8 rot 0 0 -37.64 scale 0.99
+  shard_3 pos 13 39 8 rot 0 0 45 scale 1
+  shard_4 pos -12.82 41.07 8 rot 0 0 -52.36 scale 0.99
+  shard_5 pos 12.55 42.25 8 rot 0 0 59.73 scale 0.96
+  shard_6 pos -12.18 42.45 8 rot 0 0 -67.09 scale 0.91
+  shard_7 pos 11.73 41.6 8 rot 0 0 74.45 scale 0.84
+key 18 linear
+  ice_0 scale 1 1 1
+  ice_1 scale 1 1 1
+  ice_2 scale 1 0.98 1
+  shard_0 pos -13.5 28.57 8 rot 0 0 -24.55 scale 0.84
+  shard_1 pos 13.64 33.32 8 rot 0 0 31.91 scale 0.91
+  shard_2 pos -13.68 37.44 8 rot 0 0 -39.27 scale 0.96
+  shard_3 pos 13.64 40.86 8 rot 0 0 46.64 scale 0.99
+  shard_4 pos -13.5 43.5 8 rot 0 0 -54 scale 1
+  shard_5 pos 13.27 45.29 8 rot 0 0 61.36 scale 0.99
+  shard_6 pos -12.95 46.15 8 rot 0 0 -68.73 scale 0.96
+  shard_7 pos 12.55 46.02 8 rot 0 0 76.09 scale 0.91
+key 19 linear
+  ice_0 scale 1 1 1
+  ice_1 scale 1 1 1
+  ice_2 scale 1 0.99 1
+  shard_0 pos -14 28.83 8 rot 0 0 -26.18 scale 0.76
+  shard_1 pos 14.18 33.97 8 rot 0 0 33.55 scale 0.84
+  shard_2 pos -14.27 38.53 8 rot 0 0 -40.91 scale 0.91
+  shard_3 pos 14.27 42.44 8 rot 0 0 48.27 scale 0.96
+  shard_4 pos -14.18 45.62 8 rot 0 0 -55.64 scale 0.99
+  shard_5 pos 14 48 8 rot 0 0 63 scale 1
+  shard_6 pos -13.73 49.5 8 rot 0 0 -70.36 scale 0.99
+  shard_7 pos 13.36 50.06 8 rot 0 0 77.73 scale 0.96
+key 20 linear
+  ice_0 scale 1 1 1
+  ice_1 scale 1 1 1
+  ice_2 scale 1 1 1
+  shard_0 pos -14.5 28.87 8 rot 0 0 -27.82 scale 0.65
+  shard_1 pos 14.73 34.38 8 rot 0 0 35.18 scale 0.76
+  shard_2 pos -14.86 39.36 8 rot 0 0 -42.55 scale 0.84
+  shard_3 pos 14.91 43.74 8 rot 0 0 49.91 scale 0.91
+  shard_4 pos -14.86 47.43 8 rot 0 0 -57.27 scale 0.96
+  shard_5 pos 14.73 50.38 8 rot 0 0 64.64 scale 0.99
+  shard_6 pos -14.5 52.5 8 rot 0 0 -72 scale 1
+  shard_7 pos 14.18 53.72 8 rot 0 0 79.36 scale 0.99
+key 21 linear
+  ice_0 scale 1 1 1
+  ice_1 scale 1 1 1
+  ice_2 scale 1 1 1
+  shard_0 pos -15 28.71 8 rot 0 0 -29.45 scale 0.54
+  shard_1 pos 15.27 34.56 8 rot 0 0 36.82 scale 0.65
+  shard_2 pos -15.45 39.93 8 rot 0 0 -44.18 scale 0.76
+  shard_3 pos 15.55 44.75 8 rot 0 0 51.55 scale 0.84
+  shard_4 pos -15.55 48.94 8 rot 0 0 -58.91 scale 0.91
+  shard_5 pos 15.45 52.43 8 rot 0 0 66.27 scale 0.96
+  shard_6 pos -15.27 55.14 8 rot 0 0 -73.64 scale 0.99
+  shard_7 pos 15 57 8 rot 0 0 81 scale 1
+key 22 linear
+  ice_0 scale 1 1 1
+  ice_1 scale 1 1 1
+  ice_2 scale 1 1 1
+  shard_0 pos -15.5 28.34 8 rot 0 0 -31.09 scale 0.42
+  shard_1 pos 15.82 34.51 8 rot 0 0 38.45 scale 0.54
+  shard_2 pos -16.05 40.25 8 rot 0 0 -45.82 scale 0.65
+  shard_3 pos 16.18 45.49 8 rot 0 0 53.18 scale 0.76
+  shard_4 pos -16.23 50.14 8 rot 0 0 -60.55 scale 0.84
+  shard_5 pos 16.18 54.15 8 rot 0 0 67.91 scale 0.91
+  shard_6 pos -16.05 57.43 8 rot 0 0 -75.27 scale 0.96
+  shard_7 pos 15.82 59.9 8 rot 0 0 82.64 scale 0.99
+key 23 linear
+  ice_0 scale 1 1 1
+  ice_1 scale 1 1 1
+  ice_2 scale 1 1 1
+  shard_0 pos -16 27.77 8 rot 0 0 -32.73 scale 0.28
+  shard_1 pos 16.36 34.23 8 rot 0 0 40.09 scale 0.42
+  shard_2 pos -16.64 40.31 8 rot 0 0 -47.45 scale 0.54
+  shard_3 pos 16.82 45.94 8 rot 0 0 54.82 scale 0.65
+  shard_4 pos -16.91 51.04 8 rot 0 0 -62.18 scale 0.76
+  shard_5 pos 16.91 55.54 8 rot 0 0 69.55 scale 0.84
+  shard_6 pos -16.82 59.36 8 rot 0 0 -76.91 scale 0.91
+  shard_7 pos 16.64 62.42 8 rot 0 0 84.27 scale 0.96
+key 24 linear
+  ice_0 scale 1 1 1
+  ice_1 scale 1 1 1
+  ice_2 scale 1 1 1
+  shard_0 pos -16.5 26.99 8 rot 0 0 -34.36 scale 0.14
+  shard_1 pos 16.91 33.72 8 rot 0 0 41.73 scale 0.28
+  shard_2 pos -17.23 40.12 8 rot 0 0 -49.09 scale 0.42
+  shard_3 pos 17.45 46.12 8 rot 0 0 56.45 scale 0.54
+  shard_4 pos -17.59 51.63 8 rot 0 0 -63.82 scale 0.65
+  shard_5 pos 17.64 56.6 8 rot 0 0 71.18 scale 0.76
+  shard_6 pos -17.59 60.93 8 rot 0 0 -78.55 scale 0.84
+  shard_7 pos 17.45 64.56 8 rot 0 0 85.91 scale 0.91
+key 25 linear
+  ice_0 scale 1 1 1
+  ice_1 scale 1 1 1
+  ice_2 scale 1 1 1
+  shard_0 pos -17 26 8 rot 0 0 -36 scale 0
+  shard_1 pos 17.45 32.98 8 rot 0 0 43.36 scale 0.14
+  shard_2 pos -17.82 39.67 8 rot 0 0 -50.73 scale 0.28
+  shard_3 pos 18.09 46.01 8 rot 0 0 58.09 scale 0.42
+  shard_4 pos -18.27 51.92 8 rot 0 0 -65.45 scale 0.54
+  shard_5 pos 18.36 57.32 8 rot 0 0 72.82 scale 0.65
+  shard_6 pos -18.36 62.15 8 rot 0 0 -80.18 scale 0.76
+  shard_7 pos 18.27 66.32 8 rot 0 0 87.55 scale 0.84
+key 26 linear
+  ice_0 scale 1 1 1
+  ice_1 scale 1 1 1
+  ice_2 scale 1 1 1
+  shard_0 pos -17 26 8 rot 0 0 -36 scale 0
+  shard_1 pos 18 32 8 rot 0 0 45 scale 0
+  shard_2 pos -18.41 38.96 8 rot 0 0 -52.36 scale 0.14
+  shard_3 pos 18.73 45.62 8 rot 0 0 59.73 scale 0.28
+  shard_4 pos -18.95 51.9 8 rot 0 0 -67.09 scale 0.42
+  shard_5 pos 19.09 57.72 8 rot 0 0 74.45 scale 0.54
+  shard_6 pos -19.14 63.01 8 rot 0 0 -81.82 scale 0.65
+  shard_7 pos 19.09 67.7 8 rot 0 0 89.18 scale 0.76
+key 27 linear
+  ice_0 scale 1 1 1
+  ice_1 scale 1 1 1
+  ice_2 scale 1 1 1
+  shard_0 pos -17 26 8 rot 0 0 -36 scale 0
+  shard_1 pos 18 32 8 rot 0 0 45 scale 0
+  shard_2 pos -19 38 8 rot 0 0 -54 scale 0
+  shard_3 pos 19.36 44.95 8 rot 0 0 61.36 scale 0.14
+  shard_4 pos -19.64 51.57 8 rot 0 0 -68.73 scale 0.28
+  shard_5 pos 19.82 57.79 8 rot 0 0 76.09 scale 0.42
+  shard_6 pos -19.91 63.52 8 rot 0 0 -83.45 scale 0.54
+  shard_7 pos 19.91 68.7 8 rot 0 0 90.82 scale 0.65
+key 28 linear
+  ice_0 scale 1 1 1
+  ice_1 scale 1 1 1
+  ice_2 scale 1 1 1
+  shard_0 pos -17 26 8 rot 0 0 -36 scale 0
+  shard_1 pos 18 32 8 rot 0 0 45 scale 0
+  shard_2 pos -19 38 8 rot 0 0 -54 scale 0
+  shard_3 pos 20 44 8 rot 0 0 63 scale 0
+  shard_4 pos -20.32 50.94 8 rot 0 0 -70.36 scale 0.14
+  shard_5 pos 20.55 57.52 8 rot 0 0 77.73 scale 0.28
+  shard_6 pos -20.68 63.67 8 rot 0 0 -85.09 scale 0.42
+  shard_7 pos 20.73 69.32 8 rot 0 0 92.45 scale 0.54
+key 29 linear
+  ice_0 scale 1 1 1
+  ice_1 scale 1 1 1
+  ice_2 scale 1 1 1
+  shard_0 pos -17 26 8 rot 0 0 -36 scale 0
+  shard_1 pos 18 32 8 rot 0 0 45 scale 0
+  shard_2 pos -19 38 8 rot 0 0 -54 scale 0
+  shard_3 pos 20 44 8 rot 0 0 63 scale 0
+  shard_4 pos -21 50 8 rot 0 0 -72 scale 0
+  shard_5 pos 21.27 56.93 8 rot 0 0 79.36 scale 0.14
+  shard_6 pos -21.45 63.47 8 rot 0 0 -86.73 scale 0.28
+  shard_7 pos 21.55 69.56 8 rot 0 0 94.09 scale 0.42
+key 30 linear
+  ice_0 scale 1 1 1
+  ice_1 scale 1 1 1
+  ice_2 scale 1 1 1
+  shard_0 pos -17 26 8 rot 0 0 -36 scale 0
+  shard_1 pos 18 32 8 rot 0 0 45 scale 0
+  shard_2 pos -19 38 8 rot 0 0 -54 scale 0
+  shard_3 pos 20 44 8 rot 0 0 63 scale 0
+  shard_4 pos -21 50 8 rot 0 0 -72 scale 0
+  shard_5 pos 22 56 8 rot 0 0 81 scale 0
+  shard_6 pos -22.23 62.91 8 rot 0 0 -88.36 scale 0.14
+  shard_7 pos 22.36 69.42 8 rot 0 0 95.73 scale 0.28
+key 31 linear
+  ice_0 scale 1 1 1
+  ice_1 scale 1 1 1
+  ice_2 scale 1 1 1
+  shard_0 pos -17 26 8 rot 0 0 -36 scale 0
+  shard_1 pos 18 32 8 rot 0 0 45 scale 0
+  shard_2 pos -19 38 8 rot 0 0 -54 scale 0
+  shard_3 pos 20 44 8 rot 0 0 63 scale 0
+  shard_4 pos -21 50 8 rot 0 0 -72 scale 0
+  shard_5 pos 22 56 8 rot 0 0 81 scale 0
+  shard_6 pos -23 62 8 rot 0 0 -90 scale 0
+  shard_7 pos 23.18 68.9 8 rot 0 0 97.36 scale 0.14
+key 32 linear
+  ice_0 scale 1 1 1
+  ice_1 scale 1 1 1
+  ice_2 scale 1 1 1
+  shard_0 pos -17 26 8 rot 0 0 -36 scale 0
+  shard_1 pos 18 32 8 rot 0 0 45 scale 0
+  shard_2 pos -19 38 8 rot 0 0 -54 scale 0
+  shard_3 pos 20 44 8 rot 0 0 63 scale 0
+  shard_4 pos -21 50 8 rot 0 0 -72 scale 0
+  shard_5 pos 22 56 8 rot 0 0 81 scale 0
+  shard_6 pos -23 62 8 rot 0 0 -90 scale 0
+  shard_7 pos 24 68 8 rot 0 0 99 scale 0
+key 33 linear
+  ice_0 scale 1 1 1
+  ice_1 scale 1 1 1
+  ice_2 scale 1 1 1
+  shard_0 pos -17 26 8 rot 0 0 -36 scale 0
+  shard_1 pos 18 32 8 rot 0 0 45 scale 0
+  shard_2 pos -19 38 8 rot 0 0 -54 scale 0
+  shard_3 pos 20 44 8 rot 0 0 63 scale 0
+  shard_4 pos -21 50 8 rot 0 0 -72 scale 0
+  shard_5 pos 22 56 8 rot 0 0 81 scale 0
+  shard_6 pos -23 62 8 rot 0 0 -90 scale 0
+  shard_7 pos 24 68 8 rot 0 0 99 scale 0
+key 34 linear
+  ice_0 scale 1 1 1
+  ice_1 scale 1 1 1
+  ice_2 scale 1 1 1
+  shard_0 pos -17 26 8 rot 0 0 -36 scale 0
+  shard_1 pos 18 32 8 rot 0 0 45 scale 0
+  shard_2 pos -19 38 8 rot 0 0 -54 scale 0
+  shard_3 pos 20 44 8 rot 0 0 63 scale 0
+  shard_4 pos -21 50 8 rot 0 0 -72 scale 0
+  shard_5 pos 22 56 8 rot 0 0 81 scale 0
+  shard_6 pos -23 62 8 rot 0 0 -90 scale 0
+  shard_7 pos 24 68 8 rot 0 0 99 scale 0
+
+clip idle
+length 80
+loop
+key 0
+  root scale 1
+key 80
+  root scale 1
+
+clip break
+length 28
+key 0 linear
+  ice_0 rot 0 0 0 scale 1
+  ice_1 rot 0 0 0 scale 1
+  ice_2 rot 0 0 0 scale 1
+  shard_0 pos -6 6 8 rot 0 0 0 scale 0
+  shard_1 pos 6 12 8 rot 0 0 9 scale 0
+  shard_2 pos -6 18 8 rot 0 0 -18 scale 0
+  shard_3 pos 6 24 8 rot 0 0 27 scale 0
+  shard_4 pos -6 30 8 rot 0 0 -36 scale 0
+  shard_5 pos 6 36 8 rot 0 0 45 scale 0
+  shard_6 pos -6 42 8 rot 0 0 -54 scale 0
+  shard_7 pos 6 48 8 rot 0 0 63 scale 0
+key 1 linear
+  ice_0 rot 0 0 0.89 scale 1
+  ice_1 rot 0 0 -0.89 scale 1
+  ice_2 rot 0 0 -0.89 scale 1
+  shard_0 pos -6.25 7.4 8 rot 0 0 -4.43 scale 0.17
+  shard_1 pos 6.29 13.4 8 rot 0 0 13.43 scale 0.17
+  shard_2 pos -6.32 19.39 8 rot 0 0 -22.43 scale 0.17
+  shard_3 pos 6.36 25.38 8 rot 0 0 31.43 scale 0.17
+  shard_4 pos -6.39 31.37 8 rot 0 0 -40.43 scale 0.17
+  shard_5 pos 6.43 37.37 8 rot 0 0 49.43 scale 0.17
+  shard_6 pos -6.46 43.36 8 rot 0 0 -58.43 scale 0.17
+  shard_7 pos 6.5 49.35 8 rot 0 0 67.43 scale 0.17
+key 2 linear
+  ice_0 rot 0 0 1.79 scale 0.99
+  ice_1 rot 0 0 -1.79 scale 0.99
+  ice_2 rot 0 0 -1.79 scale 0.99
+  shard_0 pos -6.5 8.69 8 rot 0 0 -8.86 scale 0.34
+  shard_1 pos 6.57 14.66 8 rot 0 0 17.86 scale 0.34
+  shard_2 pos -6.64 20.63 8 rot 0 0 -26.86 scale 0.34
+  shard_3 pos 6.71 26.6 8 rot 0 0 35.86 scale 0.34
+  shard_4 pos -6.79 32.57 8 rot 0 0 -44.86 scale 0.34
+  shard_5 pos 6.86 38.54 8 rot 0 0 53.86 scale 0.34
+  shard_6 pos -6.93 44.51 8 rot 0 0 -62.86 scale 0.34
+  shard_7 pos 7 50.47 8 rot 0 0 71.86 scale 0.34
+key 3 linear
+  ice_0 rot 0 0 2.68 scale 0.99
+  ice_1 rot 0 0 -2.68 scale 0.99
+  ice_2 rot 0 0 -2.68 scale 0.99
+  shard_0 pos -6.75 9.85 8 rot 0 0 -13.29 scale 0.51
+  shard_1 pos 6.86 15.78 8 rot 0 0 22.29 scale 0.51
+  shard_2 pos -6.96 21.72 8 rot 0 0 -31.29 scale 0.51
+  shard_3 pos 7.07 27.65 8 rot 0 0 40.29 scale 0.51
+  shard_4 pos -7.18 33.58 8 rot 0 0 -49.29 scale 0.51
+  shard_5 pos 7.29 39.51 8 rot 0 0 58.29 scale 0.51
+  shard_6 pos -7.39 45.44 8 rot 0 0 -67.29 scale 0.51
+  shard_7 pos 7.5 51.37 8 rot 0 0 76.29 scale 0.51
+key 4 linear
+  ice_0 rot 0 0 3.57 scale 0.98
+  ice_1 rot 0 0 -3.57 scale 0.98
+  ice_2 rot 0 0 -3.57 scale 0.98
+  shard_0 pos -7 10.9 8 rot 0 0 -17.71 scale 0.67
+  shard_1 pos 7.14 16.78 8 rot 0 0 26.71 scale 0.67
+  shard_2 pos -7.29 22.65 8 rot 0 0 -35.71 scale 0.67
+  shard_3 pos 7.43 28.53 8 rot 0 0 44.71 scale 0.67
+  shard_4 pos -7.57 34.41 8 rot 0 0 -53.71 scale 0.67
+  shard_5 pos 7.71 40.29 8 rot 0 0 62.71 scale 0.67
+  shard_6 pos -7.86 46.16 8 rot 0 0 -71.71 scale 0.67
+  shard_7 pos 8 52.04 8 rot 0 0 80.71 scale 0.67
+key 5 linear
+  ice_0 rot 0 0 4.46 scale 0.97
+  ice_1 rot 0 0 -4.46 scale 0.97
+  ice_2 rot 0 0 -4.46 scale 0.97
+  shard_0 pos -7.25 11.82 8 rot 0 0 -22.14 scale 0.82
+  shard_1 pos 7.43 17.63 8 rot 0 0 31.14 scale 0.82
+  shard_2 pos -7.61 23.44 8 rot 0 0 -40.14 scale 0.82
+  shard_3 pos 7.79 29.25 8 rot 0 0 49.14 scale 0.82
+  shard_4 pos -7.96 35.06 8 rot 0 0 -58.14 scale 0.82
+  shard_5 pos 8.14 40.87 8 rot 0 0 67.14 scale 0.82
+  shard_6 pos -8.32 46.67 8 rot 0 0 -76.14 scale 0.82
+  shard_7 pos 8.5 52.48 8 rot 0 0 85.14 scale 0.82
+key 6 linear
+  ice_0 rot 0 0 5.36 scale 0.95
+  ice_1 rot 0 0 -5.36 scale 0.95
+  ice_2 rot 0 0 -5.36 scale 0.95
+  shard_0 pos -7.5 12.63 8 rot 0 0 -26.57 scale 0.97
+  shard_1 pos 7.71 18.35 8 rot 0 0 35.57 scale 0.97
+  shard_2 pos -7.93 24.08 8 rot 0 0 -44.57 scale 0.97
+  shard_3 pos 8.14 29.8 8 rot 0 0 53.57 scale 0.97
+  shard_4 pos -8.36 35.53 8 rot 0 0 -62.57 scale 0.97
+  shard_5 pos 8.57 41.25 8 rot 0 0 71.57 scale 0.97
+  shard_6 pos -8.79 46.97 8 rot 0 0 -80.57 scale 0.97
+  shard_7 pos 9 52.7 8 rot 0 0 89.57 scale 0.97
+key 7 linear
+  ice_0 rot 0 0 6.25 scale 0.94
+  ice_1 rot 0 0 -6.25 scale 0.94
+  ice_2 rot 0 0 -6.25 scale 0.94
+  shard_0 pos -7.75 13.31 8 rot 0 0 -31 scale 1.1
+  shard_1 pos 8 18.94 8 rot 0 0 40 scale 1.1
+  shard_2 pos -8.25 24.56 8 rot 0 0 -49 scale 1.1
+  shard_3 pos 8.5 30.19 8 rot 0 0 58 scale 1.1
+  shard_4 pos -8.75 35.81 8 rot 0 0 -67 scale 1.1
+  shard_5 pos 9 41.44 8 rot 0 0 76 scale 1.1
+  shard_6 pos -9.25 47.06 8 rot 0 0 -85 scale 1.1
+  shard_7 pos 9.5 52.69 8 rot 0 0 94 scale 1.1
+key 8 linear
+  ice_0 rot 0 0 7.14 scale 0.92
+  ice_1 rot 0 0 -7.14 scale 0.92
+  ice_2 rot 0 0 -7.14 scale 0.92
+  shard_0 pos -8 13.88 8 rot 0 0 -35.43 scale 1.21
+  shard_1 pos 8.29 19.39 8 rot 0 0 44.43 scale 1.21
+  shard_2 pos -8.57 24.9 8 rot 0 0 -53.43 scale 1.21
+  shard_3 pos 8.86 30.41 8 rot 0 0 62.43 scale 1.21
+  shard_4 pos -9.14 35.92 8 rot 0 0 -71.43 scale 1.21
+  shard_5 pos 9.43 41.43 8 rot 0 0 80.43 scale 1.21
+  shard_6 pos -9.71 46.94 8 rot 0 0 -89.43 scale 1.21
+  shard_7 pos 10 52.45 8 rot 0 0 98.43 scale 1.21
+key 9 linear
+  ice_0 rot 0 0 8.04 scale 0.9
+  ice_1 rot 0 0 -8.04 scale 0.9
+  ice_2 rot 0 0 -8.04 scale 0.9
+  shard_0 pos -8.25 14.32 8 rot 0 0 -39.86 scale 1.31
+  shard_1 pos 8.57 19.7 8 rot 0 0 48.86 scale 1.31
+  shard_2 pos -8.89 25.08 8 rot 0 0 -57.86 scale 1.31
+  shard_3 pos 9.21 30.46 8 rot 0 0 66.86 scale 1.31
+  shard_4 pos -9.54 35.84 8 rot 0 0 -75.86 scale 1.31
+  shard_5 pos 9.86 41.22 8 rot 0 0 84.86 scale 1.31
+  shard_6 pos -10.18 46.6 8 rot 0 0 -93.86 scale 1.31
+  shard_7 pos 10.5 51.98 8 rot 0 0 102.86 scale 1.31
+key 10 linear
+  ice_0 rot 0 0 8.93 scale 0.87
+  ice_1 rot 0 0 -8.93 scale 0.87
+  ice_2 rot 0 0 -8.93 scale 0.87
+  shard_0 pos -8.5 14.65 8 rot 0 0 -44.29 scale 1.4
+  shard_1 pos 8.86 19.88 8 rot 0 0 53.29 scale 1.4
+  shard_2 pos -9.21 25.12 8 rot 0 0 -62.29 scale 1.4
+  shard_3 pos 9.57 30.35 8 rot 0 0 71.29 scale 1.4
+  shard_4 pos -9.93 35.59 8 rot 0 0 -80.29 scale 1.4
+  shard_5 pos 10.29 40.82 8 rot 0 0 89.29 scale 1.4
+  shard_6 pos -10.64 46.06 8 rot 0 0 -98.29 scale 1.4
+  shard_7 pos 11 51.29 8 rot 0 0 107.29 scale 1.4
+key 11 linear
+  ice_0 rot 0 0 9.82 scale 0.85
+  ice_1 rot 0 0 -9.82 scale 0.85
+  ice_2 rot 0 0 -9.82 scale 0.85
+  shard_0 pos -8.75 14.85 8 rot 0 0 -48.71 scale 1.46
+  shard_1 pos 9.14 19.93 8 rot 0 0 57.71 scale 1.46
+  shard_2 pos -9.54 25 8 rot 0 0 -66.71 scale 1.46
+  shard_3 pos 9.93 30.08 8 rot 0 0 75.71 scale 1.46
+  shard_4 pos -10.32 35.15 8 rot 0 0 -84.71 scale 1.46
+  shard_5 pos 10.71 40.22 8 rot 0 0 93.71 scale 1.46
+  shard_6 pos -11.11 45.3 8 rot 0 0 -102.71 scale 1.46
+  shard_7 pos 11.5 50.37 8 rot 0 0 111.71 scale 1.46
+key 12 linear
+  ice_0 rot 0 0 10.71 scale 0.82
+  ice_1 rot 0 0 -10.71 scale 0.82
+  ice_2 rot 0 0 -10.71 scale 0.82
+  shard_0 pos -9 14.94 8 rot 0 0 -53.14 scale 1.51
+  shard_1 pos 9.43 19.84 8 rot 0 0 62.14 scale 1.51
+  shard_2 pos -9.86 24.73 8 rot 0 0 -71.14 scale 1.51
+  shard_3 pos 10.29 29.63 8 rot 0 0 80.14 scale 1.51
+  shard_4 pos -10.71 34.53 8 rot 0 0 -89.14 scale 1.51
+  shard_5 pos 11.14 39.43 8 rot 0 0 98.14 scale 1.51
+  shard_6 pos -11.57 44.33 8 rot 0 0 -107.14 scale 1.51
+  shard_7 pos 12 49.22 8 rot 0 0 116.14 scale 1.51
+key 13 linear
+  ice_0 rot 0 0 11.61 scale 0.78
+  ice_1 rot 0 0 -11.61 scale 0.78
+  ice_2 rot 0 0 -11.61 scale 0.78
+  shard_0 pos -9.25 14.9 8 rot 0 0 -57.57 scale 1.54
+  shard_1 pos 9.71 19.61 8 rot 0 0 66.57 scale 1.54
+  shard_2 pos -10.18 24.32 8 rot 0 0 -75.57 scale 1.54
+  shard_3 pos 10.64 29.02 8 rot 0 0 84.57 scale 1.54
+  shard_4 pos -11.11 33.73 8 rot 0 0 -93.57 scale 1.54
+  shard_5 pos 11.57 38.44 8 rot 0 0 102.57 scale 1.54
+  shard_6 pos -12.04 43.14 8 rot 0 0 -111.57 scale 1.54
+  shard_7 pos 12.5 47.85 8 rot 0 0 120.57 scale 1.54
+key 14 linear
+  ice_0 rot 0 0 12.5 scale 0.75
+  ice_1 rot 0 0 -12.5 scale 0.75
+  ice_2 rot 0 0 -12.5 scale 0.75
+  shard_0 pos -9.5 14.75 8 rot 0 0 -62 scale 1.55
+  shard_1 pos 10 19.25 8 rot 0 0 71 scale 1.55
+  shard_2 pos -10.5 23.75 8 rot 0 0 -80 scale 1.55
+  shard_3 pos 11 28.25 8 rot 0 0 89 scale 1.55
+  shard_4 pos -11.5 32.75 8 rot 0 0 -98 scale 1.55
+  shard_5 pos 12 37.25 8 rot 0 0 107 scale 1.55
+  shard_6 pos -12.5 41.75 8 rot 0 0 -116 scale 1.55
+  shard_7 pos 13 46.25 8 rot 0 0 125 scale 1.55
+key 15 linear
+  ice_0 rot 0 0 13.39 scale 0.71
+  ice_1 rot 0 0 -13.39 scale 0.71
+  ice_2 rot 0 0 -13.39 scale 0.71
+  shard_0 pos -9.75 14.48 8 rot 0 0 -66.43 scale 1.54
+  shard_1 pos 10.29 18.75 8 rot 0 0 75.43 scale 1.54
+  shard_2 pos -10.82 23.03 8 rot 0 0 -84.43 scale 1.54
+  shard_3 pos 11.36 27.31 8 rot 0 0 93.43 scale 1.54
+  shard_4 pos -11.89 31.59 8 rot 0 0 -102.43 scale 1.54
+  shard_5 pos 12.43 35.87 8 rot 0 0 111.43 scale 1.54
+  shard_6 pos -12.96 40.14 8 rot 0 0 -120.43 scale 1.54
+  shard_7 pos 13.5 44.42 8 rot 0 0 129.43 scale 1.54
+key 16 linear
+  ice_0 rot 0 0 14.29 scale 0.67
+  ice_1 rot 0 0 -14.29 scale 0.67
+  ice_2 rot 0 0 -14.29 scale 0.67
+  shard_0 pos -10 14.08 8 rot 0 0 -70.86 scale 1.51
+  shard_1 pos 10.57 18.12 8 rot 0 0 79.86 scale 1.51
+  shard_2 pos -11.14 22.16 8 rot 0 0 -88.86 scale 1.51
+  shard_3 pos 11.71 26.2 8 rot 0 0 97.86 scale 1.51
+  shard_4 pos -12.29 30.24 8 rot 0 0 -106.86 scale 1.51
+  shard_5 pos 12.86 34.29 8 rot 0 0 115.86 scale 1.51
+  shard_6 pos -13.43 38.33 8 rot 0 0 -124.86 scale 1.51
+  shard_7 pos 14 42.37 8 rot 0 0 133.86 scale 1.51
+key 17 linear
+  ice_0 rot 0 0 15.18 scale 0.63
+  ice_1 rot 0 0 -15.18 scale 0.63
+  ice_2 rot 0 0 -15.18 scale 0.63
+  shard_0 pos -10.25 13.57 8 rot 0 0 -75.29 scale 1.46
+  shard_1 pos 10.86 17.36 8 rot 0 0 84.29 scale 1.46
+  shard_2 pos -11.46 21.14 8 rot 0 0 -93.29 scale 1.46
+  shard_3 pos 12.07 24.93 8 rot 0 0 102.29 scale 1.46
+  shard_4 pos -12.68 28.72 8 rot 0 0 -111.29 scale 1.46
+  shard_5 pos 13.29 32.51 8 rot 0 0 120.29 scale 1.46
+  shard_6 pos -13.89 36.3 8 rot 0 0 -129.29 scale 1.46
+  shard_7 pos 14.5 40.09 8 rot 0 0 138.29 scale 1.46
+key 18 linear
+  ice_0 rot 0 0 16.07 scale 0.59
+  ice_1 rot 0 0 -16.07 scale 0.59
+  ice_2 rot 0 0 -16.07 scale 0.59
+  shard_0 pos -10.5 12.93 8 rot 0 0 -79.71 scale 1.4
+  shard_1 pos 11.14 16.45 8 rot 0 0 88.71 scale 1.4
+  shard_2 pos -11.79 19.97 8 rot 0 0 -97.71 scale 1.4
+  shard_3 pos 12.43 23.49 8 rot 0 0 106.71 scale 1.4
+  shard_4 pos -13.07 27.02 8 rot 0 0 -115.71 scale 1.4
+  shard_5 pos 13.71 30.54 8 rot 0 0 124.71 scale 1.4
+  shard_6 pos -14.36 34.06 8 rot 0 0 -133.71 scale 1.4
+  shard_7 pos 15 37.58 8 rot 0 0 142.71 scale 1.4
+key 19 linear
+  ice_0 rot 0 0 16.96 scale 0.54
+  ice_1 rot 0 0 -16.96 scale 0.54
+  ice_2 rot 0 0 -16.96 scale 0.54
+  shard_0 pos -10.75 12.18 8 rot 0 0 -84.14 scale 1.31
+  shard_1 pos 11.43 15.42 8 rot 0 0 93.14 scale 1.31
+  shard_2 pos -12.11 18.65 8 rot 0 0 -102.14 scale 1.31
+  shard_3 pos 12.79 21.89 8 rot 0 0 111.14 scale 1.31
+  shard_4 pos -13.46 25.13 8 rot 0 0 -120.14 scale 1.31
+  shard_5 pos 14.14 28.37 8 rot 0 0 129.14 scale 1.31
+  shard_6 pos -14.82 31.6 8 rot 0 0 -138.14 scale 1.31
+  shard_7 pos 15.5 34.84 8 rot 0 0 147.14 scale 1.31
+key 20 linear
+  ice_0 rot 0 0 17.86 scale 0.49
+  ice_1 rot 0 0 -17.86 scale 0.49
+  ice_2 rot 0 0 -17.86 scale 0.49
+  shard_0 pos -11 11.31 8 rot 0 0 -88.57 scale 1.21
+  shard_1 pos 11.71 14.24 8 rot 0 0 97.57 scale 1.21
+  shard_2 pos -12.43 17.18 8 rot 0 0 -106.57 scale 1.21
+  shard_3 pos 13.14 20.12 8 rot 0 0 115.57 scale 1.21
+  shard_4 pos -13.86 23.06 8 rot 0 0 -124.57 scale 1.21
+  shard_5 pos 14.57 26 8 rot 0 0 133.57 scale 1.21
+  shard_6 pos -15.29 28.94 8 rot 0 0 -142.57 scale 1.21
+  shard_7 pos 16 31.88 8 rot 0 0 151.57 scale 1.21
+key 21 linear
+  ice_0 rot 0 0 18.75 scale 0.44
+  ice_1 rot 0 0 -18.75 scale 0.44
+  ice_2 rot 0 0 -18.75 scale 0.44
+  shard_0 pos -11.25 10.31 8 rot 0 0 -93 scale 1.1
+  shard_1 pos 12 12.94 8 rot 0 0 102 scale 1.1
+  shard_2 pos -12.75 15.56 8 rot 0 0 -111 scale 1.1
+  shard_3 pos 13.5 18.19 8 rot 0 0 120 scale 1.1
+  shard_4 pos -14.25 20.81 8 rot 0 0 -129 scale 1.1
+  shard_5 pos 15 23.44 8 rot 0 0 138 scale 1.1
+  shard_6 pos -15.75 26.06 8 rot 0 0 -147 scale 1.1
+  shard_7 pos 16.5 28.69 8 rot 0 0 156 scale 1.1
+key 22 linear
+  ice_0 rot 0 0 19.64 scale 0.38
+  ice_1 rot 0 0 -19.64 scale 0.38
+  ice_2 rot 0 0 -19.64 scale 0.38
+  shard_0 pos -11.5 9.2 8 rot 0 0 -97.43 scale 0.97
+  shard_1 pos 12.29 11.49 8 rot 0 0 106.43 scale 0.97
+  shard_2 pos -13.07 13.79 8 rot 0 0 -115.43 scale 0.97
+  shard_3 pos 13.86 16.09 8 rot 0 0 124.43 scale 0.97
+  shard_4 pos -14.64 18.38 8 rot 0 0 -133.43 scale 0.97
+  shard_5 pos 15.43 20.68 8 rot 0 0 142.43 scale 0.97
+  shard_6 pos -16.21 22.97 8 rot 0 0 -151.43 scale 0.97
+  shard_7 pos 17 25.27 8 rot 0 0 160.43 scale 0.97
+key 23 linear
+  ice_0 rot 0 0 20.54 scale 0.33
+  ice_1 rot 0 0 -20.54 scale 0.33
+  ice_2 rot 0 0 -20.54 scale 0.33
+  shard_0 pos -11.75 7.97 8 rot 0 0 -101.86 scale 0.82
+  shard_1 pos 12.57 9.92 8 rot 0 0 110.86 scale 0.82
+  shard_2 pos -13.39 11.87 8 rot 0 0 -119.86 scale 0.82
+  shard_3 pos 14.21 13.82 8 rot 0 0 128.86 scale 0.82
+  shard_4 pos -15.04 15.77 8 rot 0 0 -137.86 scale 0.82
+  shard_5 pos 15.86 17.72 8 rot 0 0 146.86 scale 0.82
+  shard_6 pos -16.68 19.67 8 rot 0 0 -155.86 scale 0.82
+  shard_7 pos 17.5 21.63 8 rot 0 0 164.86 scale 0.82
+key 24 linear
+  ice_0 rot 0 0 21.43 scale 0.27
+  ice_1 rot 0 0 -21.43 scale 0.27
+  ice_2 rot 0 0 -21.43 scale 0.27
+  shard_0 pos -12 6.61 8 rot 0 0 -106.29 scale 0.67
+  shard_1 pos 12.86 8.2 8 rot 0 0 115.29 scale 0.67
+  shard_2 pos -13.71 9.8 8 rot 0 0 -124.29 scale 0.67
+  shard_3 pos 14.57 11.39 8 rot 0 0 133.29 scale 0.67
+  shard_4 pos -15.43 12.98 8 rot 0 0 -142.29 scale 0.67
+  shard_5 pos 16.29 14.57 8 rot 0 0 151.29 scale 0.67
+  shard_6 pos -17.14 16.16 8 rot 0 0 -160.29 scale 0.67
+  shard_7 pos 18 17.76 8 rot 0 0 169.29 scale 0.67
+key 25 linear
+  ice_0 rot 0 0 22.32 scale 0.2
+  ice_1 rot 0 0 -22.32 scale 0.2
+  ice_2 rot 0 0 -22.32 scale 0.2
+  shard_0 pos -12.25 5.14 8 rot 0 0 -110.71 scale 0.51
+  shard_1 pos 13.14 6.36 8 rot 0 0 119.71 scale 0.51
+  shard_2 pos -14.04 7.57 8 rot 0 0 -128.71 scale 0.51
+  shard_3 pos 14.93 8.79 8 rot 0 0 137.71 scale 0.51
+  shard_4 pos -15.82 10.01 8 rot 0 0 -146.71 scale 0.51
+  shard_5 pos 16.71 11.22 8 rot 0 0 155.71 scale 0.51
+  shard_6 pos -17.61 12.44 8 rot 0 0 -164.71 scale 0.51
+  shard_7 pos 18.5 13.66 8 rot 0 0 173.71 scale 0.51
+key 26 linear
+  ice_0 rot 0 0 23.21 scale 0.14
+  ice_1 rot 0 0 -23.21 scale 0.14
+  ice_2 rot 0 0 -23.21 scale 0.14
+  shard_0 pos -12.5 3.55 8 rot 0 0 -115.14 scale 0.34
+  shard_1 pos 13.43 4.37 8 rot 0 0 124.14 scale 0.34
+  shard_2 pos -14.36 5.2 8 rot 0 0 -133.14 scale 0.34
+  shard_3 pos 15.29 6.03 8 rot 0 0 142.14 scale 0.34
+  shard_4 pos -16.21 6.85 8 rot 0 0 -151.14 scale 0.34
+  shard_5 pos 17.14 7.68 8 rot 0 0 160.14 scale 0.34
+  shard_6 pos -18.07 8.51 8 rot 0 0 -169.14 scale 0.34
+  shard_7 pos 19 9.33 8 rot 0 0 178.14 scale 0.34
+key 27 linear
+  ice_0 rot 0 0 24.11 scale 0.07
+  ice_1 rot 0 0 -24.11 scale 0.07
+  ice_2 rot 0 0 -24.11 scale 0.07
+  shard_0 pos -12.75 1.83 8 rot 0 0 -119.57 scale 0.17
+  shard_1 pos 13.71 2.25 8 rot 0 0 128.57 scale 0.17
+  shard_2 pos -14.68 2.67 8 rot 0 0 -137.57 scale 0.17
+  shard_3 pos 15.64 3.1 8 rot 0 0 146.57 scale 0.17
+  shard_4 pos -16.61 3.52 8 rot 0 0 -155.57 scale 0.17
+  shard_5 pos 17.57 3.94 8 rot 0 0 164.57 scale 0.17
+  shard_6 pos -18.54 4.36 8 rot 0 0 -173.57 scale 0.17
+  shard_7 pos 19.5 4.78 8 rot 0 0 182.57 scale 0.17
+key 28 linear
+  ice_0 rot 0 0 25 scale 0
+  ice_1 rot 0 0 -25 scale 0
+  ice_2 rot 0 0 -25 scale 0
+  shard_0 pos -13 0 8 rot 0 0 -124 scale 0
+  shard_1 pos 14 0 8 rot 0 0 133 scale 0
+  shard_2 pos -15 0 8 rot 0 0 -142 scale 0
+  shard_3 pos 16 0 8 rot 0 0 151 scale 0
+  shard_4 pos -17 0 8 rot 0 0 -160 scale 0
+  shard_5 pos 18 0 8 rot 0 0 169 scale 0
+  shard_6 pos -19 0 8 rot 0 0 -178 scale 0
+  shard_7 pos 20 0 8 rot 0 0 187 scale 0

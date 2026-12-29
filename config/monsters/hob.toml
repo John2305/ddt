@@ -1,0 +1,9 @@
+title="大地精 H"
+model="hob"
+width=0.7
+height=0.9
+hp=1480
+speed=150
+weak=[1,1,1]
+traits=[]
+moves=[{id="club",title="挥棒",description="向最近的人走两距，用木棒砸。",effect="approach",distance=2,range=0.1,damage=345}]

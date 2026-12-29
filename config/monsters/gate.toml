@@ -1,0 +1,12 @@
+title="石门"
+model="gate"
+width=0.8
+height=3
+hp=2
+speed=1
+weak=[1,1,1]
+role="object"
+passive=true
+fixed_hp=true
+traits=[{effect="escort",kind="slinger",duration=2,params={ledge=22.8}}]
+moves=[]

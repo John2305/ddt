@@ -1,0 +1,14 @@
+title = "石头哥哥"
+hp = 2150
+speed = 85
+width = 1.2
+height = 1.7
+model = "elder"
+weak = [1,1,1]
+boss = true
+traits = [{effect="brothers"}]
+moves = [
+    {id="revive", title="拉他起来", description="扶起弟弟，恢复他四成生命。", effect="brothers", allies=0, scale=0.4, params={wake=0.10}},
+    {id="totem_heavy", title="立沉图腾", description="每三次行动立起或修复沉图腾，队伍每人每回合少 30 体力。", effect="brothers", every=3, kind="totem_heavy", distance=3},
+    {id="boulder", title="掷巨石", description="向最近的人扔一块大石头，造成 300 伤害。", effect="throw", damage=300, error=0.4}
+]

@@ -1,0 +1,14 @@
+title = "大果树"
+model = "crown"
+boss = true
+hp = 6150
+speed = 90
+width = 2.4
+height = 3.5
+weak = [1,1,1]
+traits = [{effect="crown"}]
+# Each mark gets count fruit, duration ticks apart. Distance spaces the marks.
+moves = [
+    {id="fruit_up", title="地果上飞", description="地上的果子从标记处接连往上飞。这一轮不能用纸飞机，爬到空隙里。", effect="crown", every=3, damage=300, count=4, duration=24, radius=1.25, distance=4},
+    {id="fruit_down", title="落果雨", description="果子接连砸向预先画好的影子，提前爬开或飞离影子。", effect="crown", damage=300, count=4, duration=24, radius=1.25, distance=4}
+]

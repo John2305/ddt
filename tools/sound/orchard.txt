@@ -1,0 +1,56 @@
+# Playful traps, inverted rain and a soft spot. Sixty frames per second.
+0 orchard 0.35 0 1134
+15 thorn_wall_call 0.62 -0.73
+50 thorn_wall_advance_prep 0.53 -0.71
+71 thorn_wall_advance_cast 0.71 -0.72 0 1 1 -0.4
+107 fruit_down_drop_prep 0.63 -0.18
+126 fruit_down_drop_cast 0.58 -0.18
+145 fruit_splat 0.66 -0.18
+153 orchard_life 0.76 0
+201 orchard_revive 0.69 -0.51
+249 flag_call 0.45 0.18
+262 flag_save_point_cast 0.71 0.23
+307 spike_pierce_prep 0.54 0.08
+318 spike_pierce_cast 0.72 0.08
+336 fruit_up_rise_prep 0.61 0.48
+355 fruit_up_rise_cast 0.71 0.48
+391 flag_false_call 0.45 0.36
+406 flag_false_snap_cast 0.71 0.36
+420 orchard_life 0.75 0
+467 orchard_revive 0.61 0.09
+505 door_run_away_prep 0.71 0.33
+524 door_run_away_cast 0.75 0.34 0 1 1 0.82
+594 door_reach 0.73 0.72
+650 crown_call 0.64 0.51
+692 crown_fruit_down_prep 0.68 0.51
+733 crown_fruit_down_cast 0.61 -0.42 0 1 1 0.47
+754 fruit_splat 0.65 -0.47
+761 fruit_splat 0.49 -0.2 0 0.9
+768 fruit_splat 0.59 0.21 0 1.09
+775 fruit_splat 0.51 0.44 0 0.95
+813 crown_fruit_down_prep 0.62 0.51
+857 crown_fruit_down_cast 0.61 0.36 0 0.96 0.96 -0.37
+878 fruit_splat 0.53 0.27
+888 fruit_splat 0.48 -0.31 0 1.12
+918 crown_fruit_up_prep 0.72 0.52
+945 orchard_lock 0.56 0
+966 crown_fruit_up_cast 0.66 -0.21 0 1 1 0.46
+1004 crown_hit 0.71 0.53
+1041 crown_down 0.74 0.53
+1134 orchard_boss 0.31 0 606
+1148 roller_call 0.68 0.59
+1211 roller_roll_prep 0.73 0.53
+1246 roller_roll_cast 0.71 0.54 0 1 1 -0.77
+1274 roller_shell 0.69 0.01
+1313 roller_rebound 0.78 -0.7
+1337 roller_roll_cast 0.58 -0.68 0 1.13 1.13 0.34
+1389 roller_stuck 0.79 0.21
+1418 roller_soft 0.72 0.21
+1453 roller_struggle_prep 0.63 0.21
+1473 roller_struggle_cast 0.79 0.21
+1509 roller_soft 0.71 0.21 0 1.11
+1538 roller_struggle_prep 0.48 0.21
+1559 roller_struggle_cast 0.58 0.21 0 1.08
+1577 roller_climb 0.53 0.21
+1628 roller_shell 0.57 0.26
+1656 roller_down 0.76 0.27

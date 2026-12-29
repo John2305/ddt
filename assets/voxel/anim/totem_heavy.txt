@@ -1,0 +1,83 @@
+clip enter
+length 32
+key 0 smooth
+  root scale 0.2 0 0.2
+  rune scale 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+key 6 smooth
+  root scale 1.15 0.17 1.15
+  rune scale 0
+key 17 out
+  root scale 1 1.06 1
+  rune scale 0.45
+  wing_l rot 0 0 -10
+  wing_r rot 0 0 10
+key 23 smooth
+  root scale 1 0.97 1
+  rune scale 1.18
+key 32 smooth
+  root scale 1
+  rune scale 1
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+
+clip idle
+length 85
+loop
+key 0 smooth
+  rune pos 0 0 0 scale 1
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+key 24 smooth
+  rune pos 0 1.4 0
+  wing_l rot 0 0 -4
+  wing_r rot 0 0 4
+key 38 in
+  rune pos 0 -1.6 0 scale 1.06
+  wing_l rot 0 0 2
+  wing_r rot 0 0 -2
+key 47 out
+  rune pos 0 0.1 0
+  wing_l rot 0 0 -2
+  wing_r rot 0 0 2
+key 85 smooth
+  rune pos 0 0 0 scale 1
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+
+clip break
+length 36
+key 0 smooth
+  shaft rot 0 0 0
+  rune scale 1
+  crown pos 0 0 0 rot 0 0 0
+  wing_l rot 0 0 0 pos 0 0 0
+  wing_r rot 0 0 0 pos 0 0 0
+  root scale 1
+key 8 smooth
+  shaft rot 0 0 -5
+  rune scale 1.18
+  crown pos 0 3 0
+  wing_l rot 0 0 -9
+  wing_r rot 0 0 9
+key 15 smooth
+  shaft rot 0 0 7
+  rune scale 0
+  crown pos 3 1 0 rot 0 0 19
+  wing_l rot 0 0 -12 pos -4 -5 0
+  wing_r rot 0 0 12 pos 4 -5 0
+key 21 smooth
+  rune scale 0
+  root scale 1
+key 31 smooth
+  shaft rot 0 0 23
+  crown pos 13 -9 0 rot 0 0 57
+  root scale 0.8 0.15 0.8
+key 36 smooth
+  shaft rot 0 0 0
+  rune scale 0
+  crown pos 0 0 0 rot 0 0 0
+  wing_l rot 0 0 0 pos 0 0 0
+  wing_r rot 0 0 0 pos 0 0 0
+  root scale 0

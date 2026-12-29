@@ -1,0 +1,14 @@
+title="尖刺"
+model="spike"
+width=0.45
+height=0.22
+hp=1
+speed=100
+weak=[0,0,0]
+role="object"
+fixed_hp=true
+passive=true
+passable=true
+hover=0
+traits=[{effect="gauntlet",title="冒尖",description="第一次踩中才会露出来，以后要飞过去。",radius=0.44}]
+moves=[{id="pierce",title="冒尖",description="第一次踩中才会露出来，以后要飞过去。",effect="gauntlet"}]

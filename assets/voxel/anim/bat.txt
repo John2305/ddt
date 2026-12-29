@@ -1,0 +1,166 @@
+clip idle
+length 72
+loop
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0
+  fin_l rot 0 0 32
+  fin_r rot 0 0 -32
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.62
+key 12 smooth
+  body pos 0 1.82 0 rot 0 0 1.53
+  fin_l rot 0 0 -34
+  fin_r rot 0 0 34
+key 24 smooth
+  body pos 0 1.82 0 rot 0 0 1.53
+  fin_l rot 0 0 32
+  fin_r rot 0 0 -32
+key 36 smooth
+  body pos 0 0 0 rot 0 0 0
+  fin_l rot 0 0 -34
+  fin_r rot 0 0 34
+key 40 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 43 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 46 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 48 smooth
+  body pos 0 -1.82 0 rot 0 0 -1.53
+  fin_l rot 0 0 32
+  fin_r rot 0 0 -32
+key 60 smooth
+  body pos 0 -1.82 0 rot 0 0 -1.53
+  fin_l rot 0 0 -34
+  fin_r rot 0 0 34
+key 72 smooth
+  body pos 0 0 0 rot 0 0 0
+  fin_l rot 0 0 32
+  fin_r rot 0 0 -32
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.62
+
+clip walk
+length 28
+loop
+stride 11.16
+key 0 smooth
+  body pos 0 0 0 rot 3 4 -4
+  foot_l rot 0 0 16
+  foot_r rot 0 0 -16
+  fin_l rot 0 0 47
+  fin_r rot 0 0 -47
+  root scale 0.62
+key 7 smooth
+  body pos 0 7 0 rot 3 4 6
+  foot_l rot 0 0 6
+  foot_r rot 0 0 -6
+  fin_l rot 0 0 -38
+  fin_r rot 0 0 38
+key 14 smooth
+  body pos 0 0 0 rot 3 4 -2
+  foot_l rot 0 0 14
+  foot_r rot 0 0 -14
+  fin_l rot 0 0 47
+  fin_r rot 0 0 -47
+key 21 smooth
+  body pos 0 -0.15 0 rot 3 4 -6
+  foot_l rot 0 0 18
+  foot_r rot 0 0 -18
+  fin_l rot 0 0 -38
+  fin_r rot 0 0 38
+key 28 smooth
+  body pos 0 0 0 rot 3 4 -4
+  foot_l rot 0 0 16
+  foot_r rot 0 0 -16
+  fin_l rot 0 0 47
+  fin_r rot 0 0 -47
+  root scale 0.62
+
+clip bite
+length 40
+event release 21
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  jaw scale 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  root scale 0.62
+key 9 smooth
+  body pos -1 4 0 rot -8 0 9
+  jaw scale 0.24
+  fin_l rot 0 0 -34
+  fin_r rot 0 0 34
+key 16 smooth
+  body pos -0.6 5 0 rot -8 11 4
+  jaw scale 1.35
+  fin_l rot 0 0 -43
+  fin_r rot 0 0 43
+key 21 in
+  body pos 3 -1 2 rot 6 10 -7 scale 1.08 0.9 1
+  jaw scale 1.2 0.78 1
+  fin_l rot 0 0 38
+  fin_r rot 0 0 -38
+key 24 out
+  body pos 2 -1 2 rot 4 6 -5
+  jaw scale 1.15 0.24 1
+key 29 smooth
+  jaw scale 0
+  fin_l rot 0 0 12
+  fin_r rot 0 0 -12
+key 40 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  jaw scale 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  root scale 0.62
+
+clip hurt
+length 22
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.62
+key 1 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 4 out
+  body pos -1.4 -0.6 0 rot 11 -13 14 scale 1.09 0.8 0.88
+key 4 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 7 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 12 smooth
+  body pos 0.3 0.2 0 rot -3 8 -5 scale 0.94 1.07 1.04
+key 22 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.62
+
+clip down
+length 38
+key 0 smooth
+  root pos 0 0 0 rot 0 0 0 scale 0.62
+  eye_l scale 1
+  eye_r scale 1
+key 9 out
+  root pos 0 3 0 rot 0 0 -8 scale 0.56 0.69 0.62
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 19 in
+  root pos 0 0 0 rot 0 0 0 scale 0.69 0.15 0.68
+key 23 out
+  root scale 0.62 0.21 0.62
+key 29 smooth
+  root scale 0.55 0.15 0.59
+key 38 in
+  root scale 0

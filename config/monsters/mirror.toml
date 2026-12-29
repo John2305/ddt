@@ -1,0 +1,15 @@
+title = "镜像怪"
+role = "monster"
+model = "mirror"
+boss = true
+hp = 5920
+speed = 120
+width = 0.6
+height = 0.9
+weak = [1,1,1]
+traits = [{effect="mirror"}]
+moves = [
+    {id="collapse", title="塌顶", description="落砖砸向先前标出的地方，爬出影子或飞离标记就能躲开。", effect="mirror", every=3, count=4, damage=595, radius=0.65},
+    {id="copy_two", title="学两炮", description="血量低于一半，按顺序向最近两炮的射手还击，连着学到无害弹时改用伤害炮。", effect="mirror", below=0.5, count=2, damage=180},
+    {id="copy", title="学一炮", description="照抄最后一炮的角度和道具，治疗弹也能给人回血；连续无害时改学伤害炮，无炮可学就扔石头。", effect="mirror", count=1, damage=180}
+]

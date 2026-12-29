@@ -1,0 +1,321 @@
+clip idle
+length 100
+loop
+key 0 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  plume rot 0 0 0
+  hammer rot 15 0 0
+  shield pos 0 0 0
+  root scale 1.8 2.35 1.8
+key 24 smooth
+  body pos 0 0.46 0
+  head rot 3 -11 0
+  plume rot 15 0 0
+  hammer rot 22 0 0
+  shield pos 0 0.45 0
+key 50 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  plume rot 0 0 0
+  hammer rot 15 0 0
+  shield pos 0 0 0
+key 74 smooth
+  body pos 0 -0.46 0
+  head rot -3 11 0
+  plume rot -15 0 0
+  hammer rot 8 0 0
+  shield pos 0 -0.45 0
+key 100 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  plume rot 0 0 0
+  hammer rot 15 0 0
+  shield pos 0 0 0
+  root scale 1.8 2.35 1.8
+
+clip walk
+length 32
+loop
+stride 20.47
+key 0 linear
+  boot_l pos -1.75 0 -2.24
+  boot_r pos 1.75 0 2.24
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  hammer rot 15 0 0
+  shield pos 0 0 0
+  plume rot 0 0 0
+  root scale 1.8 2.35 1.8
+key 1 linear
+  boot_l pos -1.72 0.53 -2.2
+key 2 linear
+  boot_l pos -1.62 1.03 -2.07
+key 3 linear
+  boot_l pos -1.46 1.5 -1.86
+key 4 linear
+  boot_l pos -1.24 1.91 -1.58
+key 5 linear
+  boot_l pos -0.97 2.24 -1.24
+key 6 linear
+  boot_l pos -0.67 2.49 -0.86
+key 7 linear
+  boot_l pos -0.34 2.65 -0.44
+key 8 linear
+  boot_l pos -0 2.7 -0
+key 8 smooth
+  body pos 0 1.12 0 rot 0 -5 -4
+  head rot 3 7 1.6
+  hammer rot 2 0 0
+  shield pos 0 -0.4 -0.9
+  plume rot -15 0 0
+key 9 linear
+  boot_l pos 0.34 2.65 0.44
+key 10 linear
+  boot_l pos 0.67 2.49 0.86
+key 11 linear
+  boot_l pos 0.97 2.24 1.24
+key 12 linear
+  boot_l pos 1.24 1.91 1.58
+key 13 linear
+  boot_l pos 1.46 1.5 1.86
+key 14 linear
+  boot_l pos 1.62 1.03 2.07
+key 15 linear
+  boot_l pos 1.72 0.53 2.2
+key 16 linear
+  boot_l pos 1.75 0 2.24
+  boot_r pos -1.75 0 -2.24
+key 16 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  hammer rot 15 0 0
+  shield pos 0 0 0
+  plume rot 0 0 0
+key 17 linear
+  boot_r pos -1.72 0.53 -2.2
+key 18 linear
+  boot_r pos -1.62 1.03 -2.07
+key 19 linear
+  boot_r pos -1.46 1.5 -1.86
+key 20 linear
+  boot_r pos -1.24 1.91 -1.58
+key 21 linear
+  boot_r pos -0.97 2.24 -1.24
+key 22 linear
+  boot_r pos -0.67 2.49 -0.86
+key 23 linear
+  boot_r pos -0.34 2.65 -0.44
+key 24 linear
+  boot_r pos -0 2.7 -0
+key 24 smooth
+  body pos 0 1.12 0 rot 0 5 4
+  head rot 3 -7 -1.6
+  hammer rot 28 0 0
+  shield pos 0 -0.4 0.9
+  plume rot 15 0 0
+key 25 linear
+  boot_r pos 0.34 2.65 0.44
+key 26 linear
+  boot_r pos 0.67 2.49 0.86
+key 27 linear
+  boot_r pos 0.97 2.24 1.24
+key 28 linear
+  boot_r pos 1.24 1.91 1.58
+key 29 linear
+  boot_r pos 1.46 1.5 1.86
+key 30 linear
+  boot_r pos 1.62 1.03 2.07
+key 31 linear
+  boot_r pos 1.72 0.53 2.2
+key 32 linear
+  boot_l pos -1.75 0 -2.24
+  boot_r pos 1.75 0 2.24
+key 32 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  hammer rot 15 0 0
+  shield pos 0 0 0
+  plume rot 0 0 0
+  root scale 1.8 2.35 1.8
+
+clip hurt
+length 23
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  shield pos 0 0 0 rot 0 0 0
+  hammer rot 15 0 0
+  plume rot 0 0 0
+  root scale 1.8 2.35 1.8
+key 4 out
+  body pos 0 -1 -1.8 rot -17 9 3
+  head rot -14 -10 0
+key 4 smooth
+  shield pos 0 1 1 rot 9 -13 0
+  hammer rot 33 0 0
+key 9 smooth
+  plume rot -37 0 0
+key 10 smooth
+  body rot 7 -6 -3
+  head rot 6 0 0
+key 16 smooth
+  body rot -4 0 0
+key 23 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  shield pos 0 0 0 rot 0 0 0
+  hammer rot 0 0 0
+  plume rot 0 0 0
+  root scale 1.8 2.35 1.8
+
+clip down
+length 43
+key 0 smooth
+  body rot 0 0 0 pos 0 0 0
+  head rot 0 0 0
+  boot_l pos 0 0 0 rot 0 0 0
+  boot_r pos 0 0 0 rot 0 0 0
+  shield rot 0 0 0
+  plume rot 0 0 0
+  hammer rot 15 0 0
+  root scale 1.8 2.35 1.8
+key 6 smooth
+  body rot -8 0 0
+  head rot -9 0 0
+key 9 smooth
+  boot_l pos 0 0.86 0
+  boot_r pos 0 0.86 0
+key 21 smooth
+  shield rot 25 -18 20
+  plume rot -50 0 0
+  hammer rot 68 0 0
+key 22 in
+  body rot -89 4 8 pos 0 2 -4
+  head rot 6 0 0
+key 22 smooth
+  boot_l pos -1 1 0 rot -55 -20 -5
+  boot_r pos 1 1 0 rot -55 20 5
+key 29 out
+  body rot -71 4 8 pos 0 2.6 -4
+key 38 in
+  body rot -88 4 8 pos 0 2 -4
+key 38 smooth
+  boot_l pos -1 0.66 0 rot -57 -20 -5
+  boot_r pos 1 0.66 0 rot -57 20 5
+key 43 smooth
+  body rot -88 4 8 pos 0 2 -4
+  root scale 1.8 2.35 1.8
+
+clip smash
+length 58
+event release 31
+key 0 smooth
+  body rot 0 0 0 pos 0 0 0
+  head rot 0 0 0
+  hammer rot 15 0 0 pos 0 0 0 scale 1
+  shield rot 0 0 0 pos 0 0 0
+  plume rot 0 0 0
+  root scale 1.8 2.35 1.8
+key 9 smooth
+  body rot 5 -8 0
+  head rot 8 -6 0
+  hammer rot 13 0 0
+  shield rot -4 0 0
+key 20 smooth
+  body rot -12 -19 4 pos 0 0.4 -1
+  head rot -8 0 0
+  hammer rot 24 0 -8 pos 1 7 2 scale 1 1.22 1
+  shield rot 24 -12 9
+  plume rot -21 0 0
+key 25 smooth
+  body rot -9 -21 2
+  hammer rot 21 0 -5 pos 1 8 2 scale 1 1.24 1
+key 31 in
+  body rot 22 5 0 pos 0 -1 0
+  head rot -6 0 0
+  hammer rot 93 0 0 pos 1 0.86 1 scale 1
+  shield rot -16 -23 8 pos -2 2 0
+key 34 smooth
+  body rot 22 5 0 pos 0 -1 0
+  hammer rot 93 0 0 pos 1 0.86 1 scale 1
+  plume rot 23 0 0
+key 44 smooth
+  body rot 8 -3 0
+  hammer rot 65 0 0
+key 53 smooth
+  hammer rot -5 0 0
+key 58 smooth
+  body rot 0 0 0 pos 0 0 0
+  head rot 0 0 0
+  hammer rot 15 0 0 pos 0 0 0 scale 1
+  shield rot 0 0 0 pos 0 0 0
+  plume rot 0 0 0
+  root scale 1.8 2.35 1.8
+
+clip spawn
+length 50
+key 0 smooth
+  root pos 0 31 0 rot 0 -38 0 scale 1.12 1.46 1.12
+  hammer rot -15 0 0
+  shield rot -18 0 0 pos 0 0 0
+  body pos 0 0 0
+  head rot 0 0 0
+  plume rot 0 0 0
+key 18 in
+  root pos 0 0 0 rot 0 0 0 scale 1.8 2.35 1.8
+  body pos 0 -1.5 0
+  head rot 18 0 0
+  plume rot -20 0 0
+key 28 out
+  hammer rot 41 0 0
+  body pos 0 0.6 0
+  head rot -7 0 0
+  shield pos 0 1 2
+key 39 smooth
+  body pos 0 -0.3 0
+  shield pos 0 0.2 0
+key 50 smooth
+  root pos 0 0 0 rot 0 0 0 scale 1.8 2.35 1.8
+  hammer rot 0 0 0
+  shield rot 0 0 0 pos 0 0 0
+  body pos 0 0 0
+  head rot 0 0 0
+  plume rot 0 0 0
+
+clip rage
+length 56
+loop
+key 0 smooth
+  body rot 4 -7 0
+  head rot 5 -6 0
+  plume rot -19 0 0
+  shield pos 0 2 1 rot -9 -11 0
+  hammer pos 0 1 0 rot 5 0 0
+  root scale 1.8 2.35 1.8
+key 13 smooth
+  body rot 7 -7 0
+  head rot 9 -6 0
+  plume rot 5 0 0
+  shield pos 0 2 2 rot -9 -11 0
+  hammer pos 0 2 0 rot 12 0 0
+key 26 smooth
+  body rot 4 -7 0
+  head rot 5 -6 0
+  plume rot -19 0 0
+  shield pos 0 2 1 rot -9 -11 0
+  hammer pos 0 1 0 rot 5 0 0
+key 41 smooth
+  body rot 7 -7 0
+  head rot 9 -6 0
+  plume rot 5 0 0
+  shield pos 0 2 2 rot -9 -11 0
+  hammer pos 0 2 0 rot 12 0 0
+key 56 smooth
+  body rot 4 -7 0
+  head rot 5 -6 0
+  plume rot -19 0 0
+  shield pos 0 2 1 rot -9 -11 0
+  hammer pos 0 1 0 rot 5 0 0
+  root scale 1.8 2.35 1.8

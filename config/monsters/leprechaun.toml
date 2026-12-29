@@ -1,0 +1,12 @@
+title="小偷 L"
+model="leprechaun"
+width=0.5
+height=0.7
+hp=1705
+speed=130
+weak=[1,1,1]
+traits=[{id="recover",title="物归原主",description="被击倒会归还赃物并掉落一个箱子。",effect="steal"}]
+moves=[
+    {id="flee",title="奔向楼梯",description="往右跑三距，出了楼梯就追不回了。",effect="steal",status="fleeing",distance=3},
+    {id="sap",title="偷体力",description="贴身偷走体力，使对方下回合只剩 40 体力。",effect="steal",distance=4,range=0.5,radius=6,hp=40}
+]

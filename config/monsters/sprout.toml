@@ -1,0 +1,12 @@
+title="小树苗"
+model="sprout"
+width=0.6
+height=0.8
+hp=2400
+speed=1
+weak=[1,1,1]
+role="ally"
+passive=true
+initial_hp=300
+traits=[{effect="escort",hp=400,params={growth=1.2,leaves=6}}]
+moves=[]

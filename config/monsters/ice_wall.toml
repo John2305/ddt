@@ -1,0 +1,12 @@
+title = "冰墙"
+role = "object"
+hp = 300
+fixed_hp = true
+speed = 1
+passive = true
+model = "ice_wall"
+width = 0.4
+height = 1.6
+weak = [1,1,1]
+traits = []
+moves = []

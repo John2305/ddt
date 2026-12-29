@@ -1,0 +1,154 @@
+clip idle
+length 68
+loop
+key 0 smooth
+  wick rot 0 0 0 scale 1
+key 8 smooth
+  wick rot 12.75 0 0 scale 1 1.25 1
+key 17 smooth
+  wick rot -9.25 0 0 scale 1 0.85 1
+key 23 smooth
+  wick rot 17.7 0 0 scale 1 1.34 1
+key 39 smooth
+  wick rot -4.85 0 0 scale 1 0.93 1
+key 48 smooth
+  wick rot 8.9 0 0 scale 1 1.18 1
+key 60 smooth
+  wick rot -10.9 0 0 scale 1 0.82 1
+key 68 smooth
+  wick rot 0 0 0 scale 1
+
+clip roll
+length 48
+loop
+stride 37.7
+key 0 linear
+  wheel_l0 rot 0 0 0
+  wheel_l1 rot 0 0 0
+  wheel_r0 rot 0 0 0
+  wheel_r1 rot 0 0 0
+key 0 smooth
+  chassis pos 0 0 0
+  wick rot 0 0 0
+key 5 smooth
+  chassis pos 0 0.55 0
+  wick rot -28 0 0
+key 10 smooth
+  chassis pos 0 -0.23 0
+  wick rot 14 0 0
+key 12 linear
+  wheel_l0 rot 90 0 0
+  wheel_l1 rot 90 0 0
+  wheel_r0 rot 90 0 0
+  wheel_r1 rot 90 0 0
+key 17 smooth
+  chassis pos 0 0.55 0
+  wick rot -28 0 0
+key 22 smooth
+  chassis pos 0 -0.23 0
+  wick rot 14 0 0
+key 24 linear
+  wheel_l0 rot 180 0 0
+  wheel_l1 rot 180 0 0
+  wheel_r0 rot 180 0 0
+  wheel_r1 rot 180 0 0
+key 29 smooth
+  chassis pos 0 0.55 0
+  wick rot -28 0 0
+key 34 smooth
+  chassis pos 0 -0.23 0
+  wick rot 14 0 0
+key 36 linear
+  wheel_l0 rot 270 0 0
+  wheel_l1 rot 270 0 0
+  wheel_r0 rot 270 0 0
+  wheel_r1 rot 270 0 0
+key 41 smooth
+  chassis pos 0 0.55 0
+  wick rot -28 0 0
+key 46 smooth
+  chassis pos 0 -0.23 0
+  wick rot 14 0 0
+key 48 linear
+  wheel_l0 rot 360 0 0
+  wheel_l1 rot 360 0 0
+  wheel_r0 rot 360 0 0
+  wheel_r1 rot 360 0 0
+key 48 smooth
+  chassis pos 0 0 0
+  wick rot 0 0 0
+
+clip hurt
+length 25
+key 0 smooth
+  chassis rot 0 0 0
+  keg_0 rot 0 0 0
+  keg_1 rot 0 0 0
+  wick scale 1
+  keg_2 rot 0 0 0
+key 4 out
+  chassis rot -8 0 0
+  keg_0 rot -6 0 0
+  keg_1 rot 9 0 0
+  wick scale 1.6
+key 10 smooth
+  chassis rot 4 0 0
+  wick scale 0.63
+  keg_2 rot 8 0 0
+key 17 smooth
+  chassis rot -2 0 0
+key 25 smooth
+  chassis rot 0 0 0
+  keg_0 rot 0 0 0
+  keg_1 rot 0 0 0
+  wick scale 1
+  keg_2 rot 0 0 0
+
+clip down
+length 39
+event release 13
+key 0 smooth
+  wick scale 1
+  chassis pos 0 0 0 scale 1 rot 0 0 0
+  keg_1 scale 1
+  keg_0 rot 0 0 0 pos 0 0 0 scale 1
+  keg_2 rot 0 0 0 pos 0 0 0 scale 1
+  wheel_l0 scale 1
+  wheel_l1 scale 1
+  wheel_r0 scale 1
+  wheel_r1 scale 1
+key 6 smooth
+  wick scale 1.85
+  chassis pos 0 -1.1 0
+key 12 smooth
+  wick scale 2.3
+  chassis pos 0 1.5 0 scale 1
+  keg_1 scale 1
+  keg_0 rot 0 0 0
+  keg_2 rot 0 0 0
+key 13 smooth
+  keg_0 pos 0 0 0 scale 1
+  keg_2 pos 0 0 0 scale 1
+key 14 smooth
+  wheel_l0 scale 1
+  wheel_l1 scale 1
+  wheel_r0 scale 1
+  wheel_r1 scale 1
+key 15 out
+  wick scale 0
+  chassis pos 0 3 0
+  keg_1 scale 0
+key 21 out
+  keg_0 rot -57 0 0 pos 0 7 -6 scale 0.74
+  keg_2 rot 57 0 0 pos 0 7 6 scale 0.74
+key 26 smooth
+  chassis pos 0 -4 0 scale 0.65 0.5 0.75 rot 12 0 0
+key 32 in
+  keg_0 rot -140 0 0 pos 0 -6 -12 scale 0
+  keg_2 rot 140 0 0 pos 0 -6 12 scale 0
+key 35 smooth
+  chassis scale 0
+  wheel_l0 scale 0
+  wheel_l1 scale 0
+  wheel_r0 scale 0
+  wheel_r1 scale 0

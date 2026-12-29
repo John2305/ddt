@@ -1,0 +1,9 @@
+clip idle
+length 24
+loop
+key 0
+  body rot 0 0 0 scale 0.67
+key 12
+  body scale 0.73
+key 24 linear
+  body rot 0 0 360

@@ -1,0 +1,113 @@
+cell = 0.05
+width = 0.9
+height = 0.5
+radius = 0.08
+origin = 0.3
+angle = [0,90]
+power = [1,100]
+initial_angle = 45
+velocity = 0.2525
+gravity = 10.6
+drag = 0.26
+wind_factor = 0.318
+wind_limit = 5.0
+wind_change = 1.5
+crater = 0.55
+full_range = 0.2
+blast = 0.9
+edge = 0.3
+damage = 200
+hp = 1000
+friendly_fire = false
+friendly_ice = false
+min_item_cost = 15
+bot_angle_error = 1
+bot_power_error = 2
+bot_lob_range = 5.5
+bot_lob_angle = 55
+climb_cells = 16
+walk = 1.5
+stairs = 3
+speed = 100
+delay = 10000
+early = 0.30
+queue = 10
+stamina = 100
+move_cost = 20
+turn_seconds = [10,15,20,30,0]
+default_seconds = 20
+angle_rate = 40
+charge_time = 2.5
+double_delay = 0.35
+double_scale = 0.7
+fork_angle = 6
+fork_scale = 0.5
+power_bonus = 0.4
+power_limit = 2
+heal = 250
+plane_interval = 3
+plane_limit = 3
+landing = 0.5
+preview = 1.5
+recovery = 0.3
+revive = 0.5
+options = 3
+box_period = 3
+box_limit = 2
+box_size = 0.4
+ghost_range = 10
+hp_scale = [0.45,0.75,1.0]
+hard_hp = 1.3
+hard_damage = 1.25
+ready_ms = 30000
+think_ms = 5000
+batch_ms = 60000
+errors = 5
+note_length = 40
+bot_heal_ratio = 0.40
+bot_pickup = 1.0
+view_width = 17.0
+impact_pause = 0.55
+bot_pause = 0.55
+[items]
+double = 40
+fork = 50
+damage = 35
+ice = 50
+heal = 50
+[boxes]
+heal = 300
+plane = 1
+damage = 0.5
+stamina = 40
+shield = 200
+[boosts]
+big_crater = {crater = 0.4}
+strong = {damage = 0.2}
+cheap_double = {double_cost = -15}
+endurance = {stamina = 20}
+quick = {speed = 7}
+extra_plane = {planes = 2}
+fast_plane = {interval = -1}
+medic = {healing = 0.5, heal_cost = -15}
+sight = {preview = 1}
+steady = {wind = -0.5}
+padded = {start_shield = 200}
+opener = {first_damage = 1}
+lucky = {box_period = 2}
+ricochet = {bounce = 1}
+breather = {skip_heal = 120}
+light_feet = {free_walk = 2}
+mole = {pit_guard = 0.3}
+hunter = {kill_early = 0.3}
+drill = {drill = 0.5}
+sticky = {hit_late = 0.2}
+guardian = {heal_shield = 100}
+rough_landing = {landing_range = 1, landing_push = 1, landing_damage = 100}
+stubborn = {hold_hp = 1}
+weather_eye = {forecast = 1}
+[duel]
+size = [24,12]
+ground = 4
+players = [6,18]
+blocks = [[0,0,24,0.5,2],[11,4,2,0.75,1]]

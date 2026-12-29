@@ -1,0 +1,78 @@
+# The one palette of the game. Every model uses only these colours.
+# char  name  colour  [glow]
+# glow = light the cube gives off by itself, as a multiple of its colour (0 when left out).
+
+# tide: hair and flower
+a hair_dark     #9E3B1B
+b hair          #D35C26
+c hair_light    #EE843A
+d hair_glint    #FFB664
+
+# cloth, skin
+w white         #F8F4EC
+v ivory         #EADCC2
+s skin          #FFDDC6
+t blush         #F2A18E
+r wine          #6C2140
+g teal_dark     #155450
+h teal          #3B978D
+k black         #18151E
+y gold          #F4BC3E
+z brass         #9C6D2C
+p clay          #BE6539
+
+# star: hair, horns, night cloth
+S silver        #EDF2FA
+T silver_shade  #B7C6DF
+I ice           #86C6EC
+J ice_deep      #4988BD
+K cyan          #54DFFF 0.35
+n night_dark    #1A2142
+m night         #2B3A70
+
+# ground and stone, kept dull on purpose
+1 grass_dark    #4B5740
+2 grass         #55624A
+3 grass_light   #616E53
+4 soil_dark     #534A3E
+5 soil          #5D5546
+6 soil_light    #69604F
+7 stone_dark    #565B62
+8 stone         #7B8184
+9 stone_light   #A0A5A1
+
+# plants and wood
+U leaf_deep     #1C3A2C
+A leaf_dark     #2C5637
+B leaf          #467D3F
+C leaf_light    #7BAB49
+D bark_dark     #47302A
+E bark          #704832
+F bark_light    #9C6A44
+G wood_cut      #DBB27A
+
+# danger and light
+V red           #DE2A2C
+N thorn         #7D3A86
+O thorn_tip     #F2489C 0.5
+W hot           #FFF6CC 1.25
+X flame_yellow  #FFCB3A 1.15
+Y flame_orange  #FF7F1A 1.0
+Z flame_red     #E03A1A 0.85
+Q pollen        #D2F2A0 0.5
+R pollen_deep   #8FD27A 0.3
+
+# post office
+e cap           #233455
+f cap_light     #3E557B
+i cap_edge      #6887A7
+j hair_ink      #10172D
+l hair_navy     #222947
+o coat_shadow   #103F40
+q coat          #156452
+u coat_light    #2D9072
+x leather       #AE5931
+H saddle        #DA8847
+L copper        #F1AA58
+M paper_stamp   #BD4161
+P paper_blue    #407895

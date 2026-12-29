@@ -1,0 +1,194 @@
+# Models and poses
+
+Each text model contains a hierarchy of rigid parts. See [the reader](../../tools/voxel/voxels.py)
+and [the preview tools](../../tools/voxel/README.md). Text files are the runtime assets.
+The palette uses one ASCII character per swatch, with sRGB and optional emission.
+A dot means empty. Hash at the start of a line introduces a comment.
+
+Coordinates are right-handed. X points right, y up, z towards the viewer.
+One game unit measures 40 voxels. The origin is at the feet. Use the side camera
+10 degrees above horizontal. Keep the three player models cubic in every theme.
+Round other objects when the theme specifies smooth surfaces.
+
+## File format
+
+```text
+model sample
+part body
+joint 0 1 0
+pivot 1 1 1
+size 2 2 2
+layer 0-1
+ww
+ww
+```
+
+Layers run bottom to top. A range repeats one layer inclusively. Each layer contains
+z rows running from back to front and x characters per row. Omitted layers are empty.
+The optional `parent NAME` precedes the joint. Joint is relative to the parent joint
+or model origin. Pivot is the same point measured from the grid's minimum corner.
+A `hidden` part appears only when a scale track addresses it. Skip near-zero scales.
+
+Motion lives in `anim/NAME.txt`. All times are in 60 Hz ticks. Each channel of each
+part is sampled independently. The later key specifies the interpolation to that key
+with `linear`, `step`, `in`, `out` or the default cubic smoothstep. A loop wraps to
+key zero. A key at the length can finish a full turn without reversing it.
+Scale comes first, then Euler rotation YXZ in degrees (roll, pitch, yaw applied in
+that order), then joint plus position. Apply the root transform to the whole tree.
+Root-level scales on large actors are part of the pose. Always sample a clip for
+animated actors, including idle portraits. Lines beginning with `note` or `event`
+are metadata. `event release T` marks the contact or launch tick of a motion.
+
+## Players
+
+| Model | Native turn about y | Stride in voxels |
+| --- | ---: | ---: |
+| tide | -52 | 12 |
+| post | +52 | 12 |
+| star | -52 | 12 |
+
+Reflect the whole posed figure across world x to reverse its direction while keeping
+the near shoulder in view. Reverse winding for reflected meshes if back faces are
+culled. Use the native turns in every clip. The crawl already lies along the
+ground. Sample walk at distance / stride times 24. The boots hold through tick
+12, then both elbows hold to tick 24. Fit status objects to 36 by 20 voxels.
+Blend regular transitions over about four ticks. Take hidden parts from the incoming
+clip and skip blending for the first frame of shoot. A motion reel cuts between
+clips to expose both endpoints.
+
+| Clip | Timing and placement |
+| --- | --- |
+| idle, walk | Loop. Walk follows displacement. |
+| aim | Sample at the angle in degrees, keys at 0, 45 and 90. |
+| charge | Loop. Add the difference between the selected aim pose and aim at 20 degrees to the upper body while holding. |
+| shoot | Release at tick zero. Spawn the projectile at ground origin plus (0,12,0) before any pose transform. |
+| item, hurt, land | Play once, then return to idle. |
+| fall, fly | Loop in the air. For fly, also draw plane at the same origin with the nose along the flight axis (yaw +/-90). |
+| ghost, frozen, caged | Loop. The display owns opacity and status props. |
+| cheer, down | Stand and jump only for the victory loop. Hold the final collapse pose on defeat. |
+
+The loose envelopes, fork and elastic are hidden at rest. The paper plane's top
+ridge supports a prone rider. Its origin needs no additional rider offset.
+
+## Shared objects
+
+| Names | Position and motion |
+| --- | --- |
+| shot_normal, shot_double, shot_fork, shot_ice, shot_heal | Center on the flight point. Rotate local +x along the velocity and play idle. A split or repeated shot is a single silhouette at the current flight point. |
+| blast_fire, blast_smoke, blast_debris | At the contact point, play burst once. Delay smoke and debris by 4 ticks. |
+| blast_scorch | Rest on the newly exposed surface, aligned to its slope. |
+| blast_ice, blast_heal | Play burst once instead of fire. |
+| box_heal, box_plane, box_damage, box_stamina, box_shield | Origin at the base. Face +z. Play enter, idle, break in order. Only box_heal has a spinning badge, one revolution in 360 ticks. Use its still clip for the disguised mimic. |
+| balloon | Same origin, facing and sequence as its airborne box. |
+| cage, ice_block, shield | Face +z at the feet, independently of the player's facing. Play enter, idle, break. Open centers preserve the face and shooting hand. |
+
+See [icons](../icons/README.md) for the corresponding interface assets.
+
+## Rainforest
+
+Show crawler, pitcher, spark, captain and old_tree at +52 degrees, reflected
+as a group for leftward travel. Play walk by distance using its stride in
+finished cubes. Root tracks already include the boss scales. Keep the
+captain's glowing rump on the unarmoured side when turning.
+
+* crawler bites. At pitcher's seed release use the separate seed model.
+  At spark's explode release play blast_fire at the old centre.
+* Captain can ram, throw a rock (instance rock at scale 1.64) or leap.
+* For old_tree, quake is the ground hit, swarm opens three buds, and cage
+  launches the vine. Place the cage prop at the victim's feet. Hold charge
+  at tick 78 for the warning state. On interruption or fatigue hold exhaust
+  at tick 23 through the vulnerable turn and resume from tick 60 to stand.
+  Play rage in place of idle for the wounded stance.
+
+Attack clips carry a release event. The simulation owns projectile motion,
+damage and target placement. See [scene layout](../themes/README.md).
+
+## Temple
+
+Face the three small enemies, both guardians and drake at +52 degrees and
+reflect the assembled pose for left. Use +90 for cart, zero for props.
+
+* cart uses roll by distance. Overlay blast_fire on down at tick 13 and
+  on mudling explode at 30. The gate sequence is idle, crack, damaged, down.
+  Each hit breaks one seal. At slinger shoot release use a half-size rock.
+* Sample sprout grow from 0 through 96 at steps of 24, or hold the equivalent
+  loops idle, stage_2, stage_3, stage_4, stage_5. The fifth opens the flower.
+* elder throws at 36. younger throws at 21, 30 and 39. Summon totem_heavy
+  and totem_lock at 34. Play enter, idle and break on the totem. While a
+  guardian is incapacitated hold down. The standing twin uses revive. The
+  fallen twin plays recover starting at the helper's release, tick 41.
+* The dragon's blue crown marks the vulnerable spot. Its belly is hot
+  only for the fire warning. The wind push starts at 38. Hold inhale at 54
+  until fire starts. Extend fire from the flame joint at 25 towards the
+  victims. Loop rest ticks 40 to 62 during vulnerability, then play to end.
+* A spring stays visible. Begin ice_wall enter five ticks into spring freeze.
+  Keep spring frozen under the wall during idle and break, then restore idle.
+
+## Letter dungeon
+
+Face +z with zero yaw. Keep glyphs readable when moving left by sampling
+walk backwards, without reflecting the letters. Track travel by stride.
+Only O rolls a full turn in 48 ticks over a distance of 100.53 cubes.
+F stays rooted. Horizontal reach and projectile paths follow the target.
+
+| Glyph | Model | Action timing in ticks |
+| --- | --- | --- |
+| B | bat | Hover about the flight point and bite at 21. |
+| S | snake | Bite at 17. |
+| H | hob | Smash at 29. |
+| X | mimic | Show box_heal still. At reveal tick 6 play box_heal break on the same spot. Bite at 16. |
+| N / L | nymph / leprechaun | Steal at 26, then escape at 24. The star is an upgrade, the bolt is stamina. |
+| O | orc | Smash at 27. |
+| M | medusa | Summon at 39, spit stone at 32, hold closed eyes at 44. Gaze at 36. |
+| F | flytrap | Bite at 21. |
+| @ | mirror | Aim by degrees, copy at 34. Double fires at 34 and 58. Rock at 31 and collapse at 40. |
+
+Use loose_brick for the actual falling masonry. The small falling pieces
+in collapse telegraph the attack. The [tile table](../themes/letters.toml)
+maps the five scenery marks to their sculptures. Keep the stair pointing right.
+
+## Tower
+
+Open tower, tower_2, tower_3 and tower_4 for the four landings. Use +52
+degrees for chanter and warden. Mirror their whole pose for travel to the
+left. The other five face +z. Keep the clock readable in both directions.
+
+* glob, glob_mid and glob_small hop by distance over 32 ticks. Only their
+  shell part needs transparency. Draw it at 45 percent over opaque eyes,
+  highlights, mouth and swallowed objects. Mirror x when spitting left.
+  Slam lands at 36. Spit releases at 26. Continue the local drop with
+  glue_drop. Split releases at 37, with the two new bodies grounded at 43.
+* Chant applies its bonus at 34. Smash hits at 31.
+* For clock, sample dial at the current counter from 0 through 12 and
+  replace minute and hour on the active pose, except during strike.
+  The pendulum strikes at 32. Send three brass_gear instances to the real
+  targets at gears tick 36. Strike rings at 24.
+* Heart floats. Override available from limit at spent damage divided by ten,
+  from 0 to 90. It exposes a dark track as the allowance runs out. Pulse
+  releases at 24. Spikes dispatches two groups of six at 31 and 40. At the
+  target use thorn_ray. Shield closes at 27, fully closed from 33 to 50.
+
+For separate projectile instances, suppress the associated local drop,
+rain or thorn parts as they leave the actor. The full tracks include a
+short flight for inspection.
+
+## Orchard
+
+All nine actors face +z. Reflect both flags together if wind reverses.
+The real flag flies right by default. The false one flies left and opens
+its jaw at 18, biting at 28. The flag pole is the placement origin.
+
+* Door grows feet, takes off at run tick 20 and brakes at 84. Move the
+  root right by four units over those 64 ticks. Its 16 tick walk travels
+  40 cubes. Leave it closed and stationary after the end of run.
+* Thorn wall reaches right at advance tick 15. Start spike on buried and
+  play stab on discovery. Its points come out at 12. Keep idle after that.
+* Use fruit_down for a hanging orange and fruit_up for a green windfall.
+  Both change expression over 13 to 15. Start the actual vertical travel
+  at 19, adding the clip's short impulse. Crown releases its fruit at 29,
+  using drop for descending and rise for ascending lanes.
+* Roller rolls right. Mirror x for the opposite direction. Use roll up to
+  tick 18, then drive walk by distance using 201.06 cubes per revolution.
+  Continue the last orientation through braking or align for the stuck
+  pose at the bottom of the pit. Loop stuck while the four hands flail.
+  Escape releases at tick 24.

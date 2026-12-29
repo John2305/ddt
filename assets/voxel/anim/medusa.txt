@@ -1,0 +1,500 @@
+clip idle
+length 116
+loop
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  eye_l scale 1
+  eye_r scale 1
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  adder_l rot 0 0 0
+  adder_r rot 0 0 0
+  root scale 0.73
+key 24 smooth
+  body pos 0 -0.3 0 rot 0 -6 -3 scale 1 0.97 1
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+  pupil_l pos -1 0.2 0
+  pupil_r pos -1 0.2 0
+  adder_l rot -3 5 -12
+  adder_r rot 6 -8 -17
+key 40 smooth
+  body pos 0 -0.2 0 rot 0 -4 -2 scale 1 0.98 1
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+  pupil_l pos 1 0.6 0
+  pupil_r pos 1 0.6 0
+  adder_l rot -3 5 -8
+  adder_r rot 6 -8 -14
+key 46 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1 1 1
+  eye_l scale 1 0.07 1
+  eye_r scale 1 0.07 1
+  pupil_l pos 0 0.6 0
+  pupil_r pos 0 0.6 0
+  adder_l rot -3 5 0
+  adder_r rot 6 -8 -8
+key 50 smooth
+  body pos 0 0.1 0 rot 0 2 1 scale 1 1.01 1
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  adder_l rot -3 5 4
+  adder_r rot 6 -8 -5
+key 72 smooth
+  body pos 0 0.3 0 rot 0 6 3 scale 1 1.03 1
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+  pupil_l pos 0 -0.5 0
+  pupil_r pos 0 -0.5 0
+  adder_l rot -3 5 12
+  adder_r rot 6 -8 1
+key 99 smooth
+  body pos 0 -0.1 0 rot 0 -2 -1 scale 1 0.99 1
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+  pupil_l pos -1 0.5 0
+  pupil_r pos -1 0.5 0
+  adder_l rot -3 5 -4
+  adder_r rot 6 -8 -11
+key 116 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  eye_l scale 1
+  eye_r scale 1
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  adder_l rot 0 0 0
+  adder_r rot 0 0 0
+  root scale 0.73
+
+clip walk
+length 32
+loop
+stride 8.76
+key 0 linear
+  foot_l pos 3 0 0
+  foot_r pos -3 0 0
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  adder_l rot 0 0 0
+  adder_r rot 0 0 0
+  root scale 0.73
+key 1 linear
+  foot_r pos -2.94 0.62 0
+key 2 linear
+  foot_r pos -2.77 1.22 0
+key 3 linear
+  foot_r pos -2.49 1.78 0
+key 4 linear
+  foot_r pos -2.12 2.26 0
+key 4 smooth
+  body pos 0 0.55 0 rot 1.06 2.83 1.77
+  pupil_l pos 0.9 0 0
+  pupil_r pos 0.9 0 0
+  adder_l rot -3 5 7.78
+  adder_r rot 6 -8 5.66
+key 5 linear
+  foot_r pos -1.67 2.66 0
+key 6 linear
+  foot_r pos -1.15 2.96 0
+key 7 linear
+  foot_r pos -0.59 3.14 0
+key 8 linear
+  foot_r pos -0 3.2 0
+key 8 smooth
+  body pos 0 1.1 0 rot 1.5 4 2.5
+  pupil_l pos 0.9 0 0
+  pupil_r pos 0.9 0 0
+  adder_l rot -3 5 11
+  adder_r rot 6 -8 8
+key 9 linear
+  foot_r pos 0.59 3.14 0
+key 10 linear
+  foot_r pos 1.15 2.96 0
+key 11 linear
+  foot_r pos 1.67 2.66 0
+key 12 linear
+  foot_r pos 2.12 2.26 0
+key 12 smooth
+  body pos 0 0.55 0 rot 1.06 2.83 1.77
+  pupil_l pos 0.9 0 0
+  pupil_r pos 0.9 0 0
+  adder_l rot -3 5 7.78
+  adder_r rot 6 -8 5.66
+key 13 linear
+  foot_r pos 2.49 1.78 0
+key 14 linear
+  foot_r pos 2.77 1.22 0
+key 15 linear
+  foot_r pos 2.94 0.62 0
+key 16 linear
+  foot_l pos -3 0 0
+  foot_r pos 3 0 0
+key 16 smooth
+  body pos 0 0 0 rot 0 0 0
+  pupil_l pos 0.9 0 0
+  pupil_r pos 0.9 0 0
+  adder_l rot -3 5 0
+  adder_r rot 6 -8 0
+key 17 linear
+  foot_l pos -2.94 0.62 0
+key 18 linear
+  foot_l pos -2.77 1.22 0
+key 19 linear
+  foot_l pos -2.49 1.78 0
+key 20 linear
+  foot_l pos -2.12 2.26 0
+key 20 smooth
+  body pos 0 0.55 0 rot -1.06 -2.83 -1.77
+  pupil_l pos 0.9 0 0
+  pupil_r pos 0.9 0 0
+  adder_l rot -3 5 -7.78
+  adder_r rot 6 -8 -5.66
+key 21 linear
+  foot_l pos -1.67 2.66 0
+key 22 linear
+  foot_l pos -1.15 2.96 0
+key 23 linear
+  foot_l pos -0.59 3.14 0
+key 24 linear
+  foot_l pos -0 3.2 0
+key 24 smooth
+  body pos 0 1.1 0 rot -1.5 -4 -2.5
+  pupil_l pos 0.9 0 0
+  pupil_r pos 0.9 0 0
+  adder_l rot -3 5 -11
+  adder_r rot 6 -8 -8
+key 25 linear
+  foot_l pos 0.59 3.14 0
+key 26 linear
+  foot_l pos 1.15 2.96 0
+key 27 linear
+  foot_l pos 1.67 2.66 0
+key 28 linear
+  foot_l pos 2.12 2.26 0
+key 28 smooth
+  body pos 0 0.55 0 rot -1.06 -2.83 -1.77
+  pupil_l pos 0.9 0 0
+  pupil_r pos 0.9 0 0
+  adder_l rot -3 5 -7.78
+  adder_r rot 6 -8 -5.66
+key 29 linear
+  foot_l pos 2.49 1.78 0
+key 30 linear
+  foot_l pos 2.77 1.22 0
+key 31 linear
+  foot_l pos 2.94 0.62 0
+key 32 linear
+  foot_l pos 3 0 0
+  foot_r pos -3 0 0
+key 32 smooth
+  body pos 0 0 0 rot 0 0 0
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  adder_l rot 0 0 0
+  adder_r rot 0 0 0
+  root scale 0.73
+
+clip hurt
+length 25
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  eye_l scale 1
+  eye_r scale 1
+  adder_l rot 0 0 0
+  adder_r rot 0 0 0
+  root scale 0.73
+key 4 out
+  body pos -2 -0.8 0 rot -12 -8 9 scale 1.1 0.9 1
+  eye_l scale 1 0.09 1
+  eye_r scale 1 0.09 1
+key 6 smooth
+  adder_l rot -3 5 -28
+  adder_r rot 6 -8 32
+key 11 smooth
+  body pos 0 0.2 0 rot 3 2 -4 scale 0.98 1.05 1
+  eye_l scale 1 1.12 1
+  eye_r scale 1 1.12 1
+key 16 smooth
+  adder_l rot -3 5 12
+  adder_r rot 6 -8 -14
+key 18 smooth
+  body rot 2 0 1
+key 25 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  eye_l scale 1
+  eye_r scale 1
+  adder_l rot 0 0 0
+  adder_r rot 0 0 0
+  root scale 0.73
+
+clip down
+length 53
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.73
+key 9 smooth
+  body pos 0 0.8 0 rot -8 2 -8 scale 0.92 1.06 0.95
+  eye_l scale 1 0.6 1
+  eye_r scale 1 0.6 1
+key 21 in
+  body pos 0 -2 0 rot 0 0 4 scale 1.14 0.32 1
+  eye_l scale 1 0.08 1
+  eye_r scale 1 0.08 1
+key 27 out
+  body pos 0 -1 0 scale 1.07 0.48 1
+  root scale 0.73
+key 40 in
+  body pos 0 -2 0 scale 1.15 0.16 1
+  root scale 0.69
+key 53 in
+  root scale 0
+
+clip spawn
+length 58
+key 0 smooth
+  root scale 0
+  eye_l scale 1
+  eye_r scale 1
+  adder_l rot 0 0 0
+  adder_r rot 0 0 0
+key 12 out
+  root scale 0.68 0.11 0.62
+  eye_l scale 1 0.08 1
+  eye_r scale 1 0.08 1
+key 15 smooth
+  adder_l rot -3 5 -54
+  adder_r rot 6 -8 54
+key 23 out
+  root scale 0.65 0.8 0.66
+  eye_l scale 1 1.15 1
+  eye_r scale 1 1.15 1
+key 29 smooth
+  adder_l rot -3 5 31
+  adder_r rot 6 -8 -31
+key 31 smooth
+  root scale 0.76 0.66 0.73
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 38 smooth
+  adder_l rot -3 5 -8
+  adder_r rot 6 -8 8
+key 43 smooth
+  root scale 0.72 0.74 0.73
+key 58 smooth
+  root scale 0.73
+  eye_l scale 1
+  eye_r scale 1
+  adder_l rot 0 0 0
+  adder_r rot 0 0 0
+
+clip summon
+length 72
+event release 39
+key 0 smooth
+  body rot 0 0 0 pos 0 0 0 scale 1
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  adder_l rot 0 0 0
+  adder_r rot 0 0 0
+  coil pos 0 0 0 rot 0 0 0 scale 0
+  root scale 0.73
+key 10 smooth
+  body rot 4 0 0
+  pupil_l pos 0 -0.8 0
+  pupil_r pos 0 -0.8 0
+  adder_l rot -3 5 -23
+  adder_r rot 6 -8 23
+key 20 smooth
+  body rot 9 0 0 pos 0 -0.7 0 scale 1.06 0.86 1
+  adder_l rot -3 5 -37
+  adder_r rot 6 -8 37
+  coil pos 0 -4 2 rot 0 0 60 scale 0
+key 31 smooth
+  body rot -7 0 0 pos 0 0.4 0 scale 0.99 1.02 1
+  adder_l rot -3 5 28
+  adder_r rot 6 -8 -28
+  coil pos 1 1 8 rot 0 0 -12 scale 1.1
+key 39 smooth
+  pupil_l pos 1 0 0
+  pupil_r pos 1 0 0
+  adder_l rot -3 5 8
+  adder_r rot 6 -8 -6
+  coil pos 13 2 9 rot 0 0 9 scale 1.32
+key 48 out
+  body rot 2 6 -4
+  coil pos 28 1 10 rot 0 0 -18 scale 0.92
+key 53 smooth
+  coil pos 31 0 10 rot 0 0 -19 scale 0
+key 56 smooth
+  adder_l rot -3 5 -18
+  adder_r rot 6 -8 13
+key 72 smooth
+  body rot 0 0 0 pos 0 0 0 scale 1
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  adder_l rot 0 0 0
+  adder_r rot 0 0 0
+  coil pos 0 0 0 rot 0 0 0 scale 0
+  root scale 0.73
+
+clip stone
+length 59
+event release 32
+key 0 smooth
+  eye_l scale 1
+  eye_r scale 1
+  body rot 0 0 0 pos 0 0 0 scale 1
+  adder_l rot 0 0 0
+  adder_r rot 0 0 0
+  stone pos 0 0 0 scale 0
+  root scale 0.73
+key 7 smooth
+  eye_l scale 1 0.08 1
+  eye_r scale 1 0.08 1
+key 13 smooth
+  body rot 6 0 0
+  adder_l rot -3 5 -23
+  adder_r rot 6 -8 23
+  stone pos 0 0 1 scale 0
+key 23 smooth
+  body rot -12 -4 5 pos 0 0.2 0 scale 1 1.05 1
+  stone pos 0 0 4 scale 1.15
+key 30 in
+  body rot 3 28 -6 pos 1 -0.3 0 scale 1.1 0.92 1
+  stone pos 0 0 7 scale 1
+key 32 out
+  adder_l rot -3 5 12
+  adder_r rot 6 -8 -13
+  stone pos 3 3 14 scale 1
+key 38 smooth
+  stone pos 27 13 22 scale 1
+key 39 step
+  stone scale 0
+key 44 smooth
+  eye_l scale 1 0.09 1
+  eye_r scale 1 0.09 1
+  body rot 0 -6 2
+key 52 smooth
+  eye_l scale 1 0.54 1
+  eye_r scale 1 0.54 1
+key 59 smooth
+  eye_l scale 1
+  eye_r scale 1
+  body rot 0 0 0 pos 0 0 0 scale 1
+  adder_l rot 0 0 0
+  adder_r rot 0 0 0
+  stone pos 0 0 0 scale 0
+  root scale 0.73
+
+clip gaze
+length 78
+event release 36
+key 0 smooth
+  eye_l scale 1
+  eye_r scale 1
+  adder_l rot 0 0 0
+  adder_r rot 0 0 0
+  body pos 0 0 0 rot 0 0 0 scale 1
+  blaze_l scale 0
+  blaze_r scale 0
+  crown scale 0 rot 0 0 0
+  root scale 0.73
+key 10 smooth
+  eye_l scale 1 0.08 1
+  eye_r scale 1 0.08 1
+  adder_l rot -3 5 -12
+  adder_r rot 6 -8 12
+key 26 smooth
+  eye_l scale 1 0.08 1
+  eye_r scale 1 0.08 1
+  adder_l rot -3 5 -30
+  adder_r rot 6 -8 30
+  body pos 0 -0.7 0 rot 8 0 0 scale 1 0.94 1
+key 31 smooth
+  blaze_l scale 0
+  blaze_r scale 0
+  crown scale 0
+key 36 out
+  eye_l scale 1.16 1.27 1
+  eye_r scale 1.16 1.27 1
+  adder_l rot -3 5 35
+  adder_r rot 6 -8 -35
+  body pos 0 0.38 0 rot -3 0 0 scale 0.98 1.04 1
+  blaze_l scale 1.23
+  blaze_r scale 1.23
+  crown scale 0.98
+key 46 smooth
+  blaze_l scale 1
+  blaze_r scale 1
+  crown scale 1.49 rot 0 0 13
+key 58 smooth
+  eye_l scale 1 1.08 1
+  eye_r scale 1 1.08 1
+  adder_l rot -3 5 13
+  adder_r rot 6 -8 -17
+  blaze_l scale 0.92
+  blaze_r scale 0.92
+  crown scale 0 rot 0 0 18
+key 68 smooth
+  eye_l scale 1 0.14 1
+  eye_r scale 1 0.14 1
+  blaze_l scale 0
+  blaze_r scale 0
+key 78 smooth
+  eye_l scale 1
+  eye_r scale 1
+  adder_l rot 0 0 0
+  adder_r rot 0 0 0
+  body pos 0 0 0 rot 0 0 0 scale 1
+  blaze_l scale 0
+  blaze_r scale 0
+  crown scale 0 rot 0 0 0
+  root scale 0.73
+
+clip rage
+length 45
+loop
+key 0 smooth
+  adder_l rot -3 5 18
+  adder_r rot 6 -8 -12
+  eye_l scale 1 0.8 1
+  eye_r scale 1 0.8 1
+  blaze_l scale 0.52
+  blaze_r scale 0.52
+  body rot 0 0 0
+  root scale 0.73
+key 10 smooth
+  adder_l rot -3 5 -18
+  adder_r rot 6 -8 22
+  blaze_l scale 0.85
+  blaze_r scale 0.85
+  body rot 4 -5 2
+key 22 smooth
+  adder_l rot -3 5 21
+  adder_r rot 6 -8 -19
+  eye_l scale 1 1.07 1
+  eye_r scale 1 1.07 1
+  blaze_l scale 0.58
+  blaze_r scale 0.58
+  body rot -3 0 0
+key 35 smooth
+  adder_l rot -3 5 -19
+  adder_r rot 6 -8 18
+  blaze_l scale 0.8
+  blaze_r scale 0.8
+  body rot 3 4 -2
+key 45 smooth
+  adder_l rot -3 5 18
+  adder_r rot 6 -8 -12
+  eye_l scale 1 0.8 1
+  eye_r scale 1 0.8 1
+  blaze_l scale 0.52
+  blaze_r scale 0.52
+  body rot 0 0 0
+  root scale 0.73

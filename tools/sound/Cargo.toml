@@ -1,0 +1,11 @@
+[package]
+name = "ddt-sound"
+edition = "2024"
+version = "0.1.0"
+publish = false
+
+[[bin]]
+name = "ddt-sound"
+path = "main.rs"
+
+[workspace]

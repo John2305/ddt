@@ -1,0 +1,220 @@
+clip idle
+length 56
+loop
+key 0 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  flame scale 1
+  fuse rot 0 0 0
+key 7 smooth
+  flame scale 1.15
+  fuse rot -10 0 0
+key 13 smooth
+  body pos 0 0.5 0
+  head rot -5 13 0
+  fin_l rot 0 0 -32
+  fin_r rot 0 0 32
+key 14 smooth
+  flame scale 0.82
+  fuse rot 6 0 0
+key 20 smooth
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+key 21 smooth
+  flame scale 1.15
+  fuse rot -10 0 0
+key 26 smooth
+  body pos 0 0 0
+  head rot 5 0 0
+  fin_l rot 0 0 -29
+  fin_r rot 0 0 29
+key 28 smooth
+  flame scale 0.82
+  fuse rot 6 0 0
+key 35 smooth
+  flame scale 1.15
+  fuse rot -10 0 0
+key 39 smooth
+  body pos 0 0.55 0
+  head rot -5 -15 0
+key 42 smooth
+  flame scale 0.82
+  fuse rot 6 0 0
+key 49 smooth
+  flame scale 1.15
+  fuse rot -10 0 0
+key 56 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  flame scale 1
+  fuse rot 0 0 0
+
+clip walk
+length 12
+loop
+stride 12
+key 0 linear
+  foot_l0 pos -1.85 0 -2.36
+  foot_r0 pos 1.85 0 2.36
+  foot_l1 pos 1.85 0 2.36
+  foot_r1 pos -1.85 0 -2.36
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  flame scale 1
+key 1 linear
+  foot_l0 pos -1.6 1.07 -2.05
+  foot_r1 pos -1.6 1.07 -2.05
+key 2 linear
+  foot_l0 pos -0.92 1.86 -1.18
+  foot_r1 pos -0.92 1.86 -1.18
+key 3 linear
+  foot_l0 pos -0 2.15 -0
+  foot_r1 pos -0 2.15 -0
+key 3 smooth
+  body pos 0 0.8 0 rot 9 0 7
+  head rot -9 4 0
+  fin_l rot -35 0 -30
+  fin_r rot -35 0 30
+  flame scale 1.35
+key 4 linear
+  foot_l0 pos 0.92 1.86 1.18
+  foot_r1 pos 0.92 1.86 1.18
+key 5 linear
+  foot_l0 pos 1.6 1.07 2.05
+  foot_r1 pos 1.6 1.07 2.05
+key 6 linear
+  foot_l0 pos 1.85 0 2.36
+  foot_r0 pos -1.85 0 -2.36
+  foot_l1 pos -1.85 0 -2.36
+  foot_r1 pos 1.85 0 2.36
+key 6 smooth
+  body pos 0 0 0 rot 4 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  flame scale 0.9
+key 7 linear
+  foot_r0 pos -1.6 1.07 -2.05
+  foot_l1 pos -1.6 1.07 -2.05
+key 8 linear
+  foot_r0 pos -0.92 1.86 -1.18
+  foot_l1 pos -0.92 1.86 -1.18
+key 9 linear
+  foot_r0 pos -0 2.15 -0
+  foot_l1 pos -0 2.15 -0
+key 9 smooth
+  body pos 0 0.8 0 rot 9 0 -7
+  head rot -9 -4 0
+  fin_l rot -35 0 -30
+  fin_r rot -35 0 30
+  flame scale 1.35
+key 10 linear
+  foot_r0 pos 0.92 1.86 1.18
+  foot_l1 pos 0.92 1.86 1.18
+key 11 linear
+  foot_r0 pos 1.6 1.07 2.05
+  foot_l1 pos 1.6 1.07 2.05
+key 12 linear
+  foot_l0 pos -1.85 0 -2.36
+  foot_r0 pos 1.85 0 2.36
+  foot_l1 pos 1.85 0 2.36
+  foot_r1 pos -1.85 0 -2.36
+key 12 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  flame scale 1
+
+clip explode
+length 34
+event release 24
+key 0 smooth
+  body scale 1
+  head rot 0 0 0
+  flame scale 1 pos 0 0 0
+  flash scale 0
+  root pos 0 0 0 scale 1
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  fuse scale 1
+key 7 smooth
+  body scale 1.2 0.8 1.22
+  head rot -10 0 0
+  flame scale 1.55
+  flash scale 0.9
+  root pos 0 0 0
+key 13 smooth
+  body scale 1.05 1.16 1.04
+  flame scale 1.15 pos 0 -2 3
+  flash scale 1.06
+  root pos 0 2 0
+  fin_l rot 0 0 -40
+  fin_r rot 0 0 40
+key 18 smooth
+  body scale 1.16 0.86 1.14
+  flash scale 0.86
+  root pos 0 0.7 0
+  fuse scale 0.62
+key 23 in
+  body scale 1.27
+  flash scale 1.4
+  root pos 0 6.5 0 scale 1
+  fuse scale 0.05
+key 25 out
+  root pos 0 10 0 scale 0
+key 34 smooth
+  body scale 1
+  head rot 0 0 0
+  flame scale 1 pos 0 0 0
+  flash scale 0
+  root pos 0 10 0 scale 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  fuse scale 1
+
+clip hurt
+length 16
+key 0 smooth
+  body rot 0 0 0
+  head rot 0 0 0
+  fuse rot 0 0 0
+key 4 out
+  body rot -20 -15 8
+  head rot -20 0 0
+  fuse rot 45 0 0
+key 9 smooth
+  body rot 6 4 0
+  head rot 6 0 0
+key 16 smooth
+  body rot 0 0 0
+  head rot 0 0 0
+  fuse rot 0 0 0
+
+clip down
+length 26
+key 0 smooth
+  body rot 0 0 0 pos 0 0 0 scale 1
+  fuse rot 0 0 0
+  flame scale 1
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  root scale 1
+key 7 out
+  body rot -18 0 0
+  fuse rot -40 0 0
+  flame scale 0.1
+key 16 in
+  body rot 13 0 20 pos 0 -1.75 0 scale 1 0.65 1
+  fin_l rot 0 0 55
+  fin_r rot 0 0 -55
+key 16 smooth
+  root scale 1
+key 26 smooth
+  root scale 0

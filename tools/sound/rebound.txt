@@ -1,0 +1,10 @@
+# The turn at the right brick wall. First frame is 733 of the 60 Hz cut.
+0 orchard_boss 0.31 0 167
+0 roller_roll_prep 0.48 0.62
+10 roller_roll_cast 0.73 0.63 0 1.02 1.06 0.32
+25 roller_rebound 0.92 0.78
+37 roller_roll_cast 0.46 0.65 0 0.97 0.91 0.02
+68 hit 0.8 0.09 0 0.96
+78 hit 0.74 -0.02 0 1.09
+104 fall 0.27 0.28 0 1.06 1.18 0.39
+144 land 0.28 0.38 0 0.92

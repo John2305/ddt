@@ -1,0 +1,30 @@
+# A complete tension sweep, two releases, four signals and the jungle cast.
+0 jungle 0.20 0 540
+0 charge 0.45 -0.2 150 0.72 1.47
+150 full 0.80 -0.2
+158 shoot_tide 1 -0.2
+160 fly 0.35 -0.2 83 1.31 0.94 0.65
+200 dive 0.44 0.44
+244 stone 0.94 0.66
+249 debris 0.65 0.66
+296 shoot_star 1 0.7
+309 ice 0.93 -0.2
+372 signal_0 0.71 0
+412 signal_1 0.71 0
+443 signal_2 0.71 0
+486 signal_3 0.71 0
+540 jungle_boss 0.24 0 540
+544 old_tree_call 0.64 0.4
+602 old_tree_charge_light_prep 0.8 0.32
+655 old_tree_charge_light_cast 0.9 0.32
+718 captain_ram_prep 0.8 -0.47
+743 captain_ram_cast 0.87 -0.3
+790 crawler_call 0.69 0.3
+826 crawler_bite_prep 0.77 0.26
+839 crawler_bite_cast 0.74 0.12
+882 pitcher_toss_prep 0.81 0.59
+902 pitcher_toss_cast 0.76 0.59
+945 spark_call 0.6 -0.66
+975 spark_burst_prep 0.69 -0.62
+992 spark_burst_cast 0.88 -0.55
+1000 old_tree_down 0.93 0.41

@@ -1,0 +1,453 @@
+clip idle
+length 88
+loop
+key 0
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1 1 1
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+key 18
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 0.96 1.09 0.96
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 0.75 -3.3 rot 0 52.4 24
+  glint pos 0 0.7 0 scale 1.1
+key 35
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1.04 0.94 1.04
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.27 rot 0 9.2 -3
+  glint pos 0 0 0 scale 1
+key 38
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1.04 0.94 1.04
+  eyes scale 1 0.14 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+key 42
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1 1 1
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+key 63
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 0.99 1.04 0.99
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 0.55 -0.45 rot 0 -8.4 -14
+  glint pos 0 -0.6 0 scale 0.92
+key 88
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1 1 1
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+
+clip walk
+length 32
+loop
+stride 16
+key 0
+  root pos 2 0 0 scale 1.41 1.54 1.41
+  shell scale 1 1 1
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+key 4 linear
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1.16 0.72 1.16
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -0.83 rot 0 -0.4 -9
+  glint pos 0 0 0 scale 1
+key 8 linear
+  root pos -2 0 0 scale 1.41 1.54 1.41
+  shell scale 0.91 1.12 0.91
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -0.38 rot 0 -10 -15
+  glint pos 0 0 0 scale 1
+key 16 out
+  root pos 2 7.7 0 scale 1.41 1.54 1.41
+  shell scale 0.96 1.02 0.96
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -1.25 -2.4 rot 0 33.2 12
+  glint pos 0 0 0 scale 1
+key 24 in
+  root pos 6 0 0 scale 1.41 1.54 1.41
+  shell scale 0.92 1.09 0.92
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 0.75 -2.85 rot 0 42.8 18
+  glint pos 0 0 0 scale 1
+key 28 linear
+  root pos 4 0 0 scale 1.41 1.54 1.41
+  shell scale 1.13 0.81 1.13
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -2.1 rot 0 26.8 8
+  glint pos 0 0 0 scale 1
+key 32 linear
+  root pos 2 0 0 scale 1.41 1.54 1.41
+  shell scale 1 1 1
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+
+clip hurt
+length 23
+key 0
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1 1 1
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+key 4 out
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1.14 0.71 1.14
+  eyes scale 1 0.2 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -3.38 rot 0 54 25
+  glint pos 0 0 0 scale 1
+key 10
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 0.88 1.11 0.88
+  eyes scale 1 0.52 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -0.53 rot 0 -6.8 -13
+  glint pos 0 0 0 scale 1
+key 17
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1.05 0.94 1.05
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.8 rot 0 20.4 4
+  glint pos 0 0 0 scale 1
+key 23
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1 1 1
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+
+clip down
+length 45
+key 0
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1 1 1
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+key 8
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 0.94 1.09 0.94
+  eyes scale 1 0.3 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -3.08 rot 0 47.6 21
+  glint pos 0 0 0 scale 1
+key 17 in
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1.19 0.23 1.19
+  eyes scale 1 0.12 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -0.6 rot 0 -5.2 -12
+  glint pos 0 0 0 scale 1
+key 24
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1.05 0.43 1.05
+  eyes scale 1 0.09 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+key 45
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1.14 0.09 1.14
+  eyes scale 1 0.08 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+
+clip spawn
+length 38
+key 0
+  root pos 0 24.64 0 scale 1.41 1.54 1.41
+  shell scale 0.09 0.12 0.09
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+key 12
+  root pos 0 7.7 0 scale 1.41 1.54 1.41
+  shell scale 0.75 1.21 0.75
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+key 19 in
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1.18 0.58 1.18
+  eyes scale 1 0.3 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -3 rot 0 46 20
+  glint pos 0 0 0 scale 1
+key 26
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 0.94 1.07 0.94
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -0.9 rot 0 1.2 -8
+  glint pos 0 0 0 scale 1
+key 38
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1 1 1
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+
+clip rage
+length 36
+loop
+key 0
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1.07 0.94 1.07
+  eyes scale 1 0.53 1
+  mouth scale 1 1.36 1
+  prize pos 0 -0.25 -0.07 rot 0 -16.4 -19
+  glint pos 0 0 0 scale 1
+key 8
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 0.95 1.12 0.95
+  eyes scale 1 0.7 1
+  mouth scale 1 1.6 1
+  prize pos 0 0.45 -2.17 rot 0 28.4 9
+  glint pos 0 1 0 scale 1.14
+key 17
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1.05 0.95 1.05
+  eyes scale 1 0.46 1
+  mouth scale 1 1.45 1
+  prize pos 0 -0.25 -3.15 rot 0 49.2 22
+  glint pos 0 0 0 scale 1
+key 25
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 0.94 1.09 0.94
+  eyes scale 1 0.76 1
+  mouth scale 1 1.75 1
+  prize pos 0 0.35 -1.8 rot 0 20.4 4
+  glint pos 0 -0.4 0 scale 0.94
+key 36
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1.07 0.94 1.07
+  eyes scale 1 0.53 1
+  mouth scale 1 1.36 1
+  prize pos 0 -0.25 -0.07 rot 0 -16.4 -19
+  glint pos 0 0 0 scale 1
+
+clip slam
+length 56
+event release 36
+key 0
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1 1 1
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+key 12
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1.16 0.58 1.16
+  eyes scale 1 0.55 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -0.3 rot 0 -11.6 -16
+  glint pos 0 0 0 scale 1
+key 18
+  root pos 0 4.62 0 scale 1.41 1.54 1.41
+  shell scale 0.84 1.18 0.84
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -0.97 rot 0 2.8 -7
+  glint pos 0 0 0 scale 1
+key 26 out
+  root pos 0 13.86 0 scale 1.41 1.54 1.41
+  shell scale 0.92 1.02 0.92
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -1.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+key 30
+  root pos 0 12.32 0 scale 1.41 1.54 1.41
+  shell scale 1.1 0.86 1.1
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 0.35 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+key 36 in
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1.19 0.3 1.19
+  eyes scale 1 0.13 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -2.62 rot 0 38 15
+  glint pos 0 0 0 scale 1
+key 42 out
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 0.91 1.13 0.91
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -0.9 rot 0 1.2 -8
+  glint pos 0 0 0 scale 1
+key 49
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1.06 0.94 1.06
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+key 56
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1 1 1
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+
+clip spit
+length 50
+event release 26
+key 0
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1 1 1
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+  drop pos 0 0 0 scale 0
+key 14
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 0.97 1.11 0.97
+  eyes scale 1 1 1
+  mouth scale 1 1.85 1
+  prize pos 0 -0.25 -2.1 rot 0 26.8 8
+  glint pos 0 0 0 scale 1
+  drop pos 0 0 0 scale 0.4
+key 22
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1.08 1.01 1.08
+  eyes scale 1 0.71 1
+  mouth scale 1 2 1
+  prize pos 0 -0.25 -0.83 rot 0 -0.4 -9
+  glint pos 0 0 0 scale 1
+  drop pos 0 0 0 scale 1.25
+key 26
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 0.92 1.06 0.92
+  eyes scale 1 0.45 1
+  mouth scale 1 1.4 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+  drop pos 2 1 0 scale 1.1
+key 32 linear
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1.04 0.93 1.04
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+  drop pos 18 2 0 scale 0.93
+key 36
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1.06 0.95 1.06
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+  drop pos 22 4 0 scale 0
+key 50
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1 1 1
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+  drop pos 22 4 0 scale 0
+
+clip split
+length 52
+event release 37
+key 0
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1 1 1
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+  bud_a pos -1 1 0 scale 0
+  bud_b pos 1 1 0 scale 0
+key 12
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 0.82 1.16 0.82
+  eyes scale 1 0.68 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -2.7 rot 0 39.6 16
+  glint pos 0 0 0 scale 1
+  bud_a pos -1 1 0 scale 0
+  bud_b pos 1 1 0 scale 0
+key 24
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 1.09 0.98 1.09
+  eyes scale 1 0.35 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -0.3 rot 0 -11.6 -16
+  glint pos 0 0 0 scale 1
+  bud_a pos -7 7 0 scale 0.95
+  bud_b pos 7 7 0 scale 0.95
+key 32
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 0.68 0.86 0.68
+  eyes scale 1 0.12 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+  bud_a pos -9 10 0 scale 1.21
+  bud_b pos 9 10 0 scale 1.21
+key 37
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 0.08 0.18 0.08
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+  bud_a pos -10 8 0 scale 1.43
+  bud_b pos 10 8 0 scale 1.43
+key 43 in
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 0 0 0
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+  bud_a pos -11 0 0 scale 1.45
+  bud_b pos 11 0 0 scale 1.45
+key 52
+  root pos 0 0 0 scale 1.41 1.54 1.41
+  shell scale 0 0 0
+  eyes scale 1 1 1
+  mouth scale 1 1 1
+  prize pos 0 -0.25 -1.5 rot 0 14 0
+  glint pos 0 0 0 scale 1
+  bud_a pos -11 0 0 scale 1.38
+  bud_b pos 11 0 0 scale 1.38

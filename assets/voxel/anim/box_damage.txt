@@ -1,0 +1,32 @@
+clip idle
+length 96
+loop
+key 0
+  badge pos 0 0 0
+key 48
+  badge pos 0 0 0.35
+
+clip enter
+length 18
+key 0
+  root scale 0.04
+key 8 out
+  root scale 1.07 1.17 1.07
+key 12
+  root scale 1.08 0.87 1.08
+key 18
+  root scale 1
+
+clip break
+length 20
+key 0
+  case scale 1 pos 0 0 0
+  badge pos 0 0 0
+key 4
+  case scale 1.1 0.79 1.1
+key 10 out
+  case scale 0.9 1.13 0.9 pos 0 3 0
+  badge pos 0 2 1
+key 20 in
+  case scale 0.01 pos 0 22 0
+  badge pos 0 3 1

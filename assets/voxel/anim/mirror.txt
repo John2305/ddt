@@ -1,0 +1,688 @@
+clip idle
+length 116
+loop
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  eye_l scale 1
+  eye_r scale 1
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  jewel rot 0 0 0
+  root scale 0.55
+key 24 smooth
+  body pos 0 -0.3 0 rot 0 -6 -3 scale 1 0.97 1
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+  pupil_l pos -1 0.2 0
+  pupil_r pos -1 0.2 0
+  jewel rot 1 0 9
+key 40 smooth
+  body pos 0 -0.2 0 rot 0 -4 -2 scale 1 0.98 1
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+  pupil_l pos 1 0.6 0
+  pupil_r pos 1 0.6 0
+  jewel rot 1 0 6
+key 46 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1 1 1
+  eye_l scale 1 0.07 1
+  eye_r scale 1 0.07 1
+  pupil_l pos 0 0.6 0
+  pupil_r pos 0 0.6 0
+  jewel rot 1 0 0
+key 50 smooth
+  body pos 0 0.1 0 rot 0 2 1 scale 1 1.01 1
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  jewel rot 1 0 -3
+key 72 smooth
+  body pos 0 0.3 0 rot 0 6 3 scale 1 1.03 1
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+  pupil_l pos 0 -0.5 0
+  pupil_r pos 0 -0.5 0
+  jewel rot 1 0 -9
+key 99 smooth
+  body pos 0 -0.1 0 rot 0 -2 -1 scale 1 0.99 1
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+  pupil_l pos -1 0.5 0
+  pupil_r pos -1 0.5 0
+  jewel rot 1 0 3
+key 116 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  eye_l scale 1
+  eye_r scale 1
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  jewel rot 0 0 0
+  root scale 0.55
+
+clip walk
+length 32
+loop
+stride 6.6
+key 0 linear
+  foot_l pos 3 0 0
+  foot_r pos -3 0 0
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  jewel rot 0 0 0
+  root scale 0.55
+key 1 linear
+  foot_r pos -2.94 0.62 0
+key 2 linear
+  foot_r pos -2.77 1.22 0
+key 3 linear
+  foot_r pos -2.49 1.78 0
+key 4 linear
+  foot_r pos -2.12 2.26 0
+key 4 smooth
+  body pos 0 0.55 0 rot 1.06 2.83 1.77
+  pupil_l pos 0.9 0 0
+  pupil_r pos 0.9 0 0
+  jewel rot 0 0 -10.61
+key 5 linear
+  foot_r pos -1.67 2.66 0
+key 6 linear
+  foot_r pos -1.15 2.96 0
+key 7 linear
+  foot_r pos -0.59 3.14 0
+key 8 linear
+  foot_r pos -0 3.2 0
+key 8 smooth
+  body pos 0 1.1 0 rot 1.5 4 2.5
+  pupil_l pos 0.9 0 0
+  pupil_r pos 0.9 0 0
+  jewel rot 0 0 -15
+key 9 linear
+  foot_r pos 0.59 3.14 0
+key 10 linear
+  foot_r pos 1.15 2.96 0
+key 11 linear
+  foot_r pos 1.67 2.66 0
+key 12 linear
+  foot_r pos 2.12 2.26 0
+key 12 smooth
+  body pos 0 0.55 0 rot 1.06 2.83 1.77
+  pupil_l pos 0.9 0 0
+  pupil_r pos 0.9 0 0
+  jewel rot 0 0 -10.61
+key 13 linear
+  foot_r pos 2.49 1.78 0
+key 14 linear
+  foot_r pos 2.77 1.22 0
+key 15 linear
+  foot_r pos 2.94 0.62 0
+key 16 linear
+  foot_l pos -3 0 0
+  foot_r pos 3 0 0
+key 16 smooth
+  body pos 0 0 0 rot 0 0 0
+  pupil_l pos 0.9 0 0
+  pupil_r pos 0.9 0 0
+  jewel rot 0 0 -0
+key 17 linear
+  foot_l pos -2.94 0.62 0
+key 18 linear
+  foot_l pos -2.77 1.22 0
+key 19 linear
+  foot_l pos -2.49 1.78 0
+key 20 linear
+  foot_l pos -2.12 2.26 0
+key 20 smooth
+  body pos 0 0.55 0 rot -1.06 -2.83 -1.77
+  pupil_l pos 0.9 0 0
+  pupil_r pos 0.9 0 0
+  jewel rot 0 0 10.61
+key 21 linear
+  foot_l pos -1.67 2.66 0
+key 22 linear
+  foot_l pos -1.15 2.96 0
+key 23 linear
+  foot_l pos -0.59 3.14 0
+key 24 linear
+  foot_l pos -0 3.2 0
+key 24 smooth
+  body pos 0 1.1 0 rot -1.5 -4 -2.5
+  pupil_l pos 0.9 0 0
+  pupil_r pos 0.9 0 0
+  jewel rot 0 0 15
+key 25 linear
+  foot_l pos 0.59 3.14 0
+key 26 linear
+  foot_l pos 1.15 2.96 0
+key 27 linear
+  foot_l pos 1.67 2.66 0
+key 28 linear
+  foot_l pos 2.12 2.26 0
+key 28 smooth
+  body pos 0 0.55 0 rot -1.06 -2.83 -1.77
+  pupil_l pos 0.9 0 0
+  pupil_r pos 0.9 0 0
+  jewel rot 0 0 10.61
+key 29 linear
+  foot_l pos 2.49 1.78 0
+key 30 linear
+  foot_l pos 2.77 1.22 0
+key 31 linear
+  foot_l pos 2.94 0.62 0
+key 32 linear
+  foot_l pos 3 0 0
+  foot_r pos -3 0 0
+key 32 smooth
+  body pos 0 0 0 rot 0 0 0
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  jewel rot 0 0 0
+  root scale 0.55
+
+clip hurt
+length 25
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  eye_l scale 1
+  eye_r scale 1
+  jewel rot 0 0 0
+  root scale 0.55
+key 4 out
+  body pos -2 -0.8 0 rot -12 -8 9 scale 1.1 0.9 1
+  eye_l scale 1 0.09 1
+  eye_r scale 1 0.09 1
+key 7 smooth
+  jewel rot 0 -34 29
+key 11 smooth
+  body pos 0 0.2 0 rot 3 2 -4 scale 0.98 1.05 1
+  eye_l scale 1 1.12 1
+  eye_r scale 1 1.12 1
+key 16 smooth
+  jewel rot 0 21 -14
+key 18 smooth
+  body rot 2 0 1
+key 25 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  eye_l scale 1
+  eye_r scale 1
+  jewel rot 0 0 0
+  root scale 0.55
+
+clip down
+length 53
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.55
+key 9 smooth
+  body pos 0 0.8 0 rot -8 2 -8 scale 0.92 1.06 0.95
+  eye_l scale 1 0.6 1
+  eye_r scale 1 0.6 1
+key 21 in
+  body pos 0 -2 0 rot 0 0 4 scale 1.14 0.32 1
+  eye_l scale 1 0.08 1
+  eye_r scale 1 0.08 1
+key 27 out
+  body pos 0 -1 0 scale 1.07 0.48 1
+  root scale 0.55
+key 40 in
+  body pos 0 -2 0 scale 1.15 0.16 1
+  root scale 0.52
+key 53 in
+  root scale 0
+
+clip spawn
+length 58
+key 0 linear
+  jewel rot 0 0 0
+key 0 smooth
+  root scale 0
+  eye_l scale 1
+  eye_r scale 1
+key 9 linear
+  jewel rot 0 90 0
+key 12 out
+  root scale 0.51 0.08 0.47
+  eye_l scale 1 0.08 1
+  eye_r scale 1 0.08 1
+key 18 linear
+  jewel rot 0 180 0
+key 23 out
+  root scale 0.49 0.6 0.5
+  eye_l scale 1 1.15 1
+  eye_r scale 1 1.15 1
+key 27 linear
+  jewel rot 0 270 0
+key 31 smooth
+  root scale 0.57 0.5 0.55
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 36 linear
+  jewel rot 0 360 0
+key 37 step
+  jewel rot 0 0 0
+key 43 smooth
+  root scale 0.54 0.56 0.55
+key 58 smooth
+  root scale 0.55
+  eye_l scale 1
+  eye_r scale 1
+  jewel rot 0 0 0
+
+clip aim
+length 90
+key 0 linear
+  body rot 0 4 -3
+  jewel rot 0 0 -10
+  lens pos 20 4 7 rot 0 0 0 scale 1
+  pupil_l pos 1.1 0 0
+  pupil_r pos 1.1 0 0
+key 0 smooth
+  root scale 0.55
+key 15 linear
+  body rot -1.2 4 -3
+  jewel rot 0 0 5
+  lens pos 19.32 9.18 7 rot 0 0 15 scale 1
+  pupil_l pos 1.06 0.31 0
+  pupil_r pos 1.06 0.31 0
+key 30 linear
+  body rot -2.4 4 -3
+  jewel rot 0 0 20
+  lens pos 17.32 14 7 rot 0 0 30 scale 1
+  pupil_l pos 0.95 0.6 0
+  pupil_r pos 0.95 0.6 0
+key 45 linear
+  body rot -3.6 4 -3
+  jewel rot 0 0 35
+  lens pos 14.14 18.14 7 rot 0 0 45 scale 1
+  pupil_l pos 0.78 0.85 0
+  pupil_r pos 0.78 0.85 0
+key 60 linear
+  body rot -4.8 4 -3
+  jewel rot 0 0 50
+  lens pos 10 21.32 7 rot 0 0 60 scale 1
+  pupil_l pos 0.55 1.04 0
+  pupil_r pos 0.55 1.04 0
+key 75 linear
+  body rot -6 4 -3
+  jewel rot 0 0 65
+  lens pos 5.18 23.32 7 rot 0 0 75 scale 1
+  pupil_l pos 0.28 1.16 0
+  pupil_r pos 0.28 1.16 0
+key 90 linear
+  body rot -7.2 4 -3
+  jewel rot 0 0 80
+  lens pos 0 24 7 rot 0 0 90 scale 1
+  pupil_l pos 0 1.2 0
+  pupil_r pos 0 1.2 0
+key 90 smooth
+  root scale 0.55
+
+clip copy
+length 62
+event release 34
+key 0 smooth
+  body rot 0 0 0 pos 0 0 0 scale 1
+  jewel rot 0 0 0 scale 1
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  lens pos 0 0 0 rot 0 0 0 scale 0
+  echo pos 0 0 0 scale 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.55
+key 9 smooth
+  body rot 1 -8 8
+  jewel rot 0 0 18
+  pupil_l pos -1 0 0
+  pupil_r pos -1 0 0
+key 10 smooth
+  lens pos -28 14 6 rot 0 0 163 scale 0
+key 16 smooth
+  pupil_l pos -0.3 1 0
+  pupil_r pos -0.3 1 0
+  lens pos -20 14 6 rot 0 0 147 scale 1.15
+key 24 smooth
+  body rot -4 -8 7 pos 0 0.4 0 scale 1 0.94 1
+  jewel rot 0 0 -16 scale 1.24
+  pupil_l pos 0 -1 0
+  pupil_r pos 0 -1 0
+  lens pos 0 10 6 rot 0 0 70 scale 0.83
+  echo pos 0 1 2 scale 0
+  eye_l scale 1 0.67 1
+  eye_r scale 1 0.67 1
+key 31 smooth
+  body rot -3 8 -5
+  jewel rot 0 0 23 scale 0.8
+  pupil_l pos 1 0.55 0
+  pupil_r pos 1 0.55 0
+  lens pos 18 11 7 rot 0 0 24 scale 1.15
+  echo pos 13 10 3 scale 0.88
+key 34 in
+  body rot -1 4 6 pos -1 0 0 scale 1.06 1 1
+  lens pos 21 13 7 rot 0 0 24 scale 1.36
+  echo pos 26 17 12 scale 1.07
+  eye_l scale 1 1.1 1
+  eye_r scale 1 1.1 1
+key 40 out
+  body rot 0 -4 5
+  jewel rot 0 0 -12
+  lens pos 23 14 6 rot 0 0 24 scale 0.2
+  echo pos 43 24 12 scale 0.97
+key 41 step
+  lens scale 0
+  echo scale 0
+key 44 smooth
+  eye_l scale 1 0.86 1
+  eye_r scale 1 0.86 1
+key 62 smooth
+  body rot 0 0 0 pos 0 0 0 scale 1
+  jewel rot 0 0 0 scale 1
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  lens pos 0 0 0 rot 0 0 0 scale 0
+  echo pos 0 0 0 scale 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.55
+
+clip double
+length 86
+event release 34
+key 0 smooth
+  body rot 0 0 0 pos 0 0 0 scale 1
+  jewel rot 0 0 0 scale 1
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  lens pos 0 0 0 rot 0 0 0 scale 0
+  twin pos 0 0 0 scale 0
+  echo pos 0 0 0 scale 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.55
+key 8 smooth
+  twin pos -17 9 9 scale 0
+key 9 smooth
+  body rot 1 -8 8
+  jewel rot 0 0 18
+  pupil_l pos -1 0 0
+  pupil_r pos -1 0 0
+key 10 smooth
+  lens pos -28 14 6 rot 0 0 163 scale 0
+key 16 smooth
+  pupil_l pos -0.3 1 0
+  pupil_r pos -0.3 1 0
+  lens pos -20 14 6 rot 0 0 147 scale 1.15
+  twin pos -15 26 9 scale 1.2
+key 24 smooth
+  body rot -4 -8 7 pos 0 0.4 0 scale 1 0.94 1
+  jewel rot 0 0 -16 scale 1.24
+  pupil_l pos 0 -1 0
+  pupil_r pos 0 -1 0
+  lens pos 0 10 6 rot 0 0 70 scale 0.83
+  echo pos 0 1 2 scale 0
+  eye_l scale 1 0.67 1
+  eye_r scale 1 0.67 1
+key 25 smooth
+  twin pos 4 29 9 scale 1.16
+key 31 smooth
+  body rot -3 8 -5
+  jewel rot 0 0 23 scale 0.8
+  pupil_l pos 1 0.55 0
+  pupil_r pos 1 0.55 0
+  lens pos 18 11 7 rot 0 0 24 scale 1.15
+  echo pos 13 10 3 scale 0.88
+key 34 in
+  body rot -1 4 6 pos -1 0 0 scale 1.06 1 1
+  lens pos 21 13 7 rot 0 0 24 scale 1.36
+  echo pos 26 17 12 scale 1.07
+  eye_l scale 1 1.1 1
+  eye_r scale 1 1.1 1
+key 34 smooth
+  twin pos 12 32 9 scale 0.96
+key 40 out
+  body rot 0 -4 5
+  jewel rot 0 0 -12
+  lens pos 23 14 6 rot 0 0 24 scale 0.2
+  echo pos 43 24 12 scale 0.97
+key 41 step
+  lens scale 0
+  echo scale 0
+key 44 smooth
+  eye_l scale 1 0.86 1
+  eye_r scale 1 0.86 1
+key 46 smooth
+  twin pos 4 14 9 scale 1
+key 48 smooth
+  body rot -4 -8 7 pos 0 0.4 0 scale 1 0.94 1
+  jewel rot 0 0 -16 scale 1.24
+  pupil_l pos 0 -1 0
+  pupil_r pos 0 -1 0
+  lens pos 0 10 6 rot 0 0 95 scale 0.83
+  echo pos 0 1 2 scale 0
+  eye_l scale 1 0.67 1
+  eye_r scale 1 0.67 1
+key 54 smooth
+  twin pos 18 18 10 scale 0
+key 55 smooth
+  body rot -3 8 -5
+  jewel rot 0 0 23 scale 0.8
+  pupil_l pos 1 0.55 0
+  pupil_r pos 1 0.55 0
+  lens pos 18 18 7 rot 0 0 49 scale 1.15
+  echo pos 13 17 3 scale 0.88
+key 58 in
+  body rot -1 4 6 pos -1 0 0 scale 1.06 1 1
+  lens pos 21 21 7 rot 0 0 49 scale 1.36
+  echo pos 26 26 12 scale 1.07
+  eye_l scale 1 1.1 1
+  eye_r scale 1 1.1 1
+key 64 out
+  body rot 0 -4 5
+  jewel rot 0 0 -12
+  lens pos 23 24 6 rot 0 0 49 scale 0.2
+  echo pos 43 38 12 scale 0.97
+key 65 step
+  lens scale 0
+  echo scale 0
+key 68 smooth
+  eye_l scale 1 0.86 1
+  eye_r scale 1 0.86 1
+key 86 smooth
+  body rot 0 0 0 pos 0 0 0 scale 1
+  jewel rot 0 0 0 scale 1
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  lens pos 0 0 0 rot 0 0 0 scale 0
+  twin pos 0 0 0 scale 0
+  echo pos 0 0 0 scale 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.55
+
+clip rock
+length 60
+event release 31
+key 0 smooth
+  body rot 0 0 0 pos 0 0 0 scale 1
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  jewel rot 0 0 0 scale 1
+  stone pos 0 0 0 scale 0 rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.55
+key 9 smooth
+  body rot 3 -6 4
+  pupil_l pos 0 -1 0
+  pupil_r pos 0 -1 0
+  jewel rot 0 0 -10
+  stone pos 0 0 2 scale 0
+key 20 smooth
+  body rot 2 -6 3 pos 0 -0.5 0 scale 1.05 0.84 1
+  stone pos 5 14 2 scale 1.09 rot 0 0 -12
+  eye_l scale 1 0.52 1
+  eye_r scale 1 0.52 1
+  jewel scale 0.74
+key 28 smooth
+  body rot -7 3 -7
+  pupil_l pos 1 0.8 0
+  pupil_r pos 1 0.8 0
+  stone pos 18 19 6 scale 1.15 rot 0 0 -62
+key 31 out
+  body rot -3 11 3 pos -1 0 0 scale 0.94 1.05 1
+  stone pos 28 26 10 scale 1 rot 0 0 -93
+  eye_l scale 1 1.1 1
+  eye_r scale 1 1.1 1
+key 36 smooth
+  stone pos 40 35 12 scale 1 rot 0 0 -146
+key 37 step
+  stone scale 0
+key 44 smooth
+  body rot 0 -3 6
+  jewel rot 0 0 -21
+key 60 smooth
+  body rot 0 0 0 pos 0 0 0 scale 1
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  jewel rot 0 0 0 scale 1
+  stone pos 0 0 0 scale 0 rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.55
+
+clip collapse
+length 80
+event release 40
+key 0 smooth
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  body rot 0 0 0 pos 0 0 0 scale 1
+  jewel scale 1 rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  brick_0 pos 0 0 0 rot 0 0 0 scale 0
+  brick_1 pos 0 0 0 rot 0 0 0 scale 0
+  brick_2 pos 0 0 0 rot 0 0 0 scale 0
+  root scale 0.55
+key 12 smooth
+  brick_0 pos -29 61 8 rot 0 0 -19 scale 0
+key 14 smooth
+  pupil_l pos 0 1.25 0
+  pupil_r pos 0 1.25 0
+  body rot -7 0 0
+  jewel scale 1.2
+key 15 smooth
+  brick_1 pos 0 61 8 rot 0 0 0 scale 0
+key 18 smooth
+  brick_2 pos 29 61 8 rot 0 0 19 scale 0
+key 28 smooth
+  body rot -6 0 0 pos 0 0.45 0 scale 0.92 1.06 1
+  eye_l scale 1 1.1 1
+  eye_r scale 1 1.1 1
+  jewel rot 0 0 45
+key 31 smooth
+  brick_0 pos -26 72 8 rot 0 0 8 scale 0.87
+key 34 smooth
+  brick_1 pos 0 72 8 rot 0 0 0 scale 0.87
+key 37 smooth
+  brick_2 pos 26 72 8 rot 0 0 -8 scale 0.87
+key 39 smooth
+  brick_0 pos -27 69 8 rot 0 0 -14 scale 1.12
+key 40 in
+  body rot 7 0 0 pos 0 -0.8 0 scale 1.13 0.77 1
+  jewel scale 0.81
+  eye_l scale 1 0.08 1
+  eye_r scale 1 0.08 1
+key 42 smooth
+  brick_1 pos 0 69 8 rot 0 0 0 scale 1.12
+key 45 smooth
+  brick_2 pos 27 69 8 rot 0 0 14 scale 1.12
+key 51 in
+  brick_0 pos -32 9 13 rot 3 6 -34 scale 1
+key 54 in
+  brick_1 pos 0 9 13 rot 3 6 20 scale 1
+key 54 smooth
+  body scale 1 0.84 1
+  eye_l scale 1 0.1 1
+  eye_r scale 1 0.1 1
+key 56 out
+  brick_0 pos -35 15 13 rot 4 21 -69 scale 0.74
+key 57 in
+  brick_2 pos 32 9 13 rot 3 6 74 scale 1
+key 59 out
+  brick_1 pos 0 15 13 rot 4 21 31 scale 0.74
+key 62 out
+  brick_2 pos 35 15 13 rot 4 21 131 scale 0.74
+key 62 smooth
+  pupil_l pos 1 0 0
+  pupil_r pos 1 0 0
+  body rot -5 7 0
+  eye_l scale 1 1.04 1
+  eye_r scale 1 1.04 1
+key 63 in
+  brick_0 pos -36 2 13 rot 32 18 -87 scale 0
+key 66 in
+  brick_1 pos 0 2 13 rot 32 18 43 scale 0
+key 69 in
+  brick_2 pos 36 2 13 rot 32 18 173 scale 0
+key 80 smooth
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  body rot 0 0 0 pos 0 0 0 scale 1
+  jewel scale 1 rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  brick_0 pos 0 0 0 rot 0 0 0 scale 0
+  brick_1 pos 0 0 0 rot 0 0 0 scale 0
+  brick_2 pos 0 0 0 rot 0 0 0 scale 0
+  root scale 0.55
+
+clip rage
+length 52
+loop
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0
+  jewel rot 0 0 0 scale 1.17
+  lens pos 0 6 4 rot 0 0 45 scale 0
+  eye_l scale 1 0.77 1
+  eye_r scale 1 0.77 1
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  root scale 0.55
+key 13 smooth
+  body pos 0 1 0 rot 0 8 5
+  jewel rot 0 0 22 scale 1.17
+  lens pos 11 6 4 rot 0 0 67 scale 0.7
+  eye_l scale 1 0.77 1
+  eye_r scale 1 0.77 1
+  pupil_l pos 1 0 0
+  pupil_r pos 1 0 0
+key 26 smooth
+  body pos 0 0 0 rot 0 0 0
+  jewel rot 0 0 0 scale 1.17
+  lens pos 0 6 4 rot 0 0 45 scale 0
+  eye_l scale 1 0.77 1
+  eye_r scale 1 0.77 1
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+key 39 smooth
+  body pos 0 1 0 rot 0 -8 -5
+  jewel rot 0 0 -22 scale 1.17
+  lens pos -11 6 4 rot 0 0 23 scale 0.7
+  eye_l scale 1 0.77 1
+  eye_r scale 1 0.77 1
+  pupil_l pos -1 0 0
+  pupil_r pos -1 0 0
+key 52 smooth
+  body pos 0 0 0 rot 0 0 0
+  jewel rot 0 0 0 scale 1.17
+  lens pos 0 6 4 rot 0 0 45 scale 0
+  eye_l scale 1 0.77 1
+  eye_r scale 1 0.77 1
+  pupil_l pos 0 0 0
+  pupil_r pos 0 0 0
+  root scale 0.55

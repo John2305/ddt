@@ -1,0 +1,51 @@
+# An offline listening score for the four rooms in the old temple.
+# One second is sixty frames. The three pebbles use the same release.
+0 temple 0.27 0 989
+0 cart_call 0.77 -0.64
+26 cart_haul_prep 0.74 -0.57
+47 cart_haul_cast 0.86 -0.36 0 1 1 0.1
+86 mudling_call 0.64 0.47
+111 mudling_cling_prep 0.68 0.33
+127 mudling_cling_cast 0.75 0.16
+145 slinger_sling_prep 0.68 0.56
+163 slinger_sling_cast 0.84 0.5
+180 cart_hit 0.82 0.23
+212 cart_impact 0.92 0.54
+222 gate_down 0.61 0.66
+302 sprout_call 0.77 -0.08
+343 beetle_call 0.65 0.65
+370 beetle_gnaw_prep 0.6 0.16
+382 beetle_gnaw_cast 0.63 0.05
+398 sprout_hit 0.58 -0.08
+435 heal 0.66 -0.18
+464 sprout_grow 0.71 -0.08
+526 elder_call 0.64 -0.61
+579 younger_call 0.66 0.64
+624 elder_totem_heavy_prep 0.7 -0.6
+651 elder_totem_heavy_cast 0.82 -0.46
+687 younger_totem_lock_prep 0.72 0.54
+711 younger_totem_lock_cast 0.72 0.39
+759 younger_pebbles_prep 0.65 0.57
+774 younger_pebbles_cast 0.72 0.58
+796 younger_pebbles_cast 0.72 0.58 0 1.055
+819 younger_pebbles_cast 0.72 0.58 0 0.957
+846 elder_down 0.71 -0.6
+893 younger_revive_prep 0.67 0.58
+922 younger_revive_cast 0.83 0.14 0 1 1 -0.58
+989 temple_boss 0.27 0 751
+999 drake_call 0.66 0.51
+1085 drake_scale 0.73 0.42
+1127 drake_gust_prep 0.74 0.53
+1150 drake_gust_cast 0.77 0.48 0 1 1 -0.72
+1244 drake_inhale_prep 0.72 0.61
+1266 drake_inhale_cast 0.76 0.58
+1347 ice 0.53 -0.16
+1361 spring_freeze_spring_prep 0.67 -0.12
+1371 spring_freeze_spring_cast 0.75 -0.12
+1434 drake_breathe_prep 0.66 0.49
+1456 drake_breathe_cast 0.85 0.37 0 1 1 -0.29
+1471 ice_wall_hit 0.63 -0.12
+1485 ice_wall_down 0.62 -0.12
+1575 drake_pant_prep 0.71 0.59
+1596 drake_pant_cast 0.73 0.61
+1670 drake_down 0.74 0.59

@@ -1,0 +1,13 @@
+name="steps"
+title="层岩台"
+hint="石台高低错开，表土能挖。留意脚下和下一层的落差。"
+surface="sand"
+size=[24,12]
+ground=0.8
+players=[4.5,19.5]
+shapes=[
+    {kind="steps",x=0,y=0.8,width=12,height=5,count=4},
+    {kind="steps",x=12,y=0.8,width=12,height=5,count=4,reverse=true},
+    {kind="steps",x=0,y=0,width=12,height=5,count=4,tile=2},
+    {kind="steps",x=12,y=0,width=12,height=5,count=4,reverse=true,tile=2},
+]

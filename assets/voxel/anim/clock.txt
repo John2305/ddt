@@ -1,0 +1,342 @@
+clip idle
+length 96
+loop
+key 0 linear
+  wheel_l rot 0 0 0
+  wheel_r rot 0 0 0
+key 0 smooth
+  case pos 0 0 0 rot 0 0 0
+  weight rot 0 0 0
+  hammer rot 0 0 0
+  minute rot 0 0 0
+  hour rot 0 0 0
+  root scale 1.57
+key 24 linear
+  wheel_l rot 0 0 -90
+  wheel_r rot 0 0 90
+key 24 smooth
+  case pos 0 1 0 rot 0 4 -1
+  weight rot 0 0 32
+  hammer rot 0 0 -22
+key 48 linear
+  wheel_l rot 0 0 -180
+  wheel_r rot 0 0 180
+key 48 smooth
+  case pos 0 0 0 rot 0 0 0
+  weight rot 0 0 0
+  hammer rot 0 0 0
+  hour rot 0 0 -17
+key 72 linear
+  wheel_l rot 0 0 -270
+  wheel_r rot 0 0 270
+key 72 smooth
+  case pos 0 1 0 rot 0 -4 1
+  weight rot 0 0 -32
+  hammer rot 0 0 22
+key 96 linear
+  wheel_l rot 0 0 -360
+  wheel_r rot 0 0 360
+  minute rot 0 0 -360
+key 96 smooth
+  case pos 0 0 0 rot 0 0 0
+  weight rot 0 0 0
+  hammer rot 0 0 0
+  hour rot 0 0 0
+  root scale 1.57
+
+clip walk
+length 64
+loop
+key 0 linear
+  wheel_l rot 0 0 0
+  wheel_r rot 0 0 0
+key 0 smooth
+  case pos 0 0 0 rot 0 0 0
+  weight rot 0 0 0
+  hammer rot 0 0 0
+  minute rot 0 0 0
+  hour rot 0 0 0
+  root scale 1.57
+key 16 linear
+  wheel_l rot 0 0 -90
+  wheel_r rot 0 0 90
+key 16 smooth
+  case pos 0 1.3 0 rot 0 4 -1.3
+  weight rot 0 0 41.6
+  hammer rot 0 0 -28.6
+key 32 linear
+  wheel_l rot 0 0 -180
+  wheel_r rot 0 0 180
+key 32 smooth
+  case pos 0 0 0 rot 0 0 0
+  weight rot 0 0 0
+  hammer rot 0 0 0
+  hour rot 0 0 -17
+key 48 linear
+  wheel_l rot 0 0 -270
+  wheel_r rot 0 0 270
+key 48 smooth
+  case pos 0 1.3 0 rot 0 -4 1.3
+  weight rot 0 0 -41.6
+  hammer rot 0 0 28.6
+key 64 linear
+  wheel_l rot 0 0 -360
+  wheel_r rot 0 0 360
+  minute rot 0 0 -360
+key 64 smooth
+  case pos 0 0 0 rot 0 0 0
+  weight rot 0 0 0
+  hammer rot 0 0 0
+  hour rot 0 0 0
+  root scale 1.57
+
+clip rage
+length 56
+loop
+key 0 linear
+  wheel_l rot 0 0 0
+  wheel_r rot 0 0 0
+key 0 smooth
+  case pos 0 0 0 rot 0 0 0
+  weight rot 0 0 0
+  hammer rot 0 0 0
+  bell_l pos 0 0 0
+  bell_r pos 0 0 0
+  minute rot 0 0 0
+  hour rot 0 0 0
+  root scale 1.57
+key 14 linear
+  wheel_l rot 0 0 -90
+  wheel_r rot 0 0 90
+key 14 smooth
+  case pos 0 1.6 0 rot 0 4 -1.6
+  weight rot 0 0 51.2
+  hammer rot 0 0 -35.2
+  bell_l pos 0 2 0
+  bell_r pos 0 2 0
+key 28 linear
+  wheel_l rot 0 0 -180
+  wheel_r rot 0 0 180
+key 28 smooth
+  case pos 0 0 0 rot 0 0 0
+  weight rot 0 0 0
+  hammer rot 0 0 0
+  bell_l pos 0 0 0
+  bell_r pos 0 0 0
+  hour rot 0 0 -17
+key 42 linear
+  wheel_l rot 0 0 -270
+  wheel_r rot 0 0 270
+key 42 smooth
+  case pos 0 1.6 0 rot 0 -4 1.6
+  weight rot 0 0 -51.2
+  hammer rot 0 0 35.2
+  bell_l pos 0 2 0
+  bell_r pos 0 2 0
+key 56 linear
+  wheel_l rot 0 0 -360
+  wheel_r rot 0 0 360
+  minute rot 0 0 -360
+key 56 smooth
+  case pos 0 0 0 rot 0 0 0
+  weight rot 0 0 0
+  hammer rot 0 0 0
+  bell_l pos 0 0 0
+  bell_r pos 0 0 0
+  hour rot 0 0 0
+  root scale 1.57
+
+clip dial
+length 12
+key 0 smooth
+  minute rot 0 0 0
+  hour rot 0 0 0
+  root scale 1.57
+key 12 linear
+  minute rot 0 0 -360
+  hour rot 0 0 -30
+key 12 smooth
+  root scale 1.57
+
+clip pendulum
+length 60
+event release 32
+key 0 smooth
+  case pos 0 0 0 rot 0 0 0
+  weight rot 0 0 0 scale 1
+  root scale 1.57
+key 10 smooth
+  case pos 0 2 0 rot 0 0 5.76
+  weight rot 0 0 64 scale 1 1 1
+key 24 smooth
+  case pos 0 4 0 rot 0 0 9.9
+  weight rot 0 0 110 scale 1.22 1.22 1
+key 32 smooth
+  case pos 0 5 0 rot 0 0 -0.72
+  weight rot 0 0 -8 scale 1.38 1.38 1
+key 40 smooth
+  case pos 0 3 0 rot 0 0 -8.55
+  weight rot 0 0 -95 scale 1.1 1.1 1
+key 54 smooth
+  case pos 0 1 0 rot 0 0 1.62
+  weight rot 0 0 18 scale 1 1 1
+key 60 smooth
+  case pos 0 0 0 rot 0 0 0
+  weight rot 0 0 0 scale 1
+  root scale 1.57
+
+clip gears
+length 76
+event release 36
+key 0 smooth
+  case pos 0 0 0
+  rain_0 pos 0 0 0 rot 0 0 0 scale 0
+  rain_1 pos 0 0 0 rot 0 0 0 scale 0
+  rain_2 pos 0 0 0 rot 0 0 0 scale 0
+  root scale 1.57
+key 9 linear
+  rain_0 pos 0 4 0 rot 0 0 108 scale 0
+  rain_1 pos 0 4 0 rot 0 0 108 scale 0
+  rain_2 pos 0 4 0 rot 0 0 108 scale 0
+key 18 smooth
+  case pos 0 3 0
+key 25 linear
+  rain_0 pos -19.2 19 0 rot 0 0 300 scale 0.94
+  rain_1 pos 0 19 0 rot 0 0 300 scale 0.94
+  rain_2 pos 19.2 19 0 rot 0 0 300 scale 0.94
+key 36 linear
+  rain_0 pos -24 23 0 rot 0 0 432 scale 1.27
+  rain_1 pos 0 23 0 rot 0 0 432 scale 1.27
+  rain_2 pos 24 23 0 rot 0 0 432 scale 1.27
+key 36 smooth
+  case pos 0 0.08 0
+key 51 linear
+  rain_0 pos -24 -18 0 rot 0 0 612 scale 1.3
+  rain_1 pos 0 -18 0 rot 0 0 612 scale 1.3
+  rain_2 pos 24 -18 0 rot 0 0 612 scale 1.3
+key 55 linear
+  rain_0 pos -24 -26 0 rot 0 0 660 scale 0
+  rain_1 pos 0 -26 0 rot 0 0 660 scale 0
+  rain_2 pos 24 -26 0 rot 0 0 660 scale 0
+key 76 smooth
+  case pos 0 0 0
+  rain_0 pos 0 0 0 rot 0 0 0 scale 0
+  rain_1 pos 0 0 0 rot 0 0 0 scale 0
+  rain_2 pos 0 0 0 rot 0 0 0 scale 0
+  root scale 1.57
+
+clip strike
+length 56
+event release 24
+key 0 smooth
+  alarm_l scale 0
+  alarm_r scale 0
+  case pos 0 0 0 rot 0 0 0
+  hammer rot 0 0 0
+  minute rot 0 0 0
+  bell_l rot 0 0 0
+  bell_r rot 0 0 0
+  root scale 1.57
+key 13 smooth
+  alarm_l scale 0
+  alarm_r scale 0
+key 18 smooth
+  case pos 0 4 0
+  hammer rot 0 0 42
+  minute rot 0 0 -333
+key 20 smooth
+  alarm_l scale 0.55
+  alarm_r scale 0.55
+key 24 smooth
+  alarm_l scale 0.99
+  alarm_r scale 0.99
+  case pos 0 2 0 rot 0 0 6
+  hammer rot 0 0 -63
+  minute rot 0 0 -360
+  bell_l rot 0 0 19
+  bell_r rot 0 0 -19
+key 29 smooth
+  alarm_l scale 0.73
+  alarm_r scale 0.73
+  case pos 0 2 0 rot 0 0 -6
+  hammer rot 0 0 63
+  minute rot 0 0 -360
+  bell_l rot 0 0 -19
+  bell_r rot 0 0 19
+key 34 smooth
+  alarm_l scale 1
+  alarm_r scale 1
+  case pos 0 2 0 rot 0 0 6
+  hammer rot 0 0 -63
+  minute rot 0 0 -360
+  bell_l rot 0 0 19
+  bell_r rot 0 0 -19
+key 39 smooth
+  alarm_l scale 0.75
+  alarm_r scale 0.75
+  case pos 0 2 0 rot 0 0 -6
+  hammer rot 0 0 63
+  minute rot 0 0 -360
+  bell_l rot 0 0 -19
+  bell_r rot 0 0 19
+key 43 smooth
+  alarm_l scale 0.94
+  alarm_r scale 0.94
+key 45 smooth
+  case pos 0 2 0 rot 0 0 2.4
+  hammer rot 0 0 -25.2
+  minute rot 0 0 -360
+  bell_l rot 0 0 7.6
+  bell_r rot 0 0 -7.6
+key 50 smooth
+  alarm_l scale 0
+  alarm_r scale 0
+key 56 smooth
+  alarm_l scale 0
+  alarm_r scale 0
+  case pos 0 0 0 rot 0 0 0
+  hammer rot 0 0 0
+  minute rot 0 0 -360
+  bell_l rot 0 0 0
+  bell_r rot 0 0 0
+  root scale 1.57
+
+clip hurt
+length 24
+key 0 smooth
+  case pos 0 0 0 rot 0 0 0 scale 1
+  root scale 1.57
+key 4 out
+  case pos 0 3 -2 rot 12 -22 -17 scale 0.87 1.08 1
+key 12 smooth
+  case rot -5 6 7
+key 24 smooth
+  case pos 0 0 0 rot 0 0 0 scale 1
+  root scale 1.57
+
+clip spawn
+length 54
+key 0 smooth
+  case pos 0 -19 0 rot 0 -300 0 scale 0.01
+  root scale 1.57
+key 30 out
+  case pos 0 4 0 rot 0 17 0 scale 1.06
+key 42 smooth
+  case rot 0 -8 0
+key 54 smooth
+  case pos 0 0 0 rot 0 0 0 scale 1
+  root scale 1.57
+
+clip down
+length 54
+key 0 smooth
+  case pos 0 0 0 rot 0 0 0 scale 1
+  root scale 1.57
+key 13 smooth
+  case pos 0 5 0 rot 0 -12 17
+key 27 smooth
+  case pos 0 -11 0 rot -27 0 -32 scale 0.89 0.47 1.05
+key 34 smooth
+  case pos 0 -9 0 rot -21 0 -19 scale 0.85 0.61 0.9
+key 54 smooth
+  case pos 0 -22 0 rot -26 0 -61 scale 0.09

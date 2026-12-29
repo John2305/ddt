@@ -1,0 +1,481 @@
+# F sinks its taproots and closes the two green crossbars like jaws.
+model flytrap
+
+part letter
+joint -10 5 0
+pivot 4 3 4
+size 8 33 8
+layer 0
+........
+........
+..qqqq..
+..qqqq..
+..qqqq..
+..uuuu..
+........
+........
+layer 1
+........
+..qqqq..
+.qqqqqq.
+.qqqqqq.
+.qqqqqq.
+.uuuuuu.
+..uuuu..
+........
+layer 2-30
+..qqqq..
+.qqqqqq.
+qqqqqqqq
+qqqqqqqq
+qqqqqqqq
+uuuuuuuu
+.uuuuuu.
+..uuuu..
+layer 31
+........
+..qqqq..
+.qqqqqq.
+.qqqqqq.
+.qqqqqq.
+.uuuuuu.
+..uuuu..
+........
+layer 32
+........
+........
+..qqqq..
+..qqqq..
+..qqqq..
+..uuuu..
+........
+........
+
+part jaw_l
+parent letter
+joint 0 13 0
+pivot 4 4 4
+size 25 10 8
+layer 0
+.........................
+.........................
+...qqqqqqqqqqqqqqqqqqq...
+..qqqqqqqqqqqqqqqqqqqqq..
+..uuuuuuuuuuuuuuuuuuuuu..
+...uuuuuuuuuuuuuuuuuuu...
+.........................
+.........................
+layer 1
+.........................
+..qqqqqqqqqqqqqqqqqqqqq..
+.qqqqqqqqqqqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqqqqqqqqqqq.
+.uuuuuuuuuuuuuuuuuuuuuuu.
+.uuuuuuuuuuuuuuuuuuuuuuu.
+..uuuuuuuuuuuuuuuuuuuuu..
+.........................
+layer 2
+...qqqqqqqqqqqqqqqqqqq...
+.qqqqqqqqqqqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqqqqqqqqqqq.
+qqqqqqqqqqqqqqqqqqqqqqqqq
+uuuuuuuuuuuuuuuuuuuuuuuuu
+.uuuuuuuuuuuuuuuuuuuuuuu.
+.uuuuuuuuuuuuuuuuuuuuuuu.
+...uuuuuuuuuuuuuuuuuuu...
+layer 3-4
+..qqqqqqqqqqqqqqqqqqqqq..
+.qqqqqqqqqqqqqqqqqqqqqqq.
+qqqqqqqqqqqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqqqqqqqqqqq
+uuuuuuuuuuuuuuuuuuuuuuuuu
+uuuuuuuuuuuuuuuuuuuuuuuuu
+.uuuuuuuuuuuuuuuuuuuuuuu.
+..uuuuuuuuuuuuuuuuuuuuu..
+layer 5
+...uuuuuuuuuuuuuuuuuuu...
+.uuuuuuuuuuuuuuuuuuuuuuu.
+.uuuuuuuuuuuuuuuuuuuuuuu.
+uuuuuuuuuuuuuuuuuuuuuuuuu
+uuuuuuuuuuuuuvvuuuuvvuuuu
+.uuuuuuuuuuuuvvuuuuvvuuu.
+.uuuuuuuuuuuuuuuuuuuuuuu.
+...uuuuuuuuuuuuuuuuuuu...
+layer 6
+.........................
+..uuuuuuuuuuuuuuuuuuuuu..
+.uuuuuuuuuuuuuuuuuuuuuuu.
+.uuuuuuuuuuuuuuuuuuuuuuu.
+.uuuuuuuuuuuuvvuuuuvvuuu.
+.uuuuuuuuuuuuvvuuuuvvuuu.
+..uuuuuuuuuuuuuuuuuuuuu..
+.........................
+layer 7
+.........................
+.........................
+...uuuuuuuuuuuuuuuuuuu...
+..uuuuuuuuuuuuuuuuuuuuu..
+..uuuuuuuuuuuvvuuuuvvuu..
+...uuuuuuuuuuvvuuuuvvu...
+.........................
+.........................
+layer 8-9
+.........................
+.........................
+.........................
+.........................
+.............vv....vv....
+.............vv....vv....
+.........................
+.........................
+
+part jaw_r
+parent letter
+joint 0 26 0
+pivot 4 6 4
+size 29 10 8
+layer 0-1
+.............................
+.............................
+.............................
+.............................
+.................vv....vv....
+.................vv....vv....
+.............................
+.............................
+layer 2
+.............................
+.............................
+...qqqqqqqqqqqqqqqqqqqqqqq...
+..qqqqqqqqqqqqqqqqqqqqqqqqq..
+..uuuuuuuuuuuuuuuvvuuuuvvuu..
+...uuuuuuuuuuuuuuvvuuuuvvu...
+.............................
+.............................
+layer 3
+.............................
+..qqqqqqqqqqqqqqqqqqqqqqqqq..
+.qqqqqqqqqqqqqqqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqqqqqqqqqqqqqqq.
+.uuuuuuuuuuuuuuuuvvuuuuvvuuu.
+.uuuuuuuuuuuuuuuuvvuuuuvvuuu.
+..uuuuuuuuuuuuuuuuuuuuuuuuu..
+.............................
+layer 4
+...qqqqqqqqqqqqqqqqqqqqqqq...
+.qqqqqqqqqqqqqqqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqqqqqqqqqqqqqqq.
+qqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+uuuuuuuuuuuuuuuuuvvuuuuvvuuuu
+.uuuuuuuuuuuuuuuuvvuuuuvvuuu.
+.uuuuuuuuuuuuuuuuuuuuuuuuuuu.
+...uuuuuuuuuuuuuuuuuuuuuuu...
+layer 5-6
+..qqqqqqqqqqqqqqqqqqqqqqqqq..
+.qqqqqqqqqqqqqqqqqqqqqqqqqqq.
+qqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuu
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuu
+.uuuuuuuuuuuuuuuuuuuuuuuuuuu.
+..uuuuuuuuuuuuuuuuuuuuuuuuu..
+layer 7
+...uuuuuuuuuuuuuuuuuuuuuuu...
+.uuuuuuuuuuuuuuuuuuuuuuuuuuu.
+.uuuuuuuuuuuuuuuuuuuuuuuuuuu.
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuu
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuu
+.uuuuuuuuuuuuuuuuuuuuuuuuuuu.
+.uuuuuuuuuuuuuuuuuuuuuuuuuuu.
+...uuuuuuuuuuuuuuuuuuuuuuu...
+layer 8
+.............................
+..uuuuuuuuuuuuuuuuuuuuuuuuu..
+.uuuuuuuuuuuuuuuuuuuuuuuuuuu.
+.uuuuuuuuuuuuuuuuuuuuuuuuuuu.
+.uuuuuuuuuuuuuuuuuuuuuuuuuuu.
+.uuuuuuuuuuuuuuuuuuuuuuuuuuu.
+..uuuuuuuuuuuuuuuuuuuuuuuuu..
+.............................
+layer 9
+.............................
+.............................
+...uuuuuuuuuuuuuuuuuuuuuuu...
+..uuuuuuuuuuuuuuuuuuuuuuuuu..
+..uuuuuuuuuuuuuuuuuuuuuuuuu..
+...uuuuuuuuuuuuuuuuuuuuuuu...
+.............................
+.............................
+
+part eye_l
+parent letter
+joint -0.6 14 4.2
+pivot 2.4 3 2.2
+size 5 6 5
+layer 0
+.....
+.www.
+.www.
+..w..
+.....
+layer 1
+..w..
+wwwww
+wwwww
+.jjj.
+..jj.
+layer 2-3
+.www.
+wwwww
+wwjww
+wjjj.
+.jjj.
+layer 4
+..w..
+wwwww
+wwwww
+.wjj.
+..S..
+layer 5
+.....
+.www.
+.www.
+..w..
+.....
+
+part eye_r
+parent letter
+joint 4.6 14 4.2
+pivot 2.6 3 2.2
+size 5 6 5
+layer 0
+.....
+.www.
+.www.
+..w..
+.....
+layer 1
+..w..
+wwwww
+wwwww
+.wjj.
+..jj.
+layer 2
+.www.
+wwwww
+wwjjw
+.jjjw
+..jj.
+layer 3
+.www.
+wwwww
+wwjww
+.jjjw
+..jj.
+layer 4
+..w..
+wwwww
+wwwww
+.wjj.
+..Sj.
+layer 5
+.....
+.www.
+.www.
+..w..
+.....
+
+part foot_l
+joint -11 2 0
+pivot 4 2 3
+size 8 5 9
+layer 0
+........
+...AA...
+..AAAA..
+..AAAA..
+.AAAAAA.
+..AAAA..
+..AAAA..
+...AA...
+........
+layer 1
+...BB...
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+...BB...
+layer 2
+..BBBB..
+.BBBBBB.
+.BBBBBB.
+BBBBBBBB
+BBBBBBBB
+BBBBBBBB
+.BBBBBB.
+.BBBBBB.
+..BBBB..
+layer 3
+..BBBB..
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+..BBBB..
+layer 4
+........
+..BBBB..
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+..BBBB..
+........
+
+part foot_r
+joint -4 2 0
+pivot 4 2 3
+size 8 5 9
+layer 0
+........
+...AA...
+..AAAA..
+..AAAA..
+.AAAAAA.
+..AAAA..
+..AAAA..
+...AA...
+........
+layer 1
+...BB...
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+...BB...
+layer 2
+..BBBB..
+.BBBBBB.
+.BBBBBB.
+BBBBBBBB
+BBBBBBBB
+BBBBBBBB
+.BBBBBB.
+.BBBBBB.
+..BBBB..
+layer 3
+..BBBB..
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+..BBBB..
+layer 4
+........
+..BBBB..
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+.BBBBBB.
+..BBBB..
+........
+
+part vine
+joint -10 2 0
+pivot 3 2 4
+size 16 10 7
+layer 0
+................
+................
+................
+..BBBBB.........
+..BBBBB.........
+................
+................
+layer 1
+................
+................
+.BBBBBBBBB......
+.BBBBBBBBCC.....
+.BBBBBBBBCC.....
+.BBBBBBBBB......
+................
+layer 2
+................
+..BBBBB.........
+.BBBBBBBBCCC....
+BBBBBBBBCCCC....
+BBBBBBBBCCCC....
+.BBBBBBBBCC.....
+..BBBBB.........
+layer 3
+................
+..BBBBB.........
+.BBBBBBBBCCCCC..
+BBBBBBBBCCCCC...
+BBBBBBBBCCCCC...
+.BBBBBBBBCC.....
+..BBBBB.........
+layer 4
+................
+...........CCCC.
+.BBBBBBBBBCCCCC.
+.BBBBBBBBCCCCC..
+.BBBBBBBBCCCC...
+.BBBBBBBBB......
+................
+layer 5
+.............CC.
+...........CCCCC
+...........CCCCC
+..BBBBB...CCCCC.
+..BBBBB.........
+................
+................
+layer 6
+.............CC.
+............CCCC
+............CCCC
+............CCC.
+................
+................
+................
+layer 7
+..............C.
+.............CCC
+.............CCC
+..............C.
+................
+................
+................
+layer 8
+................
+.............CCC
+.............CCC
+................
+................
+................
+................
+layer 9
+................
+..............CC
+..............CC
+................
+................
+................
+................

@@ -1,0 +1,496 @@
+clip idle
+length 96
+loop
+key 0 smooth
+  ball pos 0 0 0 rot 0 0 0 scale 1 1 1
+  leaf rot 0 0 0
+  eyes scale 1
+  root pos 0 0.39 0 scale 2
+key 24 smooth
+  ball pos 0 -1 0 rot 4 12 2 scale 1.04 0.94 1
+  leaf rot 7 6 17
+key 44 smooth
+  eyes scale 1 1 1
+key 48 smooth
+  ball pos 0 -0 0 rot 0 0 0 scale 1 1 1
+  leaf rot 0 0 0
+  eyes scale 1 0.08 1
+key 52 smooth
+  eyes scale 1 1 1
+key 72 smooth
+  ball pos 0 -1 0 rot -4 -12 -2 scale 1.04 0.94 1
+  leaf rot -7 -6 -17
+key 96 smooth
+  ball pos 0 -0 0 rot -0 -0 -0 scale 1 1 1
+  leaf rot -0 -0 -0
+  eyes scale 1
+  root pos 0 0.39 0 scale 2
+
+clip rage
+length 48
+loop
+key 0 smooth
+  ball pos 0 0 0 rot 0 0 0 scale 1 1 1
+  leaf rot 0 0 0
+  eyes scale 1
+  grin scale 1
+  frown scale 0
+  root pos 0 0.39 0 scale 2
+key 9 smooth
+  eyes scale 1
+  grin scale 1
+  frown scale 0
+key 11 smooth
+  eyes scale 0
+  grin scale 0
+  frown scale 1
+key 12 smooth
+  ball pos 0 -1 0 rot 4 12 2 scale 1.04 0.94 1
+  leaf rot 7 6 17
+key 20 smooth
+  eyes scale 1 1 1
+key 24 smooth
+  ball pos 0 -0 0 rot 0 0 0 scale 1 1 1
+  leaf rot 0 0 0
+  eyes scale 1 0.08 1
+key 28 smooth
+  eyes scale 1 1 1
+key 36 smooth
+  ball pos 0 -1 0 rot -4 -12 -2 scale 1.04 0.94 1
+  leaf rot -7 -6 -17
+  eyes scale 0
+  grin scale 0
+  frown scale 1
+key 40 smooth
+  eyes scale 1
+  grin scale 1
+  frown scale 0
+key 48 smooth
+  ball pos 0 -0 0 rot -0 -0 -0 scale 1 1 1
+  leaf rot -0 -0 -0
+  eyes scale 1
+  grin scale 1
+  frown scale 0
+  root pos 0 0.39 0 scale 2
+
+clip walk
+length 48
+loop
+stride 201.06
+key 0 smooth
+  leaf scale 0.05
+  eyes scale 0
+  grin scale 0
+  frown scale 1
+  ball rot 0 0 0
+  root pos 0 0.39 0 scale 2
+key 48 linear
+  ball rot 0 0 -360
+key 48 smooth
+  leaf scale 0.05
+  eyes scale 0
+  grin scale 0
+  frown scale 1
+  root pos 0 0.39 0 scale 2
+
+clip roll
+length 84
+event release 18
+key 0 smooth
+  ball pos 0 0 0 rot 0 0 0 scale 1
+  leaf scale 1
+  eyes scale 1
+  grin scale 1
+  frown scale 0
+  root pos 0 0.39 0 scale 2
+key 8 smooth
+  ball pos 0 -1.9 0 rot 0 0 12 scale 1.08 0.88 1
+key 11 smooth
+  leaf scale 1
+key 13 smooth
+  eyes scale 1
+  grin scale 1
+  frown scale 0
+key 15 smooth
+  eyes scale 0
+  grin scale 0
+  frown scale 1
+key 17 smooth
+  leaf scale 0.05
+key 18 smooth
+  ball pos 0 0 0 rot 0 0 0 scale 1
+key 66 linear
+  ball pos 0 0 0 rot 0 0 -360 scale 1
+key 66 smooth
+  leaf scale 0.05
+key 70 smooth
+  eyes scale 0
+  grin scale 0
+  frown scale 1
+key 71 smooth
+  ball pos 0 -1.15 0 rot 0 0 -371 scale 1.07 0.93 1
+key 74 smooth
+  eyes scale 1
+  grin scale 1
+  frown scale 0
+key 76 smooth
+  leaf scale 1.23
+key 84 smooth
+  ball pos 0 0 0 rot 0 0 -360 scale 1
+  leaf scale 1
+  eyes scale 1
+  grin scale 1
+  frown scale 0
+  root pos 0 0.39 0 scale 2
+
+clip hurt
+length 22
+key 0 smooth
+  ball pos 0 0 0 rot 0 0 0 scale 1
+  eyes scale 1
+  leaf rot 0 0 0
+  root pos 0 0.39 0 scale 2
+key 4 out
+  ball pos 0 -1.6 0 rot 5 -8 -12 scale 1.1 0.9 1
+  eyes scale 1 0.13 1
+key 10 smooth
+  ball rot 0 7 8
+  leaf rot 0 11 24
+key 22 smooth
+  ball pos 0 0 0 rot 0 0 0 scale 1
+  eyes scale 1
+  leaf rot 0 0 0
+  root pos 0 0.39 0 scale 2
+
+clip spawn
+length 58
+key 0 smooth
+  ball pos 0 24 0 rot 0 0 270 scale 0.22
+  root pos 0 0.39 0 scale 2
+key 22 in
+  ball pos 0 -4 0 rot 0 0 -4 scale 1.14 0.75 1
+key 32 out
+  ball pos 0 8 0 rot 0 0 -15 scale 1
+key 43 in
+  ball pos 0 -1.8 0 rot 0 0 4 scale 1.12 0.89 1
+key 58 smooth
+  ball pos 0 0 0 rot 0 0 0 scale 1
+  root pos 0 0.39 0 scale 2
+
+clip down
+length 56
+key 0 smooth
+  ball pos 0 0 0 rot 0 0 0 scale 1
+  eyes scale 1
+  plate_l pos 0 0 0 rot 0 0 0 scale 1
+  plate_r pos 0 0 0 rot 0 0 0 scale 1
+  root pos 0 0.39 0 scale 2
+key 6 smooth
+  ball pos 0 3 0 rot 0 -12 11
+key 16 smooth
+  ball pos 0 -4.87 0 rot 0 13 -8 scale 1.16 0.69 1
+  eyes scale 1 0.09 1
+key 24 smooth
+  ball pos 0 1 0 rot 0 -7 12
+key 29 smooth
+  plate_l pos -3 3 4 rot 2 16 43
+  plate_r pos 3 3 4 rot 2 16 -43
+key 40 in
+  ball pos 0 -12 0 rot 0 14 -2 scale 1.2 0.25 1
+key 47 smooth
+  plate_l scale 0
+  plate_r scale 0
+key 56 smooth
+  ball pos 0 -15 0 rot 0 0 -3 scale 0.05
+  root pos 0 0.39 0
+
+clip stuck
+length 48
+loop
+event release 8
+key 0 smooth
+  ball pos 0 1 0 rot 0 0 0 scale 1.04 0.96 1
+  leaf rot 0 0 0
+  grin scale 0
+  eyes scale 1 1 1
+  alarm scale 1 1 1
+  plate_l scale 0.1
+  hand_l0 pos 0 2 2 rot 10.52 15 -11.54 scale 1.04
+  hand_l1 pos 0 2 2 rot 12.73 15 -61.28 scale 1.04
+  plate_r scale 0.1
+  hand_r0 pos 0 2 2 rot 0 -15 -11 scale 1.04
+  hand_r1 pos 0 2 2 rot 12.78 -15 61.38 scale 1.04
+  root pos 0 0.39 0 scale 2
+key 3 smooth
+  ball pos 0 1.71 0 rot 0 2.83 4.95 scale 1.04 0.96 1
+  leaf rot 0 0 -12.73
+  grin scale 0
+  eyes scale 1 1.11 1
+  alarm scale 1 1.11 1
+  plate_l scale 0.1
+  hand_l0 pos 0 2 2 rot 12.56 15 -15.92 scale 1.04
+  hand_l1 pos 0 2 2 rot -0.51 15 -32.91 scale 1.04
+  plate_r scale 0.1
+  hand_r0 pos 0 2 2 rot 12.93 -15 16.72 scale 1.04
+  hand_r1 pos 0 2 2 rot 10.17 -15 55.8 scale 1.04
+key 6 smooth
+  ball pos 0 2 0 rot 0 4 7 scale 1.04 0.96 1
+  leaf rot 0 0 -18
+  grin scale 0
+  eyes scale 1 1.15 1
+  alarm scale 1 1.16 1
+  plate_l scale 0.1
+  hand_l0 pos 0 2 2 rot -0.9 15 12.94 scale 1.04
+  hand_l1 pos 0 2 2 rot -13.12 15 -5.88 scale 1.04
+  plate_r scale 0.1
+  hand_r0 pos 0 2 2 rot 9.9 -15 10.21 scale 1.04
+  hand_r1 pos 0 2 2 rot -4.99 -15 23.3 scale 1.04
+key 9 smooth
+  ball pos 0 1.71 0 rot 0 2.83 4.95 scale 1.04 0.96 1
+  leaf rot 0 0 -12.73
+  grin scale 0
+  eyes scale 1 1.11 1
+  alarm scale 1 1.11 1
+  plate_l scale 0.1
+  hand_l0 pos 0 2 2 rot -13.25 15 39.4 scale 1.04
+  hand_l1 pos 0 2 2 rot -9.53 15 -13.58 scale 1.04
+  plate_r scale 0.1
+  hand_r0 pos 0 2 2 rot -5.36 -15 -22.48 scale 1.04
+  hand_r1 pos 0 2 2 rot -13.99 -15 4.01 scale 1.04
+key 12 smooth
+  ball pos 0 1 0 rot 0 0 0 scale 1.04 0.96 1
+  leaf rot 0 0 -0
+  grin scale 0
+  eyes scale 1 1 1
+  alarm scale 1 1 1
+  plate_l scale 0.1
+  hand_l0 pos 0 2 2 rot -9.24 15 30.8 scale 1.04
+  hand_l1 pos 0 2 2 rot 5.83 15 -46.48 scale 1.04
+  plate_r scale 0.1
+  hand_r0 pos 0 2 2 rot -14 -15 -41 scale 1.04
+  hand_r1 pos 0 2 2 rot -5.72 -15 21.75 scale 1.04
+key 15 smooth
+  ball pos 0 0.29 0 rot 0 -2.83 -4.95 scale 1.04 0.96 1
+  leaf rot 0 0 12.73
+  grin scale 0
+  eyes scale 1 0.89 1
+  alarm scale 1 0.89 1
+  plate_l scale 0.1
+  hand_l0 pos 0 2 2 rot 6.18 15 -2.25 scale 1.04
+  hand_l1 pos 0 2 2 rot 13.99 15 -63.98 scale 1.04
+  plate_r scale 0.1
+  hand_r0 pos 0 2 2 rot -5.36 -15 -22.48 scale 1.04
+  hand_r1 pos 0 2 2 rot 9.62 -15 54.61 scale 1.04
+key 18 smooth
+  ball pos 0 0 0 rot 0 -4 -7 scale 1.04 0.96 1
+  leaf rot 0 0 18
+  grin scale 0
+  eyes scale 1 0.85 1
+  alarm scale 1 0.84 1
+  plate_l scale 0.1
+  hand_l0 pos 0 2 2 rot 13.97 15 -18.94 scale 1.04
+  hand_l1 pos 0 2 2 rot 4.88 15 -44.46 scale 1.04
+  plate_r scale 0.1
+  hand_r0 pos 0 2 2 rot 9.9 -15 10.21 scale 1.04
+  hand_r1 pos 0 2 2 rot 13.08 -15 62.03 scale 1.04
+key 21 smooth
+  ball pos 0 0.29 0 rot 0 -2.83 -4.95 scale 1.04 0.96 1
+  leaf rot 0 0 12.73
+  grin scale 0
+  eyes scale 1 0.89 1
+  alarm scale 1 0.89 1
+  plate_l scale 0.1
+  hand_l0 pos 0 2 2 rot 4.51 15 1.33 scale 1.04
+  hand_l1 pos 0 2 2 rot -10.25 15 -12.03 scale 1.04
+  plate_r scale 0.1
+  hand_r0 pos 0 2 2 rot 12.93 -15 16.72 scale 1.04
+  hand_r1 pos 0 2 2 rot 0.39 -15 34.84 scale 1.04
+key 24 smooth
+  ball pos 0 1 0 rot 0 -0 -0 scale 1.04 0.96 1
+  leaf rot 0 0 0
+  grin scale 0
+  eyes scale 1 1 1
+  alarm scale 1 1 1
+  plate_l scale 0.1
+  hand_l0 pos 0 2 2 rot -10.52 15 33.54 scale 1.04
+  hand_l1 pos 0 2 2 rot -12.73 15 -6.72 scale 1.04
+  plate_r scale 0.1
+  hand_r0 pos 0 2 2 rot 0 -15 -11 scale 1.04
+  hand_r1 pos 0 2 2 rot -12.78 -15 6.62 scale 1.04
+key 27 smooth
+  ball pos 0 1.71 0 rot 0 2.83 4.95 scale 1.04 0.96 1
+  leaf rot 0 0 -12.73
+  grin scale 0
+  eyes scale 1 1.11 1
+  alarm scale 1 1.11 1
+  plate_l scale 0.1
+  hand_l0 pos 0 2 2 rot -12.56 15 37.92 scale 1.04
+  hand_l1 pos 0 2 2 rot 0.51 15 -35.09 scale 1.04
+  plate_r scale 0.1
+  hand_r0 pos 0 2 2 rot -12.93 -15 -38.72 scale 1.04
+  hand_r1 pos 0 2 2 rot -10.17 -15 12.2 scale 1.04
+key 30 smooth
+  ball pos 0 2 0 rot 0 4 7 scale 1.04 0.96 1
+  leaf rot 0 0 -18
+  grin scale 0
+  eyes scale 1 1.15 1
+  alarm scale 1 1.16 1
+  plate_l scale 0.1
+  hand_l0 pos 0 2 2 rot 0.9 15 9.06 scale 1.04
+  hand_l1 pos 0 2 2 rot 13.12 15 -62.12 scale 1.04
+  plate_r scale 0.1
+  hand_r0 pos 0 2 2 rot -9.9 -15 -32.21 scale 1.04
+  hand_r1 pos 0 2 2 rot 4.99 -15 44.7 scale 1.04
+key 33 smooth
+  ball pos 0 1.71 0 rot 0 2.83 4.95 scale 1.04 0.96 1
+  leaf rot 0 0 -12.73
+  grin scale 0
+  eyes scale 1 1.11 1
+  alarm scale 1 1.11 1
+  plate_l scale 0.1
+  hand_l0 pos 0 2 2 rot 13.25 15 -17.4 scale 1.04
+  hand_l1 pos 0 2 2 rot 9.53 15 -54.42 scale 1.04
+  plate_r scale 0.1
+  hand_r0 pos 0 2 2 rot 5.36 -15 0.48 scale 1.04
+  hand_r1 pos 0 2 2 rot 13.99 -15 63.99 scale 1.04
+key 36 smooth
+  ball pos 0 1 0 rot 0 0 0 scale 1.04 0.96 1
+  leaf rot 0 0 -0
+  grin scale 0
+  eyes scale 1 1 1
+  alarm scale 1 1 1
+  plate_l scale 0.1
+  hand_l0 pos 0 2 2 rot 9.24 15 -8.8 scale 1.04
+  hand_l1 pos 0 2 2 rot -5.83 15 -21.52 scale 1.04
+  plate_r scale 0.1
+  hand_r0 pos 0 2 2 rot 14 -15 19 scale 1.04
+  hand_r1 pos 0 2 2 rot 5.72 -15 46.25 scale 1.04
+key 39 smooth
+  ball pos 0 0.29 0 rot 0 -2.83 -4.95 scale 1.04 0.96 1
+  leaf rot 0 0 12.73
+  grin scale 0
+  eyes scale 1 0.89 1
+  alarm scale 1 0.89 1
+  plate_l scale 0.1
+  hand_l0 pos 0 2 2 rot -6.18 15 24.25 scale 1.04
+  hand_l1 pos 0 2 2 rot -13.99 15 -4.02 scale 1.04
+  plate_r scale 0.1
+  hand_r0 pos 0 2 2 rot 5.36 -15 0.48 scale 1.04
+  hand_r1 pos 0 2 2 rot -9.62 -15 13.39 scale 1.04
+key 42 smooth
+  ball pos 0 0 0 rot 0 -4 -7 scale 1.04 0.96 1
+  leaf rot 0 0 18
+  grin scale 0
+  eyes scale 1 0.85 1
+  alarm scale 1 0.84 1
+  plate_l scale 0.1
+  hand_l0 pos 0 2 2 rot -13.97 15 40.94 scale 1.04
+  hand_l1 pos 0 2 2 rot -4.88 15 -23.54 scale 1.04
+  plate_r scale 0.1
+  hand_r0 pos 0 2 2 rot -9.9 -15 -32.21 scale 1.04
+  hand_r1 pos 0 2 2 rot -13.08 -15 5.97 scale 1.04
+key 45 smooth
+  ball pos 0 0.29 0 rot 0 -2.83 -4.95 scale 1.04 0.96 1
+  leaf rot 0 0 12.73
+  grin scale 0
+  eyes scale 1 0.89 1
+  alarm scale 1 0.89 1
+  plate_l scale 0.1
+  hand_l0 pos 0 2 2 rot -4.51 15 20.67 scale 1.04
+  hand_l1 pos 0 2 2 rot 10.25 15 -55.97 scale 1.04
+  plate_r scale 0.1
+  hand_r0 pos 0 2 2 rot -12.93 -15 -38.72 scale 1.04
+  hand_r1 pos 0 2 2 rot -0.39 -15 33.16 scale 1.04
+key 48 smooth
+  ball pos 0 1 0 rot 0 -0 -0 scale 1.04 0.96 1
+  leaf rot 0 0 0
+  grin scale 0
+  eyes scale 1 1 1
+  alarm scale 1 1 1
+  plate_l scale 0.1
+  hand_l0 pos 0 2 2 rot 10.52 15 -11.54 scale 1.04
+  hand_l1 pos 0 2 2 rot 12.73 15 -61.28 scale 1.04
+  plate_r scale 0.1
+  hand_r0 pos 0 2 2 rot -0 -15 -11 scale 1.04
+  hand_r1 pos 0 2 2 rot 12.78 -15 61.38 scale 1.04
+  root pos 0 0.39 0 scale 2
+
+clip escape
+length 56
+event release 24
+key 0 smooth
+  alarm scale 1
+  grin scale 0
+  ball pos 0 1 0 rot 0 0 0 scale 1.04 0.96 1
+  plate_l scale 0.1
+  hand_l0 pos 0 2 2 rot 0 15 18 scale 1
+  hand_l1 pos 0 2 2 rot 0 15 -24 scale 1
+  plate_r scale 0.1
+  hand_r0 pos 0 2 2 rot 0 -15 -18 scale 1
+  hand_r1 pos 0 2 2 rot 0 -15 24 scale 1
+  root pos 0 0.39 0 scale 2
+key 9 smooth
+  ball pos 0 1 0 rot 0 9 -9 scale 1.03 0.97 1
+  plate_l scale 0.1
+  hand_l0 pos 0 2 2 rot 0 15 33.75 scale 1
+  hand_l1 pos 0 2 2 rot 0 15 -8.25 scale 1
+  plate_r scale 0.1
+  hand_r0 pos 0 2 2 rot 0 -15 -33.75 scale 1
+  hand_r1 pos 0 2 2 rot 0 -15 8.25 scale 1
+key 16 smooth
+  ball pos 0 -3 0 rot 0 -4 4 scale 1.18 0.82 1
+  plate_l scale 0.1
+  hand_l0 pos 0 2 2 rot 0 15 11 scale 1
+  hand_l1 pos 0 2 2 rot 0 15 -31 scale 1
+  plate_r scale 0.1
+  hand_r0 pos 0 2 2 rot 0 -15 -11 scale 1
+  hand_r1 pos 0 2 2 rot 0 -15 31 scale 1
+key 20 smooth
+  alarm scale 1
+  grin scale 0
+key 24 smooth
+  ball pos 0 10 0 rot 0 -11 11 scale 0.91 1.09 1
+  plate_l scale 0.1
+  hand_l0 pos 0 2 2 rot 0 15 -1.25 scale 1
+  hand_l1 pos 0 2 2 rot 0 15 -43.25 scale 1
+  plate_r scale 0.1
+  hand_r0 pos 0 2 2 rot 0 -15 1.25 scale 1
+  hand_r1 pos 0 2 2 rot 0 -15 43.25 scale 1
+key 29 smooth
+  alarm scale 0
+  grin scale 1
+key 31 smooth
+  ball pos 0 16 0 rot 0 9 -9 scale 1 1 1
+  plate_l scale 1
+  hand_l0 pos 0 2 2 rot 0 15 33.75 scale 1
+  hand_l1 pos 0 2 2 rot 0 15 -8.25 scale 1
+  plate_r scale 1
+  hand_r0 pos 0 2 2 rot 0 -15 -33.75 scale 1
+  hand_r1 pos 0 2 2 rot 0 -15 8.25 scale 1
+key 42 smooth
+  ball pos 0 -2 0 rot 0 -3 3 scale 1.12 0.88 1
+  plate_l scale 1
+  hand_l0 pos 0 2 2 rot 0 15 12.75 scale 0
+  hand_l1 pos 0 2 2 rot 0 15 -29.25 scale 0
+  plate_r scale 1
+  hand_r0 pos 0 2 2 rot 0 -15 -12.75 scale 0
+  hand_r1 pos 0 2 2 rot 0 -15 29.25 scale 0
+key 49 smooth
+  ball pos 0 1 0 rot 0 0 0 scale 0.98 1.02 1
+  plate_l scale 1
+  hand_l0 pos 0 2 2 rot 0 15 18 scale 0
+  hand_l1 pos 0 2 2 rot 0 15 -24 scale 0
+  plate_r scale 1
+  hand_r0 pos 0 2 2 rot 0 -15 -18 scale 0
+  hand_r1 pos 0 2 2 rot 0 -15 24 scale 0
+key 56 smooth
+  alarm scale 0
+  grin scale 1
+  ball pos 0 0 0 rot 0 0 0 scale 1
+  plate_l scale 1
+  hand_l0 pos 0 0 0 rot 0 0 0 scale 0
+  hand_l1 pos 0 0 0 rot 0 0 0 scale 0
+  plate_r scale 1
+  hand_r0 pos 0 0 0 rot 0 0 0 scale 0
+  hand_r1 pos 0 0 0 rot 0 0 0 scale 0
+  root pos 0 0.39 0 scale 2

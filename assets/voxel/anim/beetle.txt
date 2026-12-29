@@ -1,0 +1,272 @@
+clip idle
+length 80
+loop
+key 0 smooth
+  head rot 0 0 0
+  feel_l rot 0 0 0
+  feel_r rot 0 0 0
+  jaw_l rot 0 0 0
+  jaw_r rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+key 17 smooth
+  head rot -8 0 0
+  feel_l rot 30 0 0
+  feel_r rot -16 0 0
+  jaw_l rot 0 -11 0
+  jaw_r rot 0 11 0
+key 31 smooth
+  head rot 3 0 0
+  feel_l rot -25 0 0
+  feel_r rot 32 0 0
+  jaw_l rot 0 6 0
+  jaw_r rot 0 -6 0
+key 48 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 51 smooth
+  head rot -4 0 0
+  wing_l rot 0 0 -23
+  wing_r rot 0 0 23
+key 52 smooth
+  eye_l scale 1 0.16 1
+  eye_r scale 1 0.16 1
+key 56 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 62 smooth
+  wing_l rot 0 0 2
+  wing_r rot 0 0 -2
+key 80 smooth
+  head rot 0 0 0
+  feel_l rot 0 0 0
+  feel_r rot 0 0 0
+  jaw_l rot 0 0 0
+  jaw_r rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+
+clip walk
+length 16
+loop
+stride 9
+key 0 linear
+  leg_l0 pos -1.39 0 -1.77
+  leg_r0 pos 1.39 0 1.77
+  leg_l1 pos 1.39 0 1.77
+  leg_r1 pos -1.39 0 -1.77
+  leg_l2 pos -1.39 0 -1.77
+  leg_r2 pos 1.39 0 1.77
+key 0 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  feel_l rot 0 0 0
+  feel_r rot 0 0 0
+key 1 linear
+  leg_l0 pos -1.28 0.61 -1.64
+  leg_r1 pos -1.28 0.61 -1.64
+  leg_l2 pos -1.28 0.61 -1.64
+key 2 linear
+  leg_l0 pos -0.98 1.13 -1.25
+  leg_r1 pos -0.98 1.13 -1.25
+  leg_l2 pos -0.98 1.13 -1.25
+key 3 linear
+  leg_l0 pos -0.53 1.48 -0.68
+  leg_r1 pos -0.53 1.48 -0.68
+  leg_l2 pos -0.53 1.48 -0.68
+key 4 linear
+  leg_l0 pos -0 1.6 -0
+  leg_r1 pos -0 1.6 -0
+  leg_l2 pos -0 1.6 -0
+key 4 smooth
+  body pos 0 0.5 0
+  head rot -5 0 0
+  feel_l rot 24 0 0
+  feel_r rot -21 0 0
+key 5 linear
+  leg_l0 pos 0.53 1.48 0.68
+  leg_r1 pos 0.53 1.48 0.68
+  leg_l2 pos 0.53 1.48 0.68
+key 6 linear
+  leg_l0 pos 0.98 1.13 1.25
+  leg_r1 pos 0.98 1.13 1.25
+  leg_l2 pos 0.98 1.13 1.25
+key 7 linear
+  leg_l0 pos 1.28 0.61 1.64
+  leg_r1 pos 1.28 0.61 1.64
+  leg_l2 pos 1.28 0.61 1.64
+key 8 linear
+  leg_l0 pos 1.39 0 1.77
+  leg_r0 pos -1.39 0 -1.77
+  leg_l1 pos -1.39 0 -1.77
+  leg_r1 pos 1.39 0 1.77
+  leg_l2 pos 1.39 0 1.77
+  leg_r2 pos -1.39 0 -1.77
+key 8 smooth
+  body pos 0 0 0
+  head rot 5 0 0
+  feel_l rot -18 0 0
+  feel_r rot 19 0 0
+key 9 linear
+  leg_r0 pos -1.28 0.61 -1.64
+  leg_l1 pos -1.28 0.61 -1.64
+  leg_r2 pos -1.28 0.61 -1.64
+key 10 linear
+  leg_r0 pos -0.98 1.13 -1.25
+  leg_l1 pos -0.98 1.13 -1.25
+  leg_r2 pos -0.98 1.13 -1.25
+key 11 linear
+  leg_r0 pos -0.53 1.48 -0.68
+  leg_l1 pos -0.53 1.48 -0.68
+  leg_r2 pos -0.53 1.48 -0.68
+key 12 linear
+  leg_r0 pos -0 1.6 -0
+  leg_l1 pos -0 1.6 -0
+  leg_r2 pos -0 1.6 -0
+key 12 smooth
+  body pos 0 0.5 0
+  head rot -5 0 0
+  feel_l rot -18 0 0
+  feel_r rot 19 0 0
+key 13 linear
+  leg_r0 pos 0.53 1.48 0.68
+  leg_l1 pos 0.53 1.48 0.68
+  leg_r2 pos 0.53 1.48 0.68
+key 14 linear
+  leg_r0 pos 0.98 1.13 1.25
+  leg_l1 pos 0.98 1.13 1.25
+  leg_r2 pos 0.98 1.13 1.25
+key 15 linear
+  leg_r0 pos 1.28 0.61 1.64
+  leg_l1 pos 1.28 0.61 1.64
+  leg_r2 pos 1.28 0.61 1.64
+key 16 linear
+  leg_l0 pos -1.39 0 -1.77
+  leg_r0 pos 1.39 0 1.77
+  leg_l1 pos 1.39 0 1.77
+  leg_r1 pos -1.39 0 -1.77
+  leg_l2 pos -1.39 0 -1.77
+  leg_r2 pos 1.39 0 1.77
+key 16 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  feel_l rot 0 0 0
+  feel_r rot 0 0 0
+
+clip bite
+length 38
+event release 18
+key 0 smooth
+  body pos 0 0 0
+  head rot 0 0 0 pos 0 0 0
+  jaw_l rot 0 0 0
+  jaw_r rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  feel_l rot 0 0 0
+  feel_r rot 0 0 0
+key 10 smooth
+  body pos 0 0.4 -1
+  head rot -23 0 0
+  jaw_l rot -16 -68 0
+  jaw_r rot -16 68 0
+  wing_l rot 0 0 -42
+  wing_r rot 0 0 42
+key 15 smooth
+  head rot -12 0 0
+  jaw_l rot 0 -39 0
+  jaw_r rot 0 39 0
+key 18 in
+  body pos 0 0.5 2.6
+  head rot 7 0 0 pos 0 0 2
+  jaw_l rot 4 22 0
+  jaw_r rot 4 -22 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  feel_l rot 54 0 0
+  feel_r rot 54 0 0
+key 24 out
+  body pos 0 0.1 1
+  head rot -5 0 0
+  jaw_l rot 0 -9 0
+  jaw_r rot 0 9 0
+key 28 smooth
+  head rot 5 0 0
+  jaw_l rot 0 6 0
+  jaw_r rot 0 -6 0
+key 38 smooth
+  body pos 0 0 0
+  head rot 0 0 0 pos 0 0 0
+  jaw_l rot 0 0 0
+  jaw_r rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  feel_l rot 0 0 0
+  feel_r rot 0 0 0
+
+clip hurt
+length 21
+key 0 smooth
+  body rot 0 0 0
+  head rot 0 0 0
+  feel_l rot 0 0 0
+  feel_r rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+key 1 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 5 out
+  body rot 4 -11 -14
+  head rot 11 -12 5
+  feel_l rot -41 0 0
+  feel_r rot -39 0 0
+key 5 smooth
+  eye_l scale 1 0.16 1
+  eye_r scale 1 0.16 1
+key 9 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 12 smooth
+  body rot -2 4 5
+  head rot -6 0 0
+key 21 smooth
+  body rot 0 0 0
+  head rot 0 0 0
+  feel_l rot 0 0 0
+  feel_r rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+
+clip down
+length 42
+key 0 smooth
+  root pos 0 0 0 rot 0 0 0 scale 1
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  feel_l rot 0 0 0
+  feel_r rot 0 0 0
+key 6 smooth
+  root pos 0 1 0
+  wing_l rot 0 0 -44
+  wing_r rot 0 0 44
+key 12 out
+  root pos 7 11 0 rot 0 0 74
+key 18 linear
+  root pos 4 16 0 rot 0 0 151
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  feel_l rot 42 0 0
+  feel_r rot 42 0 0
+key 22 in
+  root pos 0 14 0 rot 0 0 180 scale 1
+key 27 out
+  root pos 1 15 0 rot 0 0 172 scale 1
+key 31 smooth
+  root pos 0 14 0 rot 0 0 180 scale 1
+key 42 smooth
+  root pos 0 0 0 rot 0 0 180 scale 0

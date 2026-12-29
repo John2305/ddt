@@ -1,0 +1,9 @@
+[package]
+name = "ddt-runner"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+serde_json.workspace = true
+ddt-core = { path = "../core" }
+ddt-protocol = { path = "../protocol" }

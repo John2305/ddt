@@ -1,0 +1,57 @@
+# Stage art
+
+All distances are in world units. The ground line has local height zero.
+Every file is one complete theme. `world` selects a family, `style` selects
+the finish, and `sky` is the weather above the furthest models.
+
+* Palette values are sRGB integers. Sky grades from zenith down to horizon.
+  Keep actors in the light. Tint only scenery. The light section gives a
+  direction towards the key light, linear RGB gains and cloud/wind factors.
+* Ground names a surface, its strata in descending order, small dressing at
+  the grass line and inclusions in the destructible soil. Respect the rules'
+  map, holes, ledges and stone masks. Never add collision for decorations.
+* Layers are listed from back to front. Each layout row is a zero-based
+  model index followed by global x, height relative to the ground and target
+  model height, in world units. Depth goes into the scene. A scroll of one
+  tracks the terrain. Reflect alternate instances. Blend towards the named
+  palette tone by the layer fog factor.
+* Air gives the particle model, mist colour and relative emission density.
+  Keep the foreground sparse and behind the aiming marks.
+
+[stage.py](../../tools/voxel/stage.py) produces an offline composition.
+[Model and animation keys](../voxel/README.md) apply in these scenes.
+
+## Duel backdrops
+
+Use the map key directly. The five skies have independent light and particle
+settings. The [offline boards](../../tools/voxel/versus.py) illustrate the
+art on symmetric sample profiles. The rules provide all terrain geometry.
+
+| Key | Environment | Ground |
+| --- | --- | --- |
+| mound | Dawn over a mill | Grass, flowers, kernels and acorns |
+| steps | Rain around a mountain shrine | Moss over wet stone |
+| bowl | Sunset in a red sandstone canyon | Sand, cacti and fossils |
+| isles | Midday above the clouds | Snow crust over crystal-bearing ice |
+| pillars | Moonlit court | Paving and brass. Fit ground.column to existing stone pillars. |
+
+## Menu art
+
+Read [title.toml](title.toml) for ground, distant silhouettes and the title
+loop. Draw [the still](covers/title.png) directly or start with the
+[clean stage](covers/title_back.png) and add the live actors. Both images
+are 1920 by 1080. Use normalized screen coordinates measured from the upper
+left. Keep the left 36 percent free for menu text and controls.
+
+The three idle phases are offsets in ticks at 60 Hz. `positions` gives
+the ground origin of each actor. Use native turns and the indicated
+reflections. The 360-tick loop returns to the same idle poses. The plane
+banks on its way to the right and emerges from behind the menu. Sample
+[title_frame](../../tools/voxel/covers.py) for the path and angles.
+
+The five landscape covers measure 1200 by 675. Keep the 16:9 aspect ratio
+and overlay captions in the bottom quarter. The lookup key is the dungeon ID.
+
+| [Jungle](covers/jungle.png) | [Temple](covers/temple.png) | [Letters](covers/letters.png) | [Tower](covers/tower.png) | [Orchard](covers/orchard.png) |
+| --- | --- | --- | --- | --- |
+| Ancient tree | Fire and ice | Mirror | Clock | Trapped roller |

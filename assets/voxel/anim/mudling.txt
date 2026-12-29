@@ -1,0 +1,240 @@
+clip idle
+length 98
+loop
+key 0 smooth
+  body rot 0 0 0 scale 1
+  curl rot 0 0 0
+  hand_l rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+key 22 smooth
+  body rot 2 -6 0 scale 1.05 0.91 1.04
+  curl rot -25 0 0
+key 43 smooth
+  body rot -4 6 0
+  curl rot 23 0 0
+  hand_l rot -48 0 0
+key 53 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 57 smooth
+  eye_l scale 1 0.16 1
+  eye_r scale 1 0.16 1
+key 61 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 67 smooth
+  curl rot -12 0 0
+  hand_l rot -8 0 0
+key 98 smooth
+  body rot 0 0 0 scale 1
+  curl rot 0 0 0
+  hand_l rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+
+clip walk
+length 20
+loop
+stride 10
+key 0 linear
+  foot_l pos -1.54 0 -1.97
+  foot_r pos 1.54 0 1.97
+key 0 smooth
+  body pos 0 0 0
+  hand_l rot 0 0 0
+  hand_r rot 0 0 0
+  curl rot 0 0 0
+key 1 linear
+  foot_l pos -1.46 0.62 -1.87
+key 2 linear
+  foot_l pos -1.25 1.18 -1.59
+key 3 linear
+  foot_l pos -0.9 1.62 -1.16
+key 4 linear
+  foot_l pos -0.48 1.9 -0.61
+key 5 linear
+  foot_l pos -0 2 -0
+key 5 smooth
+  body pos 0 0.8 0
+  hand_l rot 28 0 0
+  hand_r rot -28 0 0
+  curl rot 16 0 0
+key 6 linear
+  foot_l pos 0.48 1.9 0.61
+key 7 linear
+  foot_l pos 0.9 1.62 1.16
+key 8 linear
+  foot_l pos 1.25 1.18 1.59
+key 9 linear
+  foot_l pos 1.46 0.62 1.87
+key 10 linear
+  foot_l pos 1.54 0 1.97
+  foot_r pos -1.54 0 -1.97
+key 10 smooth
+  body pos 0 0 0
+  hand_l rot -28 0 0
+  hand_r rot 28 0 0
+  curl rot -12 0 0
+key 11 linear
+  foot_r pos -1.46 0.62 -1.87
+key 12 linear
+  foot_r pos -1.25 1.18 -1.59
+key 13 linear
+  foot_r pos -0.9 1.62 -1.16
+key 14 linear
+  foot_r pos -0.48 1.9 -0.61
+key 15 linear
+  foot_r pos -0 2 -0
+key 15 smooth
+  body pos 0 0.8 0
+  hand_l rot 28 0 0
+  hand_r rot -28 0 0
+  curl rot 16 0 0
+key 16 linear
+  foot_r pos 0.48 1.9 0.61
+key 17 linear
+  foot_r pos 0.9 1.62 1.16
+key 18 linear
+  foot_r pos 1.25 1.18 1.59
+key 19 linear
+  foot_r pos 1.46 0.62 1.87
+key 20 linear
+  foot_l pos -1.54 0 -1.97
+  foot_r pos 1.54 0 1.97
+key 20 smooth
+  body pos 0 0 0
+  hand_l rot 0 0 0
+  hand_r rot 0 0 0
+  curl rot 0 0 0
+
+clip push
+length 39
+event release 19
+key 0 smooth
+  body rot 0 0 0 pos 0 0 0
+  hand_l rot 0 0 0 pos 0 0 0
+  hand_r rot 0 0 0 pos 0 0 0
+  curl rot 0 0 0
+key 8 smooth
+  body rot -10 0 0
+  hand_l rot -46 -31 21
+  hand_r rot -46 31 -21
+key 15 smooth
+  body rot -13 0 0 pos 0 0 -1.6
+  hand_l rot -68 -35 0
+  hand_r rot -68 35 0
+  curl rot -30 0 0
+key 19 in
+  body rot 12 0 0 pos 0 0.6 3
+  hand_l rot -76 12 0 pos 0 0 3.5
+  hand_r rot -76 -12 0 pos 0 0 3.5
+  curl rot -46 0 0
+key 23 out
+  body rot 9 0 0
+  hand_l rot -66 0 0
+  hand_r rot -66 0 0
+  curl rot 28 0 0
+key 31 smooth
+  body rot -5 0 0
+  hand_l rot 10 0 0
+  hand_r rot 10 0 0
+key 39 smooth
+  body rot 0 0 0 pos 0 0 0
+  hand_l rot 0 0 0 pos 0 0 0
+  hand_r rot 0 0 0 pos 0 0 0
+  curl rot 0 0 0
+
+clip explode
+length 43
+event release 30
+key 0 smooth
+  body scale 1 rot 0 0 0
+  hand_l rot 0 0 0
+  hand_r rot 0 0 0
+  flare scale 0
+  root pos 0 0 0 scale 1
+key 9 smooth
+  body scale 1.15 0.78 1.1
+  hand_l rot 25 10 -35
+  hand_r rot 25 -10 35
+  flare scale 0.8
+key 10 smooth
+  root pos 0 0 0
+key 17 out
+  hand_l rot -71 -35 0
+  hand_r rot -71 35 0
+  flare scale 0.6
+  root pos 0 4 1
+  body rot 12 0 0
+key 23 smooth
+  hand_l rot -82 42 0
+  hand_r rot -82 -42 0
+  flare scale 1.5
+  root pos 0 2 4
+key 29 in
+  body scale 1.15
+  flare scale 2.35
+  root pos 0 2 4 scale 1
+key 32 out
+  root pos 0 9 4 scale 0
+key 43 smooth
+  body scale 1 rot 0 0 0
+  hand_l rot 0 0 0
+  hand_r rot 0 0 0
+  flare scale 0
+  root pos 0 0 0 scale 0
+
+clip hurt
+length 23
+key 0 smooth
+  body rot 0 0 0 scale 1
+  curl rot 0 0 0
+  hand_l rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+key 1 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 5 out
+  body rot -8 0 18 scale 1.14 0.78 1
+  curl rot 30 0 0
+  hand_l rot -66 0 0
+key 5 smooth
+  eye_l scale 1 0.16 1
+  eye_r scale 1 0.16 1
+key 9 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 13 smooth
+  body rot -6 0 -4
+  curl rot -18 0 0
+key 23 smooth
+  body rot 0 0 0 scale 1
+  curl rot 0 0 0
+  hand_l rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+
+clip down
+length 42
+key 0 smooth
+  body rot 0 0 0
+  curl rot 0 0 0
+  hand_l rot 0 0 0
+  hand_r rot 0 0 0
+  root scale 1
+key 8 smooth
+  body rot -16 0 0
+  curl rot -24 0 0
+  hand_l rot -43 0 0
+  hand_r rot -43 0 0
+key 18 in
+  curl rot 49 0 0
+  root scale 1.16 0.26 1.19
+key 24 out
+  root scale 1.1 0.37 1.08
+key 31 smooth
+  root scale 1.15 0.25 1.13
+key 42 smooth
+  root scale 0

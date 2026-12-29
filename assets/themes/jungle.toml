@@ -1,0 +1,112 @@
+style = "smooth"
+world = "jungle"
+sky = "sun"
+
+[palette]
+zenith = 0x55a7bd
+horizon = 0xfde9af
+far = 0x80b1a5
+hills = 0x377c76
+foliage = 0x143e3a
+grass = 0x639738
+tips = 0xb8d862
+root = 0x8c6133
+clay = 0x955437
+deep = 0x502f32
+rock = 0x514d61
+fruit = 0xff9c46
+
+[light]
+sun = [-0.52, 0.86, 0.46]
+warm = [1.18, 0.99, 0.73]
+sky = [0.63, 0.78, 0.93]
+below = [0.39, 0.29, 0.38]
+clouds = 0.14
+wind = 0.025
+
+[ground]
+surface = "meadow"
+grass = ["fern","meadow_flower"]
+embedded = ["acorn","rock"]
+strata = ["grass","root","clay","deep","rock"]
+
+[air]
+particle = "pollen"
+fog = 0xbdd986
+density = 0.44
+
+[[layers]]
+depth = -55.0
+scroll = 0.06
+models = ["cloud"]
+tone = "horizon"
+fog = 0.52
+layout = [
+  [0,2,7,2.4],
+  [0,7.8,5.4,2],
+  [0,15,6.7,2.9],
+  [0,21,5.8,1.6],
+  [0,25,7.4,2.5],
+]
+
+[[layers]]
+depth = -28.0
+scroll = 0.26
+models = ["karst"]
+tone = "far"
+fog = 0.81
+layout = [
+  [0,-0.7,-0.4,7.5],
+  [0,3,-0.6,9.4],
+  [0,6.9,-0.5,9.5],
+  [0,10,0,6.4],
+  [0,12,0,5.2],
+  [0,15,0.2,7.1],
+  [0,18,-0.8,9.2],
+  [0,22,-0.6,10.7],
+  [0,25,-1,8.8],
+]
+
+[[layers]]
+depth = -13.0
+scroll = 0.53
+models = ["grove","thicket"]
+tone = "hills"
+fog = 0.78
+layout = [
+  [0,0,-0.8,7],
+  [0,3,-0.8,4.8],
+  [0,6.3,-0.4,4.5],
+  [0,9,-0.4,3],
+  [1,11.5,0,1.8],
+  [0,14,-1,4.3],
+  [0,17.5,-1,4.8],
+  [0,20,-1,6.3],
+  [0,24,-1,7.5],
+]
+
+[[layers]]
+depth = -4.0
+scroll = 1.0
+models = ["grove","thicket","fern"]
+tone = "foliage"
+fog = 0.61
+layout = [
+  [0,-0.8,-0.3,10],
+  [0,3.1,-0.5,5.8],
+  [0,22,-0.4,8.3],
+  [0,25.8,-1,12.4],
+  [1,2,-0.2,2.1],
+  [1,4,-0.2,1.5],
+  [2,5.5,-0.2,1.25],
+  [1,7,-0.3,1.4],
+  [1,8.6,-0.5,1.25],
+  [1,10.3,-0.2,1.15],
+  [1,11.5,-0.3,1.1],
+  [1,13,-0.2,1.45],
+  [1,15,-0.4,1.85],
+  [1,17,-0.3,1.45],
+  [1,19,-0.2,1.8],
+  [1,21,-0.4,2.8],
+  [1,23,-0.3,2.4],
+]

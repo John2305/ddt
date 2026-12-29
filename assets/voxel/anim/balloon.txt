@@ -1,0 +1,37 @@
+clip idle
+length 120
+loop
+key 0
+  tether rot 0 0 -7
+  bag rot 0 -6 3 scale 1
+key 34
+  bag scale 1.04 0.98 1.04
+key 60
+  tether rot 0 0 7
+  bag rot 0 6 -3 scale 1
+key 96
+  bag scale 0.98 1.03 0.98
+
+clip enter
+length 18
+key 0
+  root scale 0.04
+key 8 out
+  root scale 1.07 1.17 1.07
+key 12
+  root scale 1.08 0.87 1.08
+key 18
+  root scale 1
+
+clip break
+length 20
+key 0
+  tether pos 0 0 0 scale 1
+  bag scale 1
+key 4
+  tether pos 0 -2 0
+  bag scale 1.13
+key 9 out
+  bag scale 0.01
+key 20 in
+  tether pos 0 8 0 scale 0.01

@@ -1,0 +1,646 @@
+# A load-bearing H with two copper-banded pile drivers.
+model hob
+
+part body
+joint 0 20 0
+pivot 14 4 4
+size 28 8 8
+layer 0
+............................
+............................
+...hhhhhhhhhhhhhhhhhhhhhh...
+..hhhhhhhhhhhhhhhhhhhhhhhh..
+..hhhhhhhhhhhhhhhhhhhhhhhh..
+...hhhhhhhhhhhhhhhhhhhhhh...
+............................
+............................
+layer 1
+............................
+..hhhhhhhhhhhhhhhhhhhhhhhh..
+.hhhhhhhhhhhhhhhhhhhhhhhhhh.
+.hhhhhhhhhhhhhhhhhhhhhhhhhh.
+.hhhhhhhhhhhhhhhhhhhhhhhhhh.
+.hhhhhhhhhhhhhhhhhhhhhhhhhh.
+..hhhhhhhhhhhhhhhhhhhhhhhh..
+............................
+layer 2
+...hhhhhhhhhhhhhhhhhhhhhh...
+.hhhhhhhhhhhhhhhhhhhhhhhhhh.
+.hhhhhhhhhhhhhhhhhhhhhhhhhh.
+hhhhhhhhhhhhhhhhhhhhhhhhhhhh
+hhhhhhhhhhhhhhhhhhhhhhhhhhhh
+.hhhhhhhhhhhhhhhhhhhhhhhhhh.
+.hhhhhhhhhhhhhhhhhhhhhhhhhh.
+...hhhhhhhhhhhhhhhhhhhhhh...
+layer 3-4
+..hhhhhhhhhhhhhhhhhhhhhhhh..
+.hhhhhhhhhhhhhhhhhhhhhhhhhh.
+hhhhhhhhhhhhhhhhhhhhhhhhhhhh
+hhhhhhhhhhhhhhhhhhhhhhhhhhhh
+hhhhhhhhhhhhhhhhhhhhhhhhhhhh
+hhhhhhhhhhhhhhhhhhhhhhhhhhhh
+.hhhhhhhhhhhhhhhhhhhhhhhhhh.
+..hhhhhhhhhhhhhhhhhhhhhhhh..
+layer 5
+...hhhhhhhhhhhhhhhhhhhhhh...
+.hhhhhhhhhhhhhhhhhhhhhhhhhh.
+.hhhhhhhhhhhhhhhhhhhhhhhhhh.
+hhhhhhhhhhhhhhhhhhhhhhhhhhhh
+hhhhhhhhhhhhhhhhhhhhhhhhhhhh
+.hhhhhhhhhhhhhhhhhhhhhhhhhh.
+.hhhhhhhhhhhhhhhhhhhhhhhhhh.
+...hhhhhhhhhhhhhhhhhhhhhh...
+layer 6
+............................
+..hhhhhhhhhhhhhhhhhhhhhhhh..
+.hhhhhhhhhhhhhhhhhhhhhhhhhh.
+.hhhhhhhhhhhhhhhhhhhhhhhhhh.
+.hhhhhhhhhhhhhhhhhhhhhhhhhh.
+.hhhhhhhhhhhhhhhhhhhhhhhhhh.
+..hhhhhhhhhhhhhhhhhhhhhhhh..
+............................
+layer 7
+............................
+............................
+...hhhhhhhhhhhhhhhhhhhhhh...
+..hhhhhhhhhhhhhhhhhhhhhhhh..
+..hhhhhhhhhhhhhhhhhhhhhhhh..
+...hhhhhhhhhhhhhhhhhhhhhh...
+............................
+............................
+
+part eye_l
+parent body
+joint -3 1 4
+pivot 3 3 2
+size 6 6 6
+layer 0
+..ww..
+.wwww.
+.wwww.
+..ww..
+......
+......
+layer 1
+.wwww.
+wwwwww
+wwwwww
+.wjjj.
+..jjj.
+......
+layer 2
+.wwww.
+wwwwww
+wwwjww
+.wjjj.
+..jjj.
+......
+layer 3
+.wwww.
+wwwwww
+wwwjww
+.wjjj.
+..wjj.
+..w...
+layer 4
+.wwww.
+wwwwww
+wwwwww
+.wjjj.
+..wwj.
+..ww..
+layer 5
+..ww..
+.wwww.
+.wwww.
+..ww..
+......
+......
+
+part eye_r
+parent body
+joint 3 1 4
+pivot 3 3 2
+size 6 6 6
+layer 0
+..ww..
+.wwww.
+.wwww.
+..ww..
+......
+......
+layer 1
+.wwww.
+wwwwww
+wwwwww
+.wjjj.
+..jjj.
+......
+layer 2
+.wwww.
+wwwwww
+wwwjww
+.wjjj.
+..jjj.
+......
+layer 3
+.wwww.
+wwwwww
+wwwjww
+.wjjj.
+..wjj.
+..w...
+layer 4
+.wwww.
+wwwwww
+wwwwww
+.wjjj.
+..wwj.
+..ww..
+layer 5
+..ww..
+.wwww.
+.wwww.
+..ww..
+......
+......
+
+part foot_l
+joint -10 2 0
+pivot 4 2 3
+size 8 6 9
+layer 0
+........
+..DDDD..
+.DDDDDD.
+.DDDDDD.
+.DDDDDD.
+.DDDDDD.
+..DDDD..
+........
+........
+layer 1
+..gggg..
+.gggggg.
+.gggggg.
+gggggggg
+ggGGGGgg
+.GGGGGG.
+.GGGGGG.
+.GGGGGG.
+...GG...
+layer 2
+..gggg..
+.gggggg.
+.gggggg.
+gggggggg
+gGGGGGGg
+.GGGGGG.
+.GGGGGG.
+.GGGGGG.
+..GGGG..
+layer 3
+........
+..gggg..
+.gggggg.
+.gggggg.
+.gGGGGg.
+.GGGGGG.
+.GGGGGG.
+..GGGG..
+........
+layer 4
+........
+...gg...
+..gggg..
+..gggg..
+...gg...
+........
+........
+........
+........
+layer 5
+........
+........
+...gg...
+...gg...
+........
+........
+........
+........
+........
+
+part foot_r
+joint 10 2 0
+pivot 4 2 3
+size 8 6 9
+layer 0
+........
+..DDDD..
+.DDDDDD.
+.DDDDDD.
+.DDDDDD.
+.DDDDDD.
+..DDDD..
+........
+........
+layer 1
+..gggg..
+.gggggg.
+.gggggg.
+gggggggg
+ggGGGGgg
+.GGGGGG.
+.GGGGGG.
+.GGGGGG.
+...GG...
+layer 2
+..gggg..
+.gggggg.
+.gggggg.
+gggggggg
+gGGGGGGg
+.GGGGGG.
+.GGGGGG.
+.GGGGGG.
+..GGGG..
+layer 3
+........
+..gggg..
+.gggggg.
+.gggggg.
+.gGGGGg.
+.GGGGGG.
+.GGGGGG.
+..GGGG..
+........
+layer 4
+........
+...gg...
+..gggg..
+..gggg..
+...gg...
+........
+........
+........
+........
+layer 5
+........
+........
+...gg...
+...gg...
+........
+........
+........
+........
+........
+
+part post_l
+parent body
+joint -10 0 0
+pivot 5 17 5
+size 10 33 10
+layer 0
+..........
+...gggg...
+..gggggg..
+..gggggg..
+..gggggg..
+..gggggg..
+..gggggg..
+..gggggg..
+...gggg...
+..........
+layer 1
+..........
+.gggggggg.
+.gggggggg.
+.gggggggg.
+.gggggggg.
+.gggggggg.
+.gggggggg.
+.gggggggg.
+.gggggggg.
+..........
+layer 2-5
+...gggg...
+.gggggggg.
+.gggggggg.
+.gggggggg.
+.gggggggg.
+.gggggggg.
+.gggggggg.
+.gggggggg.
+.gggggggg.
+...gggg...
+layer 6
+...gggg...
+.gLLLLLLg.
+.LLLLLLLL.
+.LLLLLLLL.
+.LLLLLLLL.
+.LLLLLLLL.
+.LLLLLLLL.
+.LLLLLLLL.
+.gLLLLLLg.
+...gggg...
+layer 7-8
+..LLLLLL..
+.LLLLLLLL.
+LLLLLLLLLL
+LLLLLLLLLL
+LLLLLLLLLL
+LLLLLLLLLL
+LLLLLLLLLL
+LLLLLLLLLL
+.LLLLLLLL.
+..LLLLLL..
+layer 9
+..........
+..LLLLLL..
+.LLLLLLLL.
+.LLLLLLLL.
+.LLLLLLLL.
+.LLLLLLLL.
+.LLLLLLLL.
+.LLLLLLLL.
+..LLLLLL..
+..........
+layer 10-24
+..........
+...hhhh...
+..hhhhhh..
+.hhhhhhhh.
+.hhhhhhhh.
+.hhhhhhhh.
+.hhhhhhhh.
+..hhhhhh..
+...hhhh...
+..........
+layer 25
+..........
+...hhhh...
+..huuuuh..
+.huuuuuuh.
+.huuuuuuh.
+.huuuuuuh.
+.huuuuuuh.
+..huuuuh..
+...hhhh...
+..........
+layer 26
+..........
+...uuuu...
+..uuuuuu..
+.uuuuuuuu.
+.uuuuuuuu.
+.uuuuuuuu.
+.uuuuuuuu.
+..uuuuuu..
+...uuuu...
+..........
+layer 27
+..........
+..uuuuuu..
+.uuuuuuuu.
+.uuuuuuuu.
+.uuuuuuuu.
+.uuuuuuuu.
+.uuuuuuuu.
+.uuuuuuuu.
+..uuuuuu..
+..........
+layer 28-30
+..........
+..uuuuuu..
+.uuuuuuuu.
+.uuuuuuuu.
+.uuuuuuuu.
+.hhhhhhhh.
+.hhhhhhhh.
+.hhhhhhhh.
+..hhhhhh..
+..........
+layer 31
+..........
+...uuuu...
+..uuuuuu..
+.uuuuuuuu.
+.uuuuuuuu.
+.hhhhhhhh.
+.hhhhhhhh.
+..hhhhhh..
+...hhhh...
+..........
+layer 32
+..........
+..........
+...uuuu...
+..uuuuuu..
+..uuuuuu..
+..hhhhhh..
+..hhhhhh..
+...hhhh...
+..........
+..........
+
+part rod_l
+parent foot_l
+joint 0 -0.5 0
+pivot 2 0.5 2
+size 4 9 4
+layer 0
+....
+.gg.
+.gg.
+....
+layer 1-4
+.gg.
+gggg
+gggg
+.gg.
+layer 5-7
+.yy.
+yyyy
+yyyy
+.yy.
+layer 8
+....
+.yy.
+.yy.
+....
+
+part post_r
+parent body
+joint 10 0 0
+pivot 5 17 5
+size 10 33 10
+layer 0
+..........
+...gggg...
+..gggggg..
+..gggggg..
+..gggggg..
+..gggggg..
+..gggggg..
+..gggggg..
+...gggg...
+..........
+layer 1
+..........
+.gggggggg.
+.gggggggg.
+.gggggggg.
+.gggggggg.
+.gggggggg.
+.gggggggg.
+.gggggggg.
+.gggggggg.
+..........
+layer 2-5
+...gggg...
+.gggggggg.
+.gggggggg.
+.gggggggg.
+.gggggggg.
+.gggggggg.
+.gggggggg.
+.gggggggg.
+.gggggggg.
+...gggg...
+layer 6
+...gggg...
+.gLLLLLLg.
+.LLLLLLLL.
+.LLLLLLLL.
+.LLLLLLLL.
+.LLLLLLLL.
+.LLLLLLLL.
+.LLLLLLLL.
+.gLLLLLLg.
+...gggg...
+layer 7-8
+..LLLLLL..
+.LLLLLLLL.
+LLLLLLLLLL
+LLLLLLLLLL
+LLLLLLLLLL
+LLLLLLLLLL
+LLLLLLLLLL
+LLLLLLLLLL
+.LLLLLLLL.
+..LLLLLL..
+layer 9
+..........
+..LLLLLL..
+.LLLLLLLL.
+.LLLLLLLL.
+.LLLLLLLL.
+.LLLLLLLL.
+.LLLLLLLL.
+.LLLLLLLL.
+..LLLLLL..
+..........
+layer 10-24
+..........
+...hhhh...
+..hhhhhh..
+.hhhhhhhh.
+.hhhhhhhh.
+.hhhhhhhh.
+.hhhhhhhh.
+..hhhhhh..
+...hhhh...
+..........
+layer 25
+..........
+...hhhh...
+..huuuuh..
+.huuuuuuh.
+.huuuuuuh.
+.huuuuuuh.
+.huuuuuuh.
+..huuuuh..
+...hhhh...
+..........
+layer 26
+..........
+...uuuu...
+..uuuuuu..
+.uuuuuuuu.
+.uuuuuuuu.
+.uuuuuuuu.
+.uuuuuuuu.
+..uuuuuu..
+...uuuu...
+..........
+layer 27
+..........
+..uuuuuu..
+.uuuuuuuu.
+.uuuuuuuu.
+.uuuuuuuu.
+.uuuuuuuu.
+.uuuuuuuu.
+.uuuuuuuu.
+..uuuuuu..
+..........
+layer 28-30
+..........
+..uuuuuu..
+.uuuuuuuu.
+.uuuuuuuu.
+.uuuuuuuu.
+.hhhhhhhh.
+.hhhhhhhh.
+.hhhhhhhh.
+..hhhhhh..
+..........
+layer 31
+..........
+...uuuu...
+..uuuuuu..
+.uuuuuuuu.
+.uuuuuuuu.
+.hhhhhhhh.
+.hhhhhhhh.
+..hhhhhh..
+...hhhh...
+..........
+layer 32
+..........
+..........
+...uuuu...
+..uuuuuu..
+..uuuuuu..
+..hhhhhh..
+..hhhhhh..
+...hhhh...
+..........
+..........
+
+part rod_r
+parent foot_r
+joint 0 -0.5 0
+pivot 2 0.5 2
+size 4 9 4
+layer 0
+....
+.gg.
+.gg.
+....
+layer 1-4
+.gg.
+gggg
+gggg
+.gg.
+layer 5-7
+.yy.
+yyyy
+yyyy
+.yy.
+layer 8
+....
+.yy.
+.yy.
+....

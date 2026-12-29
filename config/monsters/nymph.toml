@@ -1,0 +1,12 @@
+title="小偷 N"
+model="nymph"
+width=0.5
+height=0.9
+hp=1740
+speed=120
+weak=[1,1,1]
+traits=[{id="recover",title="物归原主",description="被击倒会归还赃物并掉落一个箱子。",effect="steal"}]
+moves=[
+    {id="flee",title="奔向楼梯",description="往右跑三距，出了楼梯就追不回了。",effect="steal",status="fleeing",distance=3},
+    {id="pilfer",title="偷强化",description="贴身偷走一个强化，闪到六距外。",effect="steal",distance=4,range=0.5,radius=6,hp=40}
+]

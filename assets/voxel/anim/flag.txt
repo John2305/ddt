@@ -1,0 +1,69 @@
+clip idle
+length 66
+loop
+key 0
+  pole rot 0 0 0 scale 1 1 1
+  cloth rot 0 6.8 1.6
+  tip rot 0 -13.6 -3.6
+key 12
+  pole rot 0 0 0 scale 1 1 1
+  cloth rot 0 17 4
+  tip rot 0 -34 -9
+key 26
+  pole rot 0 0 0 scale 1 1 1
+  cloth rot 0 -11.9 -2.8
+  tip rot 0 23.8 6.3
+key 37
+  pole rot 0 0 0 scale 1 1 1
+  cloth rot 0 8.5 2
+  tip rot 0 -17 -4.5
+key 53
+  pole rot 0 0 0 scale 1 1 1
+  cloth rot 0 -17 -4
+  tip rot 0 34 9
+key 66
+  pole rot 0 0 0 scale 1 1 1
+  cloth rot 0 6.8 1.6
+  tip rot 0 -13.6 -3.6
+
+clip hurt
+length 24
+key 0
+  pole rot 0 0 0 scale 1 1 1
+  cloth rot 0 0 0
+  tip rot 0 0 0
+key 4 out
+  pole rot 0 0 18 scale 1 0.7 1
+  cloth rot 0 -17 -4
+  tip rot 0 34 9
+key 12
+  pole rot 0 0 -6 scale 1 1.08 1
+  cloth rot 0 17 4
+  tip rot 0 -34 -9
+key 24
+  pole rot 0 0 0 scale 1 1 1
+  cloth rot 0 0 0
+  tip rot 0 0 0
+
+clip down
+length 40
+key 0
+  pole rot 0 0 0 scale 1 1 1
+  cloth rot 0 0 0
+  tip rot 0 0 0
+key 8
+  pole rot 0 0 -13 scale 1 1 1
+  cloth rot 0 -12.75 -3
+  tip rot 0 25.5 6.75
+key 23 in
+  pole rot 0 0 81 scale 1 0.95 1
+  cloth rot 0 17 -72 scale 0.8 0.58 1
+  tip rot 0 -24 -19
+key 29
+  pole rot 0 0 64 scale 1 0.83 1
+  cloth rot 0 -10.2 -55 scale 0.8 0.58 1
+  tip rot 0 14.4 -19
+key 40
+  pole rot 0 0 81 scale 1 0.83 1
+  cloth rot 0 0 -72 scale 0.8 0.58 1
+  tip rot 0 0 -19

@@ -1,0 +1,72 @@
+model votive
+
+part body
+joint 0 0 0
+pivot 6 1 2
+size 12 12 5
+layer 0
+............
+....zzzz....
+....zzzz....
+.....LL.....
+.....LL.....
+layer 1
+............
+..zzzzzzzz..
+..zzzzzzzz..
+...LLLLLL...
+...LLLLLL...
+layer 2
+....zzzz....
+.zzzzzzzzzz.
+.zzzzzzzzzz.
+..LLLLLLLL..
+..LLLLLLLL..
+layer 3
+...zzzzzz...
+.zzzzzzzzzz.
+.zzzzzzzzzz.
+.LLLzzzzLLL.
+.LLL....LLL.
+layer 4
+..zzzzzzzz..
+zzzzDDDDzzzz
+zzzzDDDDzzzz
+.LLzDDDDzLL.
+.LL.DDDD.LL.
+layer 5-6
+..zzzzzzzz..
+zzzzDDDDzzzz
+zzzzDDDDzzzz
+LLLzDDDDzLLL
+LLL.DDDD.LLL
+layer 7
+..zzzzzzzz..
+zzzzDDDDzzzz
+zzzzDDDDzzzz
+.LLzDDDDzLL.
+.LL.DDDD.LL.
+layer 8
+...zzzzzz...
+.zzzzzzzzzz.
+.zzzzzzzzzz.
+.LLLzzzzLLL.
+.LLL....LLL.
+layer 9
+....zzzz....
+.zzzzzzzzzz.
+.zzzzzzzzzz.
+..LLLLLLLL..
+..LLLLLLLL..
+layer 10
+............
+..zzzzzzzz..
+..zzzzzzzz..
+...LLLLLL...
+...LLLLLL...
+layer 11
+............
+....zzzz....
+....zzzz....
+.....LL.....
+.....LL.....

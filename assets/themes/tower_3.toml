@@ -1,0 +1,123 @@
+style = "smooth"
+world = "tower"
+sky = "stars"
+
+[palette]
+zenith = 0x212051
+horizon = 0x73588e
+far = 0x584875
+hills = 0x373568
+foliage = 0x292649
+grass = 0x7e7fa2
+tips = 0xf6ba59
+root = 0x816667
+clay = 0x65506a
+deep = 0x27223d
+rock = 0x435075
+fruit = 0xffcc58
+
+[light]
+sun = [-0.52, 0.86, 0.46]
+warm = [0.91, 0.71, 0.91]
+sky = [0.59, 0.67, 0.93]
+below = [0.32, 0.27, 0.51]
+clouds = 0.04
+wind = 0.025
+
+[ground]
+surface = "paving"
+grass = ["frost_fern","stud"]
+embedded = ["brass_gear","stud"]
+strata = ["grass","root","clay","deep","rock"]
+
+[air]
+particle = "glint"
+fog = 0x7977bb
+density = 0.14
+
+[[layers]]
+depth = -68.0
+scroll = 0.025
+models = ["crescent","star_field"]
+tone = "zenith"
+fog = 0.26
+layout = [
+  [0,8,4.2,1.4],
+  [1,1.2,5.25,1.45],
+  [1,7.4,3.26,1.3],
+  [1,10.2,6.01,1.5],
+  [1,14.34,3.24,1.12],
+  [1,17.88,4.3,1.84],
+  [1,23.46,6.4,1.26],
+]
+
+[[layers]]
+depth = -55.0
+scroll = 0.06
+models = ["cupola","steeple"]
+tone = "far"
+fog = 0.82
+layout = [
+  [1,0.1,-0.5,2.4],
+  [0,3,0,1.968],
+  [1,5.2,-0.4,3.024],
+  [0,8,0,1.44],
+  [1,9.1,0,2.016],
+  [1,12.5,0,1.2],
+  [0,14.2,-1,1.728],
+  [1,16,-0.3,1.488],
+  [0,19.6,-0.7,2.448],
+  [1,22.7,-0.1,3.264],
+  [0,25,0,2.208],
+]
+
+[[layers]]
+depth = -28.0
+scroll = 0.26
+models = ["cupola","steeple"]
+tone = "hills"
+fog = 0.74
+layout = [
+  [0,0.8,-1,4.015],
+  [1,7,-0.7,2.2],
+  [0,10,-0.3,1.815],
+  [1,16.9,-1,2.86],
+  [0,23,-0.4,3.3],
+]
+
+[[layers]]
+depth = -13.0
+scroll = 0.53
+models = ["sky_arch"]
+tone = "foliage"
+fog = 0.31
+layout = [
+  [0,1,-0.3,11.4],
+  [0,8.3,-0.3,11.4],
+  [0,15.6,-0.3,11.4],
+  [0,22.9,-0.3,11.4],
+]
+
+[[layers]]
+depth = -4.0
+scroll = 1.0
+models = ["balusters","orrery"]
+tone = "foliage"
+fog = 0.46
+layout = [
+  [0,0,0,1.22],
+  [0,2,0,1.22],
+  [0,4,0,1.22],
+  [0,6,0,1.22],
+  [0,8,0,1.22],
+  [0,10,0,1.22],
+  [0,12,0,1.22],
+  [0,14,0,1.22],
+  [0,16,0,1.22],
+  [0,18,0,1.22],
+  [0,20,0,1.22],
+  [0,22,0,1.22],
+  [0,24,0,1.22],
+  [1,2,0.08,2.9],
+  [1,22.5,0.08,3.4],
+]

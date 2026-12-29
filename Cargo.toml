@@ -1,0 +1,8 @@
+[workspace]
+resolver = "3"
+members = ["core", "protocol", "game", "runner", "bot-basic"]
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+toml = "1"

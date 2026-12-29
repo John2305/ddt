@@ -1,0 +1,9 @@
+title="念经的"
+model="chanter"
+width=0.5
+height=0.8
+hp=295
+speed=250
+weak=[1,1,1]
+traits=[{effect="chant"}]
+moves=[{id="chant",title="齐念经",description="每次让全体怪物伤害增加 15%，最后一个念经的倒下时全部解除。",effect="chant",scale=0.15}]

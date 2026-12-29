@@ -1,0 +1,520 @@
+clip idle
+length 126
+loop
+key 0 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+  jaw_l rot 0 0 0
+  jaw_r rot 0 0 0
+  mark scale 1
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.64
+key 24 smooth
+  body pos 0 0.6 0
+  head rot -3 -6 0
+  guard_l rot -12 0 0
+  guard_r rot 6 0 0
+  jaw_l rot 0 -10 0
+  jaw_r rot 0 10 0
+  mark scale 1.05
+key 39 smooth
+  head rot 2 -9 0
+  jaw_l rot 0 0 0
+  jaw_r rot 0 0 0
+key 52 smooth
+  body pos 0 0 0
+  mark scale 0.97
+  wing_l rot -9 -8 -12
+  wing_r rot -9 8 12
+key 61 smooth
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+key 65 smooth
+  eye_l scale 1 0.14 1
+  eye_r scale 1 0.14 1
+key 69 smooth
+  eye_l scale 1
+  eye_r scale 1
+key 81 smooth
+  body pos 0 0.7 0
+  head rot -5 11 4
+  guard_l rot 4 0 0
+  guard_r rot -15 0 0
+  mark scale 1.05
+key 104 smooth
+  head rot 3 9 0
+key 126 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+  jaw_l rot 0 0 0
+  jaw_r rot 0 0 0
+  mark scale 1
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.64
+
+clip walk
+length 24
+loop
+stride 19.68
+key 0 linear
+  foot_l0 pos -1.85 0 -2.36
+  foot_r0 pos 1.85 0 2.36
+  foot_l1 pos 1.85 0 2.36
+  foot_r1 pos -1.85 0 -2.36
+  foot_l2 pos -1.85 0 -2.36
+  foot_r2 pos 1.85 0 2.36
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+  crest rot 0 0 0
+  root scale 1.64
+key 1 linear
+  foot_l0 pos -1.78 0.72 -2.28
+  foot_r1 pos -1.78 0.72 -2.28
+  foot_l2 pos -1.78 0.72 -2.28
+key 2 linear
+  foot_l0 pos -1.6 1.4 -2.05
+  foot_r1 pos -1.6 1.4 -2.05
+  foot_l2 pos -1.6 1.4 -2.05
+key 3 linear
+  foot_l0 pos -1.31 1.98 -1.67
+  foot_r1 pos -1.31 1.98 -1.67
+  foot_l2 pos -1.31 1.98 -1.67
+key 4 linear
+  foot_l0 pos -0.92 2.42 -1.18
+  foot_r1 pos -0.92 2.42 -1.18
+  foot_l2 pos -0.92 2.42 -1.18
+key 5 linear
+  foot_l0 pos -0.48 2.7 -0.61
+  foot_r1 pos -0.48 2.7 -0.61
+  foot_l2 pos -0.48 2.7 -0.61
+key 6 linear
+  foot_l0 pos -0 2.8 -0
+  foot_r1 pos -0 2.8 -0
+  foot_l2 pos -0 2.8 -0
+key 6 smooth
+  body pos 0.45 0.9 0 rot 2 3 3
+  head rot -3 -3 -5
+  guard_l rot 20 0 0
+  guard_r rot -20 0 0
+  crest rot -5 0 0
+key 7 linear
+  foot_l0 pos 0.48 2.7 0.61
+  foot_r1 pos 0.48 2.7 0.61
+  foot_l2 pos 0.48 2.7 0.61
+key 8 linear
+  foot_l0 pos 0.92 2.42 1.18
+  foot_r1 pos 0.92 2.42 1.18
+  foot_l2 pos 0.92 2.42 1.18
+key 9 linear
+  foot_l0 pos 1.31 1.98 1.67
+  foot_r1 pos 1.31 1.98 1.67
+  foot_l2 pos 1.31 1.98 1.67
+key 10 linear
+  foot_l0 pos 1.6 1.4 2.05
+  foot_r1 pos 1.6 1.4 2.05
+  foot_l2 pos 1.6 1.4 2.05
+key 11 linear
+  foot_l0 pos 1.78 0.72 2.28
+  foot_r1 pos 1.78 0.72 2.28
+  foot_l2 pos 1.78 0.72 2.28
+key 12 linear
+  foot_l0 pos 1.85 0 2.36
+  foot_r0 pos -1.85 0 -2.36
+  foot_l1 pos -1.85 0 -2.36
+  foot_r1 pos 1.85 0 2.36
+  foot_l2 pos 1.85 0 2.36
+  foot_r2 pos -1.85 0 -2.36
+key 12 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  crest rot 0 0 0
+key 13 linear
+  foot_r0 pos -1.78 0.72 -2.28
+  foot_l1 pos -1.78 0.72 -2.28
+  foot_r2 pos -1.78 0.72 -2.28
+key 14 linear
+  foot_r0 pos -1.6 1.4 -2.05
+  foot_l1 pos -1.6 1.4 -2.05
+  foot_r2 pos -1.6 1.4 -2.05
+key 15 linear
+  foot_r0 pos -1.31 1.98 -1.67
+  foot_l1 pos -1.31 1.98 -1.67
+  foot_r2 pos -1.31 1.98 -1.67
+key 16 linear
+  foot_r0 pos -0.92 2.42 -1.18
+  foot_l1 pos -0.92 2.42 -1.18
+  foot_r2 pos -0.92 2.42 -1.18
+key 17 linear
+  foot_r0 pos -0.48 2.7 -0.61
+  foot_l1 pos -0.48 2.7 -0.61
+  foot_r2 pos -0.48 2.7 -0.61
+key 18 linear
+  foot_r0 pos -0 2.8 -0
+  foot_l1 pos -0 2.8 -0
+  foot_r2 pos -0 2.8 -0
+key 18 smooth
+  body pos -0.45 0.9 0 rot 2 -3 -3
+  head rot -3 3 5
+  guard_l rot -20 0 0
+  guard_r rot 20 0 0
+  crest rot -5 0 0
+key 19 linear
+  foot_r0 pos 0.48 2.7 0.61
+  foot_l1 pos 0.48 2.7 0.61
+  foot_r2 pos 0.48 2.7 0.61
+key 20 linear
+  foot_r0 pos 0.92 2.42 1.18
+  foot_l1 pos 0.92 2.42 1.18
+  foot_r2 pos 0.92 2.42 1.18
+key 21 linear
+  foot_r0 pos 1.31 1.98 1.67
+  foot_l1 pos 1.31 1.98 1.67
+  foot_r2 pos 1.31 1.98 1.67
+key 22 linear
+  foot_r0 pos 1.6 1.4 2.05
+  foot_l1 pos 1.6 1.4 2.05
+  foot_r2 pos 1.6 1.4 2.05
+key 23 linear
+  foot_r0 pos 1.78 0.72 2.28
+  foot_l1 pos 1.78 0.72 2.28
+  foot_r2 pos 1.78 0.72 2.28
+key 24 linear
+  foot_l0 pos -1.85 0 -2.36
+  foot_r0 pos 1.85 0 2.36
+  foot_l1 pos 1.85 0 2.36
+  foot_r1 pos -1.85 0 -2.36
+  foot_l2 pos -1.85 0 -2.36
+  foot_r2 pos 1.85 0 2.36
+key 24 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+  crest rot 0 0 0
+  root scale 1.64
+
+clip ram
+length 46
+event release 22
+key 0 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  crest rot 0 0 0
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  mark scale 1
+  root scale 1.64
+key 10 smooth
+  body pos 0 -0.85 -1
+  head rot 13 0 0
+  crest rot 24 0 0
+  guard_l rot -20 13 0
+  guard_r rot -20 -13 0
+key 17 smooth
+  body pos 0 -0.9 -2
+  head rot 18 0 0
+  crest rot 31 0 0
+  wing_l rot -8 -12 -24
+  wing_r rot -8 12 24
+  mark scale 1.07
+key 22 in
+  body pos 0 0.5 5.5
+  head rot 13 0 0
+  crest rot 36 0 0
+  guard_l rot -28 22 0
+  guard_r rot -28 -22 0
+key 26 out
+  body pos 0 1.5 2.6
+  head rot -19 0 0
+  crest rot -6 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+key 35 smooth
+  body pos 0 -0.6 0
+  head rot 4 0 0
+key 46 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  crest rot 0 0 0
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  mark scale 1
+  root scale 1.64
+
+clip rock
+length 60
+event release 32
+key 0 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+  boulder pos 0 0 0 scale 0 rot 0 0 0
+  root scale 1.64
+key 9 smooth
+  body pos 0 -0.85 0
+  head rot 7 0 0
+  guard_l rot 8 16 0
+  guard_r rot 8 -16 0
+  boulder pos -12 -10 -1 scale 0.05
+key 17 smooth
+  body pos 0 0.5 0
+  head rot -3 11 0
+  guard_l rot -50 8 0
+  boulder pos -13 1 3 scale 1 rot -20 15 0
+key 25 smooth
+  body pos 0 1 0
+  head rot -9 8 0
+  guard_l rot -114 0 -12
+  guard_r rot 7 -18 0
+  boulder pos -13 14 -6 scale 1 rot -60 35 0
+key 31 in
+  body pos 0 0.6 1
+  head rot 6 0 0
+  guard_l rot -52 10 0
+  boulder pos -11 11 7 scale 1 rot -95 45 0
+key 32 step
+  boulder scale 0
+key 37 out
+  body pos 0 -0.8 1.75
+  head rot 11 0 0
+  guard_l rot 15 9 0
+key 48 smooth
+  body pos 0 0.25 0
+  head rot -4 0 0
+key 60 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+  boulder pos 0 0 0 scale 0 rot 0 0 0
+  root scale 1.64
+
+clip leap
+length 58
+event release 20
+key 0 smooth
+  root scale 1.64 pos 0 0 0
+  head rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+key 13 smooth
+  root scale 1.79 1.26 1.74
+  head rot -13 0 0
+  wing_l rot -25 -15 -52
+  wing_r rot -25 15 52
+  guard_l rot 10 0 0
+  guard_r rot 10 0 0
+key 20 in
+  root scale 1.56 1.82 1.59 pos 0 2 0
+  head rot -10 0 0
+  wing_l rot -16 -22 -69
+  wing_r rot -16 22 69
+key 31 out
+  root scale 1.64 pos 0 13 0
+  head rot 5 0 0
+  guard_l rot -19 0 0
+  guard_r rot -19 0 0
+key 43 in
+  root scale 1.64 pos 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+key 47 out
+  root scale 1.84 1.25 1.77
+  head rot 14 0 0
+key 53 smooth
+  root scale 1.59 1.71 1.62
+key 58 smooth
+  root scale 1.64 pos 0 0 0
+  head rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+
+clip hurt
+length 26
+key 0 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  mark scale 1
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+  root scale 1.64
+key 5 out
+  body pos 0 0.6 -1
+  head rot -21 7 0
+  mark scale 1.17
+  wing_l rot -7 -12 -21
+  wing_r rot -7 12 21
+  guard_l rot -24 0 0
+  guard_r rot -24 0 0
+key 14 smooth
+  body pos 0 -0.6 0.4
+  head rot 6 -5 0
+  mark scale 0.93
+key 26 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  mark scale 1
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+  root scale 1.64
+
+clip down
+length 65
+key 0 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  mark scale 1
+  root scale 1.64
+  guard_l rot 0 0 0
+  guard_r rot 0 0 0
+key 12 out
+  body pos 0 1.4 0
+  head rot -23 0 0
+  wing_l rot -10 -20 -60
+  wing_r rot -10 20 60
+  mark scale 1.15
+key 27 in
+  body pos 0 -1.75 0
+  head rot 20 0 0
+  mark scale 0.85
+  root scale 1.74 1.28 1.67
+  guard_l rot 0 -28 0
+  guard_r rot 0 28 0
+key 35 out
+  body pos 0 -1.5 0
+  head rot 14 0 0
+  wing_l rot -10 -10 -34
+  wing_r rot -10 10 34
+key 50 smooth
+  mark scale 0.8
+  root scale 1.75 1.18 1.69
+key 65 in
+  root scale 0
+
+clip spawn
+length 72
+key 0 smooth
+  root pos 0 48 0 scale 0.13
+  wing_l rot -16 -18 -58
+  wing_r rot -16 18 58
+  head rot 0 0 0
+  jaw_l rot 0 0 0
+  jaw_r rot 0 0 0
+key 14 out
+  root pos 0 28 0 scale 1.64
+  head rot -9 0 0
+key 28 in
+  root pos 0 0 0 scale 1.64
+key 32 out
+  root scale 1.84 1.18 1.72
+  head rot 10 0 0
+key 40 smooth
+  root scale 1.56 1.72 1.61
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+key 52 smooth
+  root scale 1.64
+  head rot -13 0 0
+  jaw_l rot 0 -28 0
+  jaw_r rot 0 28 0
+key 58 in
+  head rot 3 0 0
+  jaw_l rot 0 0 0
+  jaw_r rot 0 0 0
+key 72 smooth
+  root pos 0 0 0 scale 1.64
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  head rot 0 0 0
+  jaw_l rot 0 0 0
+  jaw_r rot 0 0 0
+
+clip rage
+length 55
+loop
+key 0 smooth
+  head rot 5 0 0
+  wing_l rot -6 -7 -20
+  wing_r rot -6 7 20
+  guard_l rot -13 12 0
+  guard_r rot -13 -12 0
+  mark scale 1.06
+  body pos 0 0 0
+  crest rot 0 0 0
+  jaw_l rot 0 0 0
+  jaw_r rot 0 0 0
+  brow_l rot 0 0 -13
+  brow_r rot 0 0 13
+  pupil_l scale 1.1
+  pupil_r scale 1.1
+  root scale 1.64
+key 15 smooth
+  head rot 0 5 0
+  wing_l rot -9 -10 -28
+  wing_r rot -9 10 28
+  mark scale 1.13
+  body pos 0 0.7 0
+  crest rot 10 0 0
+  jaw_l rot 0 -15 0
+  jaw_r rot 0 15 0
+key 25 smooth
+  head rot 7 0 0
+  mark scale 1.02
+  body pos 0 0 0
+  jaw_l rot 0 0 0
+  jaw_r rot 0 0 0
+key 28 smooth
+  brow_l rot 0 0 -21
+  brow_r rot 0 0 21
+  pupil_l scale 0.76
+  pupil_r scale 0.76
+key 42 smooth
+  head rot 0 -6 0
+  mark scale 1.12
+  body pos 0 0.65 0
+key 55 smooth
+  head rot 5 0 0
+  wing_l rot -6 -7 -20
+  wing_r rot -6 7 20
+  guard_l rot -13 12 0
+  guard_r rot -13 -12 0
+  mark scale 1.06
+  body pos 0 0 0
+  crest rot 0 0 0
+  jaw_l rot 0 0 0
+  jaw_r rot 0 0 0
+  brow_l rot 0 0 -13
+  brow_r rot 0 0 13
+  pupil_l scale 1.1
+  pupil_r scale 1.1
+  root scale 1.64

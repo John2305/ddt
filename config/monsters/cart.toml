@@ -1,0 +1,11 @@
+title="火药车"
+model="cart"
+width=1.2
+height=0.9
+hp=755
+speed=140
+weak=[1,1,1]
+role="ally"
+fixed_hp=true
+traits=[{effect="escort",params={home=1.5}}]
+moves=[{id="haul",effect="escort",kind="gate",title="运送",description="沿石路向右行进，撞门时消耗自身炸开一层。",distance=4.5,damage=1}]

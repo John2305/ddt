@@ -1,0 +1,162 @@
+clip idle
+length 80
+loop
+key 0 smooth
+  barb_0 rot 0 0 0
+  barb_1 rot 0 0 0
+  barb_2 rot 0 0 0
+  barb_3 rot 0 0 0
+  barb_4 rot 0 0 0
+  root scale 3.2
+key 20 smooth
+  barb_0 rot 0 0 12
+  barb_1 rot 0 0 -12
+  barb_2 rot 0 0 12
+  barb_3 rot 0 0 -12
+  barb_4 rot 0 0 12
+key 60 smooth
+  barb_0 rot 0 0 -13
+  barb_1 rot 0 0 13
+  barb_2 rot 0 0 -13
+  barb_3 rot 0 0 13
+  barb_4 rot 0 0 -13
+key 80 smooth
+  barb_0 rot 0 0 0
+  barb_1 rot 0 0 0
+  barb_2 rot 0 0 0
+  barb_3 rot 0 0 0
+  barb_4 rot 0 0 0
+  root scale 3.2
+
+clip walk
+length 30
+loop
+key 0 smooth
+  barb_0 rot 0 0 0
+  barb_1 rot 0 0 0
+  barb_2 rot 0 0 0
+  barb_3 rot 0 0 0
+  barb_4 rot 0 0 0
+  root scale 3.2
+key 7 smooth
+  barb_0 rot 0 0 12
+  barb_1 rot 0 0 -12
+  barb_2 rot 0 0 12
+  barb_3 rot 0 0 -12
+  barb_4 rot 0 0 12
+key 22 smooth
+  barb_0 rot 0 0 -13
+  barb_1 rot 0 0 13
+  barb_2 rot 0 0 -13
+  barb_3 rot 0 0 13
+  barb_4 rot 0 0 -13
+key 30 smooth
+  barb_0 rot 0 0 0
+  barb_1 rot 0 0 0
+  barb_2 rot 0 0 0
+  barb_3 rot 0 0 0
+  barb_4 rot 0 0 0
+  root scale 3.2
+
+clip advance
+length 42
+event release 15
+key 0 smooth
+  barb_0 rot 0 0 0 scale 1
+  barb_1 rot 0 0 0 scale 1
+  barb_2 rot 0 0 0 scale 1
+  barb_3 rot 0 0 0 scale 1
+  barb_4 rot 0 0 0 scale 1
+  vine rot 0 0 0
+  root scale 3.2
+key 8 smooth
+  barb_0 rot 0 0 24
+  barb_1 rot 0 0 24
+  barb_2 rot 0 0 24
+  barb_3 rot 0 0 24
+  barb_4 rot 0 0 24
+  vine rot 0 0 6
+key 15 out
+  barb_0 rot 0 0 -11 scale 1.31 1 1
+  barb_1 rot 0 0 -11 scale 1.31 1 1
+  barb_2 rot 0 0 -11 scale 1.31 1 1
+  barb_3 rot 0 0 -11 scale 1.31 1 1
+  barb_4 rot 0 0 -11 scale 1.31 1 1
+  vine rot 0 0 -9
+key 31 smooth
+  barb_0 rot 0 0 -8
+  barb_1 rot 0 0 -8
+  barb_2 rot 0 0 -8
+  barb_3 rot 0 0 -8
+  barb_4 rot 0 0 -8
+key 32 smooth
+  vine rot 0 0 -5
+key 42 smooth
+  barb_0 rot 0 0 0 scale 1
+  barb_1 rot 0 0 0 scale 1
+  barb_2 rot 0 0 0 scale 1
+  barb_3 rot 0 0 0 scale 1
+  barb_4 rot 0 0 0 scale 1
+  vine rot 0 0 0
+  root scale 3.2
+
+clip hurt
+length 20
+key 0 smooth
+  barb_0 rot 0 0 0
+  barb_1 rot 0 0 0
+  barb_2 rot 0 0 0
+  barb_3 rot 0 0 0
+  barb_4 rot 0 0 0
+  vine rot 0 0 0
+  root scale 3.2
+key 5 smooth
+  barb_0 rot 0 0 36
+  barb_1 rot 0 0 36
+  barb_2 rot 0 0 36
+  barb_3 rot 0 0 36
+  barb_4 rot 0 0 36
+  vine rot 0 0 8
+key 16 smooth
+  barb_0 rot 0 0 -19
+  barb_1 rot 0 0 -19
+  barb_2 rot 0 0 -19
+  barb_3 rot 0 0 -19
+  barb_4 rot 0 0 -19
+key 20 smooth
+  barb_0 rot 0 0 0
+  barb_1 rot 0 0 0
+  barb_2 rot 0 0 0
+  barb_3 rot 0 0 0
+  barb_4 rot 0 0 0
+  vine rot 0 0 0
+  root scale 3.2
+
+clip down
+length 42
+key 0 smooth
+  barb_0 rot 0 0 0
+  barb_1 rot 0 0 0
+  barb_2 rot 0 0 0
+  barb_3 rot 0 0 0
+  barb_4 rot 0 0 0
+  vine scale 1
+  root scale 3.2
+key 5 smooth
+  barb_0 rot 0 0 36
+  barb_1 rot 0 0 36
+  barb_2 rot 0 0 36
+  barb_3 rot 0 0 36
+  barb_4 rot 0 0 36
+key 12 smooth
+  vine scale 1.1 0.42 1
+key 16 smooth
+  barb_0 rot 0 0 -19
+  barb_1 rot 0 0 -19
+  barb_2 rot 0 0 -19
+  barb_3 rot 0 0 -19
+  barb_4 rot 0 0 -19
+key 19 smooth
+  vine scale 1 0.58 1
+key 42 smooth
+  vine scale 0.7 0.03 0.6

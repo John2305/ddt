@@ -1,0 +1,444 @@
+clip idle
+length 112
+loop
+key 0 smooth
+  top pos 0 0 0 rot 0 0 0
+  bough_l rot 2 0 0
+  bough_r rot -3 0 0
+  trunk rot 0 0 0
+  fruit_0 pos 0 0 0
+  fruit_1 pos 0 0 0
+  fruit_2 pos 0 0 0
+  eyes scale 1
+  root scale 2.48
+key 28 smooth
+  top pos 0 1 0 rot 3 6 -4
+  bough_l rot 2 0 9
+  bough_r rot -3 0 6
+  trunk rot 0 0 0
+  fruit_0 pos 0 1 0
+  fruit_1 pos 0 -1 0
+  fruit_2 pos 0 1 0
+key 52 smooth
+  eyes scale 1 1 1
+key 56 smooth
+  top pos 0 0 0 rot 0 0 -0
+  bough_l rot 2 0 0
+  bough_r rot -3 0 0
+  trunk rot 0 0 0
+  fruit_0 pos 0 0 0
+  fruit_1 pos 0 -0 0
+  fruit_2 pos 0 0 0
+  eyes scale 1 0.13 1
+key 60 smooth
+  eyes scale 1 1 1
+key 84 smooth
+  top pos 0 -1 0 rot -3 -6 4
+  bough_l rot 2 0 -9
+  bough_r rot -3 0 -6
+  trunk rot 0 0 0
+  fruit_0 pos 0 -1 0
+  fruit_1 pos 0 1 0
+  fruit_2 pos 0 -1 0
+key 112 smooth
+  top pos 0 -0 0 rot -0 -0 0
+  bough_l rot 2 0 -0
+  bough_r rot -3 0 -0
+  trunk rot 0 0 0
+  fruit_0 pos 0 -0 0
+  fruit_1 pos 0 0 0
+  fruit_2 pos 0 -0 0
+  eyes scale 1
+  root scale 2.48
+
+clip walk
+length 64
+loop
+key 0 smooth
+  top pos 0 0 0 rot 0 0 0
+  bough_l rot 2 0 0
+  bough_r rot -3 0 0
+  trunk rot 0 0 0
+  fruit_0 pos 0 0 0
+  fruit_1 pos 0 0 0
+  fruit_2 pos 0 0 0
+  eyes scale 1
+  root scale 2.48
+key 16 smooth
+  top pos 0 1.5 0 rot 4.5 9 -6
+  bough_l rot 2 0 13.5
+  bough_r rot -3 0 9
+  trunk rot 0 0 0
+  fruit_0 pos 0 1.5 0
+  fruit_1 pos 0 -1.5 0
+  fruit_2 pos 0 1.5 0
+key 28 smooth
+  eyes scale 1 1 1
+key 32 smooth
+  top pos 0 0 0 rot 0 0 -0
+  bough_l rot 2 0 0
+  bough_r rot -3 0 0
+  trunk rot 0 0 0
+  fruit_0 pos 0 0 0
+  fruit_1 pos 0 -0 0
+  fruit_2 pos 0 0 0
+  eyes scale 1 0.13 1
+key 36 smooth
+  eyes scale 1 1 1
+key 48 smooth
+  top pos 0 -1.5 0 rot -4.5 -9 6
+  bough_l rot 2 0 -13.5
+  bough_r rot -3 0 -9
+  trunk rot 0 0 0
+  fruit_0 pos 0 -1.5 0
+  fruit_1 pos 0 1.5 0
+  fruit_2 pos 0 -1.5 0
+key 64 smooth
+  top pos 0 -0 0 rot -0 -0 0
+  bough_l rot 2 0 -0
+  bough_r rot -3 0 -0
+  trunk rot 0 0 0
+  fruit_0 pos 0 -0 0
+  fruit_1 pos 0 0 0
+  fruit_2 pos 0 -0 0
+  eyes scale 1
+  root scale 2.48
+
+clip rage
+length 52
+loop
+key 0 smooth
+  top pos 0 0 0 rot 0 0 0
+  bough_l rot 2 0 0
+  bough_r rot -3 0 0
+  trunk rot 0 0 0
+  fruit_0 pos 0 0 0
+  fruit_1 pos 0 0 0
+  fruit_2 pos 0 0 0
+  eyes scale 1
+  grin scale 1
+  frown scale 0
+  root scale 2.48
+key 6 smooth
+  eyes scale 1
+  grin scale 1
+  frown scale 0
+key 8 smooth
+  eyes scale 0
+  grin scale 0
+  frown scale 1
+key 13 smooth
+  top pos 0 2.1 0 rot 6.3 12.6 -8.4
+  bough_l rot 2 0 18.9
+  bough_r rot -3 0 12.6
+  trunk rot 0 0 0
+  fruit_0 pos 0 2.1 0
+  fruit_1 pos 0 -2.1 0
+  fruit_2 pos 0 2.1 0
+key 22 smooth
+  eyes scale 1 1 1
+key 26 smooth
+  top pos 0 0 0 rot 0 0 -0
+  bough_l rot 2 0 0
+  bough_r rot -3 0 0
+  trunk rot 0 0 0
+  fruit_0 pos 0 0 0
+  fruit_1 pos 0 -0 0
+  fruit_2 pos 0 0 0
+  eyes scale 1 0.13 1
+key 30 smooth
+  eyes scale 1 1 1
+key 38 smooth
+  eyes scale 0
+  grin scale 0
+  frown scale 1
+key 39 smooth
+  top pos 0 -2.1 0 rot -6.3 -12.6 8.4
+  bough_l rot 2 0 -18.9
+  bough_r rot -3 0 -12.6
+  trunk rot 0 0 0
+  fruit_0 pos 0 -2.1 0
+  fruit_1 pos 0 2.1 0
+  fruit_2 pos 0 -2.1 0
+key 42 smooth
+  eyes scale 1
+  grin scale 1
+  frown scale 0
+key 52 smooth
+  top pos 0 -0 0 rot -0 -0 0
+  bough_l rot 2 0 -0
+  bough_r rot -3 0 -0
+  trunk rot 0 0 0
+  fruit_0 pos 0 -0 0
+  fruit_1 pos 0 0 0
+  fruit_2 pos 0 -0 0
+  eyes scale 1
+  grin scale 1
+  frown scale 0
+  root scale 2.48
+
+clip spawn
+length 62
+key 0 smooth
+  trunk scale 0.6 0.06 0.6
+  top scale 0.2
+  root scale 2.48
+key 24 out
+  trunk scale 0.84 1.15 0.84
+  top scale 0.91
+key 37 smooth
+  trunk scale 1.08 0.89 1.08
+  top scale 1.17
+key 49 smooth
+  top scale 0.94
+key 62 smooth
+  trunk scale 1
+  top scale 1
+  root scale 2.48
+
+clip hurt
+length 20
+key 0 smooth
+  top rot 0 0 0
+  trunk scale 1
+  eyes scale 1
+  root scale 2.48
+key 4 out
+  top rot 8 -18 12
+  trunk scale 1 0.86 1
+  eyes scale 1 0.15 1
+key 9 smooth
+  top rot -4 11 -9
+  trunk scale 0.95 1.05 1
+key 20 smooth
+  top rot 0 0 0
+  trunk scale 1
+  eyes scale 1
+  root scale 2.48
+
+clip down
+length 58
+key 0 smooth
+  top rot 0 0 0
+  eyes scale 1
+  trunk scale 1
+  root scale 2.48
+key 9 smooth
+  top rot 13 -15 20
+  eyes scale 1 0.15 1
+key 23 smooth
+  top rot -13 23 -18
+  trunk scale 1.2 0.63 1.2
+key 34 in
+  top rot 17 -20 13
+  trunk scale 1.25 0.33 1.25
+key 40 smooth
+  trunk scale 1 0.46 1
+key 58 smooth
+  trunk scale 0.86 0.08 0.86
+
+clip drop
+length 68
+event release 29
+key 0 smooth
+  top pos 0 0 0 rot 0 0 0
+  trunk scale 1
+  bough_l rot 0 0 0
+  bough_r rot 0 0 0
+  eyes scale 1
+  grin scale 1
+  frown scale 0
+  fruit_0 pos 0 0 0 rot 0 0 0 scale 1
+  fruit_1 pos 0 0 0 rot 0 0 0 scale 1
+  fruit_2 pos 0 0 0 rot 0 0 0 scale 1
+  root scale 2.48
+key 8 smooth
+  top pos 0 -0.9 0 rot 4.2 0 -1.2
+  trunk scale 0.98 0.98 1
+  bough_l rot 0 0 12.6
+  bough_r rot 0 0 -12.6
+key 21 smooth
+  top pos 0 2.97 0 rot -13.86 0 3.96
+  trunk scale 1.08 1.05 1
+  bough_l rot 0 0 -41.58
+  bough_r rot 0 0 41.58
+  fruit_0 pos 0 2 0 rot 1.44 0 2 scale 1.18
+  fruit_1 pos 0 2 0 rot 1.44 0 2 scale 1.18
+  fruit_2 pos 0 2 0 rot 1.44 0 2 scale 1.18
+key 23 smooth
+  eyes scale 1
+  grin scale 1
+  frown scale 0
+key 25 smooth
+  eyes scale 0
+  grin scale 0
+  frown scale 1
+key 26 smooth
+  top pos 0 3 0 rot -14 0 4
+  trunk scale 1.08 1.05 1
+  bough_l rot 0 0 -42
+  bough_r rot 0 0 42
+key 29 smooth
+  fruit_0 pos 0 5 11 rot 3.6 0 5 scale 1.37
+  fruit_1 pos 0 5 11 rot 3.6 0 5 scale 1.37
+  fruit_2 pos 0 5 11 rot 3.6 0 5 scale 1.37
+key 30 smooth
+  top pos 0 -2.1 0 rot 9.8 0 -2.8
+  trunk scale 0.94 0.96 1
+  bough_l rot 0 0 29.4
+  bough_r rot 0 0 -29.4
+key 39 smooth
+  fruit_0 pos 0 -25 11 rot -18 0 -25 scale 1.21
+  fruit_1 pos 0 -34 11 rot -24.48 0 -34 scale 1.21
+  fruit_2 pos 0 -25 11 rot -18 0 -25 scale 1.21
+key 40 smooth
+  top pos 0 0.96 0 rot -4.48 0 1.28
+  trunk scale 1.03 1.02 1
+  bough_l rot 0 0 -13.44
+  bough_r rot 0 0 13.44
+key 43 smooth
+  eyes scale 0
+  grin scale 0
+  frown scale 1
+key 44 smooth
+  fruit_0 pos 0 -33 11 rot -23.76 0 -33 scale 1
+  fruit_1 pos 0 -42 11 rot -30.24 0 -42 scale 1
+  fruit_2 pos 0 -33 11 rot -23.76 0 -33 scale 1
+key 47 smooth
+  eyes scale 1
+  grin scale 1
+  frown scale 0
+key 48 smooth
+  fruit_0 pos 0 -34 11 rot -24.48 0 -34 scale 0.01
+  fruit_1 pos 0 -43 11 rot -30.96 0 -43 scale 0.01
+  fruit_2 pos 0 -34 11 rot -24.48 0 -34 scale 0.01
+key 50 smooth
+  fruit_0 pos 0 0 0 rot 0 0 0 scale 0.01
+  fruit_1 pos 0 0 0 rot 0 0 0 scale 0.01
+  fruit_2 pos 0 0 0 rot 0 0 0 scale 0.01
+key 53 smooth
+  top pos 0 -0.36 0 rot 1.68 0 -0.48
+  trunk scale 0.99 0.99 1
+  bough_l rot 0 0 5.04
+  bough_r rot 0 0 -5.04
+key 60 smooth
+  fruit_0 pos 0 0 0 rot 0 0 0 scale 1
+  fruit_1 pos 0 0 0 rot 0 0 0 scale 1
+  fruit_2 pos 0 0 0 rot 0 0 0 scale 1
+key 68 smooth
+  top pos 0 0 0 rot 0 0 0
+  trunk scale 1
+  bough_l rot 0 0 0
+  bough_r rot 0 0 0
+  eyes scale 1
+  grin scale 1
+  frown scale 0
+  fruit_0 pos 0 0 0 rot 0 0 0 scale 1
+  fruit_1 pos 0 0 0 rot 0 0 0 scale 1
+  fruit_2 pos 0 0 0 rot 0 0 0 scale 1
+  root scale 2.48
+
+clip rise
+length 68
+event release 29
+key 0 smooth
+  top pos 0 0 0 rot 0 0 0
+  trunk scale 1
+  bough_l rot 0 0 0
+  bough_r rot 0 0 0
+  eyes scale 1
+  grin scale 1
+  frown scale 0
+  fruit_0 pos 0 0 0 rot 0 0 0 scale 1
+  fruit_1 pos 0 0 0 rot 0 0 0 scale 1
+  fruit_2 pos 0 0 0 rot 0 0 0 scale 1
+  root scale 2.48
+key 8 smooth
+  top pos 0 0.9 0 rot 4.2 0 -1.2
+  trunk scale 0.98 1.04 1
+  bough_l rot 0 0 -15.6
+  bough_r rot 0 0 15.6
+key 9 smooth
+  fruit_0 pos 0 -1 0 rot -0.72 0 -1 scale 0.06
+  fruit_1 pos 0 -1 0 rot -0.72 0 -1 scale 0.06
+  fruit_2 pos 0 -1 0 rot -0.72 0 -1 scale 0.06
+key 14 smooth
+  fruit_0 pos 0 -33 11 rot -23.76 0 -33 scale 0.01
+  fruit_1 pos 0 -42 11 rot -30.24 0 -42 scale 0.01
+  fruit_2 pos 0 -33 11 rot -23.76 0 -33 scale 0.01
+key 21 smooth
+  top pos 0 -2.97 0 rot -13.86 0 3.96
+  trunk scale 1.08 0.87 1
+  bough_l rot 0 0 51.48
+  bough_r rot 0 0 -51.48
+key 23 smooth
+  eyes scale 1
+  grin scale 1
+  frown scale 0
+key 25 smooth
+  eyes scale 0
+  grin scale 0
+  frown scale 1
+  fruit_0 pos 0 -33 11 rot -23.76 0 -33 scale 1.12
+  fruit_1 pos 0 -42 11 rot -30.24 0 -42 scale 1.12
+  fruit_2 pos 0 -33 11 rot -23.76 0 -33 scale 1.12
+key 26 smooth
+  top pos 0 -3 0 rot -14 0 4
+  trunk scale 1.08 0.87 1
+  bough_l rot 0 0 52
+  bough_r rot 0 0 -52
+key 29 smooth
+  fruit_0 pos 0 -29 11 rot -20.88 0 -29 scale 1.15
+  fruit_1 pos 0 -38 11 rot -27.36 0 -38 scale 1.15
+  fruit_2 pos 0 -29 11 rot -20.88 0 -29 scale 1.15
+key 30 smooth
+  top pos 0 2.1 0 rot 9.8 0 -2.8
+  trunk scale 0.94 1.09 1
+  bough_l rot 0 0 -36.4
+  bough_r rot 0 0 36.4
+key 39 smooth
+  fruit_0 pos 0 4 11 rot 2.88 0 4 scale 1.1
+  fruit_1 pos 0 4 11 rot 2.88 0 4 scale 1.1
+  fruit_2 pos 0 4 11 rot 2.88 0 4 scale 1.1
+key 40 smooth
+  top pos 0 -0.96 0 rot -4.48 0 1.28
+  trunk scale 1.03 0.96 1
+  bough_l rot 0 0 16.64
+  bough_r rot 0 0 -16.64
+key 43 smooth
+  eyes scale 0
+  grin scale 0
+  frown scale 1
+key 46 smooth
+  fruit_0 pos 0 9 11 rot 6.48 0 9 scale 0.01
+  fruit_1 pos 0 9 11 rot 6.48 0 9 scale 0.01
+  fruit_2 pos 0 9 11 rot 6.48 0 9 scale 0.01
+key 47 smooth
+  eyes scale 1
+  grin scale 1
+  frown scale 0
+key 50 smooth
+  fruit_0 pos 0 0 0 rot 0 0 0 scale 0.01
+  fruit_1 pos 0 0 0 rot 0 0 0 scale 0.01
+  fruit_2 pos 0 0 0 rot 0 0 0 scale 0.01
+key 53 smooth
+  top pos 0 0.36 0 rot 1.68 0 -0.48
+  trunk scale 0.99 1.02 1
+  bough_l rot 0 0 -6.24
+  bough_r rot 0 0 6.24
+key 62 smooth
+  fruit_0 pos 0 0 0 rot 0 0 0 scale 1
+  fruit_1 pos 0 0 0 rot 0 0 0 scale 1
+  fruit_2 pos 0 0 0 rot 0 0 0 scale 1
+key 68 smooth
+  top pos 0 0 0 rot 0 0 0
+  trunk scale 1
+  bough_l rot 0 0 0
+  bough_r rot 0 0 0
+  eyes scale 1
+  grin scale 1
+  frown scale 0
+  fruit_0 pos 0 0 0 rot 0 0 0 scale 1
+  fruit_1 pos 0 0 0 rot 0 0 0 scale 1
+  fruit_2 pos 0 0 0 rot 0 0 0 scale 1
+  root scale 2.48

@@ -1,0 +1,13 @@
+[package]
+name = "ddt-game"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+serde_json.workspace = true
+toml.workspace = true
+ddt-core = { path = "../core" }
+ddt-protocol = { path = "../protocol" }
+bevy = { version = "=0.20.1", default-features = false, features = ["std", "async_executor", "bevy_winit", "bevy_window", "bevy_render", "bevy_core_pipeline", "bevy_pbr", "bevy_sprite_render", "bevy_ui_render", "bevy_text", "default_font", "png"] }
+fontdue = "0.9"
+png = "0.18"

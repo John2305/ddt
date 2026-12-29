@@ -1,0 +1,9 @@
+title="啃叶虫"
+model="beetle"
+width=0.6
+height=0.4
+hp=200
+speed=150
+weak=[1,1,1]
+traits=[]
+moves=[{id="gnaw",effect="escort",kind="sprout",title="啃叶",description="朝树苗爬行，碰到树苗就啃叶子。",distance=4,damage=120,range=0.1}]

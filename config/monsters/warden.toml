@@ -1,0 +1,9 @@
+title="门卫"
+model="warden"
+width=1
+height=2
+hp=5400
+speed=132
+weak=[1,1,1]
+traits=[]
+moves=[{id="slam",title="举锤重砸",description="朝标出的目标走两距，挨到就砸，受念经加成。",effect="approach",damage=165,distance=2,range=0.4}]

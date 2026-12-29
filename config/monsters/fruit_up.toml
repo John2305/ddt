@@ -1,0 +1,14 @@
+title="地上果"
+model="fruit_up"
+width=0.6
+height=0.4
+hp=1
+speed=100
+weak=[0,0,0]
+role="object"
+fixed_hp=true
+passive=true
+passable=true
+hover=0
+traits=[{effect="gauntlet",title="冲天果",description="飞过上空会被击落，走过去反而安全。",radius=0.5,duration=15}]
+moves=[{id="rise",title="冲天果",description="飞过上空会被击落，走过去反而安全。",effect="gauntlet"}]

@@ -1,0 +1,112 @@
+style = "smooth"
+world = "temple"
+sky = "dusk"
+
+[palette]
+zenith = 0x654e86
+horizon = 0xfbbc85
+far = 0xba7f86
+hills = 0x74506a
+foliage = 0x322e49
+grass = 0x657045
+tips = 0xd6be70
+root = 0x79604e
+clay = 0x825747
+deep = 0x412d3a
+rock = 0x696279
+fruit = 0xff9844
+
+[light]
+sun = [-0.52, 0.86, 0.46]
+warm = [1.16, 0.74, 0.44]
+sky = [0.46, 0.47, 0.68]
+below = [0.39, 0.29, 0.38]
+clouds = 0.18
+wind = 0.014
+
+[ground]
+surface = "paving"
+grass = ["fern","meadow_flower"]
+embedded = ["votive","rock"]
+strata = ["grass","root","clay","deep","rock"]
+
+[air]
+particle = "firefly"
+fog = 0xf2bc81
+density = 0.36
+
+[[layers]]
+depth = -55.0
+scroll = 0.06
+models = ["cloud","karst"]
+tone = "far"
+fog = 0.72
+layout = [
+  [0,3.9,6.1,1.55],
+  [0,19.8,7.3,1.6],
+  [1,-0.1,-0.3,7.5],
+  [1,4.5,-0.2,10],
+  [1,7,-0.5,6.6],
+  [1,10,0,4.8],
+  [1,13,-0.1,4.9],
+  [1,16,0.1,7.7],
+  [1,19,0,11],
+  [1,24,-1,10.2],
+]
+
+[[layers]]
+depth = -28.0
+scroll = 0.26
+models = ["sanctuary","ruin_wall","grove"]
+tone = "hills"
+fog = 0.63
+layout = [
+  [2,0,-1,8],
+  [1,4,-1,4.5],
+  [0,6.6,-0.3,6.7],
+  [0,12,-0.6,4.3],
+  [0,17,0,5.4],
+  [2,22,-1,7.6],
+  [0,24,0,6.5],
+]
+
+[[layers]]
+depth = -13.0
+scroll = 0.53
+models = ["ruin_wall","ruin_steps","sanctuary","watch_lion","thicket"]
+tone = "foliage"
+fog = 0.57
+layout = [
+  [0,0,-0.4,4],
+  [0,3,-0.7,3.4],
+  [1,5,-0.1,1.3],
+  [3,4.9,1,2.35],
+  [1,9,0,1.2],
+  [2,11.9,0,3.7],
+  [1,14,0,1.2],
+  [3,17.4,1.2,2.35],
+  [0,21,0,4.5],
+  [0,24,0,5.3],
+  [4,9,-0.2,1.2],
+  [4,14.7,-0.4,1.35],
+]
+
+[[layers]]
+depth = -4.0
+scroll = 1.0
+models = ["lamp_post","fern","thicket","watch_lion"]
+tone = "foliage"
+fog = 0.26
+layout = [
+  [0,0.5,-0.3,4.4],
+  [0,23.8,-0.3,3.3],
+  [2,1,-0.6,1.6],
+  [1,2.3,-0.2,1],
+  [1,7.5,-0.2,1.05],
+  [2,11,-0.5,1.25],
+  [1,15.2,-0.2,1.15],
+  [1,20,-0.15,1.05],
+  [2,23.2,-0.4,1.55],
+  [0,7.5,0,2.9],
+  [0,16.5,0,2.9],
+]

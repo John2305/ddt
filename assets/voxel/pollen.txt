@@ -1,0 +1,26 @@
+model pollen
+
+part body
+joint 0 0 0
+pivot 2 2 2
+size 4 4 4
+layer 0
+....
+.QQ.
+.QQ.
+....
+layer 1
+.QQ.
+QQQQ
+QQQQ
+.QQ.
+layer 2
+.QQ.
+QQQQ
+QWWQ
+.WW.
+layer 3
+....
+.QQ.
+.WW.
+.WW.

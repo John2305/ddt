@@ -1,0 +1,105 @@
+clip idle
+length 96
+loop
+key 0 smooth
+  top_seal scale 1
+  base_seal scale 1
+  root scale 2
+key 26 smooth
+  top_seal scale 0.8
+key 48 smooth
+  top_seal scale 1.1
+  base_seal scale 0.8
+key 72 smooth
+  base_seal scale 1.1
+key 96 smooth
+  top_seal scale 1
+  base_seal scale 1
+  root scale 2
+
+clip crack
+length 38
+event release 10
+key 0 smooth
+  top rot 0 0 0 scale 1
+  top_seal scale 1
+  upper_l scale 0 pos 0 0 0 rot 0 0 0
+  upper_r scale 0 pos 0 0 0 rot 0 0 0
+  root scale 2
+key 4 smooth
+  top rot -3 1 3
+  top_seal scale 1.26
+key 9 smooth
+  top rot 1 -2 -3
+  top_seal scale 0.8
+  upper_l scale 0
+  upper_r scale 0
+key 11 in
+  top scale 0
+key 11 smooth
+  upper_l scale 1
+  upper_r scale 1
+key 17 out
+  upper_l scale 0.88 pos -4 5 1 rot -21 10 63
+key 21 out
+  upper_r scale 0.88 pos 4 -1 1 rot 21 10 -31
+key 32 in
+  upper_l scale 0 pos -8 -10 1.7 rot -46 32 108
+key 36 in
+  upper_r scale 0 pos 8 -10 1.7 rot 46 32 -108
+key 38 smooth
+  top rot 0 0 0 scale 0
+  top_seal scale 1
+  upper_l scale 0 pos 0 0 0 rot 0 0 0
+  upper_r scale 0 pos 0 0 0 rot 0 0 0
+  root scale 2
+
+clip damaged
+length 70
+loop
+key 0 smooth
+  top scale 0
+  base_seal scale 1
+  root scale 2
+key 28 smooth
+  base_seal scale 1.14
+key 52 smooth
+  base_seal scale 0.86
+key 70 smooth
+  top scale 0
+  base_seal scale 1
+  root scale 2
+
+clip down
+length 38
+event release 10
+key 0 smooth
+  top scale 0
+  base rot 0 0 0 scale 1
+  base_seal scale 1
+  lower_l scale 0 pos 0 0 0 rot 0 0 0
+  lower_r scale 0 pos 0 0 0 rot 0 0 0
+  root scale 2
+key 4 smooth
+  base rot -3 1 3
+  base_seal scale 1.26
+key 9 smooth
+  base rot 1 -2 -3
+  base_seal scale 0.8
+  lower_l scale 0
+  lower_r scale 0
+key 11 in
+  base scale 0
+key 11 smooth
+  lower_l scale 1
+  lower_r scale 1
+key 17 out
+  lower_l scale 0.88 pos -4 5 1 rot -21 10 63
+key 21 out
+  lower_r scale 0.88 pos 4 -1 1 rot 21 10 -31
+key 32 in
+  lower_l scale 0 pos -8 -10 1.7 rot -46 32 108
+key 36 in
+  lower_r scale 0 pos 8 -10 1.7 rot 46 32 -108
+key 38 smooth
+  base scale 0

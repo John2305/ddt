@@ -1,0 +1,72 @@
+model stud
+
+part body
+joint 0 0 0
+pivot 6 0 5
+size 12 7 10
+layer 0
+............
+..eeeeeeee..
+.eeeeeeeeee.
+.eeeeeeeeee.
+.eeeeeeeeee.
+.eeeeeeeeee.
+.eeeeeeeeee.
+.eeeeeeeeee.
+..eeeeeeee..
+............
+layer 1
+............
+.eeeeeeeeee.
+eeeeeeeeeeee
+eeeeeeeeeeee
+eeeeeeeeeeee
+eeeeeeeeeeee
+eeeeeeeeeeee
+eeeeeeeeeeee
+.eeeeeeeeee.
+............
+layer 2
+............
+.eeeeeeeeee.
+eeeezzzzeeee
+eeezzzzzzeee
+eeezzzzzzeee
+eeezzzzzzeee
+eeezzzzzzeee
+eeeezzzzeeee
+.eeeeeeeeee.
+............
+layer 3-4
+....zzzz....
+.eezzzzzzee.
+eezzzzzzzzee
+ezzzzzzzzzze
+ezzzzzzzzzze
+ezzzzzzzzzze
+ezzzzzzzzzze
+eezzzzzzzzee
+.eezzzzzzee.
+....zzzz....
+layer 5
+............
+..eeeeeeee..
+.eeezzzzeee.
+.eezzLLzzee.
+.eezLLLLzee.
+.eezLLLLzee.
+.eezzLLzzee.
+.eeezzzzeee.
+..eeeeeeee..
+............
+layer 6
+............
+............
+............
+.....LL.....
+....LLLL....
+....LLLL....
+.....LL.....
+............
+............
+............

@@ -1,0 +1,11 @@
+name="mound"
+title="青丘"
+hint="中间的土山高 2.5 距。高抛越顶，或炸开山坡打通直射路线。"
+surface="grass"
+size=[24,12]
+ground=3.0
+players=[4.5,19.5]
+blocks=[[0,0,24,0.5,2]]
+shapes=[
+    {kind="hill",x=6,y=3,width=12,height=2.5},
+]

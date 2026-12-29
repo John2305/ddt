@@ -1,0 +1,9 @@
+title="弹弓手"
+model="slinger"
+width=0.55
+height=0.8
+hp=350
+speed=90
+weak=[1,1,1]
+traits=[]
+moves=[{id="sling",effect="throw",kind="cart",title="射车",description="从墙头朝火药车发射弹丸。",damage=310}]

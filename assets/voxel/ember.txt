@@ -1,0 +1,41 @@
+model ember
+
+part body
+joint 0 0 0
+pivot 2 2 2
+size 5 8 4
+layer 0
+.....
+.YY..
+.YY..
+.....
+layer 1
+.YY..
+YYYY.
+YYYY.
+.YY..
+layer 2
+.YY..
+YYYY.
+YXXY.
+.XX..
+layer 3
+.YYY.
+.YYY.
+.XXY.
+.XXY.
+layer 4
+..YY.
+.YYYY
+.YYYY
+..YY.
+layer 5-6
+.....
+..YYY
+..YYY
+.....
+layer 7
+.....
+...YY
+...YY
+.....

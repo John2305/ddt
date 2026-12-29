@@ -1,0 +1,32 @@
+# A gust, two short shots at the spring and a high arc at the dragon.
+0 temple_boss 0.28 0 576
+0 drake_gust_prep 0.52 0.64
+17 drake_gust_cast 0.69 0.56 0 1 1 -0.58
+22 wind 0.273 0.47 56 0.935 1.19 -0.71
+70 drake_inhale_prep 0.47 0.65
+90 drake_inhale_cast 0.73 0.65
+139 turn 0.53 -0.47
+166 charge 0.345 -0.37 14 0.76 0.92
+184 shoot_tide 0.69 -0.38
+189 fly 0.31 -0.35 9 1.03 0.86 0.12
+195 ice 0.51 0.13
+199 stone 0.18 0.16
+232 turn 0.53 -0.24
+267 charge 0.35 -0.19 15 0.8 0.96
+282 shoot_post 0.67 -0.17
+285 fly 0.31 -0.14 9 0.91 1.08 0.03
+286 spring_freeze_spring_prep 0.41 -0.04
+293 ice 0.31 -0.01
+295 spring_freeze_spring_cast 0.58 -0.04
+332 turn 0.52 -0.21
+350 charge 0.345 -0.19 24 0.74 1.13
+375 shoot_star 0.71 -0.18
+377 fly 0.38 -0.16 72 1.21 0.73 0.69
+418 dive 0.54 0.38 28 0.88 1.23 0.67
+445 hit 0.49 0.66
+446 drake_hit 0.55 0.67
+478 drake_breathe_prep 0.73 0.64
+499 drake_breathe_cast 0.83 0.64 0 1.009 1.02 -0.29
+511 ice_wall_hit 0.34 -0.31
+518 ice_wall_down 0.4 -0.37
+521 debris 0.21 -0.39

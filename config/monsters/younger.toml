@@ -1,0 +1,14 @@
+title = "石头弟弟"
+hp = 1850
+speed = 110
+width = 1.0
+height = 1.5
+model = "younger"
+weak = [1,1,1]
+boss = true
+traits = [{effect="brothers"}]
+moves = [
+    {id="revive", title="拉他起来", description="扶起哥哥，恢复他四成生命。", effect="brothers", allies=0, scale=0.4, params={wake=0.10}},
+    {id="totem_lock", title="立锁图腾", description="每三次行动立起或修复锁图腾，每人只能在自己上一炮的角度上下 10 度内开炮。", effect="brothers", every=3, kind="totem_lock", distance=3},
+    {id="pebbles", title="连掷三石", description="连扔三颗小石头，每颗向最近的人造成 110 伤害。", effect="brothers", count=3, damage=110, error=0.5}
+]

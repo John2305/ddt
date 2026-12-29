@@ -1,0 +1,13 @@
+title = "捕蝇草 F"
+hp = 550
+speed = 128
+model = "flytrap"
+width = 0.8
+height = 0.9
+weak = [1,1,1]
+traits = [
+    {id="grip",title="夹住",description="夹住靠近的人，不能走路或乘飞机，打掉它才能脱身。",effect="gaze",range=1.2}
+]
+moves = [
+    {id="snap",title="咬一口",description="咬伤每个被它夹住的人。",effect="gaze",damage=238}
+]

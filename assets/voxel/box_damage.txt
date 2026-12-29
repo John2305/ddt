@@ -1,0 +1,207 @@
+# Supply case. Front +z. Anchor at bottom centre.
+model box_damage
+
+part case
+joint 0 0 0
+pivot 8 0 6
+size 16 15 12
+layer 0
+................
+..DFFFFFFFFFFD..
+.DDFFFFFFFFFFDD.
+.DDFFFFFFFFFFDD.
+.DDFFFFFFFFFFDD.
+.DDFFFFFFFFFFDD.
+.DDFFFFFFFFFFDD.
+.DDFFFFFFFFFFDD.
+.DDFFFFFFFFFFDD.
+.DDFFFFFFFFFFDD.
+..DFFFFFFFFFFD..
+................
+layer 1
+..DFFFFFFFFFFD..
+.DDFFFFFFFFFFDD.
+DDDFFFFFFFFFFDDD
+DDDFFFFFFFFFFDDD
+DDDFFFFFFFFFFDDD
+DDDFFFFFFFFFFDDD
+DDDFFFFFFFFFFDDD
+DDDFFFFFFFFFFDDD
+DDDFFFFFFFFFFDDD
+DDDFFFFFFFFFFDDD
+.DDFFFFFFFFFFDD.
+..DFFFFFFFFFFD..
+layer 2
+..DDDDDDDDDDDD..
+DDDDDDDDDDDDDDDD
+DDDDDDDDDDDDDDDD
+DDDDDDDDDDDDDDDD
+DDDDDDDDDDDDDDDD
+DDDDDDDDDDDDDDDD
+DDDDDDDDDDDDDDDD
+DDDDDDDDDDDDDDDD
+DDDDDDDDDDDDDDDD
+DDDDDDDDDDDDDDDD
+DDDDDDDDDDDDDDDD
+..DDDDDDDDDDDD..
+layer 3-9
+.HHDDDDDDDDDDHH.
+HHHDDDDDDDDDDHHH
+HHHDDDDDDDDDDHHH
+HHHDDDDDDDDDDHHH
+DDDDDDDDDDDDDDDD
+DDDDDDDDDDDDDDDD
+DDDDDDDDDDDDDDDD
+DDDDDDDDDDDDDDDD
+HHHDDDDDDDDDDHHH
+HHHDDDDDDDDDDHHH
+HHHDDDDDDDDDDHHH
+.HHDDDDDDDDDDHH.
+layer 10
+..zDDDDDDDDDDz..
+zzyyDDDDDDDDyyzz
+zzyyDDDDDDDDyyzz
+zzzDDDDDDDDDDzzz
+zzzDDDDDDDDDDzzz
+zzzDDDDDDDDDDzzz
+zzzDDDDDDDDDDzzz
+zzzDDDDDDDDDDzzz
+zzzDDDDDDDDDDzzz
+zzyyDDDDDDDDyyzz
+zzyyDDDDDDDDyyzz
+..zDDDDDDDDDDz..
+layer 11
+..zFFFFFFFFFFz..
+.zyyFFFFFFFFyyz.
+zzyyFFFFFFFFyyzz
+zzzFFFFFFFFFFzzz
+zzzFFFFFFFFFFzzz
+zzzFFFFFFFFFFzzz
+zzzFFFFFFFFFFzzz
+zzzFFFFFFFFFFzzz
+zzzFFFFFFFFFFzzz
+zzyyFFFFFFFFyyzz
+.zyyFFFFFFFFyyz.
+..zFFFFFFFFFFz..
+layer 12
+................
+..yyFFFFFFFFyy..
+.zyyFFFFFFFFyyz.
+.zzFFFFFFFFFFzz.
+.zzFFFFFFFFFFzz.
+.zzFFFFFFFFFFzz.
+.zzFFFFFFFFFFzz.
+.zzFFFFFFFFFFzz.
+.zzFFFFFFFFFFzz.
+.zyyFFFFFFFFyyz.
+..yyFFFFFFFFyy..
+................
+layer 13-14
+................
+..yy........yy..
+..yy........yy..
+..yy........yy..
+..yy........yy..
+..yy........yy..
+..yy........yy..
+..yy........yy..
+..yy........yy..
+..yy........yy..
+..yy........yy..
+................
+
+part badge
+parent case
+joint 0 7 7
+pivot 6 5 2
+size 11 14 3
+layer 0
+...cccccc..
+...cccccc..
+...cccccc..
+layer 1
+..cccccccc.
+..cccccccc.
+..cccccccc.
+layer 2-4
+.cccccccccc
+.cccccccccc
+.cccccccccc
+layer 5
+ccccccccccc
+ccccccccccc
+.cccccccccc
+layer 6
+cccccccccc.
+cccccccccc.
+..cccccccc.
+layer 7
+cccccccccc.
+cccccccccc.
+...ccccccc.
+layer 8
+cc.ccccccc.
+cc.ccccccc.
+...ccccccc.
+layer 9
+cc..cccccc.
+cc..cccccc.
+....cccccc.
+layer 10
+....ccccc..
+....ccccc..
+....ccccc..
+layer 11-12
+....cccc...
+....cccc...
+....cccc...
+layer 13
+....ccc....
+....ccc....
+....ccc....
+
+part inlay
+parent badge
+joint 0 0 0
+pivot 3 4 1
+size 6 8 4
+layer 0
+......
+.XXXX.
+.WWWW.
+......
+layer 1
+......
+XXXXXX
+XWWWWX
+......
+layer 2
+..XX..
+XXXXXX
+XWWWWX
+..WW..
+layer 3
+..XX..
+XXyyXX
+XXyyXX
+..XX..
+layer 4
+......
+XXyyXX
+XXyyXX
+......
+layer 5
+......
+.Xyyy.
+.Xyyy.
+......
+layer 6
+......
+..Xyy.
+..Xyy.
+......
+layer 7
+......
+...yy.
+...yy.
+......

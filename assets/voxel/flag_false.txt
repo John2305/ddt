@@ -1,0 +1,360 @@
+# Pole at ground origin. Face +Z.
+model flag_false
+
+part base
+joint 0 0 0
+pivot 5 0 5
+size 10 7 10
+layer 0
+..........
+.zzzzzzzz.
+.zzzzzzzz.
+.zzzzzzzz.
+.zzzzzzzz.
+.zzzzzzzz.
+.zzzzzzzz.
+.zzzzzzzz.
+.zzzzzzzz.
+..........
+layer 1-2
+..zzzzzz..
+.zzzzzzzz.
+zzzzzzzzzz
+zzzzzzzzzz
+zzzzzzzzzz
+zzzzzzzzzz
+zzzzzzzzzz
+zzzzzzzzzz
+.zzzzzzzz.
+..zzzzzz..
+layer 3
+..........
+.zzzzzzzz.
+.zzzzzzzz.
+.zzLLLLzz.
+.zzLLLLzz.
+.zzLLLLzz.
+.zzLLLLzz.
+.zzzzzzzz.
+.zzzzzzzz.
+..........
+layer 4-5
+..........
+..........
+...LLLL...
+..LLLLLL..
+..LLLLLL..
+..LLLLLL..
+..LLLLLL..
+...LLLL...
+..........
+..........
+layer 6
+..........
+..........
+..........
+...LLLL...
+...LLLL...
+...LLLL...
+...LLLL...
+..........
+..........
+..........
+
+part pole
+joint 0 5 0
+pivot 3 1 3
+size 6 36 6
+layer 0
+......
+......
+..HH..
+..HH..
+......
+......
+layer 1-29
+......
+..HH..
+.HHHH.
+.HHHH.
+..HH..
+......
+layer 30
+......
+.yyyy.
+.yyyy.
+.yyyy.
+.yyyy.
+......
+layer 31-32
+.yyyy.
+yyyyyy
+yyyyyy
+yyyyyy
+yyyyyy
+.yyyy.
+layer 33-34
+.yyyy.
+yyyyyy
+yyyyyy
+yyyyyy
+yWWyyy
+.WWyy.
+layer 35
+......
+.yyyy.
+.yyyy.
+.yyyy.
+.yyyy.
+......
+
+part cloth
+parent pole
+joint 0 20 0
+pivot 18 8 2
+size 17 16 7
+layer 0
+..qqqqqqqqqqqqqqq
+..qqqqqqqqqqqqqqq
+..qqqqqqqqqqqqqqq
+..qqqqqqqqqqqqqqq
+.................
+.................
+.................
+layer 1-2
+qqqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqqq
+.................
+.................
+.................
+layer 3
+uuuuuuuuuuuuuuqqq
+uuuuuuuuuuuuuuqqq
+uuuuuuuuuuuuuuqqq
+uuuuuwuuuuwuuuqqq
+.....w....w......
+.................
+.................
+layer 4
+uuuuuuuuuuuuuuqqq
+uuuuuuuuuuuuuuqqq
+uuuuuuuuuuuuuuqqq
+uuuuwwwuuwwwuuqqq
+....www..www.....
+.................
+.................
+layer 5-6
+uuuuuuuuuuuuuuqqq
+uuuuuuuuuuuuuuqqq
+uuuuuuwwwwuuuuqqq
+uuuuuwwwwwwuuuqqq
+.....wwwwww......
+......wwww.......
+.................
+layer 7
+uuuuuuuuuuuuuuqqq
+uuuuuuuwwuuuuuqqq
+uuuuuuwwwwuuuuqqq
+uuuuuwwwwwwuuuqqq
+.....wwwwww......
+......wwww.......
+.......ww........
+layer 8
+uuuuuuuuuuuuuuqqq
+uuuuuuuwwuuuuuqqq
+uuuuuwwwwwwuuuqqq
+uuuwwwwwwwwwwuqqq
+...wwwwwwwwww....
+.....wwwwww......
+.......ww........
+layer 9
+uuuuuuuuuuuuuuqqq
+uuuuuuuuuuuuuuqqq
+uuuuuwwwwwwuuuqqq
+uuuwwwwwwwwwwuqqq
+...wwwwwwwwww....
+.....wwwwww......
+.................
+layer 10
+uuuuuuuuuuuuuuqqq
+uuuuuuuuuuuuuuqqq
+uuuuuuuwwuuuuuqqq
+uuuuuuwwwwuuuuqqq
+......wwww.......
+.......ww........
+.................
+layer 11-12
+uuuuuuuuuuuuuuqqq
+uuuuuuuuuuuuuuqqq
+uuuuuuuuuuuuuuqqq
+uuuuuuuwwuuuuuqqq
+.......ww........
+.................
+.................
+layer 13
+qqqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqqq
+qqqqqqqwwqqqqqqqq
+.......ww........
+.................
+.................
+layer 14
+qqqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqqq
+.................
+.................
+.................
+layer 15
+..qqqqqqqqqqqqqqq
+..qqqqqqqqqqqqqqq
+..qqqqqqqqqqqqqqq
+..qqqqqqqqqqqqqqq
+.................
+.................
+.................
+
+part tip
+parent cloth
+joint -16 0 0
+pivot 11 7 2
+size 11 14 4
+layer 0
+qqqqqqqqqqq
+qqqqqqqqqqq
+qqqqqqqqqqq
+qqqqqqqqqqq
+layer 1
+.qqqqqqqqqq
+.qqqqqqqqqq
+.qqqqqqqqqq
+.qqqqqqqqqq
+layer 2
+..uuuuuuuuu
+..uuuuuuuuu
+..uuuuuuuuu
+..uuuuuuuuu
+layer 3
+...uuuuuuuu
+...uuuuuuuu
+...uuuuuuuu
+...uuuuuuuu
+layer 4
+....uuuuuuu
+....uuuuuuu
+....uuuuuuu
+....uuuuuuu
+layer 5
+.....uuuuuu
+.....uuuuuu
+.....uuuuuu
+.....uuuuuu
+layer 6-7
+......uuuuu
+......uuuuu
+......uuuuu
+......uuuuu
+layer 8
+.....uuuuuu
+.....uuuuuu
+.....uuuuuu
+.....uuuuuu
+layer 9
+....uuuuuuu
+....uuuuuuu
+....uuuuuuu
+....uuuuuuu
+layer 10
+...uuuuuuuu
+...uuuuuuuu
+...uuuuuuuu
+...uuuuuuuu
+layer 11
+..uuuuuuuuu
+..uuuuuuuuu
+..uuuuuuuuu
+..uuuuuuuuu
+layer 12
+.qqqqqqqqqq
+.qqqqqqqqqq
+.qqqqqqqqqq
+.qqqqqqqqqq
+layer 13
+qqqqqqqqqqq
+qqqqqqqqqqq
+qqqqqqqqqqq
+qqqqqqqqqqq
+
+part teeth
+parent cloth
+hidden
+joint -12 -7 0
+pivot 12 6 2
+size 22 9 4
+layer 0-3
+......................
+.ww....ww....ww....ww.
+.ww....ww....ww....ww.
+......................
+layer 4-5
+.ww....ww....ww....ww.
+wwww..wwww..wwww..wwww
+wwww..wwww..wwww..wwww
+.ww....ww....ww....ww.
+layer 6-7
+wwww..wwww..wwww..wwww
+wwww..wwww..wwww..wwww
+wwww..wwww..wwww..wwww
+wwww..wwww..wwww..wwww
+layer 8
+.ww....ww....ww....ww.
+wwww..wwww..wwww..wwww
+wwww..wwww..wwww..wwww
+.ww....ww....ww....ww.
+
+part jaw
+parent pole
+hidden
+joint -1 13 0
+pivot 25 2 2
+size 27 9 5
+layer 0
+.rrrrrrrrrrrrrrrrrrrrrrrrr.
+rrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrr
+.rrrrrrrrrrrrrrrrrrrrrrrrr.
+...........................
+layer 1
+rwwrrrrwwrrrrwwrrrrwwrrrrrr
+wwwwrrwwwwrrwwwwrrwwwwrrrrr
+wwwwrrwwwwrrwwwwrrwwwwrrrrr
+rwwMMMMwwMMMMwwMMMMwwMMMrrr
+...MMMMMMMMMMMMMMMMMMMMM...
+layer 2
+wwwwrrwwwwrrwwwwrrwwwwrrrrr
+wwwwrrwwwwrrwwwwrrwwwwrrrrr
+wwwwrrwwwwrrwwwwrrwwwwrrrrr
+wwwwMMwwwwMMwwwwMMwwwwMMrrr
+...MMMMMMMMMMMMMMMMMMMMM...
+layer 3
+wwwwrrwwwwrrwwwwrrwwwwrrrr.
+wwwwrrwwwwrrwwwwrrwwwwrrrrr
+wwwwrrwwwwrrwwwwrrwwwwrrrrr
+wwwwrrwwwwrrwwwwrrwwwwrrrr.
+...........................
+layer 4-5
+.ww....ww....ww....ww......
+wwww..wwww..wwww..wwww.....
+wwww..wwww..wwww..wwww.....
+.ww....ww....ww....ww......
+...........................
+layer 6-8
+...........................
+.ww....ww....ww....ww......
+.ww....ww....ww....ww......
+...........................
+...........................

@@ -1,0 +1,16 @@
+title = "古树像"
+hp = 5400
+speed = 112
+model = "old_tree"
+width = 1.9
+height = 2.5
+weak = [1,1,1]
+boss = true
+traits = [{effect="haste",below=0.3,speed=140}]
+moves = [
+    {title="震地",description="伤害站在地上的人，脚下土层塌陷。",id="quake",effect="quake",damage=350,radius=0.35},
+    {title="放虫",description="召唤爆虫靠近队伍。",id="summon",effect="summon",kind="spark",count=3,distance=5.5},
+    {title="藤笼",description="古树下次行动前打破藤笼，否则被困者受伤。",id="vine",effect="cage",hp=250,damage=650,min_players=2,fallback="quake"},
+    {title="蓄光",description="用冰弹打断，否则下次行动全队受伤。",id="charge_light",effect="charge",damage=800},
+    {title="累倒",description="蓄光被打断后承受双倍伤害。",id="tired",effect="fatigue",duration=1,scale=2}
+]

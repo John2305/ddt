@@ -1,0 +1,34 @@
+model seed
+
+part body
+joint 0 0 0
+pivot 3 3 3
+size 6 6 6
+layer 0
+......
+.EGGE.
+.EGGE.
+.EGGE.
+.EGGE.
+......
+layer 1-3
+.EGGE.
+EEGGEE
+EEGGEE
+EEGGEE
+EEGGEE
+.EGGE.
+layer 4
+.EGGE.
+EEGGEE
+EEGGEE
+EEQQEE
+EEQQEE
+.EGGE.
+layer 5
+......
+.GGGG.
+.GGGG.
+.GQQG.
+.GQQG.
+......

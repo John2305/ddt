@@ -1,0 +1,11 @@
+title = "沉图腾"
+role = "object"
+passive = true
+hp = 250
+speed = 1
+width = 0.5
+height = 1.2
+model = "totem_heavy"
+weak = [1,1,1]
+traits = [{id="stamina_tax", title="沉重", description="每人每回合少 30 体力，击碎图腾后解除。", effect="brothers", count=30}]
+moves = []

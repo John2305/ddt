@@ -1,0 +1,14 @@
+# Starts at the second landing. The three counters change at 31, 135 and 239.
+0 tower_2 0.251 0 414
+4 chanter_chant_prep 0.44 0.19
+31 chanter_chant_cast 0.88 0.17 0 1.06
+108 chanter_chant_prep 0.45 0.24
+135 chanter_chant_cast 0.88 0.28 0 1
+212 chanter_chant_prep 0.43 0.36
+239 chanter_chant_cast 0.87 0.41 0 0.94
+310 step 0.31 0.09
+328 step 0.28 -0.01
+342 step 0.33 -0.04
+353 warden_slam_prep 0.58 -0.08
+376 warden_slam_cast 0.79 -0.12
+377 hit 0.37 -0.13

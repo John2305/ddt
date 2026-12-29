@@ -1,0 +1,9 @@
+title="兽人 O"
+model="orc"
+width=0.8
+height=0.9
+hp=1540
+speed=131
+weak=[1,1,1]
+traits=[]
+moves=[{id="smash",title="重砸",description="向最近的人走两距，贴身抡锤砸下。",effect="approach",distance=2,range=0.1,damage=535}]

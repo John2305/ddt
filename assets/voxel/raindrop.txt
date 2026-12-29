@@ -1,0 +1,42 @@
+model raindrop
+
+part body
+joint 0 0 0
+pivot 3 5 1
+size 5 11 3
+layer 0-1
+II...
+II...
+.....
+layer 2
+III..
+III..
+.....
+layer 3
+.II..
+.II..
+.....
+layer 4
+.II..
+.II..
+..I..
+layer 5
+..I..
+.III.
+..I..
+layer 6
+..I..
+..II.
+..II.
+layer 7
+.....
+..II.
+..II.
+layer 8
+.....
+..III
+..III
+layer 9-10
+.....
+...II
+...II

@@ -1,0 +1,675 @@
+# The tiptoeing N lifts a star.
+model nymph
+
+part letter
+joint 0 6 0
+pivot 12 2 3
+size 24 31 6
+layer 0
+........................
+..HHH..............HHH..
+.HHHHH............HHHHH.
+.HHHHH............HHHHH.
+..HHH..............HHH..
+........................
+layer 1
+..HHH..............HHH..
+.HHHHH............HHHHH.
+HHHHHHH..........HHHHHHH
+HHHHHHH..........HHHHHHH
+.HHHHH............HHHHH.
+..HHH..............HHH..
+layer 2
+.HHHHH............HHHHH.
+HHHHHHH..........HHHHHHH
+HHHHHHH..........HHHHHHH
+HHHHHHH..........HHHHHHH
+HHHHHHH..........HHHHHHH
+.HHHHH............HHHHH.
+layer 3
+.HHHHH...........HHHHHH.
+HHHHHHH.........HHHHHHHH
+HHHHHHH.........HHHHHHHH
+HHHHHHH.........HHHHHHHH
+HHHHHHH.........HHHHHHHH
+.HHHHH...........HHHHHH.
+layer 4
+.HHHHH...........HHHHHH.
+HHHHHHH.........HHHHHHHH
+HHHHHHH........HHHHHHHHH
+HHHHHHH........HHHHHHHHH
+HHHHHHH.........HHHHHHHH
+.HHHHH...........HHHHHH.
+layer 5
+.HHHHH..........HHHHHHH.
+HHHHHHH........HHHHHHHHH
+HHHHHHH........HHHHHHHHH
+HHHHHHH........HHHHHHHHH
+HHHHHHH........HHHHHHHHH
+.HHHHH..........HHHHHHH.
+layer 6
+.HHHHH.........HHHHHHHH.
+HHHHHHH.......HHHHHHHHHH
+HHHHHHH.......HHHHHHHHHH
+HHHHHHH.......HHHHHHHHHH
+HHHHHHH.......HHHHHHHHHH
+.HHHHH.........HHHHHHHH.
+layer 7
+.xxxxx.........xxxxxxxx.
+xxxxxxx.......xxxxxxxxxx
+LLLLLLL......LLLLLLLLLLL
+LLLLLLL......LLLLLLLLLLL
+LLLLLLL.......LLLLLLLLLL
+.LLLLL.........LLLLLLLL.
+layer 8
+.xxxxx........xxxxxxxxx.
+xxxxxxx......xxxxxxxxxxx
+LLLLLLL......LLLLLLLLLLL
+LLLLLLL......LLLLLLLLLLL
+LLLLLLL......LLLLLLLLLLL
+.LLLLL........LLLLLLLLL.
+layer 9
+.xxxxx.......xxxxxxxxxx.
+xxxxxxx.....xxxxxxxxxxxx
+LLLLLLL.....LLLLLLLLLLLL
+LLLLLLL.....LLLLLLLLLLLL
+LLLLLLL.....LLLLLLLLLLLL
+.LLLLL.......LLLLLLLLLL.
+layer 10
+.xxxxx.......xxxxxxxxxx.
+xxxxxxx.....xxxxxxxxxxxx
+LLLLLLL....LLLLLLLLLLLLL
+LLLLLLL....LLLLLLLLLLLLL
+LLLLLLL.....LLLLLLLLLLLL
+.LLLLL.......LLLLLLLLLL.
+layer 11
+.xxxxx......xxxxxxxxxxx.
+xxxxxxx....xxxxxxxxxxxxx
+LLLLLLL....LLLLLLLLLLLLL
+LLLLLLL....LLLLLLLLLLLLL
+LLLLLLL....LLLLLLLLLLLLL
+.LLLLL......LLLLLLLLLLL.
+layer 12
+.xxxxx.....xxxxxx.xxxxx.
+xxxxxxx...xxxxxxxxxxxxxx
+LLLLLLL...LLLLLLLLLLLLLL
+LLLLLLL...LLLLLLLLLLLLLL
+LLLLLLL...LLLLLLLLLLLLLL
+.LLLLL.....LLLLLL.LLLLL.
+layer 13
+.xxxxx.....xxxxx..xxxxx.
+xxxxxxx...xxxxxxxxxxxxxx
+LLLLLLL..LLLLLLLLLLLLLLL
+LLLLLLL..LLLLLLLLLLLLLLL
+LLLLLLL...LLLLLLLLLLLLLL
+.LLLLL.....LLLLL..LLLLL.
+layer 14
+.xxxxx....xxxxx...xxxxx.
+xxxxxxx..xxxxxxx.xxxxxxx
+LLLLLLL..LLLLLLLLLLLLLLL
+LLLLLLL..LLLLLLLLLLLLLLL
+LLLLLLL..LLLLLLL.LLLLLLL
+.LLLLL....LLLLL...LLLLL.
+layer 15
+.xxxxx...xxxxxx...xxxxx.
+xxxxxxx.xxxxxxxx.xxxxxxx
+LLLLLLL.LLLLLLLL.LLLLLLL
+LLLLLLL.LLLLLLLL.LLLLLLL
+LLLLLLL.LLLLLLLL.LLLLLLL
+.LLLLL...LLLLLL...LLLLL.
+layer 16
+.xxxxx...xxxxx....xxxxx.
+xxxxxxx.xxxxxxx..xxxxxxx
+LLLLLLLLLLLLLLL..LLLLLLL
+LLLLLLLLLLLLLLL..LLLLLLL
+LLLLLLL.LLLLLLL..LLLLLLL
+.LLLLL...LLLLL....LLLLL.
+layer 17
+.xxxxx..xxxxx.....xxxxx.
+xxxxxxxxxxxxxx...xxxxxxx
+LLLLLLLLLLLLLLL..LLLLLLL
+LLLLLLLLLLLLLLL..LLLLLLL
+LLLLLLLLLLLLLL...LLLLLLL
+.LLLLL..LLLLL.....LLLLL.
+layer 18
+.xxxxx.xxxxxx.....xxxxx.
+xxxxxxxxxxxxxx...xxxxxxx
+LLLLLLLLLLLLLL...LLLLLLL
+LLLLLLLLLLLLLL...LLLLLLL
+LLLLLLLLLLLLLL...LLLLLLL
+.LLLLL.LLLLLL.....LLLLL.
+layer 19
+.xxxxxxxxxxx......xxxxx.
+xxxxxxxxxxxxx....xxxxxxx
+LLLLLLLLLLLLL....LLLLLLL
+LLLLLLLLLLLLL....LLLLLLL
+LLLLLLLLLLLLL....LLLLLLL
+.LLLLLLLLLLL......LLLLL.
+layer 20
+.xxxxxxxxxx.......xxxxx.
+xxxxxxxxxxxx.....xxxxxxx
+LLLLLLLLLLLLL....LLLLLLL
+LLLLLLLLLLLLL....LLLLLLL
+LLLLLLLLLLLL.....LLLLLLL
+.LLLLLLLLLL.......LLLLL.
+layer 21
+.xxxxxxxxxx.......xxxxx.
+xxxxxxxxxxxx.....xxxxxxx
+LLLLLLLLLLLL.....LLLLLLL
+LLLLLLLLLLLL.....LLLLLLL
+LLLLLLLLLLLL.....LLLLLLL
+.LLLLLLLLLL.......LLLLL.
+layer 22
+.xxxxxxxxx........xxxxx.
+xxxxxxxxxxx......xxxxxxx
+LLLLLLLLLLL......LLLLLLL
+LLLLLLLLLLL......LLLLLLL
+LLLLLLLLLLL......LLLLLLL
+.LLLLLLLLL........LLLLL.
+layer 23
+.xxxxxxxx.........xxxxx.
+xxxxxxxxxx.......xxxxxxx
+LLLLLLLLLLL......LLLLLLL
+LLLLLLLLLLL......LLLLLLL
+LLLLLLLLLL.......LLLLLLL
+.LLLLLLLL.........LLLLL.
+layer 24
+.dddxxxxx.........xxxxx.
+ddddxxxxxx.......xxxxxxx
+ddddLLLLLL.......LLLLLLL
+ddddLLLLLL.......LLLLLLL
+ddddLLLLLL.......LLLLLLL
+.dddLLLLL.........LLLLL.
+layer 25
+.dddxxxx..........xxxxx.
+ddddxxxxx........xxxxxxx
+ddddLLLLL........LLLLLLL
+ddddLLLLL........LLLLLLL
+ddddLLLLL........LLLLLLL
+.dddLLLL..........LLLLL.
+layer 26
+.dddxxx...........xxxxx.
+ddddxxxx.........xxxxxxx
+ddddLLLLL........LLLLLLL
+ddddLLLLL........LLLLLLL
+ddddLLLL.........LLLLLLL
+.dddLLL...........LLLLL.
+layer 27
+.dddxxx...........xxxxx.
+ddddxxxx.........xxxxxxx
+ddddLLLL.........LLLLLLL
+ddddLLLL.........LLLLLLL
+ddddLLLL.........LLLLLLL
+.dddLLL...........LLLLL.
+layer 28
+.dddxx............xxxxx.
+ddddxxx..........xxxxxxx
+ddddLLL..........LLLLLLL
+ddddLLL..........LLLLLLL
+ddddLLL..........LLLLLLL
+.dddLL............LLLLL.
+layer 29
+..ddx..............xxx..
+.dddxx............xxxxx.
+ddddLLL..........LLLLLLL
+ddddLLL..........LLLLLLL
+.dddLL............LLLLL.
+..ddL..............LLL..
+layer 30
+........................
+..ddx..............xxx..
+.dddLL............LLLLL.
+.dddLL............LLLLL.
+..ddL..............LLL..
+........................
+
+part eye_l
+parent letter
+joint -2.6 13.5 3.4
+pivot 2.4 3.5 2.4
+size 5 7 5
+layer 0
+.....
+.....
+.www.
+.....
+.....
+layer 1
+.....
+.www.
+wwww.
+.wjw.
+..j..
+layer 2
+..w..
+wwwww
+wwwww
+wjjj.
+.jjj.
+layer 3
+..w..
+wwwww
+wwwww
+wjjjw
+.jjj.
+layer 4
+..w..
+wwwww
+wwwww
+wjjj.
+.SSj.
+layer 5
+.....
+.www.
+wwww.
+.wjw.
+.....
+layer 6
+.....
+.....
+.www.
+.....
+.....
+
+part eye_r
+parent letter
+joint 2.6 13.5 3.4
+pivot 2.6 3.5 2.4
+size 5 7 5
+layer 0
+.....
+.....
+.www.
+.....
+.....
+layer 1
+.....
+.www.
+.wwww
+.wjj.
+..jj.
+layer 2
+..w..
+wwwww
+wwwww
+.wjjw
+..jj.
+layer 3
+..w..
+wwwww
+wwwww
+wjjjw
+.jjj.
+layer 4
+..w..
+wwwww
+wwwww
+.wjjw
+..Sj.
+layer 5
+.....
+.www.
+.wwww
+.www.
+.....
+layer 6
+.....
+.....
+.www.
+.....
+.....
+
+part foot_l
+joint -8 2 0
+pivot 3 2 3
+size 6 7 7
+layer 0
+......
+......
+......
+......
+.DDDD.
+.DDDD.
+......
+layer 1
+......
+......
+..pp..
+.pppp.
+pppppp
+pppppp
+.pppp.
+layer 2
+..pp..
+.pppp.
+.pppp.
+.pppp.
+pppppp
+pppppp
+.pppp.
+layer 3
+.pppp.
+.pppp.
+.pppp.
+.pppp.
+.pppp.
+.pppp.
+.pppp.
+layer 4
+.pppp.
+.pppp.
+.pppp.
+.pppp.
+..pp..
+..pp..
+......
+layer 5
+..pp..
+.pppp.
+.pppp.
+..pp..
+......
+......
+......
+layer 6
+......
+..pp..
+..pp..
+......
+......
+......
+......
+
+part foot_r
+joint 8 2 0
+pivot 3 2 3
+size 6 7 7
+layer 0
+......
+......
+......
+......
+.DDDD.
+.DDDD.
+......
+layer 1
+......
+......
+..pp..
+.pppp.
+pppppp
+pppppp
+.pppp.
+layer 2
+..pp..
+.pppp.
+.pppp.
+.pppp.
+pppppp
+pppppp
+.pppp.
+layer 3
+.pppp.
+.pppp.
+.pppp.
+.pppp.
+.pppp.
+.pppp.
+.pppp.
+layer 4
+.pppp.
+.pppp.
+.pppp.
+.pppp.
+..pp..
+..pp..
+......
+layer 5
+..pp..
+.pppp.
+.pppp.
+..pp..
+......
+......
+......
+layer 6
+......
+..pp..
+..pp..
+......
+......
+......
+......
+
+part glove
+hidden
+joint 0 0 0
+pivot 5 2 2
+size 10 6 5
+layer 0
+..mmmmmm..
+.mmmmmmmm.
+.mmmmmmmm.
+..mmmmmm..
+..........
+layer 1
+.mmmmmmmm.
+miimmmmmmm
+miimffmffm
+.mmmffmff.
+..........
+layer 2
+.iimmmmmm.
+iiiimmmmmm
+iiiiffmffm
+.iimffmff.
+..........
+layer 3
+.iimmmmm..
+iiimffmff.
+iiimffmff.
+.iimffmff.
+....ff.ff.
+layer 4
+.i........
+iii.......
+iii.ff.ff.
+.i..ff.ff.
+..........
+layer 5
+..........
+ii........
+ii........
+..........
+..........
+
+part prize
+hidden
+joint 0 0 0
+pivot 6 5 3
+size 12 11 7
+layer 0
+............
+............
+..XX....XX..
+..XX....XX..
+............
+............
+............
+layer 1
+............
+...XX..XX...
+..XXXXXXXX..
+..XXXXXXXX..
+...XX..XX...
+............
+............
+layer 2
+............
+...XXXXXX...
+..XXXXXXXX..
+..XXXXXXXX..
+...XXXXXX...
+............
+............
+layer 3
+....XXXX....
+...XXXXXX...
+...XXXXXX...
+...XXXXXX...
+...XXXXXX...
+....WWWW....
+.....WW.....
+layer 4
+....XXXX....
+...XXXXXX...
+..XXXXXXXX..
+..XXXXXXXX..
+...XXWWXX...
+....WWWW....
+....WWWW....
+layer 5
+....XXXX....
+..XXXXXXXX..
+.XXXXXXXXXX.
+.XXXXXXXXXX.
+..XXXWWXXX..
+....WWWW....
+....WWWW....
+layer 6
+....XXXX....
+..XXXXXXXX..
+XXXXXXXXXXXX
+XXXXXXXXXXXX
+..XXXXXXXX..
+....WWWW....
+.....WW.....
+layer 7
+............
+....XXXX....
+.XXXXXXXXXX.
+.XXXXXXXXXX.
+....XXXX....
+............
+............
+layer 8
+............
+.....XX.....
+....XXXX....
+....XXXX....
+.....XX.....
+............
+............
+layer 9-10
+............
+............
+.....XX.....
+.....XX.....
+............
+............
+............
+
+part sack
+hidden
+joint 0 0 0
+pivot 6 5 4
+size 12 10 9
+layer 0
+............
+.....EE.....
+...EEEEEE...
+..EEEEEEEE..
+..EEEEEEEE..
+...EEEEEE...
+.....EE.....
+............
+............
+layer 1
+............
+..EEEEEEEE..
+.EEEEEEEEEE.
+.EEEEEEEEEE.
+.EEEEEEEEEE.
+.EEEEEEEEEE.
+..EEEEEEEE..
+............
+............
+layer 2
+...EEEEEE...
+.EEEEEEEEEE.
+.EEEEEEEEEE.
+.EEEEEEEEEE.
+.EEEEEEEEEE.
+.EEEEEEEEEE.
+.EEEEEEEEEE.
+...EEEEEE...
+............
+layer 3
+..EEEEEEEE..
+.EEEEEEEEEE.
+.EEEEEEEEEE.
+EEEEEEEEEEEE
+EEEEEEEEEEEE
+.EEEEEEEEEE.
+.EEEEEEEEEE.
+..EEEyyEEE..
+............
+layer 4-5
+..EEEEEEEE..
+.EEEEEEEEEE.
+.EEEEEEEEEE.
+EEEEEEEEEEEE
+EEEEEEEEEEEE
+.EEEEEEEEEE.
+.EEEEyyEEEE.
+..EEyyyyEE..
+.....yy.....
+layer 6
+..EEEEEEEE..
+.EEEEEEEEEE.
+.EEEEEEEEEE.
+EEEEEEEEEEEE
+EEEEEEEEEEEE
+.EEEEEEEEEE.
+.EEEEEEEEEE.
+..EEEyyEEE..
+............
+layer 7
+...EEEEEE...
+.EEEEEEEEEE.
+.EEEEEEEEEE.
+.EEEEEEEEEE.
+.EEEEEEEEEE.
+.HHHHHHHHHH.
+.HHHHHHHHHH.
+...EEEEEE...
+............
+layer 8
+............
+..EEEEEEEE..
+.EEEEEEEEEE.
+.EEEEEEEEEE.
+.EEEEEEEEEE.
+.HHHHHHHHHH.
+.HHHHHHHHHH.
+............
+............
+layer 9
+............
+.....EE.....
+...EEEEEE...
+..EEEEEEEE..
+..EEEEEEEE..
+...EEEEEE...
+.....EE.....
+............
+............
+
+part wrist
+hidden
+joint 2 11 6
+pivot 1 1 1
+size 12 2 2
+layer 0-1
+eeeeeeeeeeee
+eeeeeeeeeeee

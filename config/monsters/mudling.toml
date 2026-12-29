@@ -1,0 +1,9 @@
+title="泥娃"
+model="mudling"
+width=0.5
+height=0.6
+hp=250
+speed=130
+weak=[1,1,1]
+traits=[{effect="escort"}]
+moves=[{id="cling",effect="escort",title="抱住自爆",description="扑向车或树苗自爆，送桶时会推开挡路的人。",distance=3,damage=300,range=0.08,radius=0.55,params={shove=1.0,bump=100}}]

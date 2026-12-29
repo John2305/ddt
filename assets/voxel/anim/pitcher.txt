@@ -1,0 +1,219 @@
+clip idle
+length 120
+loop
+key 0 smooth
+  stem rot 0 0 0
+  head rot 0 0 0
+  leaf_l rot 0 0 0
+  leaf_r rot 0 0 0
+  bell scale 1
+key 20 smooth
+  stem rot -4 4 -4
+  head rot -7 -15 4
+  leaf_l rot 0 0 -23
+  leaf_r rot 0 0 12
+  bell scale 1.05 1.05 0.93
+key 37 smooth
+  stem rot 5 0 0
+  head rot 4 -10 0
+  leaf_l rot 0 0 0
+  leaf_r rot 0 0 0
+key 42 smooth
+  bell scale 0.85 0.85 1.09
+key 48 smooth
+  bell scale 1.17 1.17 0.85
+key 57 smooth
+  bell scale 1
+key 68 smooth
+  stem rot -3 -6 3
+  head rot -7 19 -8
+  leaf_r rot 0 0 22
+key 89 smooth
+  stem rot 2 0 0
+  head rot 1 13 5
+  leaf_r rot 0 0 0
+key 120 smooth
+  stem rot 0 0 0
+  head rot 0 0 0
+  leaf_l rot 0 0 0
+  leaf_r rot 0 0 0
+  bell scale 1
+
+clip walk
+length 28
+loop
+stride 12
+key 0 linear
+  pad_l pos -1.85 0 -2.36
+  pad_r pos 1.85 0 2.36
+key 0 smooth
+  stem pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  leaf_l rot 0 0 0
+  leaf_r rot 0 0 0
+key 1 linear
+  pad_l pos -1.8 0.45 -2.3
+key 2 linear
+  pad_l pos -1.66 0.87 -2.13
+key 3 linear
+  pad_l pos -1.44 1.25 -1.85
+key 4 linear
+  pad_l pos -1.15 1.56 -1.47
+key 5 linear
+  pad_l pos -0.8 1.8 -1.03
+key 6 linear
+  pad_l pos -0.41 1.95 -0.53
+key 7 linear
+  pad_l pos -0 2 -0
+key 7 smooth
+  stem pos 0 1 0 rot 7 0 7
+  head rot -12 8 -11
+  leaf_l rot 0 0 18
+  leaf_r rot 0 0 18
+key 8 linear
+  pad_l pos 0.41 1.95 0.53
+key 9 linear
+  pad_l pos 0.8 1.8 1.03
+key 10 linear
+  pad_l pos 1.15 1.56 1.47
+key 11 linear
+  pad_l pos 1.44 1.25 1.85
+key 12 linear
+  pad_l pos 1.66 0.87 2.13
+key 13 linear
+  pad_l pos 1.8 0.45 2.3
+key 14 linear
+  pad_l pos 1.85 0 2.36
+  pad_r pos -1.85 0 -2.36
+key 14 smooth
+  stem pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+key 15 linear
+  pad_r pos -1.8 0.45 -2.3
+key 16 linear
+  pad_r pos -1.66 0.87 -2.13
+key 17 linear
+  pad_r pos -1.44 1.25 -1.85
+key 18 linear
+  pad_r pos -1.15 1.56 -1.47
+key 19 linear
+  pad_r pos -0.8 1.8 -1.03
+key 20 linear
+  pad_r pos -0.41 1.95 -0.53
+key 21 linear
+  pad_r pos -0 2 -0
+key 21 smooth
+  stem pos 0 1 0 rot 7 0 -7
+  head rot -12 -8 11
+  leaf_l rot 0 0 -18
+  leaf_r rot 0 0 -18
+key 22 linear
+  pad_r pos 0.41 1.95 0.53
+key 23 linear
+  pad_r pos 0.8 1.8 1.03
+key 24 linear
+  pad_r pos 1.15 1.56 1.47
+key 25 linear
+  pad_r pos 1.44 1.25 1.85
+key 26 linear
+  pad_r pos 1.66 0.87 2.13
+key 27 linear
+  pad_r pos 1.8 0.45 2.3
+key 28 linear
+  pad_l pos -1.85 0 -2.36
+  pad_r pos 1.85 0 2.36
+key 28 smooth
+  stem pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  leaf_l rot 0 0 0
+  leaf_r rot 0 0 0
+
+clip seed
+length 48
+event release 24
+key 0 smooth
+  stem rot 0 0 0
+  head rot 0 0 0 scale 1
+  leaf_l rot 0 0 0
+  leaf_r rot 0 0 0
+  bell scale 1
+  pip pos 0 0 0 scale 0
+key 9 smooth
+  stem rot 8 0 0
+  head rot 13 0 0
+  leaf_l rot 0 0 25
+  leaf_r rot 0 0 -25
+key 19 smooth
+  stem rot -11 0 0
+  head rot -23 0 0 scale 1.14 1.14 1.04
+  leaf_l rot 0 0 -35
+  leaf_r rot 0 0 35
+  bell scale 1.2 1.2 0.85
+  pip pos 0 0 1 scale 0.95
+key 23 in
+  stem rot 4 0 0
+  head rot -32 0 0 scale 0.94
+  bell scale 0.95 0.95 1.28
+  pip pos 0 0 5 scale 1
+key 24 step
+  pip scale 0
+key 29 out
+  stem rot -15 0 0
+  head rot -28 0 9
+  bell scale 1.12 1.12 0.76
+key 38 smooth
+  stem rot 4 0 0
+  head rot 5 0 0
+key 48 smooth
+  stem rot 0 0 0
+  head rot 0 0 0 scale 1
+  leaf_l rot 0 0 0
+  leaf_r rot 0 0 0
+  bell scale 1
+  pip pos 0 0 0 scale 0
+
+clip hurt
+length 25
+key 0 smooth
+  stem rot 0 0 0
+  head rot 0 0 0
+  leaf_l rot 0 0 0
+  leaf_r rot 0 0 0
+key 5 out
+  stem rot 4 -16 16
+  head rot 19 -18 27
+  leaf_l rot 0 0 -46
+  leaf_r rot 0 0 38
+key 15 smooth
+  stem rot 7 0 -3
+  head rot 8 -9 -5
+key 25 smooth
+  stem rot 0 0 0
+  head rot 0 0 0
+  leaf_l rot 0 0 0
+  leaf_r rot 0 0 0
+
+clip down
+length 45
+key 0 smooth
+  stem rot 0 0 0 scale 1
+  head rot 0 0 0
+  bell scale 1
+  leaf_l rot 0 0 0
+  leaf_r rot 0 0 0
+  root scale 1
+key 11 smooth
+  stem rot -6 0 0
+  head rot -10 14 8
+  bell scale 0.8 0.8 1.23
+key 25 in
+  stem rot 17 0 -14 scale 1 0.65 1
+  head rot 45 0 -30
+  leaf_l rot 0 0 55
+  leaf_r rot 0 0 -55
+key 31 smooth
+  stem rot 14 0 -11 scale 1 0.78 1
+  head rot 40 0 -26
+  root scale 1
+key 45 in
+  root scale 0

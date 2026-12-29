@@ -1,0 +1,14 @@
+title="树上果"
+model="fruit_down"
+width=0.65
+height=0.7
+hp=1
+speed=100
+weak=[1,1,1]
+role="object"
+fixed_hp=true
+passive=true
+passable=true
+hover=2.8
+traits=[{effect="gauntlet",title="当头落果",description="经过下方半距内会被砸倒，可以先开炮打掉。",radius=0.5,duration=19}]
+moves=[{id="drop",title="当头落果",description="经过下方半距内会被砸倒，可以先开炮打掉。",effect="gauntlet"}]

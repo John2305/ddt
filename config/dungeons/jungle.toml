@@ -1,0 +1,52 @@
+title = "丛林"
+order = 1
+hard=[{kind="pitcher",action="toss",field="error",value=0.35,hint="投手瞄得更准，别挤成一团。"}]
+
+[[stages]]
+name = "swarm"
+title = "虫潮"
+hint = "挡住两侧的虫群，连发配增伤，别让虫群贴身。"
+surface = "grass"
+params={solo_damage=0.55,duo_damage=0.85}
+size = [24,12]
+ground = 3
+blocks = [[0,0,24,2.65,2]]
+players = [12,10.9,13.1]
+clear = "all"
+fail = "party_down"
+waves=[{kind="crawler", x=[2,22], start=3, every=1, repeats=[2,3,3]}]
+duo_spawns=[{kind="crawler",x=5},{kind="crawler",x=7},{kind="crawler",x=17},{kind="crawler",x=19},{kind="pitcher",x=1.5},{kind="pitcher",x=22.5}]
+solo_spawns = [{kind="crawler",x=5.5},{kind="crawler",x=18.5},{kind="pitcher",x=22.5}]
+spawns = [
+    { kind="crawler", x=4 }, { kind="crawler", x=5.5 }, { kind="crawler", x=7 },
+    { kind="pitcher", x=1.5 }, { kind="crawler", x=17 }, { kind="crawler", x=18.5 },
+    { kind="crawler", x=20 }, { kind="pitcher", x=22.5 }
+]
+
+[[stages]]
+name = "shell"
+title = "硬壳队长"
+hint = "飞到背后连发，所有炮弹落地后队长才转身；有队友就分站两侧。"
+surface = "moss"
+params={solo_damage=0.42,duo_damage=0.85,duo_rear=1.12}
+size = [24,12]
+ground = 4
+players = [4,2.8,5.1]
+blocks = [[0,0,24,3.9,2]]
+clear = "boss"
+fail = "party_down"
+spawns = [{ kind="captain", id="boss", x=17 }]
+
+[[stages]]
+name = "grove"
+title = "古树像"
+hint = "古树发光就用冰弹打断；队友被困时先打碎藤笼。"
+surface = "roots"
+params={solo_damage=0.20,duo_damage=0.82,solo_summon_distance=7.0}
+size = [24,12]
+ground = 4
+players = [6.5,4.5,8.5]
+blocks = [[0,0,24,3.1,2]]
+clear = "boss"
+fail = "party_down"
+spawns = [{ kind="old_tree", id="boss", x=18 }]

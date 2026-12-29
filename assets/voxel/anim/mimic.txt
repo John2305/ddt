@@ -1,0 +1,217 @@
+clip idle
+length 88
+loop
+key 0 smooth
+  prong_l rot 0 0 0
+  prong_r rot 0 0 0
+  body rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.72
+key 18 smooth
+  prong_l rot 0 0 -12
+  prong_r rot 0 0 4
+  body rot 0 0 2
+key 24 smooth
+  prong_l rot 0 0 2
+key 39 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 42 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 45 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 53 smooth
+  prong_r rot 0 0 14
+  body rot 0 0 -2
+key 61 smooth
+  prong_r rot 0 0 -3
+key 88 smooth
+  prong_l rot 0 0 0
+  prong_r rot 0 0 0
+  body rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.72
+
+clip walk
+length 20
+loop
+stride 6.48
+key 0 linear
+  foot_l pos 2.25 0 0
+  foot_r pos -2.25 0 0
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0
+  prong_l rot 0 0 0
+  prong_r rot 0 0 0
+  root scale 0.72
+key 1 linear
+  foot_r pos -2.14 0.8 0
+key 2 linear
+  foot_r pos -1.82 1.53 0
+key 3 linear
+  foot_r pos -1.32 2.1 0
+key 4 linear
+  foot_r pos -0.7 2.47 0
+key 5 linear
+  foot_r pos -0 2.6 0
+key 5 smooth
+  body pos 0 0.8 0 rot 0 -8 6
+  prong_l rot 0 0 13
+  prong_r rot 0 0 -13
+key 6 linear
+  foot_r pos 0.7 2.47 0
+key 7 linear
+  foot_r pos 1.32 2.1 0
+key 8 linear
+  foot_r pos 1.82 1.53 0
+key 9 linear
+  foot_r pos 2.14 0.8 0
+key 10 linear
+  foot_l pos -2.25 0 0
+  foot_r pos 2.25 0 0
+key 10 smooth
+  body pos 0 0 0 rot 0 0 0
+  prong_l rot 0 0 0
+  prong_r rot 0 0 0
+key 11 linear
+  foot_l pos -2.14 0.8 0
+key 12 linear
+  foot_l pos -1.82 1.53 0
+key 13 linear
+  foot_l pos -1.32 2.1 0
+key 14 linear
+  foot_l pos -0.7 2.47 0
+key 15 linear
+  foot_l pos -0 2.6 0
+key 15 smooth
+  body pos 0 0.8 0 rot 0 8 -6
+  prong_l rot 0 0 -13
+  prong_r rot 0 0 13
+key 16 linear
+  foot_l pos 0.7 2.47 0
+key 17 linear
+  foot_l pos 1.32 2.1 0
+key 18 linear
+  foot_l pos 1.82 1.53 0
+key 19 linear
+  foot_l pos 2.14 0.8 0
+key 20 linear
+  foot_l pos 2.25 0 0
+  foot_r pos -2.25 0 0
+key 20 smooth
+  body pos 0 0 0 rot 0 0 0
+  prong_l rot 0 0 0
+  prong_r rot 0 0 0
+  root scale 0.72
+
+clip reveal
+length 42
+key 0 smooth
+  root pos 0 7 0 rot 0 0 0 scale 0
+  prong_l rot 0 0 0
+  prong_r rot 0 0 0
+  jaw scale 0
+key 6 smooth
+  root pos 0 7 0 rot 0 0 0 scale 0
+  prong_l rot 0 0 21
+  prong_r rot 0 0 -21
+key 13 out
+  root pos 0 9 0 rot 0 0 -7 scale 0.68 0.76 0.72
+  jaw scale 1.32
+key 19 smooth
+  root pos 0 10 0 rot 0 0 6 scale 0.76 0.72 0.72
+  prong_l rot 0 0 -10
+  prong_r rot 0 0 10
+key 26 in
+  root pos 0 0 0 rot 0 0 0 scale 0.82 0.55 0.72
+  jaw scale 0.2
+key 33 out
+  root scale 0.7 0.78 0.72
+  jaw scale 0
+key 42 smooth
+  root pos 0 0 0 rot 0 0 0 scale 0.72
+  prong_l rot 0 0 0
+  prong_r rot 0 0 0
+  jaw scale 0
+
+clip bite
+length 34
+event release 16
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  jaw scale 0
+  prong_l rot 0 0 0
+  prong_r rot 0 0 0
+  root scale 0.72
+key 8 smooth
+  body pos 0 -1 0 rot -4 0 4 scale 1.08 0.9 1
+  jaw scale 0.5
+key 12 smooth
+  body pos 0 1 0 rot -6 0 -1 scale 0.97 1.04 1
+  jaw scale 1.22
+  prong_l rot 0 0 13
+  prong_r rot 0 0 -13
+key 16 in
+  body pos 2 -0.8 1 rot 10 7 -5 scale 1.08 0.9 1
+  jaw scale 1.25 0.9 1
+  prong_l rot 0 0 -13
+  prong_r rot 0 0 13
+key 19 out
+  jaw scale 1 0.25 1
+key 25 smooth
+  jaw scale 0
+key 34 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  jaw scale 0
+  prong_l rot 0 0 0
+  prong_r rot 0 0 0
+  root scale 0.72
+
+clip hurt
+length 22
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.72
+key 1 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 4 out
+  body pos -1.4 -0.6 0 rot 11 -13 14 scale 1.09 0.8 0.88
+key 4 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 7 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 12 smooth
+  body pos 0.3 0.2 0 rot -3 8 -5 scale 0.94 1.07 1.04
+key 22 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.72
+
+clip down
+length 38
+key 0 smooth
+  root pos 0 0 0 rot 0 0 0 scale 0.72
+  eye_l scale 1
+  eye_r scale 1
+key 9 out
+  root pos 0 3 0 rot 0 0 -8 scale 0.65 0.81 0.72
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 19 in
+  root pos 0 0 0 rot 0 0 0 scale 0.81 0.18 0.79
+key 23 out
+  root scale 0.72 0.24 0.72
+key 29 smooth
+  root scale 0.63 0.17 0.68
+key 38 in
+  root scale 0

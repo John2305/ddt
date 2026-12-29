@@ -1,0 +1,34 @@
+clip idle
+length 108
+loop
+key 0
+  shell scale 1
+  pearl scale 1
+key 54
+  shell scale 1.05
+  pearl scale 1.1
+
+clip enter
+length 20
+key 0
+  shell scale 0.01
+  pearl scale 0.01
+key 11 out
+  shell scale 1.1
+  pearl scale 1.3
+key 20
+  shell scale 1
+  pearl scale 1
+
+clip break
+length 18
+key 0
+  shell scale 1
+  pearl scale 1
+key 5
+  shell scale 1.09
+  pearl scale 1.15
+key 10
+  pearl scale 0.01
+key 18 in
+  shell scale 0.01 0.01 0.01

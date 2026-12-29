@@ -1,0 +1,11 @@
+title = "锁图腾"
+role = "object"
+passive = true
+hp = 250
+speed = 1
+width = 0.5
+height = 1.2
+model = "totem_lock"
+weak = [1,1,1]
+traits = [{id="angle_lock", title="锁角", description="每人的炮口与自己上一炮相差最多 10 度，击碎图腾后解除。", effect="brothers", count=10}]
+moves = []

@@ -1,0 +1,46 @@
+clip burst
+length 26
+key 0
+  core scale 0.3
+  petal_0 pos 2.2 0.49 -0.6 rot 0 0 13 scale 0.03
+  petal_1 pos 1.07 1.39 0 rot 0 0 53 scale 0.03
+  petal_2 pos -0.1 2.25 0.6 rot 0 0 93 scale 0.03
+  petal_3 pos -1.19 1.29 -0.6 rot 0 0 133 scale 0.03
+  petal_4 pos -2.23 0.29 0 rot 0 0 173 scale 0.03
+  petal_5 pos -1.48 -0.95 0.6 rot 0 0 213 scale 0.03
+  petal_6 pos -0.67 -2.15 -0.6 rot 0 0 253 scale 0.03
+  petal_7 pos 0.67 -1.62 0 rot 0 0 293 scale 0.03
+  petal_8 pos 2 -1.04 0.6 rot 0 0 333 scale 0.03
+key 7 out
+  core scale 1.24
+  petal_0 pos 10.98 2.46 -3 rot 0 0 13 scale 1
+  petal_1 pos 5.33 6.97 0 rot 0 0 53 scale 0.78
+  petal_2 pos -0.51 11.24 3 rot 0 0 93 scale 1
+  petal_3 pos -5.94 6.46 -3 rot 0 0 133 scale 0.78
+  petal_4 pos -11.16 1.45 0 rot 0 0 173 scale 1
+  petal_5 pos -7.39 -4.73 3 rot 0 0 213 scale 0.78
+  petal_6 pos -3.36 -10.74 -3 rot 0 0 253 scale 1
+  petal_7 pos 3.37 -8.1 0 rot 0 0 293 scale 0.78
+  petal_8 pos 9.99 -5.18 3 rot 0 0 333 scale 1
+key 17
+  core scale 0.32
+  petal_0 pos 21.96 4.91 -6 rot 0 0 21 scale 0.72
+  petal_1 pos 10.66 13.94 0 rot 0 0 61 scale 0.56
+  petal_2 pos -1.02 22.48 6 rot 0 0 101 scale 0.72
+  petal_3 pos -11.88 12.92 -6 rot 0 0 141 scale 0.56
+  petal_4 pos -22.31 2.9 0 rot 0 0 181 scale 0.72
+  petal_5 pos -14.78 -9.46 6 rot 0 0 221 scale 0.56
+  petal_6 pos -6.73 -21.47 -6 rot 0 0 261 scale 0.72
+  petal_7 pos 6.75 -16.2 0 rot 0 0 301 scale 0.56
+  petal_8 pos 19.98 -10.35 6 rot 0 0 341 scale 0.72
+key 26 in
+  core scale 0
+  petal_0 pos 28.55 6.38 -7.8 rot 0 0 34 scale 0
+  petal_1 pos 13.86 18.13 0 rot 0 0 74 scale 0
+  petal_2 pos -1.33 29.22 7.8 rot 0 0 114 scale 0
+  petal_3 pos -15.44 16.79 -7.8 rot 0 0 154 scale 0
+  petal_4 pos -29.01 3.76 0 rot 0 0 194 scale 0
+  petal_5 pos -19.22 -12.29 7.8 rot 0 0 234 scale 0
+  petal_6 pos -8.74 -27.91 -7.8 rot 0 0 274 scale 0
+  petal_7 pos 8.77 -21.06 0 rot 0 0 314 scale 0
+  petal_8 pos 25.97 -13.46 7.8 rot 0 0 354 scale 0

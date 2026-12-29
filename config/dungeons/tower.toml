@@ -1,0 +1,62 @@
+title="高塔"
+order=4
+
+hard=[{kind="clock",action="gears",field="radius",value=0.9,hint="齿轮雨范围扩大，走出落点后再开炮。"}]
+
+[[stages]]
+name = "glob"
+title = "分家的胶"
+hint = "快到半血时先停手，等它行动后再集火，抢在分家前打光剩下的血。"
+surface = "tower"
+size = [24,12]
+ground = 3
+blocks = [[0,0,24,2.7,2],[0,3,1,1.5,2],[23,3,1,1.5,2]]
+players = [7,18.5,10.25]
+spawns = [{kind="glob",id="boss",x=12}]
+solo_spawns = [{kind="glob",id="boss",x=8.75}]
+clear = "all"
+fail = "party_down"
+params = {solo_damage=0.16, duo_damage=0.70}
+
+[[stages]]
+name="choir"
+title="念经的"
+hint="别跟门卫硬拼，高抛越过它，先让后排念经的全倒下。"
+surface="tower"
+size=[24,12]
+ground=3
+blocks=[[0,0,24,2.9,2],[0,3,1,2,2],[23,3,1,2,2]]
+players=[8.5,6.5,10.5]
+params={solo_damage=0.30,duo_damage=0.38}
+spawns=[{kind="chanter",x=17},{kind="chanter",x=19},{kind="chanter",x=21},{kind="warden",x=13}]
+solo_spawns=[{kind="chanter",x=17},{kind="chanter",x=21},{kind="warden",x=13}]
+clear="all"
+fail="party_down"
+
+[[stages]]
+name="clock"
+title="十二点的钟"
+hint="每用一个道具、飞一次或开一炮走一格，第十二下大钟立刻出招，伤害永久再加两成。让队友先走出影子，用开炮敲响它。"
+surface="tower"
+size=[24,12]
+ground=3
+blocks=[[0,0,24,3,2],[0,3,1,1.5,2],[23,3,1,1.5,2]]
+players=[8,6,10]
+params={solo_damage=0.53,duo_damage=1.0}
+spawns=[{kind="clock",id="boss",x=17}]
+clear="boss"
+fail="party_down"
+
+[[stages]]
+name = "heart"
+title = "塔心"
+hint = "塔心每次行动重置全队伤害额度，打满仍反伤。用单发重炮，连刺前离开标记至少 1.5 距。"
+surface = "tower"
+size = [24,12]
+ground = 3
+blocks = [[0,0,24,3,2],[0,3,0.7,1.5,2],[23.3,3,0.7,1.5,2]]
+players = [6,18,4]
+params = {solo_damage=0.85, solo_cap=450, duo_cap=720, solo_shield=180, duo_shield=300}
+spawns = [{kind="heart",id="boss",x=12}]
+clear = "boss"
+fail = "party_down"

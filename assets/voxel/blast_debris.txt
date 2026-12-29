@@ -1,0 +1,442 @@
+# One burst at the impact point.
+model blast_debris
+
+part petal_0
+joint 0 0 0
+pivot 3 2 3
+size 6 5 6
+layer 0
+..66..
+666666
+666666
+666666
+666666
+..66..
+layer 1
+.6666.
+666666
+666666
+668866
+668866
+.6666.
+layer 2
+.6666.
+666666
+668866
+888888
+888888
+.6886.
+layer 3
+..66..
+666666
+668866
+888888
+888888
+..88..
+layer 4
+......
+......
+......
+..88..
+..88..
+......
+
+part petal_1
+joint 0 0 0
+pivot 3 2 3
+size 6 5 6
+layer 0
+..FF..
+FFFFFF
+FFFFFF
+FFFFFF
+FFFFFF
+..FF..
+layer 1
+.FFFF.
+FFFFFF
+FFFFFF
+FFGGFF
+FFGGFF
+.FFFF.
+layer 2
+.FFFF.
+FFFFFF
+FFGGFF
+GGGGGG
+GGGGGG
+.FGGF.
+layer 3
+..FF..
+FFFFFF
+FFGGFF
+GGGGGG
+GGGGGG
+..GG..
+layer 4
+......
+......
+......
+..GG..
+..GG..
+......
+
+part petal_2
+joint 0 0 0
+pivot 3 2 3
+size 6 5 6
+layer 0
+..66..
+666666
+666666
+666666
+666666
+..66..
+layer 1
+.6666.
+666666
+666666
+668866
+668866
+.6666.
+layer 2
+.6666.
+666666
+668866
+888888
+888888
+.6886.
+layer 3
+..66..
+666666
+668866
+888888
+888888
+..88..
+layer 4
+......
+......
+......
+..88..
+..88..
+......
+
+part petal_3
+joint 0 0 0
+pivot 3 2 3
+size 6 5 6
+layer 0
+..FF..
+FFFFFF
+FFFFFF
+FFFFFF
+FFFFFF
+..FF..
+layer 1
+.FFFF.
+FFFFFF
+FFFFFF
+FFGGFF
+FFGGFF
+.FFFF.
+layer 2
+.FFFF.
+FFFFFF
+FFGGFF
+GGGGGG
+GGGGGG
+.FGGF.
+layer 3
+..FF..
+FFFFFF
+FFGGFF
+GGGGGG
+GGGGGG
+..GG..
+layer 4
+......
+......
+......
+..GG..
+..GG..
+......
+
+part petal_4
+joint 0 0 0
+pivot 3 2 3
+size 6 5 6
+layer 0
+..66..
+666666
+666666
+666666
+666666
+..66..
+layer 1
+.6666.
+666666
+666666
+668866
+668866
+.6666.
+layer 2
+.6666.
+666666
+668866
+888888
+888888
+.6886.
+layer 3
+..66..
+666666
+668866
+888888
+888888
+..88..
+layer 4
+......
+......
+......
+..88..
+..88..
+......
+
+part petal_5
+joint 0 0 0
+pivot 3 2 3
+size 6 5 6
+layer 0
+..FF..
+FFFFFF
+FFFFFF
+FFFFFF
+FFFFFF
+..FF..
+layer 1
+.FFFF.
+FFFFFF
+FFFFFF
+FFGGFF
+FFGGFF
+.FFFF.
+layer 2
+.FFFF.
+FFFFFF
+FFGGFF
+GGGGGG
+GGGGGG
+.FGGF.
+layer 3
+..FF..
+FFFFFF
+FFGGFF
+GGGGGG
+GGGGGG
+..GG..
+layer 4
+......
+......
+......
+..GG..
+..GG..
+......
+
+part petal_6
+joint 0 0 0
+pivot 3 2 3
+size 6 5 6
+layer 0
+..66..
+666666
+666666
+666666
+666666
+..66..
+layer 1
+.6666.
+666666
+666666
+668866
+668866
+.6666.
+layer 2
+.6666.
+666666
+668866
+888888
+888888
+.6886.
+layer 3
+..66..
+666666
+668866
+888888
+888888
+..88..
+layer 4
+......
+......
+......
+..88..
+..88..
+......
+
+part petal_7
+joint 0 0 0
+pivot 3 2 3
+size 6 5 6
+layer 0
+..FF..
+FFFFFF
+FFFFFF
+FFFFFF
+FFFFFF
+..FF..
+layer 1
+.FFFF.
+FFFFFF
+FFFFFF
+FFGGFF
+FFGGFF
+.FFFF.
+layer 2
+.FFFF.
+FFFFFF
+FFGGFF
+GGGGGG
+GGGGGG
+.FGGF.
+layer 3
+..FF..
+FFFFFF
+FFGGFF
+GGGGGG
+GGGGGG
+..GG..
+layer 4
+......
+......
+......
+..GG..
+..GG..
+......
+
+part petal_8
+joint 0 0 0
+pivot 3 2 3
+size 6 5 6
+layer 0
+..66..
+666666
+666666
+666666
+666666
+..66..
+layer 1
+.6666.
+666666
+666666
+668866
+668866
+.6666.
+layer 2
+.6666.
+666666
+668866
+888888
+888888
+.6886.
+layer 3
+..66..
+666666
+668866
+888888
+888888
+..88..
+layer 4
+......
+......
+......
+..88..
+..88..
+......
+
+part petal_9
+joint 0 0 0
+pivot 3 2 3
+size 6 5 6
+layer 0
+..FF..
+FFFFFF
+FFFFFF
+FFFFFF
+FFFFFF
+..FF..
+layer 1
+.FFFF.
+FFFFFF
+FFFFFF
+FFGGFF
+FFGGFF
+.FFFF.
+layer 2
+.FFFF.
+FFFFFF
+FFGGFF
+GGGGGG
+GGGGGG
+.FGGF.
+layer 3
+..FF..
+FFFFFF
+FFGGFF
+GGGGGG
+GGGGGG
+..GG..
+layer 4
+......
+......
+......
+..GG..
+..GG..
+......
+
+part petal_10
+joint 0 0 0
+pivot 3 2 3
+size 6 5 6
+layer 0
+..66..
+666666
+666666
+666666
+666666
+..66..
+layer 1
+.6666.
+666666
+666666
+668866
+668866
+.6666.
+layer 2
+.6666.
+666666
+668866
+888888
+888888
+.6886.
+layer 3
+..66..
+666666
+668866
+888888
+888888
+..88..
+layer 4
+......
+......
+......
+..88..
+..88..
+......

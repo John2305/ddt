@@ -1,0 +1,154 @@
+clip idle
+length 88
+loop
+key 0 smooth
+  fruit rot 0 0 0 scale 1 1 1
+  leaf rot 0 0 0
+  eyes scale 1
+  root scale 0.86
+key 22 smooth
+  fruit rot 0 4 0 scale 0.98 1.03 1
+  leaf rot 8 3 16
+key 40 smooth
+  eyes scale 1
+key 44 smooth
+  fruit rot 0 0 0 scale 1 1 1
+  leaf rot 0 0 0
+  eyes scale 1 0.13 1
+key 48 smooth
+  eyes scale 1
+key 66 smooth
+  fruit rot 0 -4 0 scale 1.02 0.97 1
+  leaf rot -8 -3 -16
+key 88 smooth
+  fruit rot 0 0 0 scale 1 1 1
+  leaf rot 0 0 0
+  eyes scale 1
+  root scale 0.86
+
+clip walk
+length 40
+loop
+key 0 smooth
+  fruit rot 0 0 0 scale 1 1 1
+  leaf rot 0 0 0
+  root pos 0 0 0 scale 0.86
+  eyes scale 1
+key 10 smooth
+  fruit rot 0 4 0 scale 0.98 1.03 1
+  leaf rot 8 3 16
+  root pos 0 1.25 0
+key 16 smooth
+  eyes scale 1
+key 20 smooth
+  fruit rot 0 0 0 scale 1 1 1
+  leaf rot 0 0 0
+  root pos 0 0 0
+  eyes scale 1 0.13 1
+key 24 smooth
+  eyes scale 1
+key 30 smooth
+  fruit rot 0 -4 0 scale 1.02 0.97 1
+  leaf rot -8 -3 -16
+  root pos 0 1.25 0
+key 40 smooth
+  fruit rot 0 0 0 scale 1 1 1
+  leaf rot 0 0 0
+  root pos 0 0 0 scale 0.86
+  eyes scale 1
+
+clip drop
+length 48
+event release 19
+key 0 smooth
+  leaf rot 0 0 0
+  fruit scale 1
+  face scale 1
+  bite scale 0
+  streak scale 0
+  root pos 0 0 0 scale 0.86
+key 10 smooth
+  leaf rot -8 0 24
+  fruit scale 1.05 0.96 1
+key 13 smooth
+  face scale 1
+  bite scale 0
+key 15 smooth
+  face scale 0
+  bite scale 1
+key 16 smooth
+  leaf rot -14 0 -38
+  fruit scale 1.18 0.78 1
+key 18 smooth
+  streak scale 0
+key 19 out
+  leaf rot 12 0 36
+  fruit scale 0.92 1.13 1
+  root pos 0 0 0
+key 22 smooth
+  streak scale 1
+key 25 linear
+  root pos 0 -6 0
+key 29 smooth
+  streak scale 0
+key 30 in
+  leaf rot 31 0 -23
+  fruit scale 1.17 0.68 1
+  root pos 0 0 0
+key 34 smooth
+  face scale 0
+  bite scale 1
+key 36 smooth
+  face scale 1
+  bite scale 0
+key 38 smooth
+  fruit scale 0.96 1.07 1
+key 48 smooth
+  leaf rot 0 0 0
+  fruit scale 1
+  face scale 1
+  bite scale 0
+  streak scale 0
+  root pos 0 0 0 scale 0.86
+
+clip hurt
+length 23
+key 0 smooth
+  fruit scale 1
+  leaf rot 0 0 0
+  eyes scale 1
+  root scale 0.86
+key 4 out
+  fruit scale 1.2 0.76 1
+  leaf rot 12 0 -34
+  eyes scale 1 0.16 1
+key 10 smooth
+  fruit scale 0.93 1.12 1
+  leaf rot -11 0 27
+key 16 smooth
+  fruit scale 1.03 0.96 1
+  eyes scale 1
+key 23 smooth
+  fruit scale 1
+  leaf rot 0 0 0
+  eyes scale 1
+  root scale 0.86
+
+clip down
+length 32
+key 0 smooth
+  face scale 1
+  leaf rot 0 0 0
+  fruit scale 1
+  root scale 0.86
+key 6 smooth
+  face scale 1 0.1 1
+  leaf rot 12 0 37
+  fruit scale 0.8 1.28 1
+key 13 in
+  leaf rot -31 0 -37
+  fruit scale 1.32 0.26 1
+key 19 smooth
+  fruit scale 1.18 0.42 1
+key 32 smooth
+  fruit scale 0.12 0.04 0.1

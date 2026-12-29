@@ -1,0 +1,43 @@
+clip idle
+length 96
+loop
+key 0
+  crystal scale 0.92 rot 0 0 -3
+key 48
+  crystal scale 1.05 rot 0 0 3
+
+clip enter
+length 22
+key 0
+  root scale 0.9 0.02 0.9
+  crystal scale 0.01
+key 14 out
+  root scale 1.04 1.03 1.04
+  crystal scale 0.5
+key 18
+  crystal scale 1.24
+key 22
+  root scale 1
+  crystal scale 0.92
+
+clip break
+length 22
+key 0
+  crystal scale 1
+  base scale 1
+  lid scale 1 pos 0 0 0 rot 0 0 0
+  left scale 1 pos 0 0 0 rot 0 0 0
+  right scale 1 pos 0 0 0 rot 0 0 0
+key 4
+  crystal scale 1.21
+  base scale 1.03
+key 10 out
+  left pos -10 5 1 rot -12 15 32
+  right pos 10 3 -1 rot 11 5 -26
+  lid pos 0 7 0 rot 24 0 -7
+  crystal scale 0.01
+key 22 in
+  left scale 0.01 pos -18 -15 4 rot -32 83 96
+  right scale 0.01 pos 19 -15 4 rot 37 72 -84
+  lid scale 0.01 pos 7 -3 0 rot 51 32 35
+  base scale 0.01

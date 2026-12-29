@@ -1,0 +1,14 @@
+title="真旗"
+model="flag"
+width=0.32
+height=1.25
+hp=1
+speed=100
+weak=[0,0,0]
+role="object"
+fixed_hp=true
+passive=true
+passable=true
+hover=0
+traits=[{effect="gauntlet",title="记住脚印",description="在旗旁落地或爬过就能点亮，倒下选最近的亮旗复活。",radius=0.56}]
+moves=[{id="save_point",title="记住脚印",description="在旗旁落地或爬过就能点亮，倒下选最近的亮旗复活。",effect="gauntlet"}]

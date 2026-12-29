@@ -1,0 +1,13 @@
+title="大钟"
+model="clock"
+width=1.6
+height=1.8
+hp=5180
+speed=110
+weak=[1,1,1]
+boss=true
+traits=[{effect="dial",count=12,scale=0.2}]
+moves=[
+    {id="pendulum",title="甩摆锤",description="摆锤砸向标记，提前爬开或飞开就能躲。",effect="dial",damage=390,radius=1.75,speed=18},
+    {id="gears",title="齿轮雨",description="齿轮砸向三处标记，每个标记都会单独造成伤害。",effect="dial",damage=400,count=3,radius=0.8}
+]

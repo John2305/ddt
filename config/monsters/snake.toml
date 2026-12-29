@@ -1,0 +1,9 @@
+title="蛇 S"
+model="snake"
+width=0.7
+height=0.35
+hp=440
+speed=110
+weak=[1,1,1]
+traits=[]
+moves=[{id="fang",title="蛇咬",description="每次爬三距，咬身边的人。",effect="approach",distance=3,range=0.1,damage=180}]

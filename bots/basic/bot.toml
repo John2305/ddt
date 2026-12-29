@@ -1,0 +1,4 @@
+name = "Basic"
+command = "ddt-bot-basic.exe"
+author = "Example"
+version = "0.1"

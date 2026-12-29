@@ -1,0 +1,155 @@
+# Supply case. Front +z. Anchor at bottom centre.
+model box_heal
+
+part case
+joint 0 0 0
+pivot 8 0 6
+size 16 17 12
+layer 0
+................
+....qqqqqqqq....
+..qqqqqqqqqqqq..
+..qqqqqqqqqqqq..
+..qqqqqqqqqqqq..
+..qqqqqqqqqqqq..
+..qqqqqqqqqqqq..
+..qqqqqqqqqqqq..
+..qqqqqqqqqqqq..
+..qqqqqqqqqqqq..
+....qqqqqqqq....
+................
+layer 1
+................
+.qqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqq.
+................
+layer 2
+...uuuuuuuuuu...
+.uuuuuuuuuuuuuu.
+uuuuuuuuuuuuuuuu
+uuuuuuuuuuuuuuuu
+uuuuuuuuuuuuuuuu
+uuuuuuuuuuuuuuuu
+uuuuuuuuuuuuuuuu
+uuuuuuuuuuuuuuuu
+uuuuuuuuuuuuuuuu
+uuuuuuuuuuuuuuuu
+.uuuuuuuuuuuuuu.
+...uuuuuuuuuu...
+layer 3-8
+..uuuuuuuuuuuu..
+.huuuuuuuuuuuuh.
+hhuuuuuuuuuuuuhh
+hhuuuuuuuuuuuuhh
+hhuuuuuuuuuuuuhh
+hhuuuuuuuuuuuuhh
+hhuuuuuuuuuuuuhh
+hhuuuuuuuuuuuuhh
+hhuuuuuuuuuuuuhh
+hhuuuuuuuuuuuuhh
+.huuuuuuuuuuuuh.
+..uuuuuuuuuuuu..
+layer 9-10
+..GuuuuuuuuuuG..
+.GGuuuuuuuuuuGG.
+GGGuuuuuuuuuuGGG
+GGGuuuuuuuuuuGGG
+GGGuuuuuuuuuuGGG
+GGGuuuuuuuuuuGGG
+GGGuuuuuuuuuuGGG
+GGGuuuuuuuuuuGGG
+GGGuuuuuuuuuuGGG
+GGGuuuuuuuuuuGGG
+.GGuuuuuuuuuuGG.
+..GuuuuuuuuuuG..
+layer 11
+...RRRRRRRRRR...
+.GGRRRRRRRRRRGG.
+GGGRRRRRRRRRRGGG
+GGGRRRRRRRRRRGGG
+GGGRRRRRRRRRRGGG
+GGGRRRRRRRRRRGGG
+GGGRRRRRRRRRRGGG
+GGGRRRRRRRRRRGGG
+GGGRRRRRRRRRRGGG
+GGGRRRRRRRRRRGGG
+.GGRRRRRRRRRRGG.
+...RRRRRRRRRR...
+layer 12
+................
+.qqRRRRRRRRRRqq.
+.qqRRRRRRRRRRqq.
+.qqRRRRRRRRRRqq.
+.qqRRRRRRRRRRqq.
+.qqRRRRRRRRRRqq.
+.qqRRRRRRRRRRqq.
+.qqRRRRRRRRRRqq.
+.qqRRRRRRRRRRqq.
+.qqRRRRRRRRRRqq.
+.qqRRRRRRRRRRqq.
+................
+layer 13
+................
+....qqqqqqqq....
+..qqqqqqqqqqqq..
+..qqqqqqqqqqqq..
+..qqqqqqqqqqqq..
+..qqqqqqqqqqqq..
+..qqqqqqqqqqqq..
+..qqqqqqqqqqqq..
+..qqqqqqqqqqqq..
+..qqqqqqqqqqqq..
+....qqqqqqqq....
+................
+layer 14
+................
+................
+................
+................
+................
+...qq......qq...
+...qq......qq...
+................
+................
+................
+................
+................
+layer 15-16
+................
+................
+................
+................
+................
+...qqqqqqqqqq...
+...qqqqqqqqqq...
+................
+................
+................
+................
+................
+
+part badge
+parent case
+joint 0 7 7
+pivot 6 6 2
+size 12 12 3
+layer 0-3
+....wwww....
+....SSSS....
+....SSSS....
+layer 4-7
+wwwwwwwwwwww
+SSSSSSSSSSSS
+SSSSSSSSSSSS
+layer 8-11
+....wwww....
+....SSSS....
+....SSSS....

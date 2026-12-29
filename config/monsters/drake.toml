@@ -1,0 +1,15 @@
+title = "火龙"
+hp = 5150
+speed = 155
+model = "drake"
+width = 3.2
+height = 2.4
+weak = [0.15,1,1]
+boss = true
+traits = []
+moves = [
+    {id="gust",title="扇风",description="把所有人往左吹，土壁和冰墙能挡风，小心悬崖。",effect="drake",distance=3.5},
+    {id="inhale",title="吸气",description="肚子发红，脚下被标出的人要赶紧找掩护。",effect="drake"},
+    {id="breathe",title="喷火",description="火焰扫向每个人，躲进深坑或用冰弹打泉眼立墙挡火。",effect="drake",damage=700,params={mouth_height=1.35}},
+    {id="pant",title="趴下喘气",description="鳞片松开，下一次扇风前从正面打也能造成一倍半伤害。",effect="drake",scale=1.5,duration=1}
+]

@@ -1,0 +1,107 @@
+style = "smooth"
+world = "tower"
+sky = "twilight"
+
+[palette]
+zenith = 0x302c68
+horizon = 0xdf8695
+far = 0x995f89
+hills = 0x634774
+foliage = 0x34284e
+grass = 0x7e7fa2
+tips = 0xf6ba59
+root = 0x816667
+clay = 0x65506a
+deep = 0x27223d
+rock = 0x435075
+fruit = 0xffcc58
+
+[light]
+sun = [-0.52, 0.86, 0.46]
+warm = [0.99, 0.76, 0.86]
+sky = [0.59, 0.67, 0.93]
+below = [0.32, 0.27, 0.51]
+clouds = 0.07
+wind = 0.025
+
+[ground]
+surface = "paving"
+grass = ["frost_fern","stud"]
+embedded = ["brass_gear","stud"]
+strata = ["grass","root","clay","deep","rock"]
+
+[air]
+particle = "glint"
+fog = 0x7977bb
+density = 0.11
+
+[[layers]]
+depth = -55.0
+scroll = 0.06
+models = ["cupola","steeple"]
+tone = "far"
+fog = 0.82
+layout = [
+  [1,0.1,-0.5,3.7],
+  [0,3,0,3.034],
+  [1,5.2,-0.4,4.662],
+  [0,8,0,2.22],
+  [1,9.1,0,3.108],
+  [1,12.5,0,1.85],
+  [0,14.2,-1,2.664],
+  [1,16,-0.3,2.294],
+  [0,19.6,-0.7,3.774],
+  [1,22.7,-0.1,5.032],
+  [0,25,0,3.404],
+]
+
+[[layers]]
+depth = -28.0
+scroll = 0.26
+models = ["cupola","steeple"]
+tone = "hills"
+fog = 0.74
+layout = [
+  [0,0.8,-1,5.6575],
+  [1,7,-0.7,3.1],
+  [0,10,-0.3,2.5575],
+  [1,16.9,-1,4.03],
+  [0,23,-0.4,4.65],
+]
+
+[[layers]]
+depth = -13.0
+scroll = 0.53
+models = ["sky_arch"]
+tone = "foliage"
+fog = 0.31
+layout = [
+  [0,1,-0.3,11.4],
+  [0,8.3,-0.3,11.4],
+  [0,15.6,-0.3,11.4],
+  [0,22.9,-0.3,11.4],
+]
+
+[[layers]]
+depth = -4.0
+scroll = 1.0
+models = ["balusters","orrery"]
+tone = "foliage"
+fog = 0.46
+layout = [
+  [0,0,0,1.22],
+  [0,2,0,1.22],
+  [0,4,0,1.22],
+  [0,6,0,1.22],
+  [0,8,0,1.22],
+  [0,10,0,1.22],
+  [0,12,0,1.22],
+  [0,14,0,1.22],
+  [0,16,0,1.22],
+  [0,18,0,1.22],
+  [0,20,0,1.22],
+  [0,22,0,1.22],
+  [0,24,0,1.22],
+  [1,2,0.08,2.9],
+  [1,22.5,0.08,3.4],
+]

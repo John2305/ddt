@@ -1,0 +1,265 @@
+clip idle
+length 96
+loop
+key 0 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  hood rot 0 0 0
+  book rot 0 0 0
+  page rot 0 0 0
+  eyes scale 1
+  root scale 0.89 1 0.89
+key 18 smooth
+  body pos 0 0.5 0
+  head rot 5 5 3
+  hood rot 7 0 0
+  book rot 4 0 0
+key 44 smooth
+  body pos 0 -0.5 0
+  head rot -5 -5 -3
+  hood rot -7 0 0
+  book rot -4 0 0
+  page rot 0 0 0
+key 51 smooth
+  eyes scale 1
+key 54 smooth
+  eyes scale 1 0.14 1
+key 57 smooth
+  eyes scale 1
+key 61 smooth
+  page rot 0 0 174
+key 71 smooth
+  body pos 0 0.5 0
+  head rot 5 5 3
+  hood rot 7 0 0
+  book rot 4 0 0
+key 89 smooth
+  page rot 0 0 174
+key 96 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  hood rot 0 0 0
+  book rot 0 0 0
+  page rot 0 0 0
+  eyes scale 1
+  root scale 0.89 1 0.89
+
+clip walk
+length 24
+loop
+stride 10.12
+key 0 linear
+  boot_l pos -1.75 0 -2.24
+  boot_r pos 1.75 0 2.24
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  book rot 0 0 0
+  hood rot 0 0 0
+  root scale 0.89 1 0.89
+key 1 linear
+  boot_l pos -1.69 0.58 -2.16
+key 2 linear
+  boot_l pos -1.52 1.12 -1.94
+key 3 linear
+  boot_l pos -1.24 1.59 -1.58
+key 4 linear
+  boot_l pos -0.88 1.95 -1.12
+key 5 linear
+  boot_l pos -0.45 2.17 -0.58
+key 6 linear
+  boot_l pos -0 2.25 -0
+key 6 smooth
+  body pos 0 1.12 0 rot 0 -5 -4
+  head rot 3 7 1.6
+  book rot -8 0 0
+  hood rot 8 0 0
+key 7 linear
+  boot_l pos 0.45 2.17 0.58
+key 8 linear
+  boot_l pos 0.88 1.95 1.12
+key 9 linear
+  boot_l pos 1.24 1.59 1.58
+key 10 linear
+  boot_l pos 1.52 1.12 1.94
+key 11 linear
+  boot_l pos 1.69 0.58 2.16
+key 12 linear
+  boot_l pos 1.75 0 2.24
+  boot_r pos -1.75 0 -2.24
+key 12 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  book rot 0 0 0
+  hood rot 0 0 0
+key 13 linear
+  boot_r pos -1.69 0.58 -2.16
+key 14 linear
+  boot_r pos -1.52 1.12 -1.94
+key 15 linear
+  boot_r pos -1.24 1.59 -1.58
+key 16 linear
+  boot_r pos -0.88 1.95 -1.12
+key 17 linear
+  boot_r pos -0.45 2.17 -0.58
+key 18 linear
+  boot_r pos -0 2.25 -0
+key 18 smooth
+  body pos 0 1.12 0 rot 0 5 4
+  head rot 3 -7 -1.6
+  book rot -8 0 0
+  hood rot -8 0 0
+key 19 linear
+  boot_r pos 0.45 2.17 0.58
+key 20 linear
+  boot_r pos 0.88 1.95 1.12
+key 21 linear
+  boot_r pos 1.24 1.59 1.58
+key 22 linear
+  boot_r pos 1.52 1.12 1.94
+key 23 linear
+  boot_r pos 1.69 0.58 2.16
+key 24 linear
+  boot_l pos -1.75 0 -2.24
+  boot_r pos 1.75 0 2.24
+key 24 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  book rot 0 0 0
+  hood rot 0 0 0
+  root scale 0.89 1 0.89
+
+clip hurt
+length 23
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  book rot 0 0 0
+  eyes scale 1
+  hood rot 0 0 0
+  root scale 0.89 1 0.89
+key 4 out
+  body pos 0 -1 -1.8 rot -17 9 3
+  head rot -14 -10 0
+key 5 smooth
+  book rot 26 0 0
+  eyes scale 1 0.19 1
+  hood rot -50 0 0
+key 10 smooth
+  body rot 7 -6 -3
+  head rot 6 0 0
+key 16 smooth
+  body rot -4 0 0
+key 23 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  book rot 0 0 0
+  eyes scale 1
+  hood rot 0 0 0
+  root scale 0.89 1 0.89
+
+clip down
+length 43
+key 0 smooth
+  body rot 0 0 0 pos 0 0 0
+  head rot 0 0 0
+  boot_l pos 0 0 0 rot 0 0 0
+  boot_r pos 0 0 0 rot 0 0 0
+  eyes scale 1
+  book rot 0 0 0
+  hood rot 0 0 0
+  root scale 0.89 1 0.89
+key 6 smooth
+  body rot -8 0 0
+  head rot -9 0 0
+key 9 smooth
+  boot_l pos 0 0.86 0
+  boot_r pos 0 0.86 0
+  eyes scale 1 0.17 1
+key 21 smooth
+  book rot 18 0 0
+  hood rot -45 0 0
+key 22 in
+  body rot -89 4 8 pos 0 2 -4
+  head rot 6 0 0
+key 22 smooth
+  boot_l pos -1 1 0 rot -55 -20 -5
+  boot_r pos 1 1 0 rot -55 20 5
+key 29 out
+  body rot -71 4 8 pos 0 2.6 -4
+key 38 in
+  body rot -88 4 8 pos 0 2 -4
+key 38 smooth
+  boot_l pos -1 0.66 0 rot -57 -20 -5
+  boot_r pos 1 0.66 0 rot -57 20 5
+key 43 smooth
+  body rot -88 4 8 pos 0 2 -4
+  root scale 0.89 1 0.89
+
+clip chant
+length 65
+event release 34
+key 0 smooth
+  head rot 0 0 0
+  body pos 0 0 0
+  book rot 0 0 0
+  hood rot 0 0 0
+  eyes scale 1
+  voice scale 0
+  note_l pos 0 0 0 rot 0 0 0 scale 0
+  note_r pos 0 0 0 rot 0 0 0 scale 0
+  rise pos 0 0 0 rot 0 0 0 scale 0
+  root scale 0.89 1 0.89
+key 12 smooth
+  head rot 16 -9 0
+  body pos 0 -1 0
+  book rot -12 0 0
+  hood rot -28 0 0
+key 18 smooth
+  note_l pos 0 0 0 rot 0 -52 0 scale 0
+key 24 smooth
+  head rot -19 -15 0
+  body pos 0 0.5 0
+  book rot -8 0 0
+  eyes scale 1 0.18 1
+  voice scale 0.65
+  note_l pos -9 4 8 rot 0 -52 -11 scale 0.92
+key 26 smooth
+  note_r pos 0 0 0 rot 0 -52 0 scale 0
+key 32 smooth
+  note_l pos -12 11 8 rot 0 -52 -11 scale 1
+  note_r pos 9 4 8 rot 0 -52 11 scale 0.92
+key 34 out
+  head rot -23 -9 0
+  body pos 0 1 0
+  book rot 10 0 0
+  voice scale 1.3
+key 34 smooth
+  rise pos 0 0 0 rot 0 -52 0 scale 0
+key 40 smooth
+  note_l pos -10 17 8 rot 0 -52 -11 scale 0.01
+  note_r pos 12 11 8 rot 0 -52 11 scale 1
+  rise pos 0 4 8 rot 0 -52 0 scale 0.92
+key 43 smooth
+  head rot -12 -12 0
+  voice scale 0.84
+key 48 smooth
+  note_r pos 10 17 8 rot 0 -52 11 scale 0.01
+  rise pos 0 11 8 rot 0 -52 0 scale 1
+key 53 smooth
+  head rot 13 0 0
+  eyes scale 1
+  voice scale 0
+key 56 smooth
+  rise pos 0 17 8 rot 0 -52 0 scale 0.01
+key 65 smooth
+  head rot 0 0 0
+  body pos 0 0 0
+  book rot 0 0 0
+  hood rot 0 0 0
+  eyes scale 1
+  voice scale 0
+  note_l pos 0 0 0 rot 0 0 0 scale 0
+  note_r pos 0 0 0 rot 0 0 0 scale 0
+  rise pos 0 0 0 rot 0 0 0 scale 0
+  root scale 0.89 1 0.89

@@ -1,0 +1,9 @@
+title="箱子怪 X"
+model="mimic"
+width=0.65
+height=0.65
+hp=1170
+speed=228
+weak=[1,1,1]
+traits=[{id="ambush",title="假治疗箱",description="十字不转，碰它或飞过它会被咬，先开炮能破除伪装。",effect="ambush",damage=390}]
+moves=[{id="chomp",title="追咬",description="现形后追咬附近的人。",effect="approach",distance=3,range=0.1,damage=500}]

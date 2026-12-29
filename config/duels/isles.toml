@@ -1,0 +1,11 @@
+name="isles"
+title="双浮岛"
+hint="两座岛中间和下方都是空的。炸穿岛底会直接出局。"
+surface="moss"
+size=[24,12]
+ground=0
+players=[4.5,19.5]
+shapes=[
+    {kind="island",x=0.5,y=6,width=8,height=1.65},
+    {kind="island",x=15.5,y=6,width=8,height=1.65},
+]

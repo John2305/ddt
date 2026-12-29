@@ -1,0 +1,13 @@
+title = "大果"
+model = "roller"
+boss = true
+hp = 5650
+speed = 114
+width = 1.6
+height = 1.6
+weak = [0.2,0.2,0.2]
+traits = []
+moves = [
+    {id="struggle", title="挣扎", description="卡住时壳会裂开，挨打受双倍伤害。第二次挣扎后爬出，坑里回填一半土。", effect="roller", status="stuck", speed=4},
+    {id="roll", title="滚过来", description="沿预告滚动，撞墙折返，压到的人会被弹开。打掉前方沟里的土脊就能卡住它。", effect="roller", distance=6, damage=500, speed=6, range=1, radius=0.8, duration=2, scale=2}
+]

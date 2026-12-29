@@ -1,0 +1,22 @@
+# One chest. Walk up to it, fly across its trigger, or shoot it first.
+0 letters 0.284 0 684
+14 turn 0.47 -0.26
+67 step 0.39 -0.24
+85 step 0.37 -0.19 0 1.05
+104 step 0.36 -0.2 0 0.94
+121 step 0.34 -0.17 0 1.06
+136 step 0.31 -0.14
+143 mimic_ambush_cast 0.85 -0.09
+147 hit 0.32 -0.15
+272 charge 0.27 -0.32 31 0.73 1.05
+305 plane 0.37 -0.29 23 1.015 1.024 -0.065
+312 fly 0.128 -0.18 72 1.08 0.89 0.43
+329 mimic_ambush_cast 0.85 -0.05
+333 hit 0.338 0.09
+387 land 0.51 0.39
+566 charge 0.286 -0.28 53 0.72 0.91
+620 shoot_post 0.53 -0.27
+621 fly 0.19 -0.22 4 0.98 1.04 0.01
+625 mimic_hit 0.96 0.03
+626 earth 0.15 0.01
+633 debris 0.38 0.045

@@ -1,0 +1,394 @@
+clip idle
+length 96
+loop
+key 0
+  frame scale 1
+key 48
+  frame scale 1 1.02 1
+key 96
+  frame scale 1
+
+clip walk
+length 16
+loop
+stride 40
+key 0 linear
+  frame pos 0 10 0 rot 0 8 -6
+  surprise scale 1
+  near pos 5 0 3 rot 0 0 0 scale 1
+  near_sock pos 5 4 3 rot 0 0 32.01 scale 1 1.18 1
+  far pos -12 10 -3 rot 0 0 -49 scale 1
+  far_sock pos -12 14 -3 rot 0 0 -99.46 scale 1 1.52 1
+key 2 linear
+  frame pos 0 9 0 rot 0 8 -7.17
+  surprise scale 1
+  near pos 0 0 3 rot 0 0 0 scale 1
+  near_sock pos 0 4 3 rot 0 0 0 scale 1 0.88 1
+  far pos -3 6 -3 rot 0 0 -24 scale 1
+  far_sock pos -3 10 -3 rot 0 0 -71.57 scale 1 0.4 1
+key 4 linear
+  frame pos 0 12 0 rot 0 8 -10
+  surprise scale 1
+  near pos -5 0 3 rot 0 0 0 scale 1
+  near_sock pos -5 4 3 rot 0 0 -26.57 scale 1 1.4 1
+  far pos 8 7 -3 rot 0 0 10 scale 1
+  far_sock pos 8 11 -3 rot 0 0 69.44 scale 1 1.07 1
+key 6 linear
+  frame pos 0 16 0 rot 0 8 -12.83
+  surprise scale 1
+  near pos -10 4 3 rot 0 0 -22 scale 1
+  near_sock pos -10 8 3 rot 0 0 -45 scale 1 1.77 1
+  far pos 10 4 -3 rot 0 0 17 scale 1
+  far_sock pos 10 8 -3 rot 0 0 45 scale 1 1.77 1
+key 8 linear
+  frame pos 0 10 0 rot 0 8 -14
+  surprise scale 1
+  near pos -12 10 3 rot 0 0 -49 scale 1
+  near_sock pos -12 14 3 rot 0 0 -99.46 scale 1 1.52 1
+  far pos 5 0 -3 rot 0 0 0 scale 1
+  far_sock pos 5 4 -3 rot 0 0 32.01 scale 1 1.18 1
+key 10 linear
+  frame pos 0 9 0 rot 0 8 -12.83
+  surprise scale 1
+  near pos -3 6 3 rot 0 0 -24 scale 1
+  near_sock pos -3 10 3 rot 0 0 -71.57 scale 1 0.4 1
+  far pos 0 0 -3 rot 0 0 0 scale 1
+  far_sock pos 0 4 -3 rot 0 0 0 scale 1 0.88 1
+key 12 linear
+  frame pos 0 12 0 rot 0 8 -10
+  surprise scale 1
+  near pos 8 7 3 rot 0 0 10 scale 1
+  near_sock pos 8 11 3 rot 0 0 69.44 scale 1 1.07 1
+  far pos -5 0 -3 rot 0 0 0 scale 1
+  far_sock pos -5 4 -3 rot 0 0 -26.57 scale 1 1.4 1
+key 14 linear
+  frame pos 0 16 0 rot 0 8 -7.17
+  surprise scale 1
+  near pos 10 4 3 rot 0 0 17 scale 1
+  near_sock pos 10 8 3 rot 0 0 45 scale 1 1.77 1
+  far pos -10 4 -3 rot 0 0 -22 scale 1
+  far_sock pos -10 8 -3 rot 0 0 -45 scale 1 1.77 1
+key 16 linear
+  frame pos 0 10 0 rot 0 8 -6
+  surprise scale 1
+  near pos 5 0 3 rot 0 0 0 scale 1
+  near_sock pos 5 4 3 rot 0 0 32.01 scale 1 1.18 1
+  far pos -12 10 -3 rot 0 0 -49 scale 1
+  far_sock pos -12 14 -3 rot 0 0 -99.46 scale 1 1.52 1
+
+clip hurt
+length 23
+key 0
+  frame pos 0 0 0 rot 0 0 0 scale 1
+key 5
+  frame pos 0 2 0 rot 0 -12 6 scale 0.98 0.8 1
+key 12
+  frame pos 0 1 0 rot 0 7 -3 scale 1 1.08 1
+key 23
+  frame pos 0 0 0 rot 0 0 0 scale 1
+
+clip down
+length 43
+key 0
+  frame pos 0 0 0 rot 0 0 0 scale 1
+key 8
+  frame pos 0 2 0 rot -14 0 0
+key 21 in
+  frame pos 0 4 0 rot -66 0 0
+key 25 linear
+  frame pos 0 4 0 rot -90 0 0
+key 32
+  frame pos 0 4 0 rot -76 0 0
+key 43
+  frame pos 0 4 0 rot -90 0 0
+
+clip run
+length 107
+event release 20
+key 0
+  frame pos 0 0 0 rot 0 0 0 scale 1 1 1
+  surprise scale 0
+  near pos 5 0 3 rot 0 0 0 scale 0
+  near_sock pos 5 3 3 rot 0 0 27 scale 0
+  far pos -12 9 -3 rot 0 0 -49 scale 0
+  far_sock pos -12 12 -3 rot 0 0 -62 scale 0
+key 7
+  frame pos 0 0 0 rot 0 0 0 scale 1 0.89 1
+  surprise scale 0
+  near pos 5 0 3 rot 0 0 0 scale 0
+  near_sock pos 5 3 3 rot 0 0 27 scale 0
+  far pos -12 9 -3 rot 0 0 -49 scale 0
+  far_sock pos -12 12 -3 rot 0 0 -62 scale 0
+key 12
+  frame pos 0 5 0 rot 0 0 11 scale 1 1.08 1
+  surprise scale 0.77
+  near pos 5 0 3 rot 0 0 0 scale 0.77
+  near_sock pos 5 3 3 rot 0 0 27 scale 0.77
+  far pos -12 9 -3 rot 0 0 -49 scale 0.77
+  far_sock pos -12 12 -3 rot 0 0 -62 scale 0.77
+key 16
+  frame pos 0 16 0 rot 0 0 6 scale 1 1 1
+  surprise scale 1
+  near pos 10 5 3 rot 0 0 13 scale 1
+  near_sock pos 10 8 3 rot 0 0 43 scale 1.84
+  far pos -15 6 -3 rot 0 0 -19 scale 1
+  far_sock pos -15 9 -3 rot 0 0 -58 scale 2.17
+key 20 linear
+  frame pos 0 10 0 rot 0 8 -6
+  surprise scale 1
+  near pos 5 0 3 rot 0 0 0 scale 1
+  near_sock pos 5 4 3 rot 0 0 32.01 scale 1 1.18 1
+  far pos -12 10 -3 rot 0 0 -49 scale 1
+  far_sock pos -12 14 -3 rot 0 0 -99.46 scale 1 1.52 1
+key 22 linear
+  frame pos 0 9 0 rot 0 8 -7.17
+  surprise scale 1
+  near pos 0 0 3 rot 0 0 0 scale 1
+  near_sock pos 0 4 3 rot 0 0 0 scale 1 0.88 1
+  far pos -3 6 -3 rot 0 0 -24 scale 1
+  far_sock pos -3 10 -3 rot 0 0 -71.57 scale 1 0.4 1
+key 24 linear
+  frame pos 0 12 0 rot 0 8 -10
+  surprise scale 1
+  near pos -5 0 3 rot 0 0 0 scale 1
+  near_sock pos -5 4 3 rot 0 0 -26.57 scale 1 1.4 1
+  far pos 8 7 -3 rot 0 0 10 scale 1
+  far_sock pos 8 11 -3 rot 0 0 69.44 scale 1 1.07 1
+key 26 linear
+  frame pos 0 16 0 rot 0 8 -12.83
+  surprise scale 1
+  near pos -10 4 3 rot 0 0 -22 scale 1
+  near_sock pos -10 8 3 rot 0 0 -45 scale 1 1.77 1
+  far pos 10 4 -3 rot 0 0 17 scale 1
+  far_sock pos 10 8 -3 rot 0 0 45 scale 1 1.77 1
+key 28 linear
+  frame pos 0 10 0 rot 0 8 -14
+  surprise scale 1
+  near pos -12 10 3 rot 0 0 -49 scale 1
+  near_sock pos -12 14 3 rot 0 0 -99.46 scale 1 1.52 1
+  far pos 5 0 -3 rot 0 0 0 scale 1
+  far_sock pos 5 4 -3 rot 0 0 32.01 scale 1 1.18 1
+key 30 linear
+  frame pos 0 9 0 rot 0 8 -12.83
+  surprise scale 1
+  near pos -3 6 3 rot 0 0 -24 scale 1
+  near_sock pos -3 10 3 rot 0 0 -71.57 scale 1 0.4 1
+  far pos 0 0 -3 rot 0 0 0 scale 1
+  far_sock pos 0 4 -3 rot 0 0 0 scale 1 0.88 1
+key 32 linear
+  frame pos 0 12 0 rot 0 8 -10
+  surprise scale 1
+  near pos 8 7 3 rot 0 0 10 scale 1
+  near_sock pos 8 11 3 rot 0 0 69.44 scale 1 1.07 1
+  far pos -5 0 -3 rot 0 0 0 scale 1
+  far_sock pos -5 4 -3 rot 0 0 -26.57 scale 1 1.4 1
+key 34 linear
+  frame pos 0 16 0 rot 0 8 -7.17
+  surprise scale 1
+  near pos 10 4 3 rot 0 0 17 scale 1
+  near_sock pos 10 8 3 rot 0 0 45 scale 1 1.77 1
+  far pos -10 4 -3 rot 0 0 -22 scale 1
+  far_sock pos -10 8 -3 rot 0 0 -45 scale 1 1.77 1
+key 36 linear
+  frame pos 0 10 0 rot 0 8 -6
+  surprise scale 1
+  near pos 5 0 3 rot 0 0 0 scale 1
+  near_sock pos 5 4 3 rot 0 0 32.01 scale 1 1.18 1
+  far pos -12 10 -3 rot 0 0 -49 scale 1
+  far_sock pos -12 14 -3 rot 0 0 -99.46 scale 1 1.52 1
+key 38 linear
+  frame pos 0 9 0 rot 0 8 -7.17
+  surprise scale 1
+  near pos 0 0 3 rot 0 0 0 scale 1
+  near_sock pos 0 4 3 rot 0 0 0 scale 1 0.88 1
+  far pos -3 6 -3 rot 0 0 -24 scale 1
+  far_sock pos -3 10 -3 rot 0 0 -71.57 scale 1 0.4 1
+key 40 linear
+  frame pos 0 12 0 rot 0 8 -10
+  surprise scale 1
+  near pos -5 0 3 rot 0 0 0 scale 1
+  near_sock pos -5 4 3 rot 0 0 -26.57 scale 1 1.4 1
+  far pos 8 7 -3 rot 0 0 10 scale 1
+  far_sock pos 8 11 -3 rot 0 0 69.44 scale 1 1.07 1
+key 42 linear
+  frame pos 0 16 0 rot 0 8 -12.83
+  surprise scale 1
+  near pos -10 4 3 rot 0 0 -22 scale 1
+  near_sock pos -10 8 3 rot 0 0 -45 scale 1 1.77 1
+  far pos 10 4 -3 rot 0 0 17 scale 1
+  far_sock pos 10 8 -3 rot 0 0 45 scale 1 1.77 1
+key 44 linear
+  frame pos 0 10 0 rot 0 8 -14
+  surprise scale 1
+  near pos -12 10 3 rot 0 0 -49 scale 1
+  near_sock pos -12 14 3 rot 0 0 -99.46 scale 1 1.52 1
+  far pos 5 0 -3 rot 0 0 0 scale 1
+  far_sock pos 5 4 -3 rot 0 0 32.01 scale 1 1.18 1
+key 46 linear
+  frame pos 0 9 0 rot 0 8 -12.83
+  surprise scale 1
+  near pos -3 6 3 rot 0 0 -24 scale 1
+  near_sock pos -3 10 3 rot 0 0 -71.57 scale 1 0.4 1
+  far pos 0 0 -3 rot 0 0 0 scale 1
+  far_sock pos 0 4 -3 rot 0 0 0 scale 1 0.88 1
+key 48 linear
+  frame pos 0 12 0 rot 0 8 -10
+  surprise scale 1
+  near pos 8 7 3 rot 0 0 10 scale 1
+  near_sock pos 8 11 3 rot 0 0 69.44 scale 1 1.07 1
+  far pos -5 0 -3 rot 0 0 0 scale 1
+  far_sock pos -5 4 -3 rot 0 0 -26.57 scale 1 1.4 1
+key 50 linear
+  frame pos 0 16 0 rot 0 8 -7.17
+  surprise scale 1
+  near pos 10 4 3 rot 0 0 17 scale 1
+  near_sock pos 10 8 3 rot 0 0 45 scale 1 1.77 1
+  far pos -10 4 -3 rot 0 0 -22 scale 1
+  far_sock pos -10 8 -3 rot 0 0 -45 scale 1 1.77 1
+key 52 linear
+  frame pos 0 10 0 rot 0 8 -6
+  surprise scale 1
+  near pos 5 0 3 rot 0 0 0 scale 1
+  near_sock pos 5 4 3 rot 0 0 32.01 scale 1 1.18 1
+  far pos -12 10 -3 rot 0 0 -49 scale 1
+  far_sock pos -12 14 -3 rot 0 0 -99.46 scale 1 1.52 1
+key 54 linear
+  frame pos 0 9 0 rot 0 8 -7.17
+  surprise scale 1
+  near pos 0 0 3 rot 0 0 0 scale 1
+  near_sock pos 0 4 3 rot 0 0 0 scale 1 0.88 1
+  far pos -3 6 -3 rot 0 0 -24 scale 1
+  far_sock pos -3 10 -3 rot 0 0 -71.57 scale 1 0.4 1
+key 56 linear
+  frame pos 0 12 0 rot 0 8 -10
+  surprise scale 1
+  near pos -5 0 3 rot 0 0 0 scale 1
+  near_sock pos -5 4 3 rot 0 0 -26.57 scale 1 1.4 1
+  far pos 8 7 -3 rot 0 0 10 scale 1
+  far_sock pos 8 11 -3 rot 0 0 69.44 scale 1 1.07 1
+key 58 linear
+  frame pos 0 16 0 rot 0 8 -12.83
+  surprise scale 1
+  near pos -10 4 3 rot 0 0 -22 scale 1
+  near_sock pos -10 8 3 rot 0 0 -45 scale 1 1.77 1
+  far pos 10 4 -3 rot 0 0 17 scale 1
+  far_sock pos 10 8 -3 rot 0 0 45 scale 1 1.77 1
+key 60 linear
+  frame pos 0 10 0 rot 0 8 -14
+  surprise scale 1
+  near pos -12 10 3 rot 0 0 -49 scale 1
+  near_sock pos -12 14 3 rot 0 0 -99.46 scale 1 1.52 1
+  far pos 5 0 -3 rot 0 0 0 scale 1
+  far_sock pos 5 4 -3 rot 0 0 32.01 scale 1 1.18 1
+key 62 linear
+  frame pos 0 9 0 rot 0 8 -12.83
+  surprise scale 1
+  near pos -3 6 3 rot 0 0 -24 scale 1
+  near_sock pos -3 10 3 rot 0 0 -71.57 scale 1 0.4 1
+  far pos 0 0 -3 rot 0 0 0 scale 1
+  far_sock pos 0 4 -3 rot 0 0 0 scale 1 0.88 1
+key 64 linear
+  frame pos 0 12 0 rot 0 8 -10
+  surprise scale 1
+  near pos 8 7 3 rot 0 0 10 scale 1
+  near_sock pos 8 11 3 rot 0 0 69.44 scale 1 1.07 1
+  far pos -5 0 -3 rot 0 0 0 scale 1
+  far_sock pos -5 4 -3 rot 0 0 -26.57 scale 1 1.4 1
+key 66 linear
+  frame pos 0 16 0 rot 0 8 -7.17
+  surprise scale 1
+  near pos 10 4 3 rot 0 0 17 scale 1
+  near_sock pos 10 8 3 rot 0 0 45 scale 1 1.77 1
+  far pos -10 4 -3 rot 0 0 -22 scale 1
+  far_sock pos -10 8 -3 rot 0 0 -45 scale 1 1.77 1
+key 68 linear
+  frame pos 0 10 0 rot 0 8 -6
+  surprise scale 1
+  near pos 5 0 3 rot 0 0 0 scale 1
+  near_sock pos 5 4 3 rot 0 0 32.01 scale 1 1.18 1
+  far pos -12 10 -3 rot 0 0 -49 scale 1
+  far_sock pos -12 14 -3 rot 0 0 -99.46 scale 1 1.52 1
+key 70 linear
+  frame pos 0 9 0 rot 0 8 -7.17
+  surprise scale 1
+  near pos 0 0 3 rot 0 0 0 scale 1
+  near_sock pos 0 4 3 rot 0 0 0 scale 1 0.88 1
+  far pos -3 6 -3 rot 0 0 -24 scale 1
+  far_sock pos -3 10 -3 rot 0 0 -71.57 scale 1 0.4 1
+key 72 linear
+  frame pos 0 12 0 rot 0 8 -10
+  surprise scale 1
+  near pos -5 0 3 rot 0 0 0 scale 1
+  near_sock pos -5 4 3 rot 0 0 -26.57 scale 1 1.4 1
+  far pos 8 7 -3 rot 0 0 10 scale 1
+  far_sock pos 8 11 -3 rot 0 0 69.44 scale 1 1.07 1
+key 74 linear
+  frame pos 0 16 0 rot 0 8 -12.83
+  surprise scale 1
+  near pos -10 4 3 rot 0 0 -22 scale 1
+  near_sock pos -10 8 3 rot 0 0 -45 scale 1 1.77 1
+  far pos 10 4 -3 rot 0 0 17 scale 1
+  far_sock pos 10 8 -3 rot 0 0 45 scale 1 1.77 1
+key 76 linear
+  frame pos 0 10 0 rot 0 8 -14
+  surprise scale 1
+  near pos -12 10 3 rot 0 0 -49 scale 1
+  near_sock pos -12 14 3 rot 0 0 -99.46 scale 1 1.52 1
+  far pos 5 0 -3 rot 0 0 0 scale 1
+  far_sock pos 5 4 -3 rot 0 0 32.01 scale 1 1.18 1
+key 78 linear
+  frame pos 0 9 0 rot 0 8 -12.83
+  surprise scale 1
+  near pos -3 6 3 rot 0 0 -24 scale 1
+  near_sock pos -3 10 3 rot 0 0 -71.57 scale 1 0.4 1
+  far pos 0 0 -3 rot 0 0 0 scale 1
+  far_sock pos 0 4 -3 rot 0 0 0 scale 1 0.88 1
+key 80 linear
+  frame pos 0 12 0 rot 0 8 -10
+  surprise scale 1
+  near pos 8 7 3 rot 0 0 10 scale 1
+  near_sock pos 8 11 3 rot 0 0 69.44 scale 1 1.07 1
+  far pos -5 0 -3 rot 0 0 0 scale 1
+  far_sock pos -5 4 -3 rot 0 0 -26.57 scale 1 1.4 1
+key 82 linear
+  frame pos 0 16 0 rot 0 8 -7.17
+  surprise scale 1
+  near pos 10 4 3 rot 0 0 17 scale 1
+  near_sock pos 10 8 3 rot 0 0 45 scale 1 1.77 1
+  far pos -10 4 -3 rot 0 0 -22 scale 1
+  far_sock pos -10 8 -3 rot 0 0 -45 scale 1 1.77 1
+key 84 linear
+  frame pos 0 10 0 rot 0 8 -6
+  surprise scale 1
+  near pos 5 0 3 rot 0 0 0 scale 1
+  near_sock pos 5 4 3 rot 0 0 32.01 scale 1 1.18 1
+  far pos -12 10 -3 rot 0 0 -49 scale 1
+  far_sock pos -12 14 -3 rot 0 0 -99.46 scale 1 1.52 1
+key 90
+  frame pos 0 10 0 rot 0 0 18 scale 1 1 1
+  surprise scale 1
+  near pos 5 0 3 rot 0 0 0 scale 1
+  near_sock pos 5 3 3 rot 0 0 27 scale 1
+  far pos -12 9 -3 rot 0 0 -49 scale 1
+  far_sock pos -12 12 -3 rot 0 0 -62 scale 1
+key 96
+  frame pos 0 3 0 rot 0 0 -6 scale 1 0.82 1
+  surprise scale 0.38
+  near pos 5 0 3 rot 0 0 0 scale 0.38
+  near_sock pos 5 3 3 rot 0 0 27 scale 0.38
+  far pos -12 9 -3 rot 0 0 -49 scale 0.38
+  far_sock pos -12 12 -3 rot 0 0 -62 scale 0.38
+key 100
+  frame pos 0 0 0 rot 0 0 0 scale 1 1.08 1
+  surprise scale 0
+  near pos 5 0 3 rot 0 0 0 scale 0
+  near_sock pos 5 3 3 rot 0 0 27 scale 0
+  far pos -12 9 -3 rot 0 0 -49 scale 0
+  far_sock pos -12 12 -3 rot 0 0 -62 scale 0
+key 107
+  frame pos 0 0 0 rot 0 0 0 scale 1 1 1
+  surprise scale 0
+  near pos 5 0 3 rot 0 0 0 scale 0
+  near_sock pos 5 3 3 rot 0 0 27 scale 0
+  far pos -12 9 -3 rot 0 0 -49 scale 0
+  far_sock pos -12 12 -3 rot 0 0 -62 scale 0

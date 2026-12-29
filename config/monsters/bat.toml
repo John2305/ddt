@@ -1,0 +1,10 @@
+title = "蝙蝠"
+model = "bat"
+hp = 435
+speed = 160
+width = 0.6
+height = 0.5
+hover = 0.65
+weak = [1,1,1]
+traits = []
+moves = [{id="flutter", title="扑咬", description="左右飞两到四距，咬附近的人。", effect="flutter", distance=2, range=1, damage=245, params={max=4}}]
