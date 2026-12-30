@@ -231,20 +231,24 @@ impl Default for Rules {
         toml::from_str(include_str!("../../config/rules.toml")).unwrap()
     }
 }
-/// The data files lie beside the program. Cargo starts tests inside their own
-/// package, one folder further down.
+
+/// Cargo starts each test inside its package, one level below the shared data.
+/// Prefer the entire local directory, even if an individual file is missing.
 pub(crate) fn folder() -> &'static Path {
     let (here, above) = (Path::new("config"), Path::new("../config"));
-    if !here.is_dir() && above.is_dir() {
+    if matches!(here.try_exists(), Ok(false))
+        && Path::new("Cargo.toml").is_file()
+        && Path::new("../Cargo.toml").is_file()
+        && above.is_dir()
+    {
         above
     } else {
         here
     }
 }
 
-/// One file of the expedition settings.
-pub(crate) fn expedition(name: &str) -> std::path::PathBuf {
-    folder().join("expedition").join(name)
+pub(crate) fn expedition_dir() -> std::path::PathBuf {
+    folder().join("expedition")
 }
 
 fn parse<T: serde::de::DeserializeOwned>(path: &Path, text: &str) -> Result<T, String> {
@@ -318,7 +322,7 @@ impl Data {
         }
         entries.sort();
         if entries.is_empty() {
-            return Err("config/dungeons: no dungeons".into());
+            return Err(format!("{}: no dungeons", dir.display()));
         }
         Ok(entries.into_iter().map(|(_, s)| s).collect())
     }

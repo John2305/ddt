@@ -19,6 +19,9 @@ struct Weather {
     map: vec4<f32>,
     // Clouds, wind, dungeon darkness, and the loss of colour at the table.
     air: vec4<f32>,
+    // Centre of the hanging light, uncut felt height, linear colour and enable flag.
+    pendant: vec4<f32>,
+    lamplight: vec4<f32>,
 }
 @group(constants::MATERIAL_BIND_GROUP) @binding(0) var<uniform> weather: Weather;
 @group(constants::MATERIAL_BIND_GROUP) @binding(1) var map: texture_2d<f32>;
@@ -75,6 +78,62 @@ fn geology(p: vec3<f32>, base: vec3<f32>, kind: i32) -> vec3<f32> {
     }
     return base * (0.93+0.13*vein+0.13*speck);
 }
+// Evaluate the wash on the plane through the brass shade. The sky, curtains
+// and skyline are at different depths and slide at different rates.
+fn card_room(in: Point, kind: i32, n: vec3<f32>) -> vec3<f32> {
+    let eye = view.world_position;
+    let at = weather.pendant.xyz;
+    let delta = in.world.xyz - eye;
+    let q = eye.xy - at.xy + delta.xy * ((at.z - eye.z) / delta.z);
+    let below = q + vec2(0.0, 0.30);
+    let r2 = dot(below, below);
+    let down = max(-q.y, 0.0);
+    let wash = exp(-0.021 * dot(q + vec2(0.0, 1.2), q + vec2(0.0, 1.2)));
+    let bloom = exp(-0.19 * r2);
+    let core = exp(-1.68 * r2);
+    let rays = abs(vec3(abs(q.x)) - vec3(0.46) - down * vec3(0.16, 0.43, 0.68));
+    let beam = 1.0 - smoothstep(0.0, 0.06 + 0.04 * down, min(rays.x, min(rays.y, rays.z)));
+    let veil = 0.015 * beam * smoothstep(0.1, 1.0, down);
+    let amber = weather.lamplight.rgb;
+    let pool = amber * (wash * (0.077 + veil) + 0.19 * bloom) +
+        mix(amber, vec3(1.0), 0.26) * (0.55 * core);
+    if kind == 3 {
+        return in.tint + pool;
+    }
+    let key = max(0.0, dot(n, weather.sun.xyz));
+    let edge = pow(1.0 - abs(n.z), 2.0);
+    let shade = 0.64 + 0.44 * key + 0.14 * n.y;
+    if kind == 10 {
+        return in.tint * (shade + 0.26 + 0.34 * in.glow) + pool * 0.68;
+    }
+    let spill = max(0.0, dot(n, normalize(at - in.world.xyz)));
+    return in.tint * (shade + amber * wash * spill) + vec3(0.026 * edge)
+        + pool * select(0.30, 0.89, in.world.z < at.z);
+}
+
+// The brass stitching, grain and diamond inlays are on the actual cut
+// faces. They disappear with the supporting soil, including partial holes.
+fn table_edge(p: vec3<f32>, tint: vec3<f32>) -> vec3<f32> {
+    let depth = weather.pendant.w - p.y;
+    let brass = vec3(0.9, 0.56, 0.18);
+    let noise = fract(52.9829189 * fract(dot(floor(p.xy * 52.0), vec2(0.06711056, 0.00583715))));
+    if depth < 0.38 {
+        let seam = 1.0 - smoothstep(0.01, 0.024, abs(depth - 0.246));
+        let stitch = 1.0 - smoothstep(0.14, 0.29, abs(fract(p.x * 6.4) - 0.5));
+        let selvedge = 1.0 - smoothstep(0.006, 0.023, abs(depth - 0.137));
+        return mix(tint * (0.64 + 0.23 * noise + selvedge), brass, 0.64 * seam * stitch);
+    }
+    if depth < 1.05 {
+        let grain = sin(54.0 * depth + 1.2 * sin(2.0 * p.x + 3.0 * depth));
+        let edge = abs(depth - 0.708);
+        let trim = 1.0 - smoothstep(0.009, 0.028, abs(edge - 0.286));
+        let pip = 1.0 - smoothstep(0.78, 1.08, abs(fract(p.x) - 0.5) * 11.5 + edge * 5.9);
+        let wood = tint * (1.04 + 0.13 * grain + 0.24 * noise - 0.57 * smoothstep(0.27, 0.33, edge));
+        return mix(wood, brass, 0.76 * pip + 0.35 * trim);
+    }
+    return tint * (0.91 + 0.16 * noise);
+}
+
 fn surface(in: Point) -> vec4<f32> {
     let n = normalize(in.normal);
     let p = in.world;
@@ -100,6 +159,16 @@ fn surface(in: Point) -> vec4<f32> {
         if noise>0.18+0.72*softness {discard;}
         let cloud = mix(vec3(0.17,0.13,0.15),vec3(0.78,0.68,0.55),0.38+0.43*dot(n,weather.sun.xyz));
         return vec4(cloud,1.0);
+    }
+    if weather.lamplight.w > 0.0 && (kind == 3 || kind == 9 || kind == 10) {
+        return vec4(card_room(in, kind, n), 1.0);
+    }
+    if kind == -9 {
+        return vec4(table_edge(p.xyz, in.tint), 1.0);
+    }
+    if kind == -10 {
+        let key = max(0.0, dot(n, weather.sun.xyz));
+        return vec4(vec3(0.018, 0.011, 0.021) + in.tint * (0.18 + 0.13 * key), 1.0);
     }
     if kind >= 6 {
         // Light the vault in the same projected plane as the sconces.

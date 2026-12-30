@@ -1,0 +1,12 @@
+title = "茶匙雀"
+hp = 640
+speed = 24
+width = 0.8
+height = 0.75
+hover = 2.15
+model = "spoon_finch"
+weak = [1,1,1]
+traits = []
+moves = [
+    {id="tea_seed",title="弹茶籽",description="摆动长尾，把茶籽弹向最近的人。",effect="throw",error=2.15,damage=460}
+]

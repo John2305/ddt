@@ -73,7 +73,8 @@ impl Game {
     }
 
     pub(crate) fn dig(&mut self, p: Point, r: f64) {
-        let cells = self.expedition_dig(p, r);
+        let mut cells = self.expedition_dig(p, r);
+        self.card_collapse(&mut cells);
         self.expedition_crater(&cells);
         self.emit(
             "dig",

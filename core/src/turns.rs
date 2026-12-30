@@ -486,6 +486,12 @@ impl Game {
         if self.selecting() || self.result.is_some() || self.automatic() {
             return Err("wrong_phase".into());
         }
+        if let Action::Hand { command, index } = action {
+            return self.hand_command(command, *index);
+        }
+        if self.must_discard() {
+            return Err("discard_required".into());
+        }
         self.start_action();
         let i = self.current;
         let mut end = false;

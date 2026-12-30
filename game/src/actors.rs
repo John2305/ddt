@@ -549,7 +549,10 @@ impl Actors {
             if !crate::expedition::visible(g, i) {
                 continue;
             }
-            let name = if u.human() {
+            let crossing = expedition::crossing(play, u);
+            let name = if let Some((_, model)) = crossing {
+                model
+            } else if u.human() {
                 h.members[i]
             } else if g.data.expedition.is_some()
                 && let Some(specialist) = expedition::specialist(props, u)
@@ -750,6 +753,9 @@ impl Actors {
                 expedition::equip(
                     props, cast, g, u, name, &mut pose, &mut place, facing, play, clock,
                 );
+            }
+            if let Some((position, _)) = crossing {
+                place.translation = position;
             }
             if g.data.expedition.is_some()
                 && u.status("tunnel") > 0

@@ -179,27 +179,27 @@ impl Game {
         let (hazard, radius, marks) = match e.node().rule.as_str() {
             // Two lines of roots close in, then start again at the edges.
             "growth" => {
-                let x = 0.12 + 0.08 * (step % 5) as f64;
+                let x = 0.39 + 0.025 * (step % 5) as f64;
                 ("brambles", 1.85, vec![x, 1. - x])
             }
             // Hail falls between the previous impacts on alternate rounds.
             "gravity" => {
-                let x = if step.is_multiple_of(2) { 0.10 } else { 0.25 };
-                ("hail", 1.45, vec![x, x + 0.32, x + 0.64])
+                let x = if step.is_multiple_of(2) { 0.33 } else { 0.40 };
+                ("hail", 1.45, vec![x, x + 0.14, x + 0.28])
             }
             // A single broad strike sweeps the face of the clock.
-            "clock" => ("thunder", 2.7, vec![(0.5 + (step % 5) as f64) / 5.]),
+            "clock" => ("thunder", 2.7, vec![(3. + (step % 5) as f64) / 10.]),
             // The two sides of the orchard shed fruit in turn.
             "rebirth" => {
-                let x = if step.is_multiple_of(2) { 0.12 } else { 0.62 };
-                ("windfall", 1.9, vec![x, x + 0.24])
+                let x = if step.is_multiple_of(2) { 0.36 } else { 0.52 };
+                ("windfall", 1.9, vec![x, x + 0.12])
             }
             "darkness" => (
                 "rockfall",
                 2.,
-                vec![0.15 + offset, 0.65 + (roll / 21 % 21) as f64 / 100.],
+                vec![0.33 + offset, 0.47 + (roll / 21 % 21) as f64 / 100.],
             ),
-            _ => ("squall", 2.5, vec![0.1 + 4. * offset]),
+            _ => ("squall", 2.5, vec![0.38 + 1.2 * offset]),
         };
         let targets = marks
             .into_iter()
@@ -211,7 +211,7 @@ impl Game {
             radius,
             targets,
             party_damage: e.settings.calamity_damage,
-            monster_damage: e.settings.calamity_damage * 3,
+            monster_damage: e.settings.monster_damage(),
         })
     }
 
@@ -404,7 +404,8 @@ mod tests {
     #[test]
     fn personal_bleeding_stops_at_one_but_overtime_can_finish_a_player() {
         let mut g = battle(&["bleed", "closing"]);
-        g.units[0].hp = 15;
+        let bleed = g.data.expedition.as_ref().unwrap().settings.bleed_cost;
+        g.units[0].hp = bleed + 3;
         g.units[0].shield = 700;
         let hp = g.units[1].hp;
         g.burden_turn(0);
@@ -469,7 +470,8 @@ mod tests {
             g.random();
         }
         assert_eq!(g.expedition_view()["burdens"]["calamity"], initial);
-        let p = g.calamity(1).unwrap().targets[0];
+        let forecast = g.calamity(1).unwrap();
+        let p = forecast.targets[0];
         let monster = g.seats;
         for i in [0, monster] {
             g.units[i].x = p[0];
@@ -480,11 +482,24 @@ mod tests {
         }
         g.round += 1;
         g.burden_round();
-        assert_eq!(g.units[0].hp, 930);
-        assert_eq!(g.units[monster].hp, 790);
+        assert_eq!(g.units[0].hp, 1000 - forecast.party_damage);
+        assert_eq!(g.units[monster].hp, 1000 - forecast.monster_damage);
         assert_eq!(g.stats[0].damage, 0);
         assert_eq!(g.events.last().unwrap()["kind"], "calamity_warning");
         assert_eq!(g.events.last().unwrap()["round"], 2);
+    }
+
+    #[test]
+    fn calamity_can_tune_the_monster_hit_without_changing_the_player_hit() {
+        let mut g = battle(&["calamity"]);
+        let s = Arc::make_mut(&mut g.data.expedition.as_mut().unwrap().settings);
+        s.calamity_damage = 70;
+        s.calamity_monster_damage = None;
+        assert_eq!(g.calamity(1).unwrap().monster_damage, 210);
+        Arc::make_mut(&mut g.data.expedition.as_mut().unwrap().settings).calamity_monster_damage =
+            Some(75);
+        let c = g.calamity(1).unwrap();
+        assert_eq!((c.party_damage, c.monster_damage), (70, 75));
     }
 
     #[test]
@@ -513,7 +528,7 @@ mod tests {
         let hp = g.units[0].hp;
         g.units[0].shield = 10;
         g.strike_calamity(&c);
-        assert_eq!(g.units[0].hp, hp - 60);
+        assert_eq!(g.units[0].hp, hp - (c.party_damage - 10).max(0));
         assert_eq!(g.units[0].shield, 0);
     }
 }

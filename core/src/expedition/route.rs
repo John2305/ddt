@@ -2,7 +2,6 @@
 //! party actually makes never advance the generator for another room.
 use crate::*;
 
-const FILE: &str = "config/expedition/route.toml";
 const FIGHTS: [usize; 6] = [1, 2, 3, 7, 9, 10];
 
 #[derive(Clone, Debug, Serialize)]
@@ -104,7 +103,8 @@ pub struct RoutePool {
 
 impl RoutePool {
     pub fn load(theme: &str) -> Result<Self, String> {
-        let settings: Settings = crate::config::read(&crate::config::expedition("route.toml"))?;
+        let path = crate::config::expedition_dir().join("route.toml");
+        let settings: Settings = crate::config::read(&path)?;
         let mut rooms = BTreeMap::new();
         let mut base = None;
         for id in Data::dungeons()? {
@@ -127,8 +127,10 @@ impl RoutePool {
             middle: vec![],
             last: vec![],
         };
-        pool.prepare(theme).map_err(|e| format!("{FILE}: {e}"))?;
-        pool.check().map_err(|e| format!("{FILE}: {e}"))?;
+        pool.prepare(theme)
+            .map_err(|e| format!("{}: {e}", path.display()))?;
+        pool.check()
+            .map_err(|e| format!("{}: {e}", path.display()))?;
         Ok(pool)
     }
 

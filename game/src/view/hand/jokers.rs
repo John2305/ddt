@@ -94,10 +94,10 @@ fn spectrum(c: &mut Canvas, x: i32, y: i32, v: &Value) {
     }
 }
 
-pub(super) fn panel(c: &mut Canvas, g: &Game, v: &Value, expanded: bool) {
+pub(super) fn panel(c: &mut Canvas, g: &Game, v: &Value, expanded: bool, crossing: bool) {
     let (x, y) = if expanded { (102, 164) } else { (1055, 156) };
     super::panel(c, x, y, 210, 89);
-    let role = word(c, colour(g, v));
+    let role = word(c, if crossing { "shared_hp" } else { colour(g, v) });
     let hp = format!("{} / {}", number(&v["shared_hp"]), number(&v["hp_max"]));
     c.words_fit(
         x + 10,

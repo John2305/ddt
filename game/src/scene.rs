@@ -282,6 +282,8 @@ impl Cast {
                     shadow,
                     if name == "red_nose" {
                         -5
+                    } else if id.starts_with("inlay/") {
+                        -10
                     } else if id.starts_with("spirit/") {
                         -2
                     } else if id.starts_with("stone/") {
@@ -508,10 +510,6 @@ fn frame(
         if let Some(view) = &run {
             crate::effects::expedition::light(&mut weather, &mut glow, g, view, show.as_ref());
         }
-        shade::light(&mut materials, &glow.material, &weather);
-        if style == WorldStyle::Tower || run.is_some() {
-            shade::light(&mut materials, &glow.shell, &weather);
-        }
         c.lens.track(g, h, show.as_ref(), dt);
         c.scale = W as f64 / c.lens.width as f64;
         let (tr, proj) = c.lens.camera();
@@ -529,12 +527,20 @@ fn frame(
             &mut props.meshes,
             &glow,
         );
-        set.scenery.drift(
+        let bulb = set.scenery.drift(
             c.lens.focus,
             g.map().ground as f32,
             clock,
             &mut props.commands,
         );
+        if let (Some(at), Some(table)) = (bulb, set.sheet.table) {
+            weather.pendant = at.extend(table.level);
+            weather.lamplight = crate::geo::rgb(table.glow).powf(2.2).extend(1.);
+        }
+        shade::light(&mut materials, &glow.material, &weather);
+        if style == WorldStyle::Tower || run.is_some() {
+            shade::light(&mut materials, &glow.shell, &weather);
+        }
         if style == WorldStyle::Letters && g.map().name != "escape" {
             for (name, item) in set.sheet.layers.iter().flat_map(|layer| &layer.items) {
                 if name != "torch" {
@@ -697,6 +703,10 @@ fn foliage(
         }
     }
     let soil = &g.ground;
+    if let Some(table) = t.table {
+        table_inlays(props, cast, soil, &t.buried, table.level);
+        return;
+    }
     for x in (8..soil.width).step_by(15) {
         let Some(y) = (0..soil.height)
             .rev()
@@ -736,5 +746,82 @@ fn foliage(
             );
         }
         cast.draw(props, &format!("tuft{x}"), name, tr, &default(), true);
+    }
+}
+
+// Place the room's actual chips, tokens and card backs in the front cut.
+// A crater removes an entire trinket when it first uncovers the socket.
+fn supported(soil: &ddt_core::Ground, at: Vec2, radius: f32) -> bool {
+    let a = ((at - radius) / soil.cell as f32).floor().as_ivec2();
+    let b = ((at + radius) / soil.cell as f32).ceil().as_ivec2();
+    if a.x < 0 || a.y < 0 || b.x > soil.width as i32 || b.y > soil.height as i32 {
+        return false;
+    }
+    (a.y..b.y).all(|y| {
+        let start = y as usize * soil.width;
+        soil.tiles[start + a.x as usize..start + b.x as usize]
+            .iter()
+            .all(|&t| t == 1)
+    })
+}
+
+fn table_inlays(
+    props: &mut Props,
+    cast: &mut Cast,
+    soil: &ddt_core::Ground,
+    models: &[String],
+    level: f32,
+) {
+    use crate::geo::hash;
+    if models.is_empty() {
+        return;
+    }
+    // Offset the deeper row. Keep a few inlays in the narrow strip
+    // between the edge of the table and the controls at default zoom.
+    for j in 0..(soil.span() / 1.04) as u32 {
+        let key = 91 * (j + 1);
+        let name = &models[j as usize % models.len()];
+        let Some(model) = props.kit.library.models.get(name) else {
+            continue;
+        };
+        let Some(part) = model.parts.first() else {
+            continue;
+        };
+        let (size, depth) = if j % 2 == 0 {
+            (0.34 + 0.13 * hash(key), 1.31 + 0.12 * hash(key + 5))
+        } else {
+            (0.36 + 0.30 * hash(key), 1.92 + 1.34 * hash(key + 5))
+        };
+        let at = Vec2::new(
+            0.64 + 1.04 * j as f32 + 0.37 * (hash(key + 3) - 0.5),
+            level - depth,
+        );
+        if !supported(soil, at, size * 0.68) {
+            continue;
+        }
+        let scale = size / part.size[1] as f32;
+        let rotation = Quat::from_rotation_z((hash(key + 7) - 0.5) * 1.37);
+        let offset = Vec3::from(part.size.map(|x| x as f32)) * 0.5 - part.pivot;
+        let tr = Transform::from_translation(at.extend(1.012) - rotation * offset * scale)
+            .with_scale(Vec3::splat(scale * voxel::TILE))
+            .with_rotation(rotation);
+        cast.draw(props, &format!("inlay/{j}"), name, tr, &default(), false);
+    }
+}
+
+#[cfg(test)]
+mod table_tests {
+    use super::*;
+    #[test]
+    fn inlays_require_intact_earth_across_their_footprint() {
+        let r = ddt_core::Rules::default();
+        let mut g = ddt_core::Ground::new(&r, &r.duel);
+        g.tiles.fill(1);
+        let c = g.cell as f32;
+        let at = Vec2::splat(c * 15.5);
+        assert!(supported(&g, at, c * 2.));
+        g.tiles[15 * g.width + 17] = 0;
+        assert!(!supported(&g, at, c * 2.));
+        assert!(!supported(&g, Vec2::ZERO, c));
     }
 }

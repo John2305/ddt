@@ -737,6 +737,70 @@ pub fn chip(g: &Ground, p: Vec2, mut velocity: Vec2, t: f32, r: f32) -> (Vec2, u
     }
     (at, bounces)
 }
+// Show only impacts that have already landed. The newest cue anchors the
+// running total, even when a shot has moved the target across the board.
+fn burst_total(resolved: &[Cue], newest: &Cue, barrage: bool) -> Option<Cue> {
+    let mut count = 0;
+    let mut value = 0_i64;
+    let mut blocked = 0_i64;
+    for hit in resolved {
+        if hit.kind() == newest.kind() && hit.target() == newest.target() {
+            count += 1;
+            value += hit.event["value"].as_i64().unwrap_or_default();
+            blocked += hit.event["blocked"].as_i64().unwrap_or_default();
+        }
+    }
+    if !barrage && count <= 1 {
+        return None;
+    }
+    let mut event = newest.event.clone();
+    event["value"] = value.into();
+    event["blocked"] = blocked.into();
+    event[if barrage { "hits" } else { "burst_hits" }] = count.into();
+    Some(Cue {
+        at: newest.at,
+        start: newest.start,
+        end: newest.end,
+        facing: newest.facing,
+        event,
+    })
+}
+
+#[test]
+fn volley_numbers_follow_resolved_hits_per_target_and_keep_healing_separate() {
+    let shot = |kind: &str, target: &str, amount: i64| Cue {
+        at: [amount as f64, 0.],
+        start: 0.,
+        end: 0.,
+        facing: None,
+        event: serde_json::json!({"kind":kind,"target":target,"value":amount,"blocked":2}),
+    };
+    let cues = [
+        shot("damage", "a", 12),
+        shot("damage", "b", 20),
+        shot("heal", "a", 8),
+        shot("damage", "a", 15),
+        shot("damage", "a", 40),
+    ];
+    assert!(burst_total(&cues[..3], &cues[0], false).is_none());
+    let total = burst_total(&cues[..4], &cues[3], false).unwrap();
+    assert_eq!(total.event["value"], 27);
+    assert_eq!(total.event["blocked"], 4);
+    assert_eq!(total.event["burst_hits"], 2);
+    assert_eq!(total.at, [15., 0.]);
+    let flurry = burst_total(&cues, &cues[4], true).unwrap();
+    assert_eq!(flurry.event["value"], 67);
+    assert_eq!(flurry.event["hits"], 3);
+    let shields = [
+        shot("shield", "a", 400),
+        shot("shield", "b", 400),
+        shot("shield", "a", 400),
+    ];
+    let bonus = burst_total(&shields, &shields[2], false).unwrap();
+    assert_eq!(bonus.kind(), "shield");
+    assert_eq!(bonus.event["value"], 800);
+}
+
 pub fn feedback(
     c: &mut Canvas,
     g: &Game,
@@ -744,6 +808,9 @@ pub fn feedback(
     s: &Playback,
     tags: &mut crate::view::tags::Names,
 ) {
+    if s.deck_burst() {
+        return;
+    }
     if g.data.expedition.is_some() && s.cues.iter().any(|c| c.kind() == "wave_start") {
         wave::draw(c, g, h, s, tags);
         return;
@@ -752,49 +819,34 @@ pub fn feedback(
         .attack
         .as_ref()
         .is_some_and(|a| matches!(a.skill.as_str(), "barrage" | "fruit_down" | "fruit_up"));
-    let mut summed = Vec::<&str>::new();
+    let volley =
+        g.data.expedition.is_some() && s.before.actor().human() && !s.motion.paths.is_empty();
+    let mut summed = Vec::new();
     for cue in s.recent().filter(|cue| {
         matches!(
             cue.kind(),
             "heal" | "damage" | "shield" | "survive" | "revive"
         )
     }) {
-        if grouped && cue.kind() == "damage" {
-            if summed.contains(&cue.target()) {
+        let barrage = grouped && cue.kind() == "damage";
+        let mut total = None;
+        if barrage || (volley && matches!(cue.kind(), "damage" | "heal" | "shield")) {
+            let key = (cue.kind(), cue.target());
+            if summed.contains(&key) {
                 continue;
             }
-            summed.push(cue.target());
-            let mut event = cue.event.clone();
-            let hits = s.cues[..s.next]
-                .iter()
-                .filter(|e| e.kind() == "damage" && e.target() == cue.target());
-            for key in ["value", "blocked"] {
-                event[key] = serde_json::json!(
-                    hits.clone()
-                        .map(|e| e.event[key].as_i64().unwrap_or(0))
-                        .sum::<i64>()
-                );
-            }
-            event["hits"] = serde_json::json!(hits.count());
-            let summary = Cue {
-                at: cue.at,
-                start: cue.start,
-                end: cue.end,
-                facing: cue.facing,
-                event,
-            };
-            numbers(c, g, h, &summary, s.elapsed(cue), tags, false);
-        } else {
-            numbers(
-                c,
-                g,
-                h,
-                cue,
-                s.elapsed(cue),
-                tags,
-                !s.motion.paths.is_empty(),
-            )
+            summed.push(key);
+            total = burst_total(&s.cues[..s.next], cue, barrage);
         }
+        numbers(
+            c,
+            g,
+            h,
+            total.as_ref().unwrap_or(cue),
+            s.elapsed(cue),
+            tags,
+            !s.motion.paths.is_empty(),
+        );
     }
 }
 fn numbers(
@@ -835,6 +887,9 @@ fn numbers(
     let point = timeline::point(&e["impact"]);
     let front = (point[0] - cue.at[0]) * cue.facing.unwrap_or(u.facing).sign() >= 0.;
     let blocked = e["blocked"].as_i64().unwrap_or(0);
+    if u.kind.starts_with("joker_") && val == 0 && blocked == 0 {
+        return;
+    }
     let reflected = cue.kind() == "damage"
         && u.human()
         && g.actor().human()
@@ -844,6 +899,8 @@ fn numbers(
     let wave = e["wave_total"] == true;
     let badge = if wave {
         if blocked > 0 { "absorbed" } else { "" }
+    } else if !heal && e["burst_hits"].is_number() {
+        "xp_salvo_hits"
     } else if reflected {
         "reflected"
     } else if e["hits"].is_number() {
@@ -960,7 +1017,9 @@ fn numbers(
         return;
     }
     let shadow = 0x48202b;
-    let label = if reflected && blocked > 0 {
+    let label = if badge == "xp_salvo_hits" {
+        c.word(badge).replace("{0}", &e["burst_hits"].to_string())
+    } else if reflected && blocked > 0 {
         format!("{} · {} {blocked}", c.word("reflected"), c.word("absorbed"))
     } else if matches!(badge, "barrage_hits" | "rain_hits") {
         format!("{} × {}", c.word(badge), e["hits"])

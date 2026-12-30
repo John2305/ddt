@@ -1,0 +1,61 @@
+title = "夜烧瓷窑"
+order = 7
+hard = [
+    {kind="wick_heron",action="tile_beak",field="error",value=2.05,hint="提梁鹭投得更准，留心队友间距。"},
+    {kind="kiln_maw",action="kiln_coal",field="error",value=1.82,hint="火团落得更准，散开站。"}
+]
+
+[[stages]]
+name = "kiln_wick"
+title = "追金线"
+hint = "打碎三盏灯。瞄准有金线的那盏，只要一发打伤它，这炮结束后金线就换一盏。"
+surface = "kiln"
+size = [24,12]
+ground = 3
+blocks = [[0,0,24,2.85,2],[1,2.85,3,0.85,2],[20,2.85,3,0.85,2]]
+players = [12,11.05,12.95]
+params = {solo_damage=0.61,duo_damage=0.63}
+spawns = [
+    {kind="wick_cat",x=6},
+    {kind="wick_heron",x=21.5},
+    {kind="wick_toad",x=2.5}
+]
+clear = "all"
+fail = "party_down"
+
+[[stages]]
+name = "kiln_glaze"
+title = "借一罐蓝"
+hint = "打左边的釉罐，给全队补满三滴釉。再打右边的白象，每炮打伤它只耗一滴，用完再补。"
+surface = "kiln"
+size = [24,12]
+ground = 3
+blocks = [[0,0,24,2.8,2],[2,2.8,3,0.8,2],[18,2.8,4,0.6,2]]
+players = [11.5,10.4,12.6]
+params = {solo_damage=0.92,duo_damage=0.75}
+spawns = [
+    {kind="glaze_jar",x=3.5},
+    {kind="bisque_elephant",id="elephant",x=20},
+    {kind="spoon_finch",x=6.5}
+]
+solo_spawns = [{kind="glaze_jar",x=3.5},{kind="bisque_elephant",id="elephant",x=20}]
+clear = "elephant"
+fail = "party_down"
+
+[[stages]]
+name = "kiln_fire"
+title = "文火武火"
+hint = "吞窑兽先要文火，力度不超过 60。武火至少 70。力度对且有一发打伤它，这炮结束后换火候。"
+surface = "kiln"
+size = [24,12]
+ground = 3
+blocks = [[0,0,24,2.9,2],[2,2.9,3,0.8,2],[16.5,2.9,4.5,0.4,2]]
+players = [11,9.9,12.1]
+params = {solo_damage=0.93,duo_damage=0.76}
+spawns = [
+    {kind="kiln_maw",id="maw",x=18.75},
+    {kind="bellows_badger",x=3.5}
+]
+solo_spawns = [{kind="kiln_maw",id="maw",x=18.75}]
+clear = "maw"
+fail = "party_down"

@@ -1,11 +1,16 @@
 mod breakout;
 mod expedition;
+mod hand;
 mod letters;
 mod orchard;
 mod sample;
+mod table;
 mod tactics;
 mod temple;
 mod tower;
+
+mod kiln;
+
 use ddt_core::*;
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -153,6 +158,9 @@ fn decide_base(t: &Turn, r: &Rules) -> Action {
         units: &units,
         me,
     };
+    if let Some(a) = kiln::decide(&board) {
+        return a;
+    }
     if let Some(a) = orchard::decide(&board) {
         return a;
     }

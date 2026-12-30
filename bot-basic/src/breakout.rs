@@ -6,7 +6,9 @@ pub(super) fn escape(t: &Turn, r: &Rules, run: &Value) -> Option<Action> {
     let round = t.progress["round"].as_u64()?;
     let me = &t.actors[t.you];
     if round <= 20
-        || run["can_flare"] == true
+        // Scouting already had a chance to fire a flare. Visible targets
+        // can still require a step to clear a teammate's muzzle.
+        || (run["can_flare"] == true && t.monsters.is_empty())
         || run["cage"].is_object()
         || run["carrier"].as_str().is_some_and(|id| !id.is_empty())
         || matches!(run["kind"].as_str(), Some("boss" | "escape"))
@@ -41,8 +43,9 @@ pub(super) fn escape(t: &Turn, r: &Rules, run: &Value) -> Option<Action> {
             dx.abs()
         };
         let drop = me.height * (1. + (round - 20) as f64 / 3.);
-        advance(t, r, dir * range.min(3.5), drop)
-            .or_else(|| advance(t, r, -dir * me.width * 1.5, drop))
+        let spread = crowded && t.monsters.is_empty();
+        advance(t, r, dir * range.min(3.5), drop, spread)
+            .or_else(|| advance(t, r, -dir * me.width * 1.5, drop, spread))
     };
     if (crowded || visible.is_none())
         && let Some(a) = walk()
@@ -110,7 +113,7 @@ fn sweep(t: &Turn, run: &Value, round: u64) -> Option<Point> {
 /// step and no enemy is in the way, carve out headroom to reach the stairs.
 pub(super) fn carry(t: &Turn, r: &Rules, units: &[Unit], dx: f64) -> Option<Action> {
     let me = &t.actors[t.you];
-    if let Some(walk) = advance(t, r, dx, me.height * 2.) {
+    if let Some(walk) = advance(t, r, dx, me.height * 2., false) {
         return Some(walk);
     }
     if !me.items.is_empty()
@@ -123,10 +126,10 @@ pub(super) fn carry(t: &Turn, r: &Rules, units: &[Unit], dx: f64) -> Option<Acti
     let goal = [me.x + me.width * 0.5, me.y + me.height];
     probe(t, r, units, goal)
         .0
-        .or_else(|| advance(t, r, -me.width, me.height))
+        .or_else(|| advance(t, r, -me.width, me.height, false))
 }
 
-fn advance(t: &Turn, r: &Rules, dx: f64, drop: f64) -> Option<Action> {
+fn advance(t: &Turn, r: &Rules, dx: f64, drop: f64, spread: bool) -> Option<Action> {
     let me = &t.actors[t.you];
     let g = &t.terrain;
     let mut y = me.y;
@@ -138,8 +141,19 @@ fn advance(t: &Turn, r: &Rules, dx: f64, drop: f64) -> Option<Action> {
             break;
         }
         let x = me.x + dx.signum() * next;
-        let floor = if g.free(me.at(x, y)) {
-            g.surface(x, y, me.width)
+        // When two players share a shaft, the new foothold may be a
+        // small step below an overhang, not the top of the entire map.
+        let old_x = x - dx.signum() * r.cell;
+        let limit = if spread {
+            g.climb_limit(r, [old_x, y], me.width)
+        } else {
+            0
+        };
+        let floor = if let Some(feet) = (0..=limit)
+            .map(|step| y + step as f64 * r.cell)
+            .find(|&feet| g.free(me.at(x, feet)))
+        {
+            g.surface(x, feet, me.width)
         } else {
             g.surface(x, g.top(), me.width)
         };
@@ -148,7 +162,6 @@ fn advance(t: &Turn, r: &Rules, dx: f64, drop: f64) -> Option<Action> {
             break;
         }
         // High banks must be solid soil with headroom on the way up.
-        let old_x = x - dx.signum() * r.cell;
         if h > y + r.stairs as f64 * r.cell + 1e-7
             && h > y + g.climb_limit(r, [old_x, y], me.width) as f64 * r.cell + 1e-7
         {
@@ -170,11 +183,13 @@ fn advance(t: &Turn, r: &Rules, dx: f64, drop: f64) -> Option<Action> {
         }
         moved = next;
         y = h;
-        if !t
-            .actors
-            .iter()
-            .any(|u| u.alive() && u.id != me.id && u.rect().gap([x, h + r.origin]) <= r.radius)
-        {
+        // One short step on each side can clear a blocked muzzle.
+        if !t.actors.iter().any(|u| {
+            u.alive()
+                && u.id != me.id
+                && u.rect().gap([x, h + r.origin]) <= r.radius
+                && !(spread && (x - u.x).abs() > (me.x - u.x).abs() + 1e-7)
+        }) {
             clear = moved;
         }
     }
@@ -196,13 +211,26 @@ fn probe(t: &Turn, r: &Rules, units: &[Unit], goal: Point) -> (Option<Action>, b
             if gap > crater {
                 return true;
             }
-            // A side shot may shave our own ledge. Never drill a teammate's
-            // footing or leave ourselves without support below the blast.
-            u.id == me.id
-                && (p[1] - crater >= me.y
-                    || ground
-                        .surface(me.x, p[1] - crater, me.width)
-                        .is_some_and(|h| me.y - h <= me.height + crater))
+            // A nearby escort can be well inside the blast but still stand
+            // on solid rock or on the far lip of a ledge. Check the ground
+            // under their feet before giving up on a blocked passage.
+            if u.id != me.id {
+                if me.status("amulet") > 0 {
+                    return supported(ground, u, p, crater, 0.);
+                }
+                // In a shaft as narrow as a player an ally can cover the
+                // muzzle completely. Only excavate from that shared spot
+                // when no step clears it and the landing is supported.
+                return t.step == 0
+                    && t.monsters.is_empty()
+                    && gap <= r.radius
+                    && distance(p, [me.x, me.y + r.origin]) < 1e-7
+                    && supported(ground, u, p, crater, crater);
+            }
+            p[1] - crater >= me.y
+                || ground
+                    .surface(me.x, p[1] - crater, me.width)
+                    .is_some_and(|h| me.y - h <= me.height + crater)
         })
     };
     let [lo, hi] = me.angle_limits(r);
@@ -253,6 +281,17 @@ fn probe(t: &Turn, r: &Rules, units: &[Unit], goal: Point) -> (Option<Action>, b
         best = Some(shot);
     }
     (best, false)
+}
+
+fn supported(g: &Ground, u: &Unit, p: Point, radius: f64, drop: f64) -> bool {
+    let half = u.width * 0.5;
+    g.rows(u.y - drop - g.cell, u.y - 1e-7).any(|y| {
+        g.cols(u.x - half, u.x + half - 1e-7).any(|x| {
+            let tile = g.tiles[y * g.width + x];
+            let center = [(x as f64 + 0.5) * g.cell, (y as f64 + 0.5) * g.cell];
+            tile != 0 && (tile != 1 || distance(p, center) > radius)
+        })
+    })
 }
 
 fn exposed_soil(g: &Ground, p: Point, radius: f64) -> bool {
@@ -343,6 +382,8 @@ mod tests {
         foe.x += 6.;
         t.monsters.push(foe);
         let run = json!({"kind":"battle"});
+        let lit = json!({"kind":"elite","can_flare":true,"sounds":[]});
+        assert!(matches!(escape(&t, &r, &lit), Some(Action::Walk { .. })));
         let Some(Action::Walk { dx }) = escape(&t, &r, &run) else {
             panic!("expected separation");
         };
@@ -390,6 +431,59 @@ mod tests {
         };
         let (p, hit) = predict(&t, &r, &t.terrain, &t.actors, facing, angle, power);
         assert!(matches!(hit, Hit::Tile) && exposed_soil(&t.terrain, p, r.crater));
+    }
+
+    #[test]
+    fn a_close_escort_on_rock_does_not_block_digging_toward_the_gate() {
+        let (mut t, mut r) = arena();
+        r.crater = 1.;
+        let x = t.actors[0].x;
+        let width = t.actors[0].width;
+        cut(&mut t.terrain, x - width / 2., width, 3.5, 4.25);
+        let rows = (3.5 / r.cell).round() as usize;
+        t.terrain.tiles[..rows * t.terrain.width].fill(2);
+        t.actors[0].y = 3.5;
+        let mut ally = t.actors[0].clone();
+        ally.id = "ally".into();
+        ally.x -= width;
+        t.actors.push(ally);
+        t.actors[0].statuses.insert("amulet".into(), 1);
+        let Some(Action::Shoot {
+            facing,
+            angle,
+            power,
+        }) = carry(&t, &r, &t.actors, 4.)
+        else {
+            panic!("expected an excavation shot");
+        };
+        let (p, _) = predict(&t, &r, &t.terrain, &t.actors, facing, angle, power);
+        assert!(p[0] > x && t.actors[1].rect().gap(p) <= r.crater);
+        t.terrain.crater(p, r.crater);
+        assert_eq!(t.terrain.surface(x - width, 3.5, width), Some(3.5));
+        assert!(matches!(carry(&t, &r, &t.actors, 4.), Some(Action::Walk { dx }) if dx > 0.));
+    }
+
+    #[test]
+    fn a_pinned_party_can_open_a_shaft_only_with_a_safe_floor_below() {
+        let (mut t, mut r) = arena();
+        let x = t.actors[0].x;
+        r.crater = 1.;
+        cut(&mut t.terrain, x, t.actors[0].width / 2., 2., 4.);
+        t.actors[0].y = 2.;
+        let mut ally = t.actors[0].clone();
+        ally.id = "ally".into();
+        t.actors.push(ally);
+        let run = json!({"kind":"elite","sounds":[-1],"light_radius":1.});
+        assert!(matches!(escape(&t, &r, &run), Some(Action::Shoot { .. })));
+        r.friendly_fire = true;
+        assert!(escape(&t, &r, &run).is_none());
+        r.friendly_fire = false;
+        let shaft = t.terrain.clone();
+        cut(&mut t.terrain, x, 0.65, 2.1, 3.);
+        assert!(matches!(escape(&t, &r, &run), Some(Action::Walk { dx }) if dx.abs() <= 0.21));
+        t.terrain = shaft;
+        cut(&mut t.terrain, x, 1., 0., 1.9);
+        assert!(escape(&t, &r, &run).is_none());
     }
 
     #[test]

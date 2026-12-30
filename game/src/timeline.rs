@@ -50,6 +50,11 @@ impl Cue {
         point(&self.event["from"])
     }
 }
+// Colour crosses the felt first, then the two bodies cross in the air.
+pub(crate) const INK_FLIGHT: f32 = 0.30;
+pub(crate) const JOKER_CROSS: f32 = 0.56;
+pub(crate) const DECK_BURST: f32 = 1.35;
+
 pub struct Playback {
     pub before: Game,
     pub motion: Motion,
@@ -288,6 +293,18 @@ impl Playback {
         } else {
             seen + tail
         };
+        let duration = if trip && before.map().name == "last_laugh" && !wave {
+            cues.iter().fold(duration, |end, c| {
+                let tail = match c.kind() {
+                    "joker_swap" => INK_FLIGHT + JOKER_CROSS + 0.06,
+                    "joker_last" if c.event["burst"] == true => DECK_BURST + 0.08,
+                    _ => return end,
+                };
+                end.max(c.end + f64::from(tail))
+            })
+        } else {
+            duration
+        };
         // A free light never takes longer than a second, even on a long lob.
         let rate = if flare {
             rate * (duration / 0.85).max(1.)
@@ -432,6 +449,21 @@ impl Playback {
         }
         let t = ((age - 0.48) / 0.385).clamp(0., 1.);
         Some((was, t * t * (3. - 2. * t)))
+    }
+    pub fn crossing(&self) -> Option<(&Cue, f32)> {
+        if self.before.map().name != "last_laugh" {
+            return None;
+        }
+        let cue = self.recent().find(|c| c.kind() == "joker_swap")?;
+        let age = self.elapsed(cue);
+        (age < INK_FLIGHT + JOKER_CROSS).then_some((cue, age))
+    }
+    pub fn deck_burst(&self) -> bool {
+        self.before.map().name == "last_laugh"
+            && self.cues[..self.next]
+                .iter()
+                .rev()
+                .any(|c| c.kind() == "joker_last" && c.event["burst"] == true)
     }
     pub fn ascent(&self) -> Option<f32> {
         let g = &self.before;

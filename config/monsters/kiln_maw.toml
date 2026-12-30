@@ -1,0 +1,13 @@
+title = "吞窑兽"
+hp = 5650
+speed = 23
+width = 2.6
+height = 2.2
+model = "kiln_maw"
+weak = [1,1,1]
+boss = true
+traits = [{effect="kiln",id="stoke",scale=0.06,params={soft_max=60,hard_min=70}}]
+moves = [
+    {id="kiln_coal",title="吐火团",description="从窑口向最近的人吐出火团。",effect="throw",error=1.85,damage=515},
+    {id="kiln_draft",title="鼓热风",description="鼓起一阵热浪，灼伤全队。",effect="kiln",activation=2,damage=340}
+]

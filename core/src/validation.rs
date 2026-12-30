@@ -263,6 +263,34 @@ fn mechanic(data: &Data, m: &Move, ids: &BTreeSet<&str>) -> Check {
     }
     // Custom effects may use any fields in params. Check required operands of built-ins.
     match m.effect.as_str() {
+        "kiln" if m.id == "stoke" => {
+            let bound = |key: &str| {
+                m.params
+                    .get(key)
+                    .and_then(|v| v.as_i64())
+                    .ok_or_else(|| format!("params.{key}: expected integer power"))
+            };
+            let soft = bound("soft_max")?;
+            let hard = bound("hard_min")?;
+            let [lo, hi] = data.r.power;
+            ensure!(
+                i64::from(lo) <= soft && soft < hard && hard <= i64::from(hi),
+                "params: expected {lo} <= soft_max < hard_min <= {hi}"
+            );
+            numbers!(m, >, scale);
+        }
+        "kiln" if m.id == "glaze" => {
+            numbers!(m, >, count,scale);
+        }
+        "kiln" if m.id == "wick" => {
+            numbers!(m, >, scale);
+        }
+        "kiln" if m.id == "kiln_draft" => {
+            numbers!(m, >, damage);
+        }
+        "kiln" if m.id != "jar" => {
+            return Err(format!("id: unknown kiln action {:?}", m.id));
+        }
         "crown" if !m.id.is_empty() => {
             numbers!(m, >, count,damage,radius,distance,duration);
         }
@@ -487,8 +515,8 @@ mod tests {
     use super::*;
 
     fn fixture() -> Data {
-        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../config");
-        let mut data = Data::load_from(&root, "jungle").unwrap();
+        let root = folder();
+        let mut data = Data::load_from(root, "jungle").unwrap();
         let mut monster = data.monsters["crawler"].clone();
         monster.traits.clear();
         monster.moves = vec![Move {
@@ -508,12 +536,12 @@ mod tests {
         s.duo_spawns.clear();
         s.waves.clear();
         s.clear = "target".into();
-        check(&data, &root, Path::new("probe_map.toml")).unwrap();
+        check(&data, root, Path::new("probe_map.toml")).unwrap();
         data
     }
 
     fn rejected(data: &Data, file: &str, field: &str) {
-        let error = check(data, Path::new("config"), Path::new("probe_map.toml")).unwrap_err();
+        let error = check(data, folder(), Path::new("probe_map.toml")).unwrap_err();
         assert!(error.contains(file) && error.contains(field), "{error}");
     }
 
@@ -589,6 +617,24 @@ mod tests {
             rejected(&d, "probe.toml", &format!("moves[0].{field}"))
         }
     }
+    #[test]
+    fn invalid_power_bands_and_unknown_kiln_actions_fail_on_load() {
+        let mut data = Data::load("kiln").unwrap();
+        for value in [
+            serde_json::json!(60),
+            serde_json::json!(-1),
+            serde_json::json!(500),
+            serde_json::json!(73.5),
+        ] {
+            let m = &mut data.monsters.get_mut("kiln_maw").unwrap().traits[0];
+            m.params.insert("hard_min".to_string(), value);
+            rejected(&data, "kiln_maw.toml", "hard_min");
+        }
+        let m = &mut data.monsters.get_mut("kiln_maw").unwrap().traits[0];
+        m.id = "stkoe".to_owned();
+        rejected(&data, "kiln_maw.toml", "unknown kiln action");
+    }
+
     #[test]
     fn reject_unknown_spawns_short_rosters_and_invalid_objectives() {
         let mut data = fixture();

@@ -105,27 +105,28 @@ def shard():
     x, y, z = COORD
     u, v = x-3.4, y-16.41
     r = np.hypot(u, v)
-    f.mark("z", (r < 16.56) & (abs(z) < 3.26))
-    f.mark("y", (r < 16.67) & (z > .1) & (z < 3.31))
-    f.ring("0", (3.4, 16.41, 2.71), 14.62, 1.88)
-    f.ring("L", (3.4, 16.41, -2.41), 14.48, 1.57)
-    f.mark("z", (r < 13.69) & (z > 1.77) & (z < 4))
-    f.mark("m", (r < 12.41) & (abs(z) < 4.46))
-    f.mark("e", (r < 10.67) & (z > 2.66) & (z < 4.44))
-    for t in np.arange(0, 2*np.pi, np.pi/5):
-        f.orb("w", (3.4+14.1*np.cos(t), 16.41+14.1*np.sin(t), 4.28), 1.62)
-    # A sunken brass bezel surrounds the crystalline mint mark.
-    f.ring("z", (1.21, 16.42, 3.96), 8.41, 1.28)
-    star = (abs(u+2.47)**.61 + abs(v-.6)**.61) <= 4.04
-    f.mark("h", star & (z > 3) & (z < 5.37))
-    f.mark("@", star & (z > 4.08) & (z < 6.38) & (u+v > -7.47))
-    f.mark("K", star & (z > 5.22) & (z < 6.46) & (u < -.82))
-    f.orb("W", (.43, 17.87, 6.21), 1.32)
+    # The pickup turns its back to the camera as the debris clears.
+    d = abs(z)
+    f.mark("y", (r < 16.67) & (d < 3.31))
+    f.mark("K", (r < 16.67) & (d < 1.35))
+    f.mark("z", (r < 13.69) & (d > 1.77) & (d < 4))
+    f.mark("m", (r < 12.41) & (d < 4.46))
+    for side in (-1, 1):
+        f.ring("0", (3.4, 16.41, side*2.71), 14.62, 1.88)
+        for t in np.arange(0, 2*np.pi, np.pi/5):
+            f.orb("w", (3.4+14.1*np.cos(t), 16.41+14.1*np.sin(t), side*4.28), 1.62)
+        f.ring("z", (1.21, 16.42, side*3.96), 9.32, 1.28)
+    star = (abs(u+2.47)**.61 + abs(v-.6)**.61) <= 4.52
+    f.mark("h", star & (d > 3) & (d < 5.37))
+    f.mark("@", star & (d > 4.08) & (d < 6.38) & (u+v > -7.47))
+    f.mark("K", star & (d > 5.22) & (d < 6.46) & (u < -.82))
+    for side in (-1, 1):
+        f.orb("W", (.43, 17.87, side*6.21), 1.72)
     # Saw through the complete coin to leave an irregular diagonal edge.
     split = np.interp(v, [-17, -9, -6, -.7, 6, 8.7, 17], [-8, -1.9, -4, 4.96, 2.86, 9.59, 6.92])
     f.mark("h", u > split-1.91, paint=True)
-    f.mark("@", (u > split-1.46) & (z > 0), paint=True)
-    f.mark("K", (u > split-1.48) & (v > 3.55) & (z > 2), paint=True)
+    f.mark("@", u > split-1.46, paint=True)
+    f.mark("K", (u > split-1.48) & (v > 3.55) & (d > 2), paint=True)
     f.grid *= (u < split) & (y > 0)
     return f
 

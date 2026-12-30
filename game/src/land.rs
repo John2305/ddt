@@ -164,11 +164,16 @@ fn strip(
                         0.18 + 0.14 * (y as f32 * 0.97 + x as f32 * 0.24).sin()
                     };
                     blend(theme.strata.soil[stratum], theme.strata.seam[stratum], seam)
-                } else if table {
-                    if t < 0.19 {
-                        0x236b59
+                } else if let Some(finish) = theme.table {
+                    // Anchor each band to the original felt, so a fresh
+                    // crater cannot grow a second decorated edge.
+                    let z = finish.level - y as f32 * g.cell as f32;
+                    if z < 0.32 {
+                        finish.felt
+                    } else if z < 1.08 {
+                        finish.wood
                     } else {
-                        blend(0x754633, 0x3b2631, (t / 2.).min(1.))
+                        colors.deep
                     }
                 } else if exposed {
                     blend(cut, colors.deep, 0.3)
@@ -198,6 +203,8 @@ fn strip(
                 2
             } else if card {
                 -7
+            } else if theme.table.is_some() {
+                -9
             } else {
                 1
             };
@@ -241,8 +248,11 @@ fn strip(
                     0xf4e3c7
                 } else if theme.deep_room && stratum != 0 {
                     theme.strata.seam[stratum]
-                } else if table && !scar && j == 2 {
-                    0x33856a
+                } else if let Some(finish) = theme.table
+                    && !scar
+                    && j == 2
+                {
+                    blend(finish.felt, colors.tips, 0.23)
                 } else if scar {
                     cut
                 } else if j == 2 || (top && na.y + nz.y > 0.96) {

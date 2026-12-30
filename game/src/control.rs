@@ -572,6 +572,14 @@ impl Client {
                 .or_else(|| k.just_pressed(Enter).then_some(h.card))
                 .map(|index| Input::Choose { index });
         }
+        if h.limit > 0 {
+            h.time = (h.time - dt).max(0.);
+            if h.time == 0. {
+                // Oversized hands must be resolved before a turn can end.
+                h.charge = None;
+                return Some(Input::play(g.fallback_discard().unwrap_or(Action::Skip)));
+            }
+        }
         let r = g.r();
         let a = g.actor();
         if a.alive() && g.data.expedition.is_some() {
@@ -599,22 +607,15 @@ impl Client {
                 };
                 if let Some((command, index)) = cmd {
                     h.charge = None;
-                    let action = serde_json::from_value(
-                        serde_json::json!({"kind":"hand","command":command,"index":index}),
-                    )
-                    .ok()?;
-                    return Some(Input::play(action));
+                    return Some(Input::play(Action::Hand {
+                        command: command.into(),
+                        index,
+                    }));
                 }
                 if discard || h.ruler {
                     h.charge = None;
                     return None;
                 }
-            }
-        }
-        if h.limit > 0 {
-            h.time = (h.time - dt).max(0.);
-            if h.time == 0. {
-                return Some(Input::play(Action::Skip));
             }
         }
         let horizontal = axis(k, ArrowLeft, ArrowRight, false);

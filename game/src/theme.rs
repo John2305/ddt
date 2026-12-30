@@ -49,6 +49,17 @@ pub struct Light {
     pub night: f32,
     pub bleach: f32,
     pub transfer: f32,
+    pub pendant: Vec4,
+    pub lamplight: Vec4,
+}
+
+#[derive(Clone, Copy)]
+pub struct Table {
+    pub glow: u32,
+    pub felt: u32,
+    pub wood: u32,
+    pub lamp_drop: f32,
+    pub level: f32,
 }
 impl WorldStyle {
     pub fn of(name: &str) -> Self {
@@ -129,6 +140,40 @@ impl WorldStyle {
             night: 0.,
             bleach: 0.,
             transfer: 0.,
+            pendant: Vec4::ZERO,
+            lamplight: Vec4::ZERO,
+        }
+    }
+}
+
+#[cfg(test)]
+mod table_tests {
+    use super::*;
+
+    #[test]
+    fn only_house_of_cards_loads_the_pendant_and_keeps_the_chips() {
+        crate::tests::duel();
+        let mut room = Theme::open("suits", WorldStyle::of("suits"));
+        let data = ddt_core::Data::expedition(71, "suits", &[]).unwrap();
+        let g = ddt_core::Game::new(data, false, 3, 71);
+        let buried = room.buried.clone();
+        room.expedition(&g);
+        assert_eq!(room.buried, buried);
+        assert!(buried.iter().any(|name| name == "card_chips"));
+        let finish = room.table.unwrap();
+        assert_ne!(finish.wood, finish.felt);
+        assert_ne!(finish.glow, 0);
+        assert_eq!(finish.level, g.map().ground as f32);
+        let lamp = room
+            .layers
+            .iter()
+            .flat_map(|l| &l.items)
+            .find(|(name, _)| name == "card_lamp")
+            .unwrap()
+            .1;
+        assert!(lamp.y - lamp.z * finish.lamp_drop > 0.);
+        for name in ["jungle", "orchard", "temple", "tower", "letters"] {
+            assert!(Theme::open(name, WorldStyle::of(name)).table.is_none());
         }
     }
 }
@@ -152,6 +197,7 @@ pub struct Theme {
     pub layers: Vec<Layer>,
     pub grass: Vec<String>,
     pub buried: Vec<String>,
+    pub table: Option<Table>,
     pub mote: String,
     pub density: f32,
     pub fog: u32,
@@ -321,6 +367,26 @@ impl Theme {
             layers,
             grass: names(ground("grass")),
             buried: names(ground("embedded")),
+            table: data.get("table").filter(|_| key == "suits").map(|table| {
+                let color = |key: &str, fallback: u32| {
+                    table
+                        .get(key)
+                        .and_then(|v| v.as_integer())
+                        .and_then(|v| u32::try_from(v).ok())
+                        .unwrap_or(fallback)
+                };
+                Table {
+                    glow: color("glow", p.fruit),
+                    felt: color("felt", p.grass),
+                    wood: color("wood", p.clay),
+                    lamp_drop: table
+                        .get("lamp_drop")
+                        .and_then(real)
+                        .unwrap_or(0.88)
+                        .clamp(0., 1.),
+                    level: 0.,
+                }
+            }),
             mote: air("particle")
                 .and_then(|a| a.as_str())
                 .unwrap_or_default()
@@ -341,21 +407,36 @@ impl Theme {
         if self.deep_room {
             self.strata = Strata::load();
         }
-        if self.world == "suits" {
+        if let Some(table) = self.table.as_mut() {
+            table.level = g.map().ground as f32;
+            self.light.pendant.w = table.level;
             self.grass.clear();
-            self.buried.clear();
             let royal = g.units.iter().find_map(|u| u.kind.strip_prefix("king_"));
             for layer in &mut self.layers {
                 for (name, p) in &mut layer.items {
-                    if name == "card_lamp" {
-                        p.y -= 1.62;
-                    }
                     if let Some(suit) = royal
                         && name == "card_house"
                         && (p.x - 12.).abs() < 3.
                     {
                         *name = format!("card_palace_{suit}");
                         p.z = 3.58;
+                    }
+                    // The painted layout spans 24 units at the table. Undo
+                    // perspective shrink so the curtains frame the full lane.
+                    let depth = 1. - layer.z / crate::lens::DIST;
+                    p.x = 12.
+                        + (p.x - 12.) * depth * g.ground.span() as f32 / 24.
+                        + (g.ground.span() as f32 * 0.5 - 12.) * layer.scroll;
+                    if name == "card_skyline" {
+                        p.z *= depth;
+                        p.y -= 2.85;
+                    } else if name != "card_lamp" {
+                        p.z *= depth.sqrt();
+                        if name == "card_cabinet" {
+                            p.y -= 0.74;
+                        } else if layer.z > -10. {
+                            p.y -= 0.31;
+                        }
                     }
                 }
             }

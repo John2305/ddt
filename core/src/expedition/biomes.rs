@@ -51,8 +51,8 @@ struct Rebirth {
 
 impl Biomes {
     pub(super) fn load() -> Result<Self, String> {
-        let path = &crate::config::expedition("biomes.toml");
-        let rules: Self = crate::config::read(path)?;
+        let path = crate::config::expedition_dir().join("biomes.toml");
+        let rules: Self = crate::config::read(&path)?;
         rules
             .validate()
             .map_err(|section| format!("{}: invalid {section} settings", path.display()))?;

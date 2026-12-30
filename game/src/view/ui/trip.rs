@@ -148,9 +148,9 @@ pub(super) fn curses(c: &mut Canvas, m: &Menu) {
     let step = (330 / rows as i32).min(54);
     header(c, &c.word("xp_curses"));
     c.words_fit(
-        850,
-        88,
-        335,
+        884,
+        96,
+        307,
         19,
         GOLD,
         &format!(
@@ -416,17 +416,22 @@ pub(super) fn summary(c: &mut Canvas, m: &Menu, g: &Game, h: &Hud, report: &Repo
     }
     for (i, id) in e.relics.iter().enumerate() {
         let x = 933 + (2 * i as i32 + 1 - e.relics.len() as i32) * stride / 2;
-        let size = (stride - 5).clamp(12, 57);
-        c.icon(x - size / 2, 447 - size / 2, size, &format!("relic/{id}"));
+        let size = (stride - 5).clamp(12, 54);
+        c.icon(x - size / 2, 438 - size / 2, size, &format!("relic/{id}"));
         if stride > 53 {
+            let name = c.word(&format!("xp_perk_{id}"));
+            let (a, b) = c.pair(&name, stride - 6, 14);
             c.centered(
                 x,
-                482,
-                stride - 3,
+                if b.is_empty() { 480 } else { 469 },
+                stride - 6,
                 15,
                 CREAM,
-                &c.word(&format!("xp_perk_{id}")),
+                a,
             );
+            if !b.is_empty() {
+                c.centered(x, 490, stride - 6, 15, CREAM, b);
+            }
         }
     }
     if let Some(best) = &report.totals.best {

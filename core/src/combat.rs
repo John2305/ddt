@@ -58,6 +58,7 @@ struct Shell {
     delay: usize,
     done: bool,
     bounce: bool,
+    glinted: bool,
     rebounds: i32,
 }
 impl Game {
@@ -126,6 +127,9 @@ impl Game {
         self.expedition_death(i);
     }
     pub(crate) fn heal(&mut self, i: usize, hp: i32) {
+        if self.joker_reverse_heal(i, hp) {
+            return;
+        }
         if i < self.seats && self.cursed("wither") {
             return;
         }
@@ -181,7 +185,10 @@ impl Game {
         if self.burden_block(i, amount, impact) {
             return;
         }
-        let scale = if i >= self.seats {
+        let open = self.units[i].status("dazzle") > 0;
+        let scale = if open {
+            1.
+        } else if i >= self.seats {
             self.defense(i, impact)
         } else if self.units[i].status("stone") > 0 {
             2.
@@ -189,6 +196,9 @@ impl Game {
             1.
         };
         let source = self.hook_owner.unwrap_or(self.current);
+        if self.court_guard(i, source, amount, impact) {
+            return;
+        }
         let amount = if source >= self.seats && i < self.seats {
             self.incoming(source, amount)
         } else if source >= self.seats && self.units[i].role == "ally" {
@@ -198,27 +208,38 @@ impl Game {
         };
         let scaled = amount * scale * self.pit_scale(i);
         let scaled = self.boss_rule_hit(i, source, scaled);
+        let scaled = self.wisps_hit(i, scaled);
         let prior = std::mem::replace(&mut self.pending_damage, scaled);
-        self.trigger(
-            i,
-            Phase::Before {
-                source,
-                point: impact,
-            },
-        );
+        if !open {
+            self.trigger(
+                i,
+                Phase::Before {
+                    source,
+                    point: impact,
+                },
+            );
+        }
         let mut n = std::mem::replace(&mut self.pending_damage, prior)
             .max(0.)
             .round() as i32;
         if self.units[source].kind == "mirror"
-            && self.units[source].previous != "collapse"
+            && !matches!(
+                self.units[source].previous.as_str(),
+                "collapse" | "ring_guard" | "raid_upper" | "raid_lower"
+            )
             && i < self.seats
         {
             let cap = self.map().params.get("copy_cap").copied().unwrap_or(400.);
             let scale = self.enemy_shot_scale();
             n = n.min((cap * scale).round() as i32);
         }
+        n = self.joker_hit(i, n, impact);
+        if n == 0 && self.units[i].status("joker_ghost") > 0 {
+            return;
+        }
         n = self.guard_damage(i, source, n, impact);
         n = self.cap_expedition_hit(i, n);
+        n = self.court_damage(i, n);
         let a = &mut self.units[i];
         let absorb = n.min(a.shield);
         a.shield -= absorb;
@@ -239,8 +260,12 @@ impl Game {
             i,
             json!({"value":n,"hp":self.units[i].hp,"blocked":absorb,"impact":impact,"warned":warned}),
         );
+        self.joker_sync(i, n);
         self.expedition_damage(i, source, n, absorb);
-        self.trigger(i, Phase::Hit);
+        self.court_hit(i);
+        if !open {
+            self.trigger(i, Phase::Hit);
+        }
         if n + absorb > 0 {
             self.sticky_hit(source, i);
         }
@@ -284,6 +309,7 @@ impl Game {
         } else {
             a.shell_effects(r)
         };
+        let mut glinted = false;
         while remaining > 0. {
             let p = f.p;
             let q = f.advance();
@@ -297,6 +323,16 @@ impl Game {
                 q,
                 r,
             ) {
+                if !plane
+                    && !glinted
+                    && let Hit::Body(j) = hit
+                    && self.court_reflect(j, &mut f, p)
+                {
+                    glinted = true;
+                    line.push(f.p);
+                    remaining -= distance(p, f.p);
+                    continue;
+                }
                 if matches!(hit, Hit::Tile) {
                     match shell_tile(&mut f, &self.ground, p, end, r, &mut bounce, drill) {
                         TileImpact::Bounce(at) => {
@@ -322,20 +358,8 @@ impl Game {
         let i = self.current;
         let r = self.r();
         let a = self.actor();
-        let volleys = if mods.active {
-            mods.volley
-        } else if plane {
-            0
-        } else {
-            a.count("double")
-        };
-        let forks = if mods.active {
-            mods.pair
-        } else if plane {
-            0
-        } else {
-            a.count("fork")
-        };
+        let volleys = mods.volley;
+        let forks = mods.pair;
         let (bounce, drill) = if plane {
             (false, 0.)
         } else {
@@ -357,6 +381,7 @@ impl Game {
                     delay: (r.double_delay * k as f64 / DT).round() as usize,
                     done: false,
                     bounce,
+                    glinted: false,
                     rebounds: mods.ricochets,
                 });
             }
@@ -449,6 +474,16 @@ impl Game {
                 while let Some((mut point, hit)) =
                     trace(&self.ground, &self.units, &self.boxes, i, p, q, self.r())
                 {
+                    if !plane
+                        && !s.glinted
+                        && let Hit::Body(j) = hit
+                        && self.court_reflect(j, &mut s.flight, p)
+                    {
+                        s.glinted = true;
+                        dest = s.flight.p;
+                        self.emit("diamond_glint", Some(j), Some(i), point, json!({"shot":k}));
+                        break;
+                    }
                     if matches!(hit, Hit::Tile) && !plane {
                         if s.rebounds > 0 {
                             s.rebounds -= 1;
@@ -548,6 +583,7 @@ impl Game {
                 self.take_box(b, None)
             }
             for &(point, hit, k) in &impacts {
+                let damage = damage * (1. + mods.rising * (k / (2 * forks + 1)).min(4) as f64);
                 self.emit(
                     "explosion",
                     Some(i),
@@ -609,11 +645,16 @@ impl Game {
                     let strength = 1.
                         - (1. - r.edge) * ((d - r.full_range) / (r.blast - r.full_range)).max(0.);
                     if heal {
+                        // An exchanged heal can reveal the final nose and stop
+                        // exchange during this hit. It must not also grant a ward.
+                        let exchanged = self.joker_exchange();
                         if (self.units[i].kind == "mirror" && j < self.seats)
-                            || (friend && self.units[i].kind != "mirror")
+                            || ((friend || exchanged) && self.units[i].kind != "mirror")
                         {
                             self.heal(j, amount);
-                            self.shield(j, guardian);
+                            if !exchanged {
+                                self.shield(j, guardian);
+                            }
                         }
                     } else if u.status("bound") > 0 && friend {
                         self.break_binding(j, (damage * strength).round() as i64);
@@ -625,7 +666,10 @@ impl Game {
                             self.mark("cage_broken");
                             self.effect("release", j, json!({}))
                         }
-                    } else if !friend || (r.friendly_fire && i < self.seats) {
+                    } else if !friend
+                        || self.joker_exchange()
+                        || (r.friendly_fire && i < self.seats)
+                    {
                         if mods.active {
                             self.pellet(j, damage * strength, point);
                         } else {

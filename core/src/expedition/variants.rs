@@ -2,9 +2,20 @@
 //! when several units share a boss encounter or a single health bar.
 use super::*;
 
-const FILE: &str = "config/expedition/bosses.toml";
-const IDS: [&str; 8] = [
-    "tether", "fury", "brood", "rime", "duet", "reprisal", "plates", "fuse",
+const IDS: [&str; 13] = [
+    "tether",
+    "fury",
+    "brood",
+    "rime",
+    "duet",
+    "reprisal",
+    "plates",
+    "fuse",
+    "ring_guard",
+    "floor_raid",
+    "hoist",
+    "dazzle",
+    "wisps",
 ];
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -36,7 +47,8 @@ pub(super) struct Bosses {
 
 impl Bosses {
     pub(super) fn load() -> Result<Self, String> {
-        let mut config: Self = crate::config::read(&crate::config::expedition("bosses.toml"))?;
+        let path = crate::config::expedition_dir().join("bosses.toml");
+        let mut config: Self = crate::config::read(&path)?;
         if !(1..=10000).contains(&config.escort_hp)
             || !(0.1..=3.).contains(&config.stride)
             || !(1..=2000).contains(&config.shell_damage)
@@ -50,14 +62,20 @@ impl Bosses {
                 .iter()
                 .any(|id| !config.rules.iter().any(|r| r.id == *id))
         {
-            return Err(format!("{FILE}: invalid boss roster or scout settings"));
+            return Err(format!(
+                "{}: invalid boss roster or scout settings",
+                path.display()
+            ));
         }
         for r in &mut config.rules {
             if r.title.trim().is_empty()
                 || r.description.trim().is_empty()
-                || (!matches!(r.id.as_str(), "brood" | "fuse") && !(1..=90).contains(&r.percent))
+                || (matches!(
+                    r.id.as_str(),
+                    "tether" | "fury" | "rime" | "duet" | "reprisal"
+                ) && !(1..=90).contains(&r.percent))
             {
-                return Err(format!("{FILE}: invalid rule {}", r.id));
+                return Err(format!("{}: invalid rule {}", path.display(), r.id));
             }
             let format = |s: &str| {
                 s.replace("{pct}", &r.percent.to_string())
@@ -89,6 +107,7 @@ impl Bosses {
 #[derive(Clone, Debug, Default)]
 struct Room {
     transferring: bool,
+    projected: bool,
     // Dropped shells stay in this room only. The kill may have happened
     // through a mark, so recheck the original fuse at the end of the turn.
     shell: Option<(Point, usize, usize)>,
@@ -119,10 +138,37 @@ impl ExpeditionPool {
 }
 
 impl Expedition {
+    pub(super) fn restore_challenge(&mut self, shown: &Value) -> Result<(), String> {
+        if shown.is_null() {
+            return Ok(());
+        }
+        let id = shown["id"].as_str().ok_or("missing challenge")?;
+        if !IDS.contains(&id)
+            || self.theme == "suits"
+            || !matches!(self.node().kind.as_str(), "elite" | "battle" | "boss")
+        {
+            return Err("invalid challenge".into());
+        }
+        let room = &mut self.variants.room;
+        room.projected = true;
+        if id == "rime" {
+            room.footprints = serde_json::from_value(shown["footprints"].clone())
+                .map_err(|_| "invalid footprints")?;
+        }
+        if id == "duet" {
+            room.last_high = shown["next_high"].as_bool().map(|v| !v);
+        }
+        Arc::make_mut(&mut self.variants.deck).forced = Some(id.into());
+        Ok(())
+    }
     fn boss_rule(&self) -> Option<&Rule> {
+        if self.theme == "suits" {
+            return None;
+        }
         // Normal and elite rooms foreshadow the next boss, including in
         // mixed runs. The opening tutorial and the return trip are exempt.
         let floor = match self.node().kind.as_str() {
+            _ if self.variants.room.projected => self.position,
             "boss" => self.position,
             "battle" | "elite" if self.position > 0 => {
                 self.route[self.position..]
@@ -138,7 +184,17 @@ impl Expedition {
             return deck.rules.iter().find(|r| r.id == *id);
         }
         let index = mix(self.variants.seed ^ floor as u64);
-        Some(&deck.rules[(index % deck.rules.len() as u64) as usize])
+        // Leave a moving prison free to stalk the party. Alternate attacks
+        // and platforms would obscure its binding and release cycle.
+        let count = if self.route[floor]
+            .iter()
+            .any(|n| n.dungeon == "letters" && floor == 11)
+        {
+            8
+        } else {
+            deck.rules.len()
+        };
+        Some(&deck.rules[(index % count as u64) as usize])
     }
 
     pub(super) fn boss_rule_view(&self) -> Value {
@@ -170,6 +226,16 @@ fn minion(u: &Unit) -> bool {
 }
 
 impl Game {
+    pub(crate) fn challenge(&self, i: usize) -> &str {
+        if !self.rule_target(i) {
+            return "";
+        }
+        if self.units[i].boss && self.units[self.seats..i].iter().any(|a| a.boss) {
+            return "";
+        }
+        self.active_boss_rule().map_or("", |r| r.id.as_str())
+    }
+
     fn active_boss_rule(&self) -> Option<&Rule> {
         self.data.expedition.as_deref()?.boss_rule()
     }
@@ -204,6 +270,7 @@ impl Game {
         let event = json!({"rule":rule.id,"title":rule.title,"description":description});
         let id = rule.id.clone();
         let plates = e.variants.deck.plates;
+        let dazzle_bars = 5 + i64::from(e.cursed("endure"));
         self.effect(name, 0, event);
         self.mark(&marker);
         if practice
@@ -215,6 +282,17 @@ impl Game {
         }
         match id.as_str() {
             "tether" | "fury" if !self.has_minions() => self.rule_scout(false),
+            "hoist" | "dazzle" => {
+                if id == "dazzle" {
+                    for i in self.seats..self.units.len() {
+                        if self.units[i].boss {
+                            self.status(i, "segments", dazzle_bars);
+                        }
+                    }
+                }
+                self.hoist_start();
+            }
+
             "plates" => {
                 for i in self.seats..self.units.len() {
                     if self.rule_target(i) {
@@ -258,6 +336,7 @@ impl Game {
     // Never add a unit in the middle of tracing a pellet. Shared bars summon
     // a single scout even if both bodies cross the threshold together.
     pub(super) fn boss_rule_after_turn(&mut self) {
+        self.hoist_after_turn();
         let Some(rule) = self.active_boss_rule() else {
             return;
         };
@@ -446,7 +525,7 @@ impl Game {
             && self.rule_target(i)
         {
             if rule.id == "plates" && self.units[i].status("plates") > 0 {
-                let reduced = scaled * (1. - rule.percent as f64 / 100.);
+                let reduced = 0.;
                 let left = self.units[i].status("plates") - 1;
                 self.status(i, "plates", left);
                 if left == 0 {
@@ -779,7 +858,9 @@ mod tests {
             g.hurt(i, 10., g.units[i].feet());
             assert_eq!(g.units[i].status("plates"), left);
         }
-        assert!((1..120).contains(&(hp - g.units[i].hp)));
+        assert_eq!(hp, g.units[i].hp);
+        g.hurt(i, 10., g.units[i].feet());
+        assert_eq!(g.units[i].hp, hp - 10);
         g.current = i;
         for action in 1..=3 {
             g.units[i].times = action;

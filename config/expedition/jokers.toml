@@ -1,0 +1,25 @@
+# Both bodies use this chassis. Damage and phase limits belong to one pool.
+plain_title = "白描小王"
+swap_speed = 1.13
+nose_height = 1.18
+nose_radius = 0.76
+ball_interval = 12
+
+[body]
+title = "泼彩大王"
+model = "joker_color"
+width = 1.1
+height = 1.8
+hover = 0.01
+hp = 18900
+speed = 94
+weak = [1, 1, 1]
+boss = true
+traits = []
+moves = [
+  {id="joker_rule", effect="joker", title="翻规矩", description="下张牌已亮。逆风、轻身、扩爆或伤疗互换，双方一起生效。"},
+  {id="joker_juggle", effect="joker", title="三球轮抛", description="沿红圈依次落下三颗球，离开落点就能躲开。", count=3, damage=80, radius=0.85},
+  {id="joker_wild", effect="joker", title="百搭", description="借未攻下的王宫变身。击中能打散伪装，黑白原形会让炮弹穿过。"},
+  {id="joker_swap", effect="joker", title="换位", description="每段溅出的颜色一半消散，一半流到同伴身上。换位后双方加速。"},
+  {id="joker_last", effect="joker", title="最后一点红", description="下一炮瞄准红鼻子，让整副牌重新染上颜色。"},
+]

@@ -4,17 +4,16 @@ from emblems import Form, OUT, Y, radial, render_icon
 
 def gather_ring():
     f=Form()
+    # Keep a dark gap between the three tips even at 32 px.
     for y in (-1,0,1):
-        f.line([(-22,y*13),(-9,y*6),(6,y*4),(23,y*5.3)],0,[1.2,2.3,2.3,1.6],"I")
-        f.ball((23,y*5.3,0),2.64,"K")
-    f.ring((-1,0,0),12,4.1,"z",1.32)
+        f.line([(-23,y*16),(-9,y*9),(5,y*7),(24,y*8.9)],0,[1.75,1.7,1.6,1.4],"I")
+        f.ball((24,y*8.9,0),3.2,"K")
+    f.ring((-1,0,0),12,4.1,"z",1.45)
     # Three projectiles go through a single brass choke.
-    f.pipe([(-1,-16,0),(-6,-11,6),(-8,0,9),(-6,11,6),(-1,16,0)],3.54,"y")
+    f.pipe([(-1,-17,0),(-6,-12,6),(-8,0,9),(-6,12,6),(-1,17,0)],3.54,"y")
     f.pipe([(-8,8,5),(-9,0,6),(-8,-8,5)],1.51,"0")
     f.plate(radial(-8,0,5,4,90),12,3.4,"q")
     f.plate(radial(-8,0,2.7,4,90),14,2.2,"K")
-    for s in (-1,1):
-        f.line([(-19,21*s),(-13,18*s),(-6,13*s)],1,1.96,"y")
     return [f.part(turn=(0,-14,6))]
 
 

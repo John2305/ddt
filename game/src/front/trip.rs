@@ -49,7 +49,9 @@ impl Trip {
         )
     }
     pub fn prepare(&mut self) -> Result<(), String> {
-        let order = ["letters", "jungle", "temple", "tower", "orchard", "mixed"];
+        let order = [
+            "letters", "suits", "jungle", "temple", "tower", "orchard", "mixed",
+        ];
         let mut themes = Data::expedition_themes()?;
         themes.retain(|id| order.contains(&id.as_str()));
         if !themes.iter().any(|id| id == "mixed") {
@@ -397,6 +399,47 @@ mod tests {
         c.menu.trip.chosen.insert("storm".into());
         c.begin_game().unwrap();
         c
+    }
+
+    #[test]
+    fn the_table_opens_with_one_shared_deck_and_restores_the_chosen_lane() {
+        let _ = crate::tests::duel();
+        let mut c = Client::load_front();
+        c.menu.slots = [0, 0, 0];
+        let t = &mut c.menu.trip;
+        t.prepare().unwrap();
+        assert_eq!(t.theme(), "letters");
+        t.index = t.themes.iter().position(|id| id == "suits").unwrap();
+        t.digits = "740100".into();
+        t.prepare().unwrap();
+        assert_eq!(t.theme(), "suits");
+        c.begin_game().unwrap();
+        let Some(Mode::Live(session)) = c.mode.as_mut() else {
+            panic!()
+        };
+        let start = session.game.expedition_view();
+        assert_eq!(start["deck"]["remaining"].as_array().unwrap().len(), 54);
+        assert_eq!(start["deck"]["open"].as_array().unwrap().len(), 4);
+        assert_eq!(start["hand"]["cards"], json!([]));
+        for _ in 0..16 {
+            if !session.game.selecting() {
+                break;
+            }
+            let index = if session.game.options.len() == 4 {
+                3
+            } else {
+                0
+            };
+            session.submit(Input::Choose { index }).unwrap();
+        }
+        assert!(!session.game.selecting());
+        c.h.reset(&session.game);
+        let view = session.game.expedition_view();
+        assert!(view["deck"]["remaining"].as_array().unwrap().len() < 54);
+        let bytes = pack(session, &c.h).unwrap();
+        c.resume_bytes(Path::new("memory"), bytes).unwrap();
+        assert_eq!(c.menu.trip.theme(), "suits");
+        assert_eq!(c.mode.as_ref().unwrap().game().expedition_view(), view);
     }
 
     #[test]

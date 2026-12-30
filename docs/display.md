@@ -95,6 +95,26 @@ During a group attack, the warning rings flash together. Walks finish before the
 
 A checkpoint in `saves/` holds recorded actions, the position, team setup, aim and last power values. Resume using the same game data and installed bot names. A new save supersedes the prior file for that run. Completing the run retires its save while keeping the action recording in `replays/`. A replay is read-only. A new expedition starts with a clean inventory, even with the same seed.
 
+### House of Cards
+
+The four lanes draw from a single 54-card deck. A soldier's shape tells you its suit. Its remaining pips tell you how much life it has left. Knock out a support to drop the cards above it. A long fall can finish a soldier that would take several shots. Hold **Tab** to see the remaining ranks. With Peek Mirror, gold marks the next number in each suit.
+
+The party shares five cards. The bar shows what the current hand will do.
+
+| Action | Default control |
+| --- | --- |
+| Play the displayed combination | Press H or click Play. It uses no stamina and empties the hand. |
+| Drop an extra card | Choose with Left or Right, then H or Enter. Clicking a card drops it immediately. If time runs out, the newest cards go first. |
+| Change a suit with Red Pen | Hold Tab and use Left or Right to preview the result. Release Tab and press G. You can also point to a card and click the suit button. |
+
+A pair adds a volley to the next shot. Three of a kind adds two shells to each volley. A flush gives the party a bonus for the rest of the fight. Spades dig deeper, hearts heal on impact, diamonds bounce and clubs scatter leaves. The power bar separates the charge, shot count and previous power. Repeated hits show one running total for each target.
+
+Take at least two courts. Break the Jack's guard before the Queen can deal reinforcements. Watch for the King to order an extra move. Any court left standing can lend a disguise to the Pale Joker.
+
+Both Jokers draw on one health bar. Aim for the one in color. Shots pass through an undisguised Pale Joker. The panel shows the current rule and the one coming up. When damage and healing trade places, try a healing shot. As the Jokers change places, follow the stream of color. The lamp and red curtains fade with their shared health. At the very end aim at the red nose to bring color back to the table.
+
+The [table theme](../assets/themes/suits.toml) sets the felt, wood and lamplight. The lamp lights the scenery from the moving shade. The gilt edge follows the destructible tiles. Chips and cards in the soil fall out of view when an explosion opens a hole under them. They have no collision.
+
 ### Inspect a route
 
 Run these examples in a test copy. Use `--save` only in a disposable directory. It exercises the same save, menu and resume code as a player.
@@ -109,6 +129,8 @@ ddt-game.exe --film replay --replay replays/expedition-17.json --jump-frames 180
 ```
 
 `--stop N` counts stops from one, including non-combat rooms. A seek replays the preceding inputs before starting the display clock. Use `--journal 1` or `--ruler` to hold an overlay, `--hurry-at S` for a speed change or `--film result --still` to inspect the summary. The timings pass advances the same playback events at 60 Hz without a renderer. It reports the number, sum and maximum duration in frames of each group, plus the accumulated waits for each seat. It excludes player thinking time and the time taken by external bot processes.
+
+For a House of Cards recording, use `--prompt hand_play` or `--prompt hand_discard` to seek to a matching recorded input. Use `--prompt hand_paint` to find a legal Red Pen choice. These inspection modes rebuild the run up to that decision, then drive a separate keyboard session without modifying the source replay. Use `--cue court_flip`, `--cue joker_swap` or `--cue joker_last` for the corresponding animation.
 
 Use `--film cadence` for the normal-speed input and animation clock. It counts frame numbers at 60 Hz for each seat's first and last shot, the longest wave, the end of play and the summary. Divide the span of the shots by the number of intervals, then by 60 for the mean time in seconds. A volley counts as one shot. For long captures, `--jump-frames N` skips the first N frames of a plain replay while advancing both game and sound. Use the same frame rate throughout. Add `--mouse-aim` to a single-player `--film expedition` capture to aim and release outside the power bar.
 

@@ -1,0 +1,89 @@
+# Each numbered card has one hit point block per remaining pip. Aces
+# instead require the whole threshold on a single hit after shielding.
+pip = 60
+ace = 250
+ace_size = 1.5
+ace_power = 2
+blind_multiplier = 2.0
+glint_slope = 0.55
+glint_retain = 0.82
+glint_lift = 0.32
+leaf_spacing = 0.60
+leaf_count = 3
+heart_sword = 110
+flip = { id = "court_flip", title = "倒头", description = "第一次降到半血时翻转，左右对调。", below = 0.5 }
+
+[cards.spade]
+title = "黑桃"
+size = [0.7, 0.9]
+speed = 92
+moves = [
+    { id = "spade_thrust", title = "铲刺", description = "迫近后刺向最近的人。", distance = 2.5, range = 0.45, damage = 130 },
+    { id = "spade_burrow", title = "钻地", description = "在脚边拱起土包，下次从那里钻出。", distance = 3.0 },
+    { id = "spade_fill", title = "填沟", description = "把前方一段沟填到桌面。", distance = 3.0, radius = 1.1 },
+]
+
+[cards.heart]
+title = "红桃"
+size = [0.75, 0.8]
+speed = 96
+moves = [
+    { id = "heart_mend", title = "补点", description = "为最近的受伤同伴补一个点。", count = 1 },
+    { id = "heart_toss", title = "飞心", description = "向最近的人扔一颗心。", damage = 90 },
+]
+
+[cards.diamond]
+title = "方块"
+size = [0.7, 1.0]
+speed = 91
+moves = [
+    { id = "diamond_dash", title = "斜冲", description = "向前斜冲三距。", distance = 3.0, range = 0.5, damage = 160 },
+    { id = "diamond_glint", title = "折光", description = "弹开平射的炮弹，试试从上方砸。"},
+]
+
+[cards.club]
+title = "梅花"
+size = [0.9, 0.9]
+speed = 88
+moves = [
+    { id = "club_swing", title = "三头锤", description = "近身连砸三下，倒下时散成三片叶。", distance = 2.2, range = 0.5, damage = 50, count = 3 },
+]
+
+[cards.leaf]
+title = "碎叶"
+size = [0.35, 0.35]
+speed = 108
+hp = 60
+moves = [
+    { id = "leaf_spin", title = "飞旋", description = "旋转着撞向最近的人。", distance = 3.2, range = 0.4, damage = 60 },
+]
+
+[cards.jack]
+title = "侍卫"
+size = [0.9, 1.6]
+speed = 100
+hp = 3450
+moves = [
+    { id = "jack_guard", title = "护卫", description = "冲到前排，挡住射向身后同门的攻击。", every = 2, distance = 2.5 },
+    { id = "jack_lunge", title = "突刺", description = "朝最近的人猛冲。", distance = 3.25, range = 0.7, damage = 200 },
+]
+
+[cards.queen]
+title = "王后"
+size = [1.0, 1.8]
+speed = 89
+hp = 3000
+moves = [
+    { id = "queen_deal", title = "发牌", description = "从余牌中叫来一名同门数字兵。", distance = 1.4 },
+    { id = "queen_fan", title = "飞牌", description = "同门数字牌耗尽后，向最近的人连甩三张牌。", damage = 90, count = 3, scale = 0.32 },
+]
+
+[cards.king]
+title = "国王"
+size = [1.3, 2.0]
+speed = 80
+hp = 4650
+moves = [
+    { id = "king_order", title = "号令", description = "提前亮出号令，同门数字兵和王牌各多动一次。", every = 2 },
+    { id = "king_strike", title = "王锤", description = "朝最近的人砸下重锤。", distance = 1.75, range = 1.0, damage = 260 },
+]

@@ -281,7 +281,16 @@ impl Plate {
     fn reserve(plates: &mut Vec<Plate>, x: i32, y: i32, w: i32, h: i32) -> Self {
         let mut best = Plate { x, y: 149, w, h };
         let mut score = (usize::MAX, i32::MAX);
-        for dx in [0, -w / 2, w / 2, -w - 6, w + 6, -w - 44, w + 44] {
+        // A broad boss title can reach the upper limit of the placement
+        // area. Try its two actual edges when there is no space above it.
+        let edges = plates
+            .iter()
+            .filter(|p| p.y < 149 + h + 4)
+            .flat_map(|p| [p.x - x - w - 6, p.x + p.w + 6 - x]);
+        for dx in [0, -w / 2, w / 2, -w - 6, w + 6, -w - 44, w + 44]
+            .into_iter()
+            .chain(edges)
+        {
             let mut p = Plate {
                 x: (x + dx).clamp(5, W - 5 - w),
                 y: y.clamp(149, 538 - h),
@@ -332,7 +341,30 @@ impl Names {
         {
             return;
         }
-        let mut occupied = vec![];
+        let table = !h.ruler
+            && g.data
+                .expedition
+                .as_ref()
+                .is_some_and(|e| e.theme == "suits");
+        if table {
+            // Reserve the same space for floating damage and status labels.
+            self.plates.extend([
+                Plate {
+                    x: 1055,
+                    y: 156,
+                    w: 210,
+                    h: 89,
+                },
+                Plate {
+                    x: 480,
+                    y: 481,
+                    w: 390,
+                    h: 94,
+                },
+            ]);
+        }
+        let mut occupied = self.plates.clone();
+        let reserved = occupied.len();
         let mut speech = vec![];
         let actor = g.actor();
         if play.is_none() && actor.human() && actor.alive() && !g.selecting() {
@@ -365,6 +397,14 @@ impl Names {
         let in_tower = g.map().surface == "tower";
         for i in order {
             let u = &g.units[i];
+            if table
+                && ((u.kind.starts_with("joker_") && u.hp <= 1)
+                    || play.is_some_and(|s| s.crossing().is_some()))
+            {
+                // The only remaining target is the nose. During a swap, the
+                // plates would cover the lower Joker and reveal the destination.
+                continue;
+            }
             if !crate::expedition::visible(g, i)
                 || crate::expedition::anonymous(g, i)
                 || (g.retries() && (u.passive || !u.alive() && u.human()))
@@ -651,6 +691,16 @@ impl Names {
                     }
                 }
             }
+            if occupied[..reserved].iter().any(|r| chosen.hits(*r)) {
+                // A high platform can put the entire label above the normal
+                // search area. Slide it to the inside edge and keep its stem.
+                if chosen.y < 245 && chosen.x + w >= 1052 {
+                    chosen.x = 1048 - w;
+                    chosen.y = chosen.y.max(146);
+                } else {
+                    chosen.y = chosen.y.min(475 - chosen.h);
+                }
+            }
             if airborne.iter().any(|p| {
                 let pad = if play.is_some_and(Playback::flying) {
                     41
@@ -806,6 +856,22 @@ mod tests {
         g.current = 0;
         assert_eq!(range_from_party(&g, i), Some(12.));
     }
+    #[test]
+    fn a_volley_clears_a_wide_plate_at_the_top_margin() {
+        let mut tags = Names::default();
+        let boss = Plate {
+            x: 115,
+            y: 191,
+            w: 275,
+            h: 56,
+        };
+        tags.plates.push(boss);
+        tags.number(217, 122, 80, 66);
+        let hits = tags.plates[1];
+        assert!(!hits.hits(boss));
+        assert!(hits.y >= 149 && hits.x > 0 && hits.x + hits.w < W);
+    }
+
     #[test]
     fn melee_and_a_second_hit_clear_both_nameplates() {
         let mut badges = Names::default();

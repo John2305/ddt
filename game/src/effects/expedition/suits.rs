@@ -1,6 +1,7 @@
 //! The felt, court and projectiles share one colour budget. Hazard markers
 //! are drawn later, in the HUD, and never lose their warning colour.
 use super::*;
+use crate::timeline::{DECK_BURST, INK_FLIGHT};
 
 fn restoration(g: &Game, play: Option<&Playback>) -> Option<(Vec2, f32)> {
     let s = play?;
@@ -260,7 +261,7 @@ pub(super) fn draw(
                     rays(b, q.extend(0.51), age, 1.34, 0xb6d6f9);
                 }
             }
-            "joker_splash" if age < 0.37 => {
+            "joker_splash" if age < INK_FLIGHT + 0.06 => {
                 // A hit on a borrowed face is reported at that face, yet
                 // pigment always leaves the colour holder. A phase change
                 // may have already exchanged their coordinates this tick.
@@ -281,14 +282,25 @@ pub(super) fn draw(
                 let Some(target) = target else { continue };
                 let p = source + Vec2::Y * 0.86;
                 let q = target + Vec2::Y * 0.87;
-                b.emission = 130;
+                b.tag = -5;
+                b.emission = 158;
                 for (j, tint) in [0xff6058, 0x62dded, 0xffd047, 0xbb87ff, 0x60e598]
                     .into_iter()
                     .enumerate()
                 {
-                    let k = ((age - j as f32 * 0.014) / 0.31).clamp(0., 1.);
-                    let pos = p.lerp(q, k) + Vec2::Y * k * (1. - k) * (3.1 + j as f32 * 0.51);
-                    b.oval(pos.extend(0.52), Vec3::splat(0.073), tint, 7);
+                    let k = ((age - j as f32 * 0.012) / INK_FLIGHT).clamp(0., 1.);
+                    let path =
+                        |f: f32| p.lerp(q, f) + Vec2::Y * f * (1. - f) * (2.6 + j as f32 * 0.54);
+                    let pos = path(k);
+                    b.oval(pos.extend(0.52), Vec3::splat(0.107), tint, 9);
+                    if k > 0.02 && k < 1. {
+                        b.rod(
+                            path((k - 0.08).max(0.)).extend(0.51),
+                            pos.extend(0.51),
+                            0.042,
+                            tint,
+                        );
+                    }
                     let lost =
                         p + Vec2::new((hash(j as u32 * 31) - 0.5) * 1.54, 0.76 - 1.45 * k) * k;
                     b.oval(
@@ -299,15 +311,18 @@ pub(super) fn draw(
                     );
                 }
                 b.emission = 0;
+                b.tag = 0;
             }
             _ => (),
         }
     }
-    if let Some((p, t)) = restoration(g, play).filter(|(_, t)| *t < 1.35) {
+    if let Some((p, t)) = restoration(g, play).filter(|(_, t)| *t < DECK_BURST) {
         rays(b, p.extend(0.38), t, 2.36, 0xff5051);
         for n in 0..54u32 {
             let z = 0.74 + hash(31 * n) * 0.21;
-            let side = (hash(7 * n) - 0.5) * 14.;
+            // Aim the fan back over the table even if the nose was at an edge.
+            let middle = g.ground.span() as f32 * 0.5;
+            let side = (hash(7 * n) - 0.5) * 19. + (middle - p.x) * 0.78;
             let shift = Vec2::new(side, (5.1 + 6.38 * hash(n + 23)) - 6.75 * t) * t;
             let tr = Transform::from_translation((p + shift).extend(z))
                 .with_rotation(
@@ -315,7 +330,7 @@ pub(super) fn draw(
                         * Quat::from_rotation_y((t * 8.1 + n as f32) * 1.37),
                 )
                 .with_scale(Vec3::splat(
-                    (1. - (t - 0.93).max(0.) / 0.42).max(0.01) * 0.82,
+                    ((DECK_BURST - t) / 0.42).clamp(0.01, 1.) * 1.02,
                 ));
             let model = if n % 2 == 0 { "card_face" } else { "card_back" };
             cast.draw(

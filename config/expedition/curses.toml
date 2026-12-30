@@ -110,10 +110,10 @@ points = 2
 
 [bleed]
 title = "渗血"
-description = "每人行动结束时掉 12 血，最多掉到剩 1 血。"
+description = "每人行动结束时掉 30 血，最多掉到剩 1 血。"
 points = 1
 
 [calamity]
 title = "天灾"
-description = "每轮结束，主题天灾袭击预告区。人受 70 基础伤害，怪受 210。把怪推到圈里！"
+description = "每轮结束，主题天灾袭击预告区。人受 95 基础伤害，怪受 100。把怪推到圈里！"
 points = 1

@@ -48,6 +48,11 @@ impl Default for Facing {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum Action {
+    Hand {
+        command: String,
+        #[serde(default)]
+        index: usize,
+    },
     Walk {
         dx: f64,
     },
@@ -184,12 +189,13 @@ impl Unit {
         self.status("hidden") == 0
     }
     pub fn scenery(&self) -> bool {
-        self.role == "object"
-            && self.passable
-            && matches!(
-                self.kind.as_str(),
-                "flag" | "flag_false" | "door" | "thorn_wall" | "spike" | "fruit_up"
-            )
+        (self.passable && self.status("joker_ghost") > 0)
+            || self.role == "object"
+                && self.passable
+                && matches!(
+                    self.kind.as_str(),
+                    "flag" | "flag_false" | "door" | "thorn_wall" | "spike" | "fruit_up"
+                )
     }
     pub fn human(&self) -> bool {
         self.kind == "player"
@@ -330,6 +336,8 @@ impl Game {
         *self.counts.entry(name.into()).or_default() += 1;
     }
 }
+#[cfg(test)]
+mod kiln;
 #[cfg(test)]
 mod letters;
 #[cfg(test)]

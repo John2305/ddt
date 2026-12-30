@@ -532,7 +532,7 @@ fn soil_mound(b: &mut Batch, p: Vec2, clock: f32) {
 
 fn footprint(b: &mut Batch, p: Vec3, rank: usize, lit: bool, clock: f32) {
     let size = 0.072 + rank as f32 * 0.031;
-    let tint = if lit { 0x9ffaae } else { 0x747c8b };
+    let tint = if lit { 0xffe6a3 } else { 0x818697 };
     b.tag = -5;
     b.oval(
         p - Vec3::Z * 0.018,
@@ -555,6 +555,15 @@ fn footprint(b: &mut Batch, p: Vec3, rank: usize, lit: bool, clock: f32) {
     for j in [-1., 0., 1.] {
         let toe = Vec3::new(0.68 * j, 0.97 - 0.46 * j * j, 0.);
         b.oval(p + toe * size, Vec3::new(0.25, 0.34, 0.17) * size, tint, 8);
+    }
+    if lit {
+        // A lit footprint means blocked. Give the slash a contrasting rim
+        // so that a player can read it without distinguishing red and green.
+        let d = Vec3::new(0.111, 0.122, 0.);
+        for (z, r, ink) in [(0.062, 0.047, 0x351625), (0.098, 0.028, 0xff5944)] {
+            let center = p + Vec3::Z * z;
+            b.rod(center - d, center + d, r, ink);
+        }
     }
     b.tag = 0;
     b.emission = 0;

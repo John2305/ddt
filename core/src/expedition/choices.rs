@@ -25,9 +25,15 @@ impl Expedition {
                 return Some(("relic", relics));
             }
         }
-        self.route
-            .get(self.position + 1)
-            .map(|row| ("route", row.iter().map(|n| n.id.clone()).collect()))
+        self.route.get(self.position + 1).map(|row| {
+            (
+                "route",
+                row.iter()
+                    .filter(|n| self.path_open(n))
+                    .map(|n| n.id.clone())
+                    .collect(),
+            )
+        })
     }
 
     fn gain(&mut self, points: i64, clear: bool) -> i64 {
@@ -131,8 +137,10 @@ impl Game {
             e.pending += 1;
         }
         e.draft.toll = e.cursed("toll") && e.position == 4 && e.node().kind == "boss";
-        e.reward = matches!(e.node().kind.as_str(), "elite" | "boss");
-        if self.stage + 1 == self.data.dungeon.stages.len()
+        e.complete_court();
+        e.reward = matches!(e.node().kind.as_str(), "elite" | "boss" | "court");
+        if e.position + 1 == e.route.len()
+            && (e.theme == "suits" || self.stage + 1 == self.data.dungeon.stages.len())
             && (e.theme != "letters" || e.node().kind == "escape")
         {
             // The letters boss grants a reward before the final escape.
@@ -183,9 +191,11 @@ impl Game {
         let e = self.data.expedition.as_deref_mut().unwrap();
         if e.draft.opening && !e.reward && e.pending == 0 {
             e.draft.opening = false;
-            self.units.clear();
-            self.reset_stage();
-            return;
+            if e.theme != "suits" {
+                self.units.clear();
+                self.reset_stage();
+                return;
+            }
         }
         let (kind, options) = self
             .data
@@ -207,6 +217,12 @@ impl Game {
             "route" => {
                 e.draft.wager = false;
                 e.draft.elite_curse.clear();
+                if !e.route[e.position + 1]
+                    .iter()
+                    .any(|n| n.id == id && e.path_open(n))
+                {
+                    return Err("unavailable route".into());
+                }
                 e.position += 1;
                 e.lane = e.route[e.position]
                     .iter()

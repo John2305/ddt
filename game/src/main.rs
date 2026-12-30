@@ -39,6 +39,8 @@ use view::{Canvas, H, W};
 const ITEMS: [&str; 5] = ["double", "fork", "damage", "ice", "heal"];
 fn dungeons() -> Vec<String> {
     let mut out = Data::dungeons().unwrap_or_default();
+    // The kiln is still in development and has no playable chapter UI.
+    out.retain(|id| id != "kiln");
     if out.is_empty() {
         out.push("jungle".into());
     }

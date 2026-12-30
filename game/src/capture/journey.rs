@@ -56,44 +56,58 @@ impl Journey {
                         )
                     },
                 );
-                let event = play.map_or_else(String::new, |s| {
-                    s.cues
-                        .iter()
-                        .filter(|c| {
-                            matches!(
-                                c.kind(),
-                                "damage"
-                                    | "heal"
-                                    | "down"
-                                    | "spawn"
-                                    | "cage"
-                                    | "release"
-                                    | "interrupt"
-                                    | "clear"
-                                    | "freeze"
-                                    | "pickup"
-                                    | "thaw"
-                                    | "revive"
-                                    | "breath"
-                                    | "drill"
-                                    | "ricochet"
-                                    | "survive"
-                                    | "shield"
-                                    | "teleport"
-                                    | "result"
-                            )
-                        })
-                        .map(|c| {
-                            format!(
-                                "{}:{}:{}",
-                                c.kind(),
-                                c.target(),
-                                c.event["value"].as_i64().unwrap_or_default()
-                            )
-                        })
-                        .collect::<Vec<_>>()
-                        .join(" ")
-                });
+                let event = play.map_or_else(
+                    || {
+                        g.events
+                            .iter()
+                            .filter_map(|e| e["kind"].as_str())
+                            .filter(|kind| kind.starts_with("hand_"))
+                            .collect::<Vec<_>>()
+                            .join(" ")
+                    },
+                    |s| {
+                        s.cues
+                            .iter()
+                            .filter(|c| {
+                                matches!(
+                                    c.kind(),
+                                    "damage"
+                                        | "heal"
+                                        | "down"
+                                        | "spawn"
+                                        | "cage"
+                                        | "release"
+                                        | "interrupt"
+                                        | "clear"
+                                        | "freeze"
+                                        | "pickup"
+                                        | "thaw"
+                                        | "revive"
+                                        | "breath"
+                                        | "drill"
+                                        | "ricochet"
+                                        | "survive"
+                                        | "shield"
+                                        | "teleport"
+                                        | "card_collapse"
+                                        | "court_flip"
+                                        | "joker_swap"
+                                        | "joker_last"
+                                        | "result"
+                                )
+                            })
+                            .map(|c| {
+                                format!(
+                                    "{}:{}:{}",
+                                    c.kind(),
+                                    c.target(),
+                                    c.event["value"].as_i64().unwrap_or_default()
+                                )
+                            })
+                            .collect::<Vec<_>>()
+                            .join(" ")
+                    },
+                );
                 writeln!(
                     f,
                     "{frame:05} {seconds:07.3} S{} T{} {} {kind} {action} {event}",

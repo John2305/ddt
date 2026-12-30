@@ -31,8 +31,8 @@ effects = { drill = 45 }
 [[relics]]
 id = "tongs"
 title = "淬火钳"
-description = "击中冻住的怪多打 160 点。"
-effects = { shatter = 160 }
+description = "三叉少耗 8 体力。每颗命中仍冻着的怪都多打 160 点。"
+effects = { shatter = 160, fork_cost = -8 }
 
 [[relics]]
 id = "anvil"
@@ -97,8 +97,8 @@ effects = { ice_radius = 100 }
 [[relics]]
 id = "wind_stamp"
 title = "逆风戳"
-description = "炮弹逆风飞，单发炮伤加 20%。"
-effects = { reverse = 1, single_pct = 20 }
+description = "炮弹逆风飞，与反折翼叠加仍逆风。增伤少耗 5 体力。"
+effects = { reverse = 1, damage_cost = -5 }
 
 [[relics]]
 id = "express"
@@ -157,8 +157,8 @@ effects = { depth = 50 }
 [[relics]]
 id = "torrent"
 title = "山洪"
-description = "怪脚下的沟每宽 1 距，命中多打 35 点。"
-effects = { trench = 35 }
+description = "爆炸前向中心拉怪 0.45 距，怪脚下的沟每宽 1 距，命中多打 35 点。"
+effects = { trench = 35, pull = 45 }
 
 [[relics]]
 id = "river_lamp"

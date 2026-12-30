@@ -112,6 +112,36 @@ fn hand_selection_and_overflow_have_distinct_controls() {
 }
 
 #[test]
+fn mandatory_discard_has_readable_cards_on_each_page() {
+    let game = crate::tests::duel();
+    let mut c = Canvas::new();
+    let mut h = Hud::new(game.r(), 0);
+    let v = json!({
+        "cards":vec![json!({"suit":"diamond","rank":10}); 8],
+        "discard":3,
+        "play_after_discard":vec!["hand_straight_flush";8],
+    });
+    for lang in Language::ALL {
+        c.change_language(lang);
+        for (index, x) in [(0, 312.), (6, 697.), (7, 514.)] {
+            h.hand = index;
+            clear(&mut c);
+            shelf::overflow(&mut c, &v, &h);
+            inspect(&c, 229, 588, 1255, 703);
+            assert!(matches!(c.hit(Vec2::new(x, 650.)), Some(Hit::Hand(i)) if i == index));
+            assert!(matches!(
+                c.hit(Vec2::new(888., 612.)),
+                Some(Hit::Key(KeyCode::KeyH))
+            ));
+            assert!(matches!(
+                c.hit(Vec2::new(755., 646.)),
+                Some(Hit::Key(KeyCode::ArrowRight))
+            ));
+        }
+    }
+}
+
+#[test]
 fn all_ranks_jokers_and_laws_fit_their_panels() {
     let game = crate::tests::duel();
     let mut c = Canvas::new();
@@ -141,10 +171,10 @@ fn all_ranks_jokers_and_laws_fit_their_panels() {
         for active in ["wind", "gravity", "blast", "exchange", ""] {
             clear(&mut c);
             let boss = json!({
-                "shared_hp":5399,"hp_max":5400,"segments":3,"saturation":0.9,
+                "shared_hp":18899,"hp_max":18900,"segments":3,"saturation":0.9,
                 "rule":active,"next_rule":"exchange","wild":"queen_club","next_wild":"king_diamond"
             });
-            jokers::panel(&mut c, &game, &boss, true);
+            jokers::panel(&mut c, &game, &boss, true, false);
             inspect(&c, 102, 164, 312, 327);
         }
     }

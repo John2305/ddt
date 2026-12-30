@@ -11,7 +11,7 @@ fn valid_id(s: &str) -> bool {
 impl Data {
     /// File IDs only. Menus can add a separate random choice.
     pub fn duel_maps() -> Result<Vec<String>, String> {
-        let dir = crate::config::folder().join("duels");
+        let dir = folder().join("duels");
         let mut ids = vec![];
         for entry in fs::read_dir(&dir).map_err(|e| format!("{}: {e}", dir.display()))? {
             let p = entry.map_err(|e| e.to_string())?.path();
@@ -25,7 +25,7 @@ impl Data {
             }
         }
         if ids.is_empty() {
-            return Err("config/duels: no maps".into());
+            return Err(format!("{}: no maps", dir.display()));
         }
         ids.sort();
         Ok(ids)
@@ -34,6 +34,7 @@ impl Data {
     /// Resolve the choice before starting the session. Map selection does
     /// not consume any draws from the combat or terrain generators.
     pub fn select_duel(&mut self, name: &str, seed: u64) -> Result<(), String> {
+        let dir = folder().join("duels");
         let id = if name == "random" {
             let ids = Self::duel_maps()?;
             let index = crate::mix(seed ^ 0xd1b54a32d192ed03) % ids.len() as u64;
@@ -41,9 +42,9 @@ impl Data {
         } else if valid_id(name) {
             name.to_owned()
         } else {
-            return Err(format!("config/duels: invalid map name {name:?}"));
+            return Err(format!("{}: invalid map name {name:?}", dir.display()));
         };
-        let file = crate::config::folder().join("duels").join(format!("{id}.toml"));
+        let file = dir.join(format!("{id}.toml"));
         let map: Stage = read(&file)?;
         let bad = |msg: String| format!("{}: {msg}", file.display());
         if map.name != id {

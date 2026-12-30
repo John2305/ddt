@@ -1,0 +1,16 @@
+# Added digging distance, HP per connected pellet and extra ricochets.
+spade_drill = 1.4
+heart_heal = 20
+diamond_bounces = 1
+
+# Three separate leaves fly from each terrain impact.
+club_angle = 54
+club_power = 25
+club_damage = 75
+
+# Each successive round of a straight gains this fraction of its initial weight.
+rise = 0.45
+four_rounds = 3
+four_forks = 2
+straight_flush_forks = 2
+prize_power = 1.8

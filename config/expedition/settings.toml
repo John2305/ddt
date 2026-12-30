@@ -42,13 +42,25 @@ amulet_light = 3.8
 escape_x = 21.0
 curse_bite = 90
 misfire_cost = 80
-bleed_cost = 12
+bleed_cost = 30
 overtime_step = 40
 volatile_radius = 1.8
 volatile_damage = 120
-calamity_damage = 70
+calamity_damage = 95
+calamity_monster_damage = 100
 trench_thresholds = [[0.8,0.0],[1.6,1.2],[2.4,2.0]]
 trench_boards = 3
 trench_stops = 2
 platform_height = 3.0
 shadow_radius = 3.0
+
+# Scale incoming enemy damage by the selected route and party size.
+# Values are for one, two and three players. Mixed keeps its own scale in every room.
+[theme_pressure]
+letters = [0.52, 0.86, 1.12]
+mixed = [0.94, 1.26, 1.55]
+jungle = [1.09, 1.55, 2.02]
+temple = [0.95, 1.23, 1.48]
+tower = [0.61, 1.00, 1.45]
+orchard = [1.80, 1.54, 1.49]
+suits = [1.64, 3.35, 4.95]

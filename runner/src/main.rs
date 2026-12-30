@@ -1,3 +1,5 @@
+mod cli;
+
 use ddt_core::*;
 use ddt_protocol::*;
 use std::{collections::BTreeMap, env, sync::Mutex, thread};
@@ -100,56 +102,19 @@ struct ExpeditionOptions {
     curses: Vec<String>,
 }
 
-fn expedition_options(mode: &str, args: &[String]) -> Result<Option<ExpeditionOptions>, String> {
-    if args.iter().any(|a| a == "--rank") {
-        return Err("unsupported --rank, choose expedition modifiers with --curses".into());
-    }
-    match mode {
-        "duel" | "dungeon" => {
-            if let Some(key) = args
-                .iter()
-                .find(|a| matches!(a.as_str(), "--theme" | "--curses"))
-            {
-                return Err(format!("{key} requires --mode expedition"));
-            }
-            return Ok(None);
-        }
-        "expedition" => (),
-        _ => return Err("mode: duel, dungeon or expedition".into()),
-    }
-    let mut theme = None;
-    let mut curses = None;
-    for (i, key) in args.iter().enumerate() {
-        let value = || {
-            args.get(i + 1)
-                .map(|s| s.trim())
-                .filter(|s| !s.is_empty() && !s.starts_with("--"))
-                .ok_or_else(|| format!("missing value for {key}"))
-        };
-        match key.as_str() {
-            "--stage" | "--dungeon" | "--map" | "--difficulty" => {
-                return Err(format!("{key} cannot be used with --mode expedition"));
-            }
-            "--theme" if theme.is_some() => return Err("duplicate --theme".into()),
-            "--theme" => theme = Some(value()?.to_owned()),
-            "--curses" if curses.is_some() => return Err("duplicate --curses".into()),
-            "--curses" => {
-                let list = value()?
-                    .split(',')
-                    .map(|s| s.trim().to_owned())
-                    .collect::<Vec<_>>();
-                if list.iter().any(String::is_empty) {
-                    return Err("--curses requires comma-separated IDs".into());
-                }
-                curses = Some(list);
-            }
-            _ => (),
-        }
-    }
-    Ok(Some(ExpeditionOptions {
-        theme: theme.unwrap_or_else(|| "letters".into()),
-        curses: curses.unwrap_or_default(),
-    }))
+fn expedition_options(args: &cli::Args<'_>) -> Option<ExpeditionOptions> {
+    (args.get("--mode").copied() == Some("expedition")).then(|| ExpeditionOptions {
+        theme: args
+            .get("--theme")
+            .copied()
+            .unwrap_or("letters")
+            .trim()
+            .to_owned(),
+        curses: args
+            .get("--curses")
+            .map(|ids| ids.split(',').map(|id| id.trim().to_owned()).collect())
+            .unwrap_or_default(),
+    })
 }
 
 fn expedition_result(view: &serde_json::Value) -> String {
@@ -192,12 +157,16 @@ fn expedition_result_shows_the_visited_path_and_build() {
 
 #[test]
 fn expedition_owns_the_route_and_accepts_optional_curses() {
-    let parse = |args: &[String]| expedition_options("expedition", args);
+    let parse = |args: &[String]| {
+        let mut raw = vec!["--mode".to_owned(), "expedition".to_owned()];
+        raw.extend_from_slice(args);
+        cli::parse(&raw).map(|parsed| expedition_options(&parsed))
+    };
     let default = parse(&[]).unwrap().unwrap();
     assert_eq!(default.theme, "letters");
     assert!(default.curses.is_empty());
     for key in ["--stage", "--dungeon", "--map", "--difficulty", "--rank"] {
-        let args = ["--list", key, "0"].map(String::from);
+        let args = [key, "0"].map(String::from);
         assert!(parse(&args).unwrap_err().contains(key));
     }
     let args = ["--theme", "mixed", "--curses", "storm,blind"].map(String::from);
@@ -206,8 +175,9 @@ fn expedition_owns_the_route_and_accepts_optional_curses() {
     assert_eq!(options.curses, ["storm", "blind"]);
     for key in ["--theme", "--curses"] {
         for mode in ["duel", "dungeon"] {
-            assert_eq!(expedition_options(mode, &[]).unwrap(), None);
-            assert!(expedition_options(mode, &[key.into(), "x".into()]).is_err());
+            let raw = ["--mode", mode].map(String::from);
+            assert_eq!(expedition_options(&cli::parse(&raw).unwrap()), None);
+            assert!(cli::parse(&["--mode", mode, key, "x"].map(String::from)).is_err());
         }
         assert!(parse(&[key.into()]).is_err());
         assert!(parse(&[key.into(), "--list".into()]).is_err());
@@ -218,12 +188,27 @@ fn expedition_owns_the_route_and_accepts_optional_curses() {
     }
 }
 
-fn main() -> Result<(), String> {
+fn main() -> std::process::ExitCode {
+    match run() {
+        Ok(()) => std::process::ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("ddt-runner: {e}\nTry 'ddt-runner --help' for usage.");
+            std::process::ExitCode::FAILURE
+        }
+    }
+}
+
+fn run() -> Result<(), String> {
     let args = env::args().skip(1).collect::<Vec<_>>();
-    if let [flag, file] = &args[..]
-        && flag == "--replay"
-    {
-        let g = Tape::load(file)?.verify()?;
+    let parsed = cli::parse(&args)?;
+    if parsed.contains_key("--help") {
+        println!("{}", cli::HELP);
+        return Ok(());
+    }
+    if let Some(&file) = parsed.get("--replay") {
+        let g = Tape::load(file)
+            .and_then(|t| t.verify())
+            .map_err(|e| format!("{file}: {e}"))?;
         println!(
             "winner={:?} turns={} stats={:?}{}",
             g.result,
@@ -233,24 +218,16 @@ fn main() -> Result<(), String> {
         );
         return Ok(());
     }
-    if args.iter().any(|a| a == "--replay") {
-        return Err("usage: --replay FILE (no other arguments)".into());
-    }
-    let arg = |key: &str, default: &str| {
-        args.windows(2)
-            .find(|w| w[0] == key)
-            .map(|w| w[1].clone())
-            .unwrap_or_else(|| default.into())
-    };
+    let arg = |key: &str, default: &str| parsed.get(key).copied().unwrap_or(default).to_owned();
     let mode = arg("--mode", "dungeon");
-    let options = expedition_options(&mode, &args)?;
+    let options = expedition_options(&parsed);
     let expedition = options
         .as_ref()
         .map(|o| ExpeditionPool::load(&o.theme, &o.curses))
         .transpose()?;
     let duel = mode == "duel";
     let dungeons = Data::dungeons()?;
-    if args.iter().any(|a| a == "--list") {
+    if parsed.contains_key("--list") {
         if duel {
             let mut data = Data::load(&dungeons[0])?;
             for id in Data::duel_maps()? {
@@ -263,7 +240,7 @@ fn main() -> Result<(), String> {
         if expedition.is_some() {
             let themes = Data::expedition_themes()?;
             println!(
-                "expedition themes={} default=letters battles=8 letters_escape=1",
+                "expedition themes={} default=letters battles=8 letters_escape=1 suits_battles=8..10",
                 themes.join(",")
             );
             for (id, curse) in Data::curses()? {
@@ -281,37 +258,10 @@ fn main() -> Result<(), String> {
         }
         return Ok(());
     }
-    for key in [
-        "--stage",
-        "--ignore",
-        "--summary",
-        "--map",
-        "--friendly-ice",
-        "--difficulty",
-    ] {
-        if let Some(i) = args.iter().position(|a| a == key)
-            && args
-                .get(i + 1)
-                .is_none_or(|a| a.is_empty() || a.starts_with("--"))
-        {
-            return Err(format!("missing value for {key}"));
-        }
-    }
-    let stage: usize = arg("--stage", "0").parse().map_err(|_| "invalid stage")?;
-    if duel && stage != 0 {
-        return Err("--stage requires dungeon mode".into());
-    }
-    let summary_only = match arg("--summary", "off").as_str() {
-        "on" => true,
-        "off" => false,
-        _ => return Err("summary: on or off".into()),
-    };
+    let stage: usize = arg("--stage", "0").parse().map_err(|_| "invalid --stage")?;
+    let summary_only = arg("--summary", "off") == "on";
     let difficulty = arg("--difficulty", "normal");
-    let hard = match difficulty.as_str() {
-        "normal" => false,
-        "hard" if !duel => true,
-        _ => return Err("difficulty: normal or hard (dungeons only)".into()),
-    };
+    let hard = difficulty == "hard";
     let seed: u64 = arg("--seed", "1").parse().map_err(|_| "invalid seed")?;
     let dungeon = if expedition.is_some() {
         mode.clone()
@@ -322,20 +272,15 @@ fn main() -> Result<(), String> {
         Some(pool) => pool.draw(seed)?,
         None => Data::load_difficulty(&dungeon, hard)?,
     };
-    data.isolate(stage)?;
+    let stages = data.dungeon.stages.len();
+    data.isolate(stage)
+        .map_err(|_| format!("--stage {stage} is outside {dungeon} (choose 1 to {stages})"))?;
     let map = arg("--map", "mound");
-    if !duel && args.iter().any(|a| a == "--map") {
-        return Err("--map requires duel mode".into());
-    }
     if duel && map != "random" {
         data.select_duel(&map, 0)?;
     }
-    if args.iter().any(|a| a == "--friendly-ice") {
-        data.r.friendly_ice = match arg("--friendly-ice", "off").as_str() {
-            "on" => true,
-            "off" => false,
-            _ => return Err("friendly-ice: on or off".into()),
-        }
+    if let Some(&value) = parsed.get("--friendly-ice") {
+        data.r.friendly_ice = value == "on";
     }
     let (mut pool, errors) = discover_with_errors();
     for e in errors {
@@ -365,16 +310,17 @@ fn main() -> Result<(), String> {
     })
     .collect::<Result<Vec<_>, _>>()?;
     if !(1..=3).contains(&seats.len()) || (duel && seats.len() != 2) {
-        return Err("wrong seat count".into());
+        return Err(format!(
+            "--seats expects {} names in {mode} mode",
+            if duel { "2" } else { "1 to 3" }
+        ));
     }
     if !ignore.is_empty() && !seats.iter().flatten().any(|b| b.name == "Basic") {
         return Err("--ignore requires a Basic seat".into());
     }
     let count: usize = arg("--games", "1").parse().map_err(|_| "invalid games")?;
     let jobs: usize = arg("--jobs", "1").parse().map_err(|_| "invalid jobs")?;
-    if count == 0 || jobs == 0 {
-        return Err("games and jobs must be positive".into());
-    }
+    let jobs = cli::workers(jobs, count);
     let paired = duel && arg("--swap", "on") != "off";
     let totals = Mutex::new(Summary {
         stats: vec![Stats::default(); seats.len()],
@@ -452,8 +398,12 @@ fn main() -> Result<(), String> {
                 .record(&s, reverse);
             Ok(())
         };
-        for job in 0..jobs.min(count) {
-            workers.push(scope.spawn(move || (job..count).step_by(jobs).try_for_each(one)))
+        for job in 0..jobs {
+            workers.push(
+                thread::Builder::new()
+                    .spawn_scoped(scope, move || (job..count).step_by(jobs).try_for_each(one))
+                    .map_err(|e| format!("cannot start worker {job} for --jobs: {e}"))?,
+            )
         }
         for w in workers {
             w.join().map_err(|_| "worker stopped")??;
@@ -520,7 +470,7 @@ fn main() -> Result<(), String> {
 }
 fn save_new(label: &str, tape: &Tape) -> Result<String, String> {
     use std::io::{ErrorKind, Write};
-    std::fs::create_dir_all("replays").map_err(|e| e.to_string())?;
+    std::fs::create_dir_all("replays").map_err(|e| format!("cannot create replays: {e}"))?;
     for n in 0.. {
         let suffix = if n == 0 {
             String::new()
@@ -531,11 +481,11 @@ fn save_new(label: &str, tape: &Tape) -> Result<String, String> {
         match std::fs::File::create_new(&path) {
             Ok(mut file) => {
                 file.write_all(&serde_json::to_vec(tape).unwrap())
-                    .map_err(|e| e.to_string())?;
+                    .map_err(|e| format!("cannot write {path}: {e}"))?;
                 return Ok(path);
             }
             Err(e) if e.kind() == ErrorKind::AlreadyExists => continue,
-            Err(e) => return Err(e.to_string()),
+            Err(e) => return Err(format!("cannot create {path}: {e}")),
         }
     }
     unreachable!()

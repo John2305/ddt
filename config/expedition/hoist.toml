@@ -1,0 +1,12 @@
+# Five warning boards in order. Damage is before the room and party scales.
+damage = [125, 155, 195, 240, 305]
+radius = [0.65, 0.70, 0.80, 0.90, 1.00]
+height = 0.65
+spread = 1.55
+arc_height = 2.20
+max_flight = 2.40
+max_hp_pct = 60
+winch_hp = 195
+bat_hp = 145
+bat_attack_pct = 45
+practice_pct = 55

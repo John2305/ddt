@@ -3,18 +3,29 @@ mod battle;
 mod biomes;
 mod cage;
 mod choices;
+mod court;
 mod curses;
 mod darkness;
+mod deck;
 mod draft;
+mod hand;
+mod hoist;
+mod house;
+mod jokers;
 mod public;
+mod rings;
 mod route;
 mod shots;
+mod simulation;
 mod strata;
+#[cfg(test)]
+mod table_tests;
 #[cfg(test)]
 mod tests;
 mod themes;
 mod trenches;
 mod variants;
+mod wisps;
 
 use crate::catalog::{Catalog, Perk, SCHOOLS};
 use crate::*;
@@ -67,6 +78,8 @@ struct Settings {
     xp_unit: i64,
     boss_pressure: f64,
     pressure: [f64; 8],
+    #[serde(default)]
+    theme_pressure: BTreeMap<String, [f64; 3]>,
     elite_pressure: f64,
     upgrade_heal: i32,
     upgrade_landing: i32,
@@ -87,6 +100,7 @@ struct Settings {
     volatile_radius: f64,
     volatile_damage: i32,
     calamity_damage: i32,
+    calamity_monster_damage: Option<i32>,
     trench_thresholds: [(f64, f64); 3],
     trench_boards: i64,
     trench_stops: i64,
@@ -95,9 +109,31 @@ struct Settings {
 }
 
 impl Settings {
+    fn monster_damage(&self) -> i32 {
+        self.calamity_monster_damage
+            .unwrap_or(self.calamity_damage * 3)
+    }
+
+    fn check_overrides(&self, routes: &RoutePool) -> Result<(), String> {
+        if !(self.calamity_damage + 1..=1200).contains(&self.monster_damage()) {
+            return Err("config/expedition/settings.toml: calamity_monster_damage must exceed calamity_damage and be at most 1200".into());
+        }
+        let rules = routes.rules();
+        for (id, row) in &self.theme_pressure {
+            if (id != "suits" && !rules.contains_key(id))
+                || !row.iter().all(|v| (0.1..=5.).contains(v))
+            {
+                return Err(format!(
+                    "config/expedition/settings.toml: invalid theme_pressure.{id}"
+                ));
+            }
+        }
+        Ok(())
+    }
+
     fn load() -> Result<Self, String> {
-        let path = &crate::config::expedition("settings.toml");
-        let s: Self = crate::config::read(path)?;
+        let path = crate::config::expedition_dir().join("settings.toml");
+        let s: Self = crate::config::read(&path)?;
         if !(1..=100000).contains(&s.health)
             || !(0..=10000).contains(&s.growth)
             || !(2..=6).contains(&s.segments)
@@ -187,6 +223,13 @@ impl Settings {
 }
 
 pub struct ExpeditionPool {
+    rings: rings::Rings,
+    hoist: hoist::Hoist,
+    wisps: wisps::Wisps,
+    house: Arc<house::House>,
+    court: Arc<court::Court>,
+    jokers: jokers::Jokers,
+    hand: hand::Hand,
     points: usize,
     strata: strata::Strata,
     bosses: Arc<variants::Bosses>,
@@ -203,6 +246,14 @@ pub struct ExpeditionPool {
 /// separate streams so an extra walk or ice shell cannot reroll an offer.
 #[derive(Clone, Debug)]
 pub struct Expedition {
+    rings: rings::Rings,
+    hoist: hoist::Hoist,
+    wisps: wisps::Wisps,
+    house: Arc<house::House>,
+    deck: deck::Deck,
+    court: Arc<court::Court>,
+    jokers: jokers::Jokers,
+    hand: hand::Hand,
     points_total: usize,
     draft: draft::Draft,
     variants: variants::Variants,
@@ -259,7 +310,9 @@ impl ExpeditionPool {
                 return Err(format!("unknown or repeated expedition curse: {c}"));
             }
         }
-        let routes = RoutePool::load(theme)?;
+        let routes = RoutePool::load(if theme == "suits" { "mixed" } else { theme })?;
+        let settings = Arc::new(Settings::load()?);
+        settings.check_overrides(&routes)?;
         let catalog = Arc::new(Catalog::for_theme(theme)?);
         if catalog.relics.len() < 10
             || catalog.encounters.is_empty()
@@ -278,9 +331,16 @@ impl ExpeditionPool {
         Ok(Self {
             routes,
             catalog,
+            rings: rings::Rings::load()?,
+            hoist: hoist::Hoist::load()?,
+            wisps: wisps::Wisps::load()?,
+            house: Arc::new(house::House::load()?),
+            court: Arc::new(court::Court::load()?),
+            jokers: jokers::Jokers::load()?,
+            hand: hand::Hand::load()?,
             cage: Arc::new(cage::Prison::load()?),
             biomes: Arc::new(biomes::Biomes::load()?),
-            settings: Arc::new(Settings::load()?),
+            settings,
             theme: theme.into(),
             points: selected.iter().map(|c| allowed[c].points).sum(),
             strata: strata::Strata::load()?,
@@ -291,19 +351,41 @@ impl ExpeditionPool {
 
     pub fn draw(&self, seed: u64) -> Result<Data, String> {
         let mut data = self.routes.base().clone();
-        let mut route = self.routes.draw(seed)?;
-        self.cage.install(&mut data, &mut route, &self.theme)?;
+        let suits = self.theme == "suits";
+        let route = if suits {
+            self.court.install(&mut data)?;
+            self.jokers.install(&mut data)?;
+            deck::route(&self.house)
+        } else {
+            let mut route = self.routes.draw(seed)?;
+            self.cage.install(&mut data, &mut route, &self.theme)?;
+            route
+        };
         let stages: Vec<_> = route
             .iter()
             .filter_map(|row| row.first()?.map.clone())
             .collect();
-        if stages.len() != 8 + usize::from(self.theme == "letters")
-            || route.len() != 12 + usize::from(self.theme == "letters")
+        if (!suits
+            && (stages.len() != 8 + usize::from(self.theme == "letters")
+                || route.len() != 12 + usize::from(self.theme == "letters")))
+            || (suits && (route.len() != 13 || stages.len() != 10))
             || route.iter().any(Vec::is_empty)
         {
             return Err("expedition has an invalid route".into());
         }
         let mut run = Expedition {
+            rings: self.rings.clone(),
+            hoist: self.hoist.clone(),
+            wisps: self.wisps.clone(),
+            house: self.house.clone(),
+            court: self.court.clone(),
+            hand: self.hand.clone(),
+            jokers: self.jokers.clone(),
+            deck: if suits {
+                deck::Deck::new(seed)
+            } else {
+                Default::default()
+            },
             theme: self.theme.clone(),
             points_total: self.points,
             draft: draft::Draft::new(self.settings.rerolls),
@@ -380,8 +462,8 @@ impl Data {
         ExpeditionPool::load(theme, curses)?.draw(seed)
     }
     pub fn curses() -> Result<BTreeMap<String, Curse>, String> {
-        let curses: BTreeMap<String, Curse> =
-            crate::config::read(&crate::config::expedition("curses.toml"))?;
+        let path = crate::config::expedition_dir().join("curses.toml");
+        let curses: BTreeMap<String, Curse> = crate::config::read(&path)?;
         let keys = [
             "dim", "hefty", "storm", "wither", "twins", "blind", "endure", "teeth", "swift",
             "misfire", "narrow", "toll", "volatile", "nameless", "shadow", "bleed", "calamity",
@@ -395,12 +477,16 @@ impl Data {
                     || c.description.trim().is_empty()
             })
         {
-            return Err("config/expedition/curses.toml: missing or unknown curse".into());
+            return Err(format!("{}: missing or unknown curse", path.display()));
         }
         Ok(curses)
     }
     pub fn expedition_themes() -> Result<Vec<String>, String> {
-        Ok(RoutePool::load("mixed")?.rules().into_keys().collect())
+        Ok(RoutePool::load("mixed")?
+            .rules()
+            .into_keys()
+            .chain(std::iter::once("suits".into()))
+            .collect())
     }
 }
 
@@ -478,14 +564,24 @@ impl Game {
                 .enumerate()
                 .map(|(i, row)| {
                     if i <= e.position || (i <= e.position + 3 && !e.cursed("blind")) {
-                        json!(row)
+                        if e.theme == "suits" && i == e.position + 1 {
+                            json!(row.iter().filter(|n| e.path_open(n)).collect::<Vec<_>>())
+                        } else {
+                            json!(row)
+                        }
                     } else {
                         json!([{"kind":"hidden","id":"","modifier":"","dungeon":"","name":""}])
                     }
                 })
                 .collect(),
         );
+        if e.theme == "suits" {
+            view["deck"] = e.deck_view();
+            view["hand"] = self.hand_view();
+            view["jokers"] = self.joker_view();
+        }
         self.light_view(&mut view);
+        self.ring_view(&mut view);
         self.strata_view(&mut view);
         view["ditch"] = self.ditch_view();
         self.burden_view(&mut view);

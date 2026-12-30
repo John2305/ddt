@@ -278,6 +278,9 @@ fn apply(g: &mut Game, input: &Input) -> Result<(), String> {
             if g.selecting() {
                 g.choose(0)
             } else {
+                while let Some(discard) = g.fallback_discard() {
+                    g.act(&discard)?;
+                }
                 g.act(&Action::Skip)
             }
         }
@@ -376,7 +379,7 @@ impl Session {
         let g = &self.game;
         let monsters = exposed_monsters(g, false);
         let kinds = public_kinds(g, &monsters);
-        let mut message = json!({"type":"stage","hard":g.data.hard,"index":g.stage,"name":g.map().name,"title":g.map().title,"hint":g.map().hint,"surface":g.map().surface,"progress":g.progress(),"terrain":g.ground.encode(),
+        let mut message = json!({"type":"stage","hard":g.data.hard,"index":g.stage,"name":g.map().name,"title":g.map().title,"hint":g.map().hint,"surface":g.map().surface,"ground":g.map().ground,"progress":g.progress(),"terrain":g.ground.encode(),
             "boxes":g.boxes,"monsters":monsters,"kinds":kinds,"clear":g.map().clear,"fail":g.map().fail});
         if g.data.expedition.is_some() {
             message["expedition"] = g.expedition_view();
@@ -621,6 +624,9 @@ impl Session {
         Ok(())
     }
     fn skip(&mut self) -> Result<(), String> {
+        while let Some(discard) = self.game.fallback_discard() {
+            self.submit(Input::play(discard))?;
+        }
         self.submit(if self.game.selecting() {
             Input::Choose { index: 0 }
         } else {

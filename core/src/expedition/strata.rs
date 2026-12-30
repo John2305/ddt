@@ -64,8 +64,8 @@ impl Strata {
     }
 
     pub(super) fn load() -> Result<Self, String> {
-        let path = &crate::config::expedition("strata.toml");
-        let s: Settings = crate::config::read(path)?;
+        let path = crate::config::expedition_dir().join("strata.toml");
+        let s: Settings = crate::config::read(&path)?;
         if !(0.1..=1.).contains(&s.hard_radius)
             || !(0.1..=5.).contains(&s.glint_range)
             || !(0.1..=10.).contains(&s.ore_radius)
@@ -151,7 +151,7 @@ impl Game {
             .filter_map(|b| b.glint(&self.ground, s.settings.glint_range))
             .collect::<Vec<_>>();
         view["strata"] = json!({
-            "deep":s.layer > 0., "glints":glints,
+            "deep":s.layer > 0., "layer":s.layer, "glints":glints,
             "fragments":s.fragments, "required":s.settings.fragments_per_relic,
         });
     }
@@ -347,6 +347,7 @@ mod tests {
     fn hard_layer_shrinks_the_radius_and_the_last_unit_is_rock() {
         let mut g = room(true);
         assert_eq!(strata(&g).layer, 3.);
+        assert_eq!(g.expedition_view()["strata"]["layer"], 3.);
         for (y, radius) in [(10.5, 1.), (7.5, 0.7), (4.5, 1.), (2., 1.)] {
             let p = [1.2, y];
             let mut ordinary = g.ground.clone();
@@ -361,6 +362,7 @@ mod tests {
         assert!(g.expedition_dig([1.2, 0.5], 0.49).is_empty());
         let mut shallow = room(false);
         assert!(strata(&shallow).buried.is_empty());
+        assert_eq!(shallow.expedition_view()["strata"]["layer"], 0.);
         let mut ordinary = shallow.ground.clone();
         let p = [12., 2.];
         assert_eq!(shallow.expedition_dig(p, 3.), ordinary.excavate(p, 3.));

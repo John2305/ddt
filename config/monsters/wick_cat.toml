@@ -1,0 +1,11 @@
+title = "灯盏狸"
+hp = 1650
+speed = 16
+width = 1.25
+height = 1.15
+model = "wick_cat"
+weak = [1,1,1]
+traits = [{effect="kiln",id="wick",scale=0.17}]
+moves = [
+    {id="oil_drop",title="甩热油",description="用尾勺向最近的人泼一滴热油。",effect="throw",error=2,damage=380}
+]

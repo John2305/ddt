@@ -112,8 +112,11 @@ pub(super) fn draw(
         if taken {
             c.icon(x - 25, top - 26, 50, "route/cleared");
         }
-        if legal && local {
-            c.zone(x - 45, top - 44, 90, 86, Hit::Row(active.unwrap(), 0));
+        if legal && let Some(index) = active {
+            badge(c, x + 34, top - 27, index, selected);
+            if local {
+                c.zone(x - 45, top - 44, 96, 86, Hit::Row(index, 0));
+            }
         }
         let label = if taken {
             c.word("xp_routes_clear")
@@ -207,8 +210,11 @@ pub(super) fn draw(
                     },
                 );
             }
-            if open && local {
-                c.zone(x - 40, pos - 31, 80, 62, Hit::Row(active.unwrap(), 0));
+            if open && let Some(i) = active {
+                badge(c, x + 28, pos - 14, i, selected);
+                if local {
+                    c.zone(x - 40, pos - 31, 86, 62, Hit::Row(i, 0));
+                }
             }
         }
         let text = if left == 0 {
@@ -231,7 +237,9 @@ pub(super) fn draw(
         &c.word("xph_courts").replace("{0}", &cleared.to_string()),
     );
     c.round(893, 101, 365, 518, 16, NIGHT);
-    let message = if next_court && cleared >= 2 {
+    let message = if here == 0 {
+        "xph_deal_tip"
+    } else if next_court && cleared >= 2 {
         "xp_court_pass"
     } else {
         "xp_court_take"
@@ -265,6 +273,7 @@ pub(super) fn draw(
         let ink = if selected { BROWN } else { PAPER };
         c.round(905, y, 341, h, 11, if selected { BRASS } else { SEA });
         c.icon(914, y + h / 2 - 29, 58, &stop_icon(n));
+        badge(c, 921, y + 16, i, selected);
         c.words_fit(978, y + 6, 254, 19, ink, &name(c, n));
         let suit = id(&n["modifier"]);
         let key = match kind(n) {

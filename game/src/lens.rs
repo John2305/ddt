@@ -6,7 +6,7 @@ use bevy::prelude::*;
 use ddt_core::{DT, Game, Point};
 
 pub(crate) const PITCH: f32 = 10. * std::f32::consts::PI / 180.;
-const DIST: f32 = 46.;
+pub(crate) const DIST: f32 = 46.;
 #[derive(Clone, Copy, Debug)]
 pub struct Lens {
     pub focus: Vec2,
@@ -403,6 +403,46 @@ impl Lens {
                     + (goal - Vec2::new(g.ground.span() as f32 * 0.5, g.map().ground as f32 + 3.8))
                         * (h.zoom as f32 - 1.).clamp(0., 1.);
             }
+            // Both ends of the same stand can fall together. Keep the two
+            // supports and the colour transfer in frame until the player zooms.
+            if g.data
+                .expedition
+                .as_ref()
+                .is_some_and(|e| e.theme == "suits")
+                && h.zoom <= 1.
+                && h.free <= 0.
+            {
+                let span = g.ground.span() as f32;
+                let floor = g.map().ground as f32;
+                let boss = g.map().name == "last_laugh";
+                let court = g.map().name.starts_with("court_");
+                // Leave room for the king's name over the third floor and the
+                // queen underneath the deck counter on right-hand courts.
+                let board = if boss {
+                    span - 1.5
+                } else if court {
+                    span + 2.35
+                } else {
+                    span + 0.5
+                };
+                width = board / h.zoom as f32;
+                let bottom = g
+                    .units
+                    .iter()
+                    .take(g.seats)
+                    .filter(|u| u.alive())
+                    .map(|u| u.y as f32)
+                    .fold(floor, f32::min);
+                let rise = (bottom - floor + 0.55).clamp(-2.4, 0.);
+                let base = floor + if court { 2.51 } else { 1.88 } + rise;
+                let lob = if play.is_some_and(|s| s.flying()) {
+                    ((goal.y - base - 2.8) * 0.6).clamp(0., 1.55)
+                } else {
+                    0.
+                };
+                goal = Vec2::new(span * 0.5, base + lob);
+                follow = 8.;
+            }
             if h.fast {
                 follow *= 2.;
             }
@@ -430,6 +470,33 @@ impl Lens {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn both_ends_of_the_card_table_fit_above_the_hand_at_default_zoom() {
+        let _ = crate::tests::duel();
+        let data = ddt_core::Data::expedition(71, "suits", &[]).unwrap();
+        let mut g = Game::new(data, false, 3, 71);
+        let mut lens = Lens::default();
+        let mut hud = Hud::new(g.r(), 0);
+        for (name, spots) in [
+            ("last_laugh", [6., 22.]),
+            ("deal", [2.5, 25.5]),
+            ("court_9_heart", [5.8, 22.7]),
+        ] {
+            g.data.dungeon.stages[g.stage].name = name.into();
+            lens.initialized = false;
+            lens.track(&g, &hud, None, 1. / 60.);
+            for x in spots {
+                let p = lens.project(Vec2::new(x, g.map().ground as f32));
+                assert!((55.0..1225.).contains(&p.x) && p.y < 480., "{p:?}");
+            }
+        }
+        let overview = lens.width;
+        hud.zoom = 1.4;
+        lens.initialized = false;
+        lens.track(&g, &hud, None, 1. / 60.);
+        assert!(lens.width < overview);
+    }
+
     #[test]
     fn logical_overlay_agrees_with_render_projection() {
         let l = Lens {

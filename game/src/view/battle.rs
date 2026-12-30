@@ -37,6 +37,10 @@ impl Interface {
             }
             return;
         }
+        if !h.paused && play.is_some_and(Playback::deck_burst) {
+            // Let the last wave of colour and the whole deck fill the screen.
+            return;
+        }
         if !h.ruler
             && let Some(p) = play
             && let Some((at, _)) = p.finish
@@ -118,7 +122,7 @@ impl Interface {
             }
             if trip && !h.paused && g.result.is_none() {
                 c.layer = Layer::Details;
-                super::hand::draw(c, g, h, clock);
+                super::hand::draw(c, g, h, play, clock);
             }
         }
         if h.paused {
@@ -225,6 +229,9 @@ struct Queue {
     places: Vec<(usize, f32)>,
 }
 impl Queue {
+    const PITCH: f32 = 48.;
+    const COUNT: usize = 10;
+
     fn update(&mut self, g: &Game, dt: f32) {
         let order = g.order();
         let now = (g.stage, g.turn);
@@ -237,7 +244,7 @@ impl Queue {
             old.remove(0);
         }
         self.turn = Some(now);
-        for (j, key) in order.iter().take(10).enumerate() {
+        for (j, key) in order.iter().take(Self::COUNT).enumerate() {
             let Some(i) = g.units.iter().position(|u| &u.id == key) else {
                 continue;
             };
@@ -259,6 +266,18 @@ impl Queue {
                 },
             ));
         }
+        self.keep_apart();
+    }
+    fn keep_apart(&mut self) {
+        // A new turn or an item can reorder several future occurrences of
+        // the same fighter. Keep the eased positions in the new order even
+        // on the first frame, leaving two pixels between 44 px portraits.
+        let mut right = (Self::COUNT - 1) as f32 + 6. / Self::PITCH;
+        for (j, (_, x)) in self.places.iter_mut().enumerate().rev() {
+            let left = j as f32 - 1. / Self::PITCH;
+            *x = x.clamp(left, right);
+            right = *x - 46. / Self::PITCH;
+        }
     }
     fn draw(&mut self, c: &mut Canvas, g: &Game, h: &Hud, dt: f32) {
         self.update(g, dt);
@@ -271,7 +290,7 @@ impl Queue {
                 if (Some(j) == next) != focused {
                     continue;
                 }
-                let x = 411 + (p * 48.).round() as i32;
+                let x = 411 + (p * Self::PITCH).round() as i32;
                 let up = if focused { 3 } else { 0 };
                 let exposed = crate::expedition::visible(g, i);
                 let tint = if exposed { tint(g, i) } else { 0x74859a };
@@ -713,6 +732,81 @@ fn a_flare_displays_its_launch_power_and_keeps_the_last_shot_marker() {
     assert_eq!(rail_values(&g, &h, Some(&shot)), (42, 61));
     assert_eq!(rail_values(&g, &h, None), (0, 61));
 }
+// Separate columns leave room for a three-digit charge, a modified cap,
+// the complete volley and the previous shot in every language.
+fn rail_caption(
+    c: &mut Canvas,
+    title: &str,
+    val: i32,
+    tone: Ink,
+    cap: Option<i32>,
+    previous: i32,
+    salvo: &str,
+) {
+    let x = 370;
+    c.words_fit(
+        x,
+        594,
+        55,
+        17,
+        if title == "xp_flare" { GOLD } else { CREAM },
+        &c.word(title),
+    );
+    let end = if let Some(limit) = cap {
+        c.centered(x + 99, 591, 76, 22, tone, &format!("{val}/{limit}"));
+        144
+    } else {
+        c.centered(x + 86, 587, 50, 27, tone, &val.to_string());
+        118
+    };
+    let right = if previous > 0 {
+        let s = format!("{}  {}", c.word("previous_power"), previous);
+        c.centered(x + 295, 596, 74, 15, 0xffda8f, &s);
+        251
+    } else {
+        332
+    };
+    if !salvo.is_empty() {
+        c.centered(x + (end + right) / 2, 594, right - end, 16, GOLD, salvo);
+    }
+}
+
+fn volley_caption(c: &Canvas, per: usize, rounds: usize) -> String {
+    c.word("xp_multipliers")
+        .replace("{0}", &per.to_string())
+        .replace("{1}", &rounds.to_string())
+}
+
+#[test]
+fn volley_count_clears_three_digit_power_cap_and_previous_marker() {
+    let _ = crate::tests::duel();
+    let mut c = Canvas::new();
+    for lang in Language::ALL {
+        c.change_language(lang);
+        for (per, rounds, cap) in [(9, 9, None), (17, 12, Some(130))] {
+            let salvo = volley_caption(&c, per, rounds);
+            c.marks.clear();
+            rail_caption(&mut c, "power", 100, CREAM, cap, 100, &salvo);
+            let mut labels = c
+                .marks
+                .iter()
+                .filter_map(|m| {
+                    let text = m.text.as_deref()?;
+                    assert!(!text.contains('…'), "{text}");
+                    Some((m.x, m.x + c.width(text, m.h)))
+                })
+                .collect::<Vec<_>>();
+            labels.sort_unstable();
+            assert_eq!(labels.len(), 4);
+            assert!(labels[0].0 >= 370 && labels[3].1 <= 702);
+            assert!(
+                labels.windows(2).all(|pair| pair[0].1 + 4 <= pair[1].0),
+                "{lang:?} {labels:?}"
+            );
+        }
+    }
+}
+
 fn power(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32) {
     let x = 370;
     let w = 332;
@@ -726,34 +820,32 @@ fn power(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32)
     } else {
         blend(0xffda4a, 0xff5227, (heat - 0.53) * 2.12)
     };
-    c.words_fit(
-        x,
-        594,
-        78,
-        17,
-        if h.flare { GOLD } else { CREAM },
-        &c.word(if h.flare {
-            "xp_flare"
-        } else if h.plane {
-            "plane"
-        } else {
-            "power"
-        }),
-    );
-    c.text(
-        x + 80,
-        587,
-        27,
+    let title = if h.flare {
+        "xp_flare"
+    } else if h.plane {
+        "plane"
+    } else {
+        "power"
+    };
+    let salvo = match g.salvo_counts() {
+        (per, rounds) if per * rounds > 1 && !h.plane && !h.flare => {
+            if g.data.expedition.is_some() {
+                volley_caption(c, per, rounds)
+            } else {
+                format!("{} {}", per * rounds, c.word("rounds"))
+            }
+        }
+        _ => String::new(),
+    };
+    rail_caption(
+        c,
+        title,
+        val,
         if active { tone } else { CREAM },
-        &val.to_string(),
+        (cap != g.r().power[1]).then_some(cap),
+        previous,
+        &salvo,
     );
-    if cap != g.r().power[1] {
-        c.text(x + 124, 594, 18, 0xffdb7a, &format!("/ {cap}"));
-    }
-    if previous > 0 {
-        let s = format!("{}  {}", c.word("previous_power"), previous);
-        c.text(x + w - c.width(&s, 15), 596, 15, 0xffda8f, &s);
-    }
     c.round(x - 4, 624, w + 8, 33, 10, 0x371f22);
     c.round(x - 2, 626, w + 4, 29, 8, 0xcca361);
     c.round(x, 628, w, 25, 6, 0x18282b);
@@ -948,28 +1040,6 @@ fn power(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32)
                 &c.word(label),
             );
         }
-    }
-    let (per, rounds) = journey::salvo(g);
-    let count = per * rounds;
-    if count > 1 && !h.plane && !h.flare && g.data.expedition.is_some() {
-        c.centered(
-            x + 173,
-            594,
-            136,
-            16,
-            GOLD,
-            &c.word("xp_multipliers")
-                .replace("{0}", &per.to_string())
-                .replace("{1}", &rounds.to_string()),
-        );
-    } else if count > 1 && !h.plane && !h.flare {
-        c.center(
-            x + 180,
-            594,
-            17,
-            GOLD,
-            &format!("{} {}", count, c.word("rounds")),
-        );
     }
 }
 fn rejection(c: &Canvas, g: &Game, h: &Hud) -> String {
@@ -1247,6 +1317,9 @@ fn deck(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32) 
     c.panel("wood", 10, 580, 1260, 131);
     c.panel("slot", 23, 590, 194, 110);
     role(c, g, h);
+    if super::hand::dropping(g, h, play) {
+        return;
+    }
     let a = g.actor();
     if a.human() && a.alive() && !a.frozen && a.cage == 0 && a.status("stone") == 0 {
         c.layer = Layer::Aim;
@@ -1398,6 +1471,25 @@ mod test {
     }
 
     #[test]
+    fn changing_order_never_stacks_portraits_or_leaves_the_panel() {
+        for n in 1..=Queue::COUNT {
+            let mut q = Queue::default();
+            for j in 0..n {
+                q.places.push((j % 3, (n - j) as f32 + 0.46));
+            }
+            q.keep_apart();
+            let mut last = 0;
+            for (j, &(id, slot)) in q.places.iter().enumerate() {
+                let x = 411 + (slot * Queue::PITCH).round() as i32;
+                assert_eq!(id, j % 3);
+                assert!((410..=849).contains(&x));
+                assert!(x - last >= 46);
+                last = x;
+            }
+        }
+    }
+
+    #[test]
     fn order_uses_the_existing_position_when_an_item_changes_priority() {
         crate::tests::duel();
         let (c, _, _) = capture::scene("duel", "jungle", 0).unwrap();
@@ -1417,6 +1509,9 @@ mod test {
         assert!(q.places[0].1 > 0. && q.places[0].1 < 1.);
         assert!(q.places[1].1 > 0. && q.places[1].1 < 1.);
         for _ in 0..30 {
+            assert!(q.places.windows(2).all(|pair| {
+                (pair[1].1 * Queue::PITCH).round() - (pair[0].1 * Queue::PITCH).round() >= 46.
+            }));
             q.update(&g, 1. / 60.);
         }
         for (j, (id, p)) in q.places.iter().enumerate() {

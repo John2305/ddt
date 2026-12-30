@@ -382,6 +382,12 @@ impl Game {
     }
 
     fn trench_plan(&self, i: usize) -> Option<Intent> {
+        if self.units[i].status("dazzle") > 0
+            || self.units[i].status("hoist") > 0
+            || self.challenge(i) == "wisps"
+        {
+            return None;
+        }
         let a = &self.units[i];
         let e = self.data.expedition.as_ref()?;
         if !a.alive() || a.role != "monster" || a.passive || a.hover > 0. {
@@ -722,6 +728,7 @@ impl Game {
 
     /// Called once at touchdown, not at each integration tick.
     pub(crate) fn trench_landing(&mut self, i: usize, drop: f64) {
+        self.paper_fall(i, drop);
         if self.data.expedition.is_none()
             || !self.units[i].alive()
             || self.units[i].role != "monster"

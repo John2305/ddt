@@ -51,11 +51,19 @@ meant to get out of hand. With the run it is all gone, and the next one starts f
 
 The Letter Vault leads down into the dark. A flare lights the way it flies, potions and scrolls only tell what they do when
 you use them, and at the bottom waits a cage that runs away from whoever does not shine on it. Break it, take the amulet, and
-then get out again. The jungle, the temple, the tower and the orchard have rules of their own, Hot Pot mixes them all.
+then get out again.
+
+The House of Cards stands on a card table, and a whole deck is dealt against you. The pips on a soldier are its lives, and every
+suit has a trick. The towers are built of cards: shoot away one at the bottom and what stands on it comes down. A beaten card
+goes into your hand, and a pair, a straight or a flush can be played with the next shot. Four lanes lead to four courts, each held
+by a jack, a queen and a king. Take at least two of them, the others will side with the two Jokers at the end. Those share one
+life, and it is the color of the whole room.
+
+The jungle, the temple, the tower and the orchard have rules of their own, Hot Pot mixes them all.
 
 If that is too easy, choose hazards before you leave, as many as you like out of twenty-four. A run can be saved and
-continued later. Computer players take it on as well: three of the example ones get through the Letter Vault about three times
-in ten.
+continued later. Computer players take it on as well: one, two or three of the example ones get through about one time in five,
+wherever they go.
 
 | | |
 |---|---|
@@ -63,10 +71,14 @@ in ten.
 | The way through the Letter Vault, almost at the end | An unknown potion: drink it, or throw it |
 | ![The way out](docs/images/escape.jpg) | ![Three cards](docs/images/choice.jpg) |
 | Out again with the amulet, before the rest catches up | One of three before the first fight, one of them nobody knows yet |
+| ![Four lanes](docs/images/lanes.jpg) | ![The court of spades](docs/images/court.jpg) |
+| House of Cards: four suits, four lanes, two Jokers | The court of spades, on towers that can be shot down |
+| ![Two Jokers](docs/images/jokers.jpg) | ![A red nose](docs/images/nose.jpg) |
+| Two Jokers with one life: the color of the room | Almost over. Aim at the red nose |
 
 ## Running it (Windows)
 
-Download `DDT-v0.3.0-windows.zip` from the [Releases page](../../releases), unzip it and double-click `ddt-game.exe`. On
+Download `DDT-v0.4.0-windows.zip` from the [Releases page](../../releases), unzip it and double-click `ddt-game.exe`. On
 the title choose Adventures, take a dungeon, then Pick a Team and Start. The first seat is you, the other two are computer
 players. The very first stage may take up to ten seconds to begin, while Windows looks at the new files.
 
@@ -116,6 +128,9 @@ walk, aim, use, fly, fire. The [protocol](docs/bot-protocol.md) has it all, the
 ```powershell
 .\ddt-runner.exe --mode dungeon --dungeon jungle --seats Basic,Basic,Basic --games 100 --seed 1 --jobs 2
 ```
+
+That line is for the unpacked download. After building it yourself, in the folder of the repository, the program is
+`.\target\release\ddt-runner.exe`.
 
 ## Technical notes
 

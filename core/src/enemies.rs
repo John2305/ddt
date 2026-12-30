@@ -172,8 +172,25 @@ impl Game {
             [x, y],
             json!({"unit":kind,"hp":initial,"role":self.units[j].role,"hidden":!self.units[j].visible()}),
         );
+        if self
+            .data
+            .expedition
+            .as_ref()
+            .is_some_and(|e| e.theme == "suits")
+        {
+            let spawn = self.events.len().checked_sub(1);
+            self.assign_card(j);
+            if self.record_events
+                && let Some(index) = spawn
+                && self.units[j].status("rank") > 0
+            {
+                self.events[index]["hp"] = json!(self.units[j].hp);
+                self.events[index]["at"] = json!(self.units[j].feet());
+            }
+        }
         if !self.initializing {
-            if self.data.expedition.is_some() && self.units[j].hover == 0. && y == 0. {
+            if self.data.expedition.is_some() && self.units[j].hover == 0. && self.units[j].y == 0.
+            {
                 self.down(j);
                 return;
             }
@@ -191,6 +208,9 @@ impl Game {
             .unwrap_or(0)
     }
     pub(crate) fn plan(&self, i: usize) -> (Move, bool) {
+        if let Some(m) = self.court_plan(i) {
+            return (m, false);
+        }
         let u = &self.units[i];
         let moves = &self.data.monsters[&u.kind].moves;
         if u.kind == "eclipse" && self.data.expedition.is_some() {
@@ -199,14 +219,15 @@ impl Game {
                 false,
             );
         }
+        let turn = u.times.saturating_sub(u.value("ring_delays") as usize) + 1;
         let mut cycle = vec![];
         for m in moves {
             if !m.conditional() {
                 cycle.push(m);
                 continue;
             }
-            if (m.every == 0 || (u.times + 1).is_multiple_of(m.every))
-                && (m.activation == 0 || m.activation == u.times + 1)
+            if (m.every == 0 || turn.is_multiple_of(m.every))
+                && (m.activation == 0 || m.activation == turn)
                 && m.allies.is_none_or(|n| {
                     self.units
                         .iter()
@@ -251,6 +272,14 @@ impl Game {
     pub(crate) fn intents(&mut self) {
         for i in self.seats..self.units.len() {
             if self.units[i].alive() && !self.units[i].passive {
+                if self.joker_intent(i) {
+                    continue;
+                }
+                if self.data.expedition.is_some()
+                    && (self.ring_intent(i) || self.hoist_intent(i) || self.wisps_intent(i))
+                {
+                    continue;
+                }
                 let next = self.plan(i).0;
                 // Show what will hit the objective if nobody intercepts.
                 let objective = (self.units[i].role == "monster"
@@ -270,6 +299,7 @@ impl Game {
                     self.incoming(i, next.damage)
                 };
                 let shadows = match next.effect.as_str() {
+                    "court" => self.court_shadows(i, &next),
                     _ if objective.is_some() && damage.round() > 400. => {
                         objective.map(Unit::feet).into_iter().collect()
                     }
@@ -286,6 +316,7 @@ impl Game {
                         target.map(Unit::feet).into_iter().collect()
                     }
                     "gaze" => gaze::preview(self, i, &next),
+                    "kiln" if next.id == "kiln_draft" => kiln::draft_targets(self),
                     "drake" if next.id == "breathe" => drake::preview(self, i, &next),
                     "jump" => {
                         let x = self.ground.span() - self.units[i].x;
@@ -363,7 +394,15 @@ impl Game {
     }
     pub(crate) fn monster_turn(&mut self) {
         let i = self.current;
+        if self.joker_turn(i) {
+            return;
+        }
         if self.expedition_trench_turn(i) {
+            return;
+        }
+        if self.data.expedition.is_some()
+            && (self.ring_turn(i) || self.hoist_turn(i) || self.wisps_turn(i))
+        {
             return;
         }
         let spec = self.data.monsters[&self.actor().kind].clone();

@@ -69,6 +69,31 @@ fn variant(c: &Canvas, v: &Value) -> Option<(String, String)> {
             ),
     ))
 }
+fn flare_guide(v: &Value) -> &'static str {
+    if v["flared"] == true {
+        "xp_after_flare"
+    } else if v["can_flare"] != true {
+        "xp_out_of_light"
+    } else if !v["cage"].is_null() {
+        "xp_lock_guide"
+    } else {
+        "xp_dark_guide"
+    }
+}
+
+#[test]
+fn flare_guidance_follows_the_current_shot() {
+    let mut v = serde_json::json!({"can_flare":true,"flared":false});
+    assert_eq!(flare_guide(&v), "xp_dark_guide");
+    v["cage"] = serde_json::json!({"lit":false});
+    assert_eq!(flare_guide(&v), "xp_lock_guide");
+    v["can_flare"] = false.into();
+    v["flared"] = true.into();
+    assert_eq!(flare_guide(&v), "xp_after_flare");
+    v["flared"] = false.into();
+    assert_eq!(flare_guide(&v), "xp_out_of_light");
+}
+
 pub(super) fn hint(c: &Canvas, g: &Game, h: &Hud) -> String {
     let v = view(g);
     if h.flare {
@@ -82,10 +107,8 @@ pub(super) fn hint(c: &Canvas, g: &Game, h: &Hud) -> String {
     }
     let mut key = if v["kind"] == "escape" {
         "xp_escape_guide"
-    } else if !v["cage"].is_null() {
-        "xp_lock_guide"
-    } else if g.dark() {
-        "xp_dark_guide"
+    } else if !v["cage"].is_null() || g.dark() {
+        flare_guide(&v)
     } else if v["strata"]["deep"] == true || g.map().params.get("deep") == Some(&1.) {
         "xp_trench_guide"
     } else if g.stage == 0 {
@@ -148,6 +171,44 @@ fn ring(c: &mut Canvas, p: Point, diameter: f32, clock: f32, color: Ink) {
         c.line(px + side * 9., y as f32 + 6., -side * 8., -6., 4, color);
     }
 }
+fn warning_diameter(g: &Game, v: &Value) -> f64 {
+    if !v["cage"].is_null() {
+        g.data
+            .monsters
+            .get("eclipse")
+            .and_then(|m| {
+                let u = g.units.iter().find(|u| u.kind == "eclipse")?;
+                m.moves.iter().find(|a| a.id == u.next_move)
+            })
+            .map_or(2.8, |m| m.radius * 2.)
+    } else {
+        1.35
+    }
+}
+
+fn inside_warning(g: &Game, v: &Value) -> bool {
+    if g.current >= g.seats
+        || !g.actor().alive()
+        || g.automatic()
+        || g.actor().status("trapped") > 0
+        || g.actor().cage > 0
+        || g.fallback_discard().is_some()
+    {
+        return false;
+    }
+    let player = g.actor().rect();
+    let radius = warning_diameter(g, v) * 0.5;
+    arr(&v["threats"])
+        .iter()
+        .any(|p| player.gap(timeline::point(p)) <= radius)
+        || arr(&v["boss_rule"]["zones"]).iter().any(|z| {
+            z["center"].is_array()
+                && z["radius"]
+                    .as_f64()
+                    .is_some_and(|r| player.gap(timeline::point(&z["center"])) <= r)
+        })
+}
+
 pub(super) fn warnings(c: &mut Canvas, g: &Game, play: Option<&Playback>, clock: f32) {
     let v = view(g);
     let wave = play.and_then(|s| s.cues.iter().find(|e| e.kind() == "wave_start"));
@@ -156,18 +217,7 @@ pub(super) fn warnings(c: &mut Canvas, g: &Game, play: Option<&Playback>, clock:
     let previous = c.layer;
     c.layer = Layer::World;
     if wave.is_none() || play.is_some_and(|p| p.time < 2.3) {
-        let size = if !v["cage"].is_null() {
-            g.data
-                .monsters
-                .get("eclipse")
-                .and_then(|m| {
-                    let u = g.units.iter().find(|u| u.kind == "eclipse")?;
-                    m.moves.iter().find(|a| a.id == u.next_move)
-                })
-                .map_or(2.8, |m| m.radius * 2.)
-        } else {
-            1.35
-        };
+        let size = warning_diameter(g, &v);
         for item in arr(marks) {
             let p = timeline::point(item);
             if shown
@@ -305,6 +355,20 @@ fn rule_forecast(c: &mut Canvas, g: &Game, v: &Value, clock: f32) {
     }
 }
 
+// A fallen guard must not remain the objective. Only consider visible,
+// identified cards, just as the nameplates do.
+fn court_focus(g: &Game) -> Option<&str> {
+    ["jack_", "queen_", "king_"].into_iter().find_map(|prefix| {
+        g.units.iter().enumerate().skip(g.seats).find_map(|(i, u)| {
+            (u.alive()
+                && u.kind.starts_with(prefix)
+                && visible(g, i)
+                && !crate::expedition::anonymous(g, i))
+            .then_some(u.kind.as_str())
+        })
+    })
+}
+
 pub(super) fn notice(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>) {
     if play.is_some_and(|s| {
         s.latest("clear", "").is_some()
@@ -334,7 +398,25 @@ pub(super) fn notice(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>)
             "boss" => "jokers",
             _ => vstr(&v["modifier"]),
         };
-        desc = c.localized(&format!("xp_lane_{id}"), &desc);
+        if id == "court" {
+            if let Some(kind) = court_focus(g) {
+                heading = c.word(&format!("enemy_{kind}"));
+                desc = c.localized(&format!("note_{kind}_0"), &desc);
+            }
+        } else {
+            desc = c.localized(&format!("xp_lane_{id}"), &desc);
+        }
+        if v["jokers"]["nose"].is_array() {
+            heading = c.word("xph_nose");
+            desc = c.word("desc_joker_color_joker_last");
+            color = RED;
+        } else if play.is_some_and(|p| p.crossing().is_some()) {
+            heading = c.word("skill_joker_color_joker_swap");
+            desc = c.word("desc_joker_color_joker_swap");
+            color = GOLD;
+        } else if id == "jokers" {
+            heading = c.word("xph_shared_hp");
+        }
     } else if !v["carrier"].as_str().is_none_or(str::is_empty) {
         heading = c.word("xp_escape");
         desc = c.word("xp_escape_guide");
@@ -344,21 +426,39 @@ pub(super) fn notice(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>)
         } else {
             "enemy_eclipse"
         });
-        desc = c.word("xp_lock_guide").replace("{0}", &h.bindings.key(17));
+        desc = c.word(flare_guide(&v)).replace("{0}", &h.bindings.key(17));
         color = GOLD;
     } else if let Some((head, body)) = variant(c, &v) {
         heading = head;
         desc = body;
         color = GOLD;
     } else if g.dark() {
-        desc = c.word("xp_dark_guide").replace("{0}", &h.bindings.key(17));
+        desc = c.word(flare_guide(&v)).replace("{0}", &h.bindings.key(17));
     } else if v["strata"]["deep"] == true || g.stage == 0 {
         desc = hint(c, g, h);
     }
-    if play.is_some_and(|s| s.cues.iter().any(|c| c.kind() == "wave_start")) {
-        heading = c.word("xp_wave");
-        desc = c.word("xp_targeted");
+    // Show the escape cue while walking is still possible. The lower panel
+    // reports the wave itself. Only its final receipt needs a second line.
+    if play.is_none()
+        && !h.flare
+        && !h.plane
+        && h.charge.is_none()
+        && !v["jokers"]["nose"].is_array()
+        && inside_warning(g, &v)
+    {
+        heading = c.word("xp_targeted");
         color = RED;
+    }
+    if let Some(p) = play.filter(|s| s.cues.iter().any(|c| c.kind() == "wave_start")) {
+        if p.time < 2.4
+            || !p
+                .cues
+                .iter()
+                .any(|e| e.kind() == "wave_end" && e.event["totals"].is_array())
+        {
+            return;
+        }
+        heading = c.word("xp_wave");
     }
     if let Some(p) = play {
         if let Some(cue) = p.recent().find(|cue| cue.kind() == "pickup")
@@ -454,27 +554,38 @@ pub(super) fn belt(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>) {
     if e.relics.len() > 4 {
         c.words_fit(x, y + 8, 39, 14, GOLD, &format!("+{}", e.relics.len() - 4));
     }
-    if g.dark() {
-        let ready = crate::expedition::can_flare(g);
-        c.round(488, y, 217, 39, 11, if h.flare { 0x8a511e } else { NIGHT });
-        let w = c.key(497, y + 6, &h.bindings.key(17));
+    let v = view(g);
+    if g.dark() && v["rule"] == "darkness" {
+        let ready = v["can_flare"] == true;
+        // The central shelf is occupied by cards even under the shadow curse.
+        let (x, y) = if e.theme == "suits" {
+            (882, 491)
+        } else {
+            (488, y)
+        };
+        c.round(x, y, 217, 39, 11, if h.flare { 0x8a511e } else { NIGHT });
+        let w = c.key(x + 9, y + 6, &h.bindings.key(17));
         let mut title = c.word("xp_flare");
         if !ready && g.actor().human() {
-            title = format!("{} · {}", title, c.word("xp_flare_spent"));
+            let state = if v["flared"] == true {
+                "xp_flare_used"
+            } else {
+                "xp_flare_spent"
+            };
+            title = format!("{} · {}", title, c.word(state));
         }
         c.words_fit(
-            506 + w,
+            x + 18 + w,
             y + 8,
             188 - w,
             16,
             if ready || h.flare { GOLD } else { MUTED },
             &title,
         );
-        if ready && !h.watching && !h.replay && play.is_none() {
-            c.zone(488, y, 217, 39, Hit::Key(KeyCode::KeyL));
+        if ready && !h.watching && !h.replay && play.is_none() && g.fallback_discard().is_none() {
+            c.zone(x, y, 217, 39, Hit::Key(KeyCode::KeyL));
         }
     }
-    let v = view(g);
     if v["strata"]["deep"] == true && !v["hand"].is_object() {
         let base = if g.dark() { 712 } else { 488 };
         let width = 872 - base;
@@ -555,9 +666,17 @@ pub(super) fn wave_panel(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playba
             "xp_danger"
         }),
     );
-    c.words_fit(140, 641, 240, 16, PAPER, &c.word("xp_targeted"));
     if let Some(w) = wave {
         let attackers = arr(&w.event["attackers"]);
+        c.words_fit(
+            140,
+            641,
+            240,
+            16,
+            PAPER,
+            &c.word("xp_wave_count")
+                .replace("{0}", &attackers.len().to_string()),
+        );
         for (j, a) in attackers.iter().take(8).enumerate() {
             let x = 412 + 57 * j as i32;
             let unit = g
@@ -590,20 +709,4 @@ pub(super) fn wave_panel(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playba
     c.key(1177, 627, &h.bindings.key(6));
     c.zone(1168, 600, 75, 84, Hit::Key(KeyCode::KeyP));
     true
-}
-pub(super) fn salvo(g: &Game) -> (usize, usize) {
-    let u = g.actor();
-    let plus = |id: &str| {
-        g.data
-            .expedition
-            .as_deref()
-            .and_then(|e| e.effects.get(id))
-            .copied()
-            .unwrap_or(0)
-            .max(0) as usize
-    };
-    (
-        1 + 2 * u.count("fork") * (1 + plus("fork_extra")),
-        1 + u.count("double") * (1 + plus("double_extra")),
-    )
 }

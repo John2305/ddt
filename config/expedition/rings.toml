@@ -1,0 +1,15 @@
+# Damage is a percentage of the individual player's maximum health,
+# before shields and interception. The apprentice uses the same footprints.
+radius = 2.0
+guard_percent = 60
+practice_guard = 12
+raid_percent = 18
+practice_raid = 6
+
+# A step this high makes a second floor. On flat ground the original
+# surface is the upper floor and digging a hollow creates the lower one.
+step = 0.3
+
+# Only solid, completely flat arenas need extra landing places.
+shelf_width = 2.4
+shelf_height = 0.85

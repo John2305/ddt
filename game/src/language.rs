@@ -285,7 +285,22 @@ stage_normal="{1} / {0}""#,
                 );
             }
         };
+        // Data loads one global bestiary, including unpublished encounters.
+        let kiln = Data::load("kiln").unwrap();
+        let pending: std::collections::BTreeSet<_> = kiln
+            .dungeon
+            .stages
+            .iter()
+            .flat_map(|s| s.spawns.iter().map(|m| &m.kind))
+            .collect();
+        let shipped = crate::dungeons();
+        assert!(!shipped.iter().any(|id| id == "kiln"));
         for id in Data::dungeons().unwrap() {
+            if id != "kiln" {
+                assert!(shipped.contains(&id), "Missing chapter {id}");
+            }
+        }
+        for id in shipped {
             let data = Data::load(&id).unwrap();
             check(format!("chapter_{id}"), &data.dungeon.title);
             assert!(zh.contains_key(&format!("story_{id}")), "{id}");
@@ -297,6 +312,18 @@ stage_normal="{1} / {0}""#,
                 check(format!("tip_{}", stage.name), &stage.hint);
             }
             for (kind, m) in &data.monsters {
+                if pending.contains(kind)
+                    && !data.dungeon.stages.iter().any(|s| {
+                        s.spawns
+                            .iter()
+                            .chain(&s.solo_spawns)
+                            .chain(&s.duo_spawns)
+                            .any(|m| &m.kind == kind)
+                            || s.waves.iter().any(|w| &w.kind == kind)
+                    })
+                {
+                    continue;
+                }
                 check(format!("enemy_{kind}"), &m.title);
                 for a in &m.moves {
                     check(format!("skill_{kind}_{}", a.id), &a.title);

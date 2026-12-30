@@ -84,6 +84,24 @@ pub(super) fn decide(b: &Board) -> Option<Action> {
             }
             return Some(Action::Walk { dx });
         }
+        // In a drawn-out fight the clock can drain the same three lights
+        // faster than a survivor can damage it. Extinguish them between dodges.
+        if smart
+            && b.round() > 20
+            && clock.status("wisps") > 0
+            && b.me.count("heal") == 0
+            && let Some(flame) =
+                b.t.monsters
+                    .iter()
+                    .filter(|u| u.alive() && u.team == clock.team && u.status("wisp") > 0)
+                    .min_by(|a, c| {
+                        a.rect()
+                            .gap(b.me.feet())
+                            .total_cmp(&c.rect().gap(b.me.feet()))
+                    })
+        {
+            return Some(b.hit(flame, &[]));
+        }
         let in_danger = |u: &Unit| {
             clock
                 .shadows
@@ -187,6 +205,53 @@ pub(super) fn decide(b: &Board) -> Option<Action> {
         }
     }
     Some(b.hit(glob, &["damage", "double"]))
+}
+
+#[test]
+fn a_surviving_player_targets_clock_lights_before_another_drain() {
+    let mut data = Data::load("tower").unwrap();
+    data.isolate(3).unwrap();
+    let mut game = Game::new(data, false, 1, 19);
+    while game.selecting() {
+        game.choose(0).unwrap();
+    }
+    let mut t = sample::snapshot(&game, "");
+    t.you = 0;
+    t.wind = 0.;
+    t.boxes.clear();
+    t.actors[0].x = 10.;
+    t.actors[0].y = 3.;
+    t.actors[0].stamina = 100.;
+    t.terrain.tiles.fill(0);
+    let clock = t.monsters.iter_mut().find(|u| u.kind == "clock").unwrap();
+    clock.x = 17.;
+    clock.shadows.clear();
+    clock.next_move = "wisp_drain".into();
+    clock.statuses.insert("wisps".into(), 1);
+    let mut flame = clock.clone();
+    flame.id = "light".into();
+    flame.kind = "spark".into();
+    flame.role = "object".into();
+    flame.boss = false;
+    flame.passive = true;
+    flame.passable = true;
+    flame.x = 6.;
+    flame.y = 5.;
+    flame.statuses.clear();
+    flame.statuses.insert("wisp".into(), 1);
+    t.monsters.push(flame);
+    t.progress["round"] = json!(20);
+    assert!(matches!(super::decide(&t, game.r()), Action::Item { .. }));
+    t.progress["round"] = json!(21);
+    assert!(matches!(
+        super::decide(&t, game.r()),
+        Action::Shoot {
+            facing: Facing::Left,
+            ..
+        }
+    ));
+    t.monsters.pop();
+    assert!(matches!(super::decide(&t, game.r()), Action::Item { .. }));
 }
 
 #[test]

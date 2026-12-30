@@ -1,0 +1,11 @@
+title = "提梁鹭"
+hp = 1650
+speed = 15
+width = 1.0
+height = 1.55
+model = "wick_heron"
+weak = [1,1,1]
+traits = [{effect="kiln",id="wick",scale=0.17}]
+moves = [
+    {id="tile_beak",title="投青瓦",description="衔起青瓦，投向最近的人。",effect="throw",error=2.15,damage=450}
+]

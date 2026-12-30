@@ -71,10 +71,10 @@ Values are nonzero integers. Distances use hundredths of a world unit, so `pull 
 | `depth`, `trench` | Damage per unit of pit depth or trench width |
 | `fall_hit`, `mine` | Entering a trench deals extra damage. A shell landing above surviving ground below the original surface plants one mine per cell. A grounded monster stepping on a mine sets it off. |
 | `guard_pct`, `return_pct` | Percentage intercepted for an ally and percentage of damage taken stored for the next shot |
-| `ice_radius`, `shatter` | Freeze radius and damage against frozen targets |
+| `ice_radius`, `shatter` | Freeze radius and extra damage on each shell hitting a target that is still frozen |
 | `planes`, `interval`, `landing` | Flights per room, cooldown turns and landing damage |
 | `heal`, `ward` | HP restored and shield granted with healing |
-| `bounce`, `reverse` | Ground bounces and reversed wind for shells (1 enables it) |
+| `bounce`, `reverse` | Ground bounces and reversed wind for shells. A second source of reversed wind keeps the wind reversed. |
 | `split`, `death` | Damage per wall fragment and per enemy death explosion |
 | `lob`, `wild` | Minimum angle in degrees and damage multiplier for a deflected third shot |
 | `sight`, `flare_radius` | Personal vision radius and flare trail radius in hundredths of a unit |

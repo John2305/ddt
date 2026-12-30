@@ -192,6 +192,18 @@ fn trial(args: &[String]) -> Result<Vec<(usize, usize)>, String> {
                                 g.turn,
                                 g.step
                             );
+                            // A guard trip must identify the actual deadlock: the
+                            // room alone cannot distinguish an unreachable target
+                            // from a missing card or a locked action.
+                            let run = g.expedition_view();
+                            let live = g.units.iter().filter(|u| u.alive()).map(|u| {
+                                json!({"id":u.id,"kind":u.kind,"hp":u.hp,"at":u.feet(),
+                                    "next":u.next_move,"shield":u.shield,"plane":u.plane_left,
+                                    "status":u.statuses,"last":u.last.first().and_then(|v|v.last())})
+                            }).collect::<Vec<_>>();
+                            eprintln!("state: {}", json!({"seed":seed,"current":g.current,
+                                "choice":run["choice"],"effects":run["effects"],"jokers":run["jokers"],
+                                "units":live}));
                             g.counts.insert("stalled".into(), 1);
                         }
                         if expedition.is_none()
@@ -385,7 +397,20 @@ fn jungle_balance() {
 fn expedition_rule_balance() {
     let mut scores = vec![];
     for variant in [
-        "none", "tether", "fury", "brood", "rime", "duet", "reprisal", "plates", "fuse",
+        "none",
+        "tether",
+        "fury",
+        "brood",
+        "rime",
+        "duet",
+        "reprisal",
+        "plates",
+        "fuse",
+        "ring_guard",
+        "floor_raid",
+        "hoist",
+        "dazzle",
+        "wisps",
     ] {
         let args = [
             "expedition",

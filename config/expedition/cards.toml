@@ -82,9 +82,9 @@ effects = { pull = 85 }
 id = "round_moon"
 rarity = "common"
 title = "满月弹"
-description = "单发炮伤加 35%，爆炸半径加 0.25 距。"
+description = "单发炮伤加 18%，爆炸半径加 0.3 距。"
 school = "blast"
-effects = { single_pct = 35, blast = 25 }
+effects = { single_pct = 18, blast = 30 }
 
 [[cards]]
 id = "loose_barrel"
@@ -202,9 +202,9 @@ effects = { hp_pct = 10, ward = 90 }
 id = "counterweight"
 rarity = "uncommon"
 title = "重秤砣"
-description = "把受伤的 15% 存进下一炮，单发炮伤加 25%。"
+description = "把受伤的 20% 存进下一炮，生命上限加 8%。"
 school = "guard"
-effects = { return_pct = 15, single_pct = 25 }
+effects = { return_pct = 20, hp_pct = 8 }
 
 [[cards]]
 id = "breakwater"
@@ -394,7 +394,7 @@ effects = { planes = 1, shield = 140 }
 id = "flip_wing"
 rarity = "uncommon"
 title = "反折翼"
-description = "炮弹逆风飞，每关多飞 1 次。"
+description = "炮弹逆风飞，与逆风戳叠加仍逆风。每关多飞 1 次。"
 school = "flight"
 effects = { reverse = 1, planes = 1 }
 

@@ -1,0 +1,22 @@
+# Each flame is a separate floating spark. Damage is the base value of one
+# advertised circle, before room pressure and party-size scaling.
+radius = 0.85
+max_health_percent = 60
+spacing = 1.05
+bob = 0.35
+flight_ticks = 54
+drift_ticks = 36
+
+[boss]
+hp = 75
+shield_percent = 5
+heal_percent = 10
+damage = [145, 215, 285]
+rest_turns = 2
+
+[apprentice]
+hp = 40
+shield_percent = 3
+heal_percent = 5
+damage = [60, 85, 110]
+rest_turns = 1

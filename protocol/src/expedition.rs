@@ -29,6 +29,14 @@ fn seed_theme_and_curses_restore_the_expedition_and_its_public_rules() {
         let view = s.game.expedition_view();
         assert!(!view.is_null());
         assert_eq!(stage["expedition"], view);
+        assert_eq!(stage["ground"], s.game.map().ground);
+        let strata = &view["strata"];
+        let thickness = if strata["deep"] == true {
+            s.game.map().ground / 4.
+        } else {
+            0.
+        };
+        assert_eq!(strata["layer"], thickness);
         assert_eq!(stage["rules"], json!(s.game.r()));
         assert!(stage.get("seed").is_none() && hello.get("seed").is_none());
         let encoded = serde_json::to_value(&s.tape).unwrap();

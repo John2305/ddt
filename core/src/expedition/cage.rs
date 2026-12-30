@@ -28,7 +28,8 @@ struct Glyph {
 
 impl Prison {
     pub(super) fn load() -> Result<Self, String> {
-        let c: Self = crate::config::read(&crate::config::expedition("cage.toml"))?;
+        let path = crate::config::expedition_dir().join("cage.toml");
+        let c: Self = crate::config::read(&path)?;
         if c.anchors.len() < 2
             || c.track.len() < 2
             || c.release.is_empty()
@@ -51,7 +52,7 @@ impl Prison {
                 !(0.0..=c.prison.size[0]).contains(x) || !(0.0..=c.prison.size[1]).contains(y)
             })
         {
-            return Err("config/expedition/cage.toml: bad encounter settings".into());
+            return Err(format!("{}: bad encounter settings", path.display()));
         }
         Ok(c)
     }
@@ -120,7 +121,8 @@ impl Prison {
         }
         data.monsters.insert("eclipse".into(), self.monster.clone());
         if self.release.iter().any(|k| !data.monsters.contains_key(k)) {
-            return Err("config/expedition/cage.toml: unknown cage release".into());
+            let path = crate::config::expedition_dir().join("cage.toml");
+            return Err(format!("{}: unknown cage release", path.display()));
         }
         data.check_stage(&self.prison)?;
         data.check_stage(&self.escape)?;
@@ -200,6 +202,16 @@ impl Game {
             return;
         };
         let a = &self.units[i];
+        if a.status("dazzle") > 0
+            || a.status("hoist") > 0
+            || self.challenge(i) == "wisps"
+            || matches!(
+                a.next_move.as_str(),
+                "ring_guard" | "raid_upper" | "raid_lower"
+            )
+        {
+            return;
+        }
         // Lock the advertised circle until impact even when the cage moves.
         if !a.warnings.is_empty() {
             return;
@@ -220,7 +232,12 @@ impl Game {
         self.cage_light();
         let a = &self.units[i];
         let phase = a.status("phase");
-        if a.status("lit") > 0 || phase >= 3 || self.units[player].status("bound") > 0 {
+        if a.status("dazzle") > 0
+            || a.status("hoist") > 0
+            || a.status("lit") > 0
+            || phase >= 3
+            || self.units[player].status("bound") > 0
+        {
             return;
         }
         let from = a.feet();

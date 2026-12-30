@@ -14,6 +14,51 @@ fn jump(g: &mut Game, p: usize) {
 }
 
 #[test]
+fn pressure_scales_the_chosen_theme_and_original_party_size_only() {
+    let mut pool = ExpeditionPool::load("mixed", &[]).unwrap();
+    let settings = Arc::make_mut(&mut pool.settings);
+    settings.theme_pressure.clear();
+    settings.theme_pressure.insert("letters".into(), [4.; 3]);
+    for seats in 1..=3 {
+        let mut g = draft::arena(pool.draw(61).unwrap(), false, seats, 61);
+        let base = g.expedition_pressure();
+        let e = g.data.expedition.as_mut().unwrap();
+        Arc::make_mut(&mut e.route)[e.position][e.lane].dungeon = "letters".into();
+        Arc::make_mut(&mut e.settings)
+            .theme_pressure
+            .insert("mixed".into(), [0.5, 1., 1.5]);
+        assert_eq!(g.expedition_pressure(), base * seats as f64 * 0.5);
+        if seats > 1 {
+            g.units[0].hp = 0;
+            assert_eq!(g.expedition_pressure(), base * seats as f64 * 0.5);
+        }
+    }
+}
+
+#[test]
+fn malformed_pressure_rows_and_inverted_calamities_are_rejected() {
+    let pool = ExpeditionPool::load("mixed", &[]).unwrap();
+    let mut settings = (*pool.settings).clone();
+    for (name, value) in [
+        ("typo", 1.),
+        ("suits", f64::NAN),
+        ("mixed", 0.),
+        ("tower", 5.01),
+    ] {
+        settings.theme_pressure.insert(name.into(), [1., value, 1.]);
+        assert!(
+            settings
+                .check_overrides(&pool.routes)
+                .unwrap_err()
+                .contains(name)
+        );
+        settings.theme_pressure.remove(name);
+    }
+    settings.calamity_monster_damage = Some(settings.calamity_damage);
+    assert!(settings.check_overrides(&pool.routes).is_err());
+}
+
+#[test]
 fn seed_draw_is_separate_from_combat_and_new_runs_are_clean() {
     let pool = ExpeditionPool::load("letters", &[]).unwrap();
     let mut a = draft::arena(pool.draw(u64::MAX).unwrap(), false, 3, u64::MAX);

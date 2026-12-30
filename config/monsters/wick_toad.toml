@@ -1,0 +1,11 @@
+title = "莲座蟾"
+hp = 1650
+speed = 17
+width = 1.4
+height = 0.95
+model = "wick_toad"
+weak = [1,1,1]
+traits = [{effect="kiln",id="wick",scale=0.17}]
+moves = [
+    {id="wick_pop",title="吐灯花",description="鼓起腮帮，把灯花吐向最近的人。",effect="throw",error=2.2,damage=370}
+]

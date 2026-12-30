@@ -133,7 +133,17 @@ fn pip(c: &mut Canvas, s: usize, left: i32, top: i32, size: i32) {
     }
 }
 
-pub(super) fn draw(c: &mut Canvas, g: &Game, h: &Hud, clock: f32) {
+pub(super) fn dropping(g: &Game, h: &Hud, play: Option<&Playback>) -> bool {
+    !h.watching
+        && !h.replay
+        && !h.ruler
+        && !h.paused
+        && play.is_none()
+        && h.controllers.get(g.current).is_some_and(String::is_empty)
+        && g.fallback_discard().is_some()
+}
+
+pub(super) fn draw(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32) {
     let v = crate::expedition::view(g);
     let hand = &v["hand"];
     if !hand.is_object() {
@@ -141,7 +151,8 @@ pub(super) fn draw(c: &mut Canvas, g: &Game, h: &Hud, clock: f32) {
     }
     let previous = c.layer;
     c.layer = Layer::Details;
-    let local = !h.watching
+    let local = play.is_none()
+        && !h.watching
         && !h.replay
         && g.current < g.seats
         && h.controllers.get(g.current).is_some_and(String::is_empty)
@@ -150,6 +161,7 @@ pub(super) fn draw(c: &mut Canvas, g: &Game, h: &Hud, clock: f32) {
         && !g.selecting()
         && g.result.is_none();
     let boss = &v["jokers"];
+    let crossing = play.and_then(Playback::crossing).is_some();
     let deck = &v["deck"];
     if h.ruler {
         // The ruler's party list occupies the bottom half of the screen.
@@ -159,12 +171,16 @@ pub(super) fn draw(c: &mut Canvas, g: &Game, h: &Hud, clock: f32) {
             table::full(c, deck);
         }
         if boss.is_object() {
-            jokers::panel(c, g, boss, true);
+            jokers::panel(c, g, boss, true, crossing);
         }
     } else {
-        shelf::draw(c, hand, h, local, clock, 480, 481);
+        if dropping(g, h, play) {
+            shelf::overflow(c, hand, h);
+        } else {
+            shelf::draw(c, hand, h, local, clock, 480, 481);
+        }
         if boss.is_object() {
-            jokers::panel(c, g, boss, false);
+            jokers::panel(c, g, boss, false, crossing);
             jokers::target(c, g, boss, clock);
         } else if deck["remaining"].is_array() {
             table::compact(c, deck, &h.bindings.key(7));

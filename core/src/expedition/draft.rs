@@ -172,9 +172,23 @@ impl Game {
     }
 
     pub(super) fn enter_battle(&mut self) -> Result<(), String> {
-        let e = self.data.expedition.as_ref().unwrap();
+        let e = self.data.expedition.as_mut().unwrap();
         let stage = e.node().map.clone().ok_or("missing battle")?;
-        self.stage += 1;
+        let stage = if e.theme == "suits" {
+            let map = e.card_stage(stage, self.seats)?;
+            if e.position > 1 {
+                self.stage += 1;
+            } else {
+                self.units.clear();
+            }
+            if e.node().kind == "boss" {
+                self.data.dungeon.stages.truncate(self.stage + 1);
+            }
+            map
+        } else {
+            self.stage += 1;
+            stage
+        };
         self.data.dungeon.stages[self.stage] = stage;
         self.reset_stage();
         Ok(())

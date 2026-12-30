@@ -172,13 +172,13 @@ impl<'a> Validator<'a> {
 
 impl Catalog {
     pub fn load() -> Result<Self, String> {
-        Self::load_from(&crate::config::expedition(""))
+        Self::load_from(&crate::config::expedition_dir())
     }
 
     /// Extend the common pool with one theme, or all installed themes
     /// ordered by filename for a mixed expedition.
     pub fn for_theme(theme: &str) -> Result<Self, String> {
-        let root = &crate::config::expedition("");
+        let root = crate::config::expedition_dir();
         let dir = root.join("themes");
         if !valid_id(theme) {
             return Err(format!("invalid expedition theme {theme:?}"));
@@ -209,7 +209,7 @@ impl Catalog {
             return Err(format!("{}: no data for theme {theme:?}", dir.display()));
         }
         names.sort();
-        let mut pool = Self::load_from(root)?;
+        let mut pool = Self::load_from(&root)?;
         for name in names {
             let file = format!("{name}.toml");
             pool.extend_theme(&name, read(&dir, &file)?)
@@ -426,7 +426,8 @@ mod tests {
         assert_eq!(stack["hit"], 22);
         assert_eq!(stack["reverse"], 1);
         assert_eq!(stack["lob"], 50);
-        assert_eq!(stack["single_pct"], 75);
+        assert_eq!(stack["single_pct"], 55);
+        assert_eq!(stack["damage_cost"], -5);
         cards.reverse();
         assert_eq!(stack, c.effects(&cards, &relics, &events));
         assert!(c.effects(&[], &[], &[]).is_empty());
@@ -523,7 +524,8 @@ mod tests {
     fn reject_incomplete_or_mislabelled_themes_before_mutating_the_pool() {
         let base = Catalog::load().unwrap();
         let mut pool = base.clone();
-        let load = || read::<Theme>(&crate::config::expedition("themes"), "letters.toml").unwrap();
+        let themes = crate::config::expedition_dir().join("themes");
+        let load = || read::<Theme>(&themes, "letters.toml").unwrap();
         let mut bad = load();
         bad.cards.truncate(11);
         assert!(pool.extend_theme("letters", bad).is_err());

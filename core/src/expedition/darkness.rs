@@ -48,7 +48,7 @@ impl Game {
         if !a.visible() {
             return false;
         }
-        if i < self.seats || !self.dark() || a.status("burning") > 0 {
+        if i < self.seats || !self.dark() || a.status("burning") > 0 || a.status("winch") > 0 {
             return true;
         }
         let rect = a.rect();
@@ -211,6 +211,8 @@ impl Game {
                 || a.passive
                 || a.role != "monster"
                 || a.kind == "eclipse"
+                || a.status("dazzle") > 0
+                || self.challenge(i) == "wisps"
                 || !a.shadows.is_empty()
             {
                 continue;

@@ -175,6 +175,12 @@ fn plane_cap(t: &Turn, r: &Rules) -> i32 {
 }
 
 fn plan(t: &Turn, r: &Rules, run: &Value) -> Action {
+    if run["theme"] == "suits"
+        && let Some(action) =
+            crate::hand::decide(t, r, run).or_else(|| crate::table::aim(t, r, run))
+    {
+        return action;
+    }
     let me = &t.actors[t.you];
     if run["can_flare"] == true
         && (run["cage"].is_object() && run["cage"]["lit"] != true
@@ -471,7 +477,7 @@ fn fly_towards(t: &Turn, r: &Rules, units: &[Unit], goal: Point) -> Option<Actio
     best
 }
 
-fn attack(t: &Turn, r: &Rules, run: &Value, action: Action) -> Action {
+pub(super) fn attack(t: &Turn, r: &Rules, run: &Value, action: Action) -> Action {
     let me = &t.actors[t.you];
     let offensive = match &action {
         Action::Shoot { .. } => true,
@@ -488,7 +494,11 @@ fn attack(t: &Turn, r: &Rules, run: &Value, action: Action) -> Action {
         || upgraded(run, "double")
         || upgraded(run, "fork");
     let single = number(effects, "single_pct") > 0;
-    if volley && !single {
+    let shell = t
+        .monsters
+        .iter()
+        .any(|u| u.alive() && u.status("plates") > 0);
+    if shell || (volley && !single) {
         let tools = if me.count("double") <= me.count("fork") {
             ["double", "fork"]
         } else {

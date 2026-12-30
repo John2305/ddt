@@ -1,0 +1,13 @@
+title = "白瓷象"
+hp = 4300
+speed = 22
+width = 2.2
+height = 1.8
+model = "bisque_elephant"
+weak = [1,1,1]
+boss = true
+traits = [{effect="kiln",id="glaze",scale=0.2,count=3}]
+moves = [
+    {id="clay_ball",title="甩泥球",description="用象鼻向最近的人甩出泥球。",effect="throw",error=2.05,damage=470},
+    {id="potter_stamp",title="踏窑砖",description="落脚震响窑砖，震伤地上所有人。",effect="quake",radius=0.35,activation=2,damage=200}
+]

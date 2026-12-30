@@ -130,6 +130,67 @@ fn discard(c: &mut Canvas, v: &Value, h: &Hud, local: bool, x: i32, y: i32, sele
     c.centered(x + 78, y + 63, BUTTON, 15, MINT, &result);
 }
 
+// While a discard is mandatory the firing controls cannot be used.
+// Give those controls' space to the hand and its live discard preview.
+pub(super) fn overflow(c: &mut Canvas, v: &Value, h: &Hud) {
+    let cards = list(&v["cards"]);
+    let selected = h.hand.min(cards.len().saturating_sub(1));
+    let start = selected / VISIBLE * VISIBLE;
+    let shown = cards.len().saturating_sub(start).min(VISIBLE);
+    panel(c, 229, 588, 1026, 115);
+    let first = 514 - 32 * shown as i32;
+    for (j, item) in cards.iter().skip(start).take(shown).enumerate() {
+        let Some(card) = Card::read(item) else {
+            continue;
+        };
+        let x = first + 64 * j as i32;
+        let picked = j + start == selected;
+        let top = if picked { 594 } else { 600 };
+        if picked {
+            c.round(x + 4, top - 3, 56, 81, 8, BRASS);
+        }
+        c.picture(x + 7, top, 50, 75, &card.art(), 0xffffff, 255);
+        pip(c, card.suit, x + 10, 677, 20);
+        c.centered(
+            x + 42,
+            676,
+            23,
+            16,
+            if picked { BRASS } else { BONE },
+            RANKS[card.rank],
+        );
+        c.zone(x, 590, 64, 110, Hit::Hand(j + start));
+    }
+    for (at, code, sign) in [
+        (240, KeyCode::ArrowLeft, "‹"),
+        (746, KeyCode::ArrowRight, "›"),
+    ] {
+        c.round(at, 611, 41, 67, 12, DEEP);
+        c.center(at + 20, 619, 33, BRASS, sign);
+        c.zone(at, 600, 41, 87, Hit::Key(code));
+    }
+    c.fill(798, 601, 1, 87, EDGE);
+    let hkey = h.bindings.key(20);
+    let title = word(c, "discard").replace("{0}", &number(&v["discard"]).to_string());
+    key_button(c, 820, 598, &hkey, &title, WARN, KeyCode::KeyH);
+    if let Some(card) = cards.get(selected).and_then(Card::read) {
+        let label = format!("{}  ·  {} / {}", card.name(c), selected + 1, cards.len());
+        c.centered(1110, 599, 245, 17, BRASS, &label);
+    }
+    let arrows = format!("{}  {}", h.bindings.key(0), h.bindings.key(1));
+    let hint = word(c, "drop_hint")
+        .replace("{0}", &arrows)
+        .replace("{1}", &hkey);
+    c.centered(1026, 633, 424, 16, BONE, &hint);
+    let preview = preview(c, v, selected, "play_after_discard");
+    let kept = if preview.is_empty() {
+        word(c, "none")
+    } else {
+        word(c, "keep").replace("{0}", &preview)
+    };
+    c.centered(1026, 663, 424, 19, MINT, &kept);
+}
+
 fn state_line(c: &mut Canvas, v: &Value, x: i32, y: i32, can_play: bool) {
     let flush = list(&v["flush"]);
     if !flush.is_empty() {

@@ -119,6 +119,7 @@ impl Game {
         );
         self.boss_rule_start();
         if elite
+            && self.data.expedition.as_ref().unwrap().theme != "suits"
             && self.cursed("twins")
             && let Some(a) = self.units.iter().find(|u| u.role == "monster" && !u.boss)
         {
@@ -135,7 +136,10 @@ impl Game {
         self.setup_trench();
         self.biome_start();
         self.cage_start();
+        self.wisps_start();
         self.burden_warning();
+        self.start_hand();
+        self.joker_start();
     }
 
     pub(crate) fn enemy_shot_scale(&self) -> f64 {
@@ -154,7 +158,14 @@ impl Game {
         let Some(e) = self.data.expedition.as_deref() else {
             return 1.;
         };
-        let pressure = e.settings.pressure[self.stage.min(7)];
+        // Use the starting party size and the selected theme, even when a
+        // mixed room borrows its enemies from another dungeon.
+        let party = e
+            .settings
+            .theme_pressure
+            .get(&e.theme)
+            .map_or(1., |row| row[self.seats - 1]);
+        let pressure = e.settings.pressure[self.stage.min(7)] * party;
         pressure
             * match e.node().kind.as_str() {
                 "elite" => e.settings.elite_pressure,
@@ -197,6 +208,8 @@ impl Game {
             let unit = &self.units[i];
             let mut shadows = unit.shadows.clone();
             if shadows.is_empty()
+                && unit.status("dazzle") == 0
+                && self.challenge(i) != "wisps"
                 && let Some(player) = self.units[..self.seats]
                     .iter()
                     .filter(|u| u.alive())
@@ -295,6 +308,10 @@ impl Game {
                     }
                 }
                 for key in ["tick", "start"] {
+                    // Collapse.start indexes the dig cell list, not the wave clock.
+                    if key == "start" && event["kind"] == "card_collapse" {
+                        continue;
+                    }
                     let Some(t) = event[key].as_u64() else {
                         continue;
                     };

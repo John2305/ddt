@@ -1,0 +1,11 @@
+title = "风箱獾"
+hp = 820
+speed = 23
+width = 1.15
+height = 0.85
+model = "bellows_badger"
+weak = [1,1,1]
+traits = []
+moves = [
+    {id="coal_puff",title="吹炭球",description="挤扁风箱肚皮，向最近的人吹一枚炭球。",effect="throw",error=1.8,damage=545}
+]

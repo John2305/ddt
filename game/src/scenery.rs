@@ -16,6 +16,7 @@ mod tower;
 pub struct Vista {
     style: Option<(WorldStyle, usize)>,
     layers: Vec<(Entity, f32, f32)>,
+    pendant: Option<(Entity, Vec3)>,
 }
 impl Vista {
     pub fn invalidate(&mut self) {
@@ -38,6 +39,7 @@ impl Vista {
             commands.entity(e).despawn();
         }
         self.style = Some((style, stage));
+        self.pendant = None;
         let authored = theme.layers.iter().any(|l| {
             l.items
                 .iter()
@@ -193,7 +195,7 @@ impl Vista {
                 let step = if style == WorldStyle::Orchard
                     && matches!(name.as_str(), "windmill" | "pickets" | "bushel")
                     || stone && (glyph || name == "torch")
-                    || name == "card_lamp"
+                    || theme.table.is_some()
                     || theme.world == "mound" && matches!(name.as_str(), "pickets" | "bushel")
                     || matches!(
                         name.as_str(),
@@ -220,8 +222,8 @@ impl Vista {
                     for mesh in &mut parts {
                         if let Some(Snorm8x4(values)) = mesh.attribute_mut(voxel::FACING) {
                             for n in values {
-                                n[3] = if name == "card_lamp" {
-                                    3
+                                n[3] = if theme.table.is_some() {
+                                    if name == "card_lamp" { 10 } else { 9 }
                                 } else if stone {
                                     match name.as_str() {
                                         "torch" => 7,
@@ -288,6 +290,23 @@ impl Vista {
                         ) + model.rest(i) * size / voxel::TILE,
                     )
                     .with_scale(size * step as f32);
+                    if name == "card_lamp"
+                        && i == 0
+                        && let Some(table) = theme.table
+                    {
+                        let mut cord = Batch::default();
+                        cord.tag = 9;
+                        let hook = place.translation - 0.11 * Vec3::Y;
+                        cord.rod(hook, hook + 22. * Vec3::Y, 0.038, 0x956542);
+                        commands.spawn((
+                            Mesh3d(meshes.add(cord.mesh())),
+                            MeshMaterial3d(glow.material.clone()),
+                            NotShadowCaster,
+                            ChildOf(root),
+                        ));
+                        self.pendant =
+                            Some((root, place.translation - Vec3::Y * item.z * table.lamp_drop));
+                    }
                     commands.spawn((
                         Mesh3d(mesh.clone()),
                         MeshMaterial3d(glow.material.clone()),
@@ -299,7 +318,14 @@ impl Vista {
             }
         }
     }
-    pub fn drift(&self, focus: Vec2, height: f32, clock: f32, commands: &mut Commands) {
+    pub fn drift(
+        &self,
+        focus: Vec2,
+        height: f32,
+        clock: f32,
+        commands: &mut Commands,
+    ) -> Option<Vec3> {
+        let mut bulb = None;
         for &(e, z, scroll) in &self.layers {
             let dx = 1. - scroll;
             let dy = if z > -2. {
@@ -312,12 +338,19 @@ impl Vista {
             } else {
                 0.
             };
-            commands.entity(e).insert(Transform::from_xyz(
+            let transform = Transform::from_xyz(
                 12. + (focus.x - 12.) * dx + offset,
                 height + (focus.y - height - 1.3) * dy + z * 0.176327,
                 z,
-            ));
+            );
+            if let Some((parent, local)) = self.pendant
+                && e == parent
+            {
+                bulb = Some(transform.transform_point(local));
+            }
+            commands.entity(e).insert(transform);
         }
+        bulb
     }
 }
 fn backdrop(style: WorldStyle, stage: usize, layer: u32, theme: &Theme, authored: bool) -> Batch {

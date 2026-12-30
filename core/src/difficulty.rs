@@ -89,7 +89,7 @@ impl Data {
             }
         }
         d.scale_enemies(d.r.hard_hp, d.r.hard_damage);
-        let root = crate::config::folder();
+        let root = folder();
         validation::check(
             &d,
             root,

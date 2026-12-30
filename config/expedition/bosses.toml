@@ -47,11 +47,40 @@ percent = 18
 [[rules]]
 id = "plates"
 title = "层层剥壳"
-description = "首领有{plates}格壳，每次受击少一格。有壳时减伤{pct}%，破壳后再行动{turns}次长回一半。"
-practice = "领头怪有两格薄壳，每次受击少一格，有壳时减伤{pct}%。"
-percent = 28
+description = "首领有{plates}格壳，打一下碎一格，破壳后才掉血。再行动{turns}次长回一半。"
+practice = "领头怪有两格薄壳。打一下碎一格，破壳后才掉血。"
 
 [[rules]]
 id = "fuse"
 title = "哑火"
 description = "抢在引信兵自爆前打倒它，原地就会留下一颗炮弹，下轮自动射向首领。"
+
+[[rules]]
+id = "ring_guard"
+title = "替你扛"
+description = "进入红圈，它就先砸圈内的人，原本那招往后推。带盾再进去。"
+practice = "领头怪会放下本来的招，先打红圈里的人。"
+
+[[rules]]
+id = "floor_raid"
+title = "隔层点灯"
+description = "上层和下层轮流挨炸。看哪层亮灯，开飞机换层，坑底算下层。"
+practice = "看领头怪点亮哪一层，下一招就打那一层。"
+
+[[rules]]
+id = "hoist"
+title = "绞盘升空"
+description = "每动一次上升一层，招也会变重。第四层起打掉角落的绞盘手。"
+practice = "领头怪每动一次就升高，注意上方的招牌。"
+
+[[rules]]
+id = "dazzle"
+title = "眼冒金星"
+description = "每掉两成血，它会停两次行动，全身都能打。留心飞出来的小怪。"
+practice = "领头怪受伤后会暂时看不见，趁机补一炮。"
+
+[[rules]]
+id = "wisps"
+title = "摇曳灯火"
+description = "三团飘火护着首领。第四次行动时，每剩一团回一成血，没火就累倒两次，挨打翻倍。"
+practice = "打灭漂浮的火，别让它给领头怪回血。"

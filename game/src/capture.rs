@@ -1212,7 +1212,13 @@ pub fn run(args: &[String]) -> Result<(), String> {
             } else if stage > 1 || turn > 0 {
                 journey::seek(&mut client, stage, turn)?;
             }
-            (client, vec![], 0.)
+            let keys =
+                if let Some(command) = prompt.as_deref().and_then(|s| s.strip_prefix("hand_")) {
+                    trail::local_hand(&mut client, command)?
+                } else {
+                    vec![]
+                };
+            (client, keys, 0.)
         }
     } else if name == "field" || name == "remap_all" {
         let mut client = Client::load_front();

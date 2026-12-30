@@ -185,6 +185,89 @@ pub(super) fn cadence(c: &mut Client) -> Result<(), String> {
     Err("Unfinished replay".into())
 }
 
+/// Pause immediately before a hand input from a real tape. The public paint
+/// choice is also useful on runs whose controller never picks up the pen.
+fn hand_slot(c: &Client, which: &str) -> Option<usize> {
+    use ddt_core::Action;
+    use ddt_protocol::Input;
+    let crate::Mode::Replay { game, tape, index } = c.mode.as_ref()? else {
+        return None;
+    };
+    if c.show.is_some()
+        || game.automatic()
+        || game.selecting()
+        || game.result.is_some()
+        || game.current >= game.seats
+        || !game.actor().alive()
+    {
+        return None;
+    }
+    if let Some(Input::Do {
+        action: Action::Hand { command, index },
+        ..
+    }) = tape.actions.get(*index)
+        && command == which
+    {
+        return Some(*index);
+    }
+    if which != "paint" || game.fallback_discard().is_some() {
+        return None;
+    }
+    let view = crate::expedition::view(game);
+    let hand = &view["hand"];
+    hand["paint_options"]
+        .as_array()?
+        .iter()
+        .enumerate()
+        .filter(|(_, s)| s.is_string())
+        .max_by_key(|(i, _)| (hand["play_after_paint"][*i].is_string(), *i))
+        .map(|(i, _)| i)
+}
+
+/// Resume at a keyboard decision without changing the original replay or
+/// feeding the viewer private bot data. Use the normal session input path.
+pub(super) fn local_hand(c: &mut Client, which: &str) -> Result<Script, String> {
+    let slot = hand_slot(c, which).ok_or("No such hand input")?;
+    let Some(crate::Mode::Replay {
+        game,
+        mut tape,
+        index,
+    }) = c.mode.take()
+    else {
+        return Err("Expected a replay".into());
+    };
+    tape.actions.truncate(index);
+    let seats = game.seats;
+    let mut s = ddt_protocol::Session::open(
+        *game,
+        tape.seed,
+        "expedition",
+        (0..seats).map(|_| None).collect(),
+        false,
+        "local".into(),
+    )?;
+    s.tape = tape;
+    c.mode = Some(crate::Mode::Live(Box::new(s)));
+    c.h.replay = false;
+    c.h.watching = false;
+    c.h.hand = 0;
+    c.h.controllers = Default::default();
+    c.report.replay_path = None;
+    let bind = &c.menu.prefs.keys.0;
+    let mut keys = vec![];
+    let mut at = 0.92;
+    for _ in 0..slot {
+        keys.push((at, bind[1], at + 0.05));
+        at += 0.24;
+    }
+    if which == "paint" {
+        keys.push((0.55, bind[7], at + 0.65));
+    }
+    let key = bind[if which == "paint" { 21 } else { 20 }];
+    keys.push((at + 1.37, key, at + 1.43));
+    Ok(keys)
+}
+
 pub(super) fn seek(
     c: &mut Client,
     cue: Option<&str>,
@@ -200,6 +283,8 @@ pub(super) fn seek(
             c.show
                 .as_ref()
                 .is_some_and(|p| p.cues.iter().any(|a| a.kind() == kind))
+        } else if let Some(which) = prompt.and_then(|s| s.strip_prefix("hand_")) {
+            hand_slot(c, which).is_some()
         } else if let Some(choice) = prompt {
             c.show.is_none()
                 && g.data
@@ -415,6 +500,9 @@ impl Album {
                     seek(c, None, Some(mark), 1, *nth)?
                 }
             }
+        }
+        if let Some(which) = mark.strip_prefix("hand_") {
+            local_hand(c, which)?;
         }
         Ok(*key)
     }
