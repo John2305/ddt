@@ -1,4 +1,5 @@
 //! Show the action and its counter in one glance, without covering the shot.
+pub(in crate::view) mod chambers;
 mod letters;
 pub(super) mod orchard;
 mod temple;
@@ -106,6 +107,7 @@ fn hint(c: &Canvas, g: &Game, h: &Hud, p: Option<&Playback>) -> Option<Hint> {
         "swarm" | "shell" | "grove" => jungle(c, g, h, p),
         "escort" | "nursery" | "brothers" | "drake" => temple::hint(c, g, h, p),
         "ambush" | "thieves" | "medusa" | "mirror" => letters::hint(c, g, h, p),
+        _ if matches!(g.map().surface.as_str(), "kiln" | "harbor") => chambers::hint(c, g, p),
         _ => None,
     }
 }

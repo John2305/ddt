@@ -1,0 +1,12 @@
+title = "气囊鳐"
+hp = 1720
+speed = 34
+width = 1.75
+height = 1.15
+hover = 1.25
+model = "balloon_ray"
+weak = [1,1,1]
+traits = [{effect="harbor",id="shell_guard",scale=0.19}]
+moves = [
+    {id="bubble_arc",title="水泡串",description="鼓起气囊，向最近的人抛出一串水泡。",effect="throw",error=2.08,damage=420}
+]

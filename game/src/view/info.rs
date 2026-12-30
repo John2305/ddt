@@ -189,6 +189,15 @@ pub fn description(c: &Canvas, g: &Game, u: &Unit, skill: &str, announced: i32) 
             fields.join(" · ")
         };
     }
+    if let Some(key) = match u.kind.as_str() {
+        "glaze_jar" => Some("kiln_jar"),
+        "tide_pan" => Some("harbor_balance_tip"),
+        "bell_shell" => Some("harbor_shell"),
+        "harbor_lamp" => Some("harbor_lamp"),
+        _ => None,
+    } {
+        return c.word(key);
+    }
     if g.retries() && u.passive {
         if matches!(u.kind.as_str(), "flag" | "flag_false") && !super::tactics::orchard::known(g, u)
         {
@@ -396,7 +405,8 @@ pub fn ruler(c: &mut Canvas, g: &Game, h: &Hud) {
         c.icon(x + 5, y, 29, &battle::icon(g, h, *i));
         let title = tags::name(c, h, g, *i);
         c.words_fit(x + 40, y + 4, 111, sz, ink, &title);
-        let hp = format!("{} / {}", u.hp.max(0), u.hp_max);
+        let hp = tactics::chambers::counter(c, u)
+            .unwrap_or_else(|| format!("{} / {}", u.hp.max(0), u.hp_max));
         c.words_fit(x + 163, y + 4, 81, sz, LIGHT, &hp);
         let dx = u.x - g.units[origin_id].x;
         let dir = if dx < -0.05 {

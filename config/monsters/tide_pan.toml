@@ -1,0 +1,13 @@
+title = "潮砣盘"
+role = "object"
+passive = true
+passable = true
+fixed_hp = true
+hp = 1
+speed = 1
+width = 1.5
+height = 1.15
+model = "tide_pan"
+weak = [1,1,1]
+traits = [{effect="harbor",id="pan",damage=450}]
+moves = []

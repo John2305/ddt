@@ -1,0 +1,13 @@
+title = "引航灯"
+role = "object"
+passive = true
+passable = true
+fixed_hp = true
+hp = 1
+speed = 1
+width = 1.2
+height = 2.1
+model = "harbor_lamp"
+weak = [1,1,1]
+traits = [{effect="harbor",id="lamp",radius=3.14}]
+moves = []

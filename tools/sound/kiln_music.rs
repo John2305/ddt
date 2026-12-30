@@ -262,7 +262,8 @@ fn fire(bus: &mut Loop, bar: usize, boss: bool) {
     // return, and a small roll leads out of the quieter middle.
     let taps: &[(f32, u8)] = match (boss, bar) {
         (false, 0 | 1 | 16 | 17 | 31) => &[],
-        (false, 8..16 | 24..30) => &[(0., 0), (1.67, 2), (2., 1), (3.67, 2)],
+        // Bar 30 has two drum strokes before a full bar of rest.
+        (false, 8..16 | 24..=29) => &[(0., 0), (1.67, 2), (2., 1), (3.67, 2)],
         (false, _) | (true, 16..20) => &[(0., 0), (2., 1)],
         (true, 31) => &[(0., 0), (0.5, 1)],
         (true, 8..16) => &[(0., 0), (0.75, 2), (1.5, 1), (2.5, 2), (3., 0)],

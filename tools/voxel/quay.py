@@ -126,6 +126,44 @@ def harbor_card():
     return c.finish()
 
 
+def kiln(i):
+    s=Stage("kiln",1920,24,base=4.52).set()
+    s.place("post",11.6,action="aim",tick=24)
+    s.place("star",10.65,mirror=True)
+    s.place("tide",12.55,mirror=True)
+    if i==0:
+        s.place("wick_toad",2.5,tick=5)
+        s.light(6,.85,1.38,(255,161,41),.68)
+        s.place("wick_cat",6,action="wick",tick=12)
+        mark(s,6,2.3,"wick",hot=True)
+        s.place("wick_heron",21.5,action="tile_beak",tick=25,mirror=True)
+    if i==1:
+        s.place("glaze_jar",3.5,tick=19)
+        s.place("spoon_finch",6.5,tick=32)
+        s.place("bisque_elephant",20,action="clay_ball",tick=28,mirror=True)
+        mark(s,20,2.84,"glaze_3",3)
+    if i==2:
+        s.place("bellows_badger",3.5,action="coal_puff",tick=26)
+        s.light(18.75,1.19,2.38,(255,114,32),.59)
+        s.place("kiln_maw",18.75,action="hard",tick=16,mirror=True)
+        mark(s,18.75,3.21,"stoke_hard",hot=True)
+    return s.im
+
+
+def kiln_card():
+    c=Cover("kiln")
+    c.halo(.54,.40,.74,(247,99,37),.85)
+    c.halo(.26,.44,.42,(75,164,245),.53)
+    c.put("kiln_maw",.555,.679,.558,"hard",23,yaw=-8,pitch=6)
+    c.put("bisque_elephant",.24,.728,.352,tick=11,yaw=19,pitch=7)
+    c.put("wick_cat",.772,.743,.39,"wick",14,yaw=-13,pitch=8)
+    c.put("glaze_jar",.364,.773,.199,tick=22,yaw=14)
+    c.put("spoon_finch",.828,.353,.158,tick=9,yaw=-21,roll=-12,ground=False)
+    c.put("kiln_bamboo",.033,.798,.455,yaw=-5,dim=.45)
+    c.put("kiln_bamboo",.952,.823,.352,yaw=7,mirror=True,dim=.43)
+    return c.finish()
+
+
 def triptych(scene,width=1920):
     images=[scene(k) for k in range(3)]
     panel=Image.new("RGB",(width,2180),"#142037")
@@ -156,7 +194,7 @@ def badges(groups):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("name",choices=["harbor"])
+    p.add_argument("name",choices=["harbor","kiln"])
     p.add_argument("--images",nargs=2,metavar=("SCENES","BADGES"))
     p.add_argument("--compare",nargs=2,metavar=("REFERENCE","OUTPUT"))
     p.add_argument("--cover",action="store_true")
@@ -169,6 +207,11 @@ if __name__=="__main__":
         from landings import HARBOR
         scene,card=harbor,harbor_card
         groups={"portrait":HARBOR,**sonar.groups()}
+    else:
+        import sparks
+        from pottery import KILN
+        scene,card=kiln,kiln_card
+        groups={"portrait":KILN,**sparks.groups()}
     if a.cover:
         card().save(OUT/(a.name+".png"))
     if a.images:

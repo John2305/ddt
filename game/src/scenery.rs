@@ -65,7 +65,10 @@ impl Vista {
                 self.layers.push((
                     entity,
                     [
-                        if style == WorldStyle::Tower {
+                        if matches!(
+                            style,
+                            WorldStyle::Tower | WorldStyle::Harbor | WorldStyle::Kiln
+                        ) {
                             -78.
                         } else {
                             -55.
@@ -151,8 +154,39 @@ impl Vista {
                 .spawn((Transform::IDENTITY, Visibility::default()))
                 .id();
             self.layers.push((root, layer.z, layer.scroll));
-            if style == WorldStyle::Tower || theme.world == "isles" && layer.z > -6. {
-                let supports = if style == WorldStyle::Tower {
+            if let Some(level) = layer.waterline {
+                let moon = theme
+                    .layers
+                    .iter()
+                    .flat_map(|l| &l.items)
+                    .find(|(name, _)| name == "crescent")
+                    .map_or(12., |(_, t)| t.x);
+                let mut water = Batch::default();
+                water.tag = -11;
+                water.gradient(
+                    [
+                        v(-45., -10., 0.),
+                        v(45., -10., 0.),
+                        v(45., 0., 0.),
+                        v(-45., 0., 0.),
+                    ],
+                    [Vec3::Z; 4],
+                    [p.deep, p.deep, p.grass, p.grass],
+                );
+                commands.spawn((
+                    Mesh3d(meshes.add(water.mesh())),
+                    MeshMaterial3d(glow.material.clone()),
+                    NotShadowCaster,
+                    Transform::from_xyz(moon - 12., level, -0.6),
+                    ChildOf(root),
+                ));
+            }
+            if matches!(style, WorldStyle::Tower | WorldStyle::Kiln)
+                || theme.world == "isles" && layer.z > -6.
+            {
+                let supports = if style == WorldStyle::Kiln {
+                    kiln_terrace(layer, p)
+                } else if style == WorldStyle::Tower {
                     foundations(layer, stage)
                 } else {
                     let mut b = Batch::default();
@@ -196,6 +230,7 @@ impl Vista {
                     && matches!(name.as_str(), "windmill" | "pickets" | "bushel")
                     || stone && (glyph || name == "torch")
                     || theme.table.is_some()
+                    || matches!(style, WorldStyle::Harbor | WorldStyle::Kiln)
                     || theme.world == "mound" && matches!(name.as_str(), "pickets" | "bushel")
                     || matches!(
                         name.as_str(),
@@ -224,6 +259,8 @@ impl Vista {
                             for n in values {
                                 n[3] = if theme.table.is_some() {
                                     if name == "card_lamp" { 10 } else { 9 }
+                                } else if matches!(style, WorldStyle::Harbor | WorldStyle::Kiln) {
+                                    11
                                 } else if stone {
                                     match name.as_str() {
                                         "torch" => 7,
@@ -266,7 +303,14 @@ impl Vista {
                     })
                     .fold(1., f32::max);
                 let scale = voxel::TILE * item.z / height;
-                let reflection = if stone || copy % 2 == 0 { 1. } else { -1. };
+                let reflection = if stone
+                    || matches!(style, WorldStyle::Harbor | WorldStyle::Kiln)
+                    || copy % 2 == 0
+                {
+                    1.
+                } else {
+                    -1.
+                };
                 // Compress the far axis to prevent canopies projecting through the playing lane.
                 let thickness = if name == "type_pier" { 0.51 } else { 1. };
                 let size = Vec3::new(
@@ -279,7 +323,9 @@ impl Vista {
                         Vec3::new(
                             item.x - 12.,
                             item.y
-                                - if layer.z < -18. && layer.z > -40. {
+                                - if matches!(style, WorldStyle::Harbor | WorldStyle::Kiln) {
+                                    0.
+                                } else if layer.z < -18. && layer.z > -40. {
                                     1.52
                                 } else if layer.z < -7. && layer.z > -18. {
                                     0.57
@@ -398,8 +444,10 @@ fn backdrop(style: WorldStyle, stage: usize, layer: u32, theme: &Theme, authored
         );
         if style == WorldStyle::Temple && stage > 0 {
             temple::sky(&mut b, stage);
-        } else if style != WorldStyle::Letters
-            && theme.world != "suits"
+        } else if !matches!(
+            style,
+            WorldStyle::Letters | WorldStyle::Harbor | WorldStyle::Kiln
+        ) && theme.world != "suits"
             && !(style == WorldStyle::Tower && stage >= 2)
             && !(theme.world == "pillars" && theme.sky == "stars")
             && !(theme.world == "steps" && theme.sky == "rain")
@@ -695,6 +743,59 @@ fn coarse(src: &voxel::Model, step: i32) -> voxel::Model {
         }
     }
     model
+}
+
+// Keep a strip of fired brick under each kiln terrace. The camera can
+// climb well above the roofs on a lob, exposing the gap between layers.
+fn kiln_terrace(layer: &crate::theme::Layer, p: Palette) -> Batch {
+    let mut b = Batch::default();
+    if !layer.items.iter().any(|(id, _)| id.starts_with("kiln_")) {
+        return b;
+    }
+    b.tag = 3;
+    let v = Vec3::new;
+    let ground = blend(layer.tone, p.deep, 0.42);
+    let facing = blend(ground, p.root, 0.23);
+    let bed = -0.17;
+    b.gradient(
+        [
+            v(-38., -20., -1.1),
+            v(38., -20., -1.1),
+            v(38., bed, -1.1),
+            v(-38., bed, -1.1),
+        ],
+        [Vec3::Z; 4],
+        [p.deep, p.deep, ground, ground],
+    );
+    for row in 0..3 {
+        let y = bed - row as f32 * 0.28;
+        for i in 0..62 {
+            let x = (i as f32 - 31.) * 1.08 + (row % 2) as f32 * 0.54;
+            let heat = layer
+                .items
+                .iter()
+                .filter(|(id, _)| id == "kiln_firebox" || id == "kiln_stacks")
+                .map(|(_, t)| (1. - (x - (t.x - 12.)).abs() * 0.55).max(0.))
+                .fold(0., f32::max);
+            let brick = blend(facing, p.root, hash(223 * row + i) * 0.2 + heat * 0.27);
+            let edge = blend(
+                brick,
+                p.tips,
+                if row == 0 { 0.08 + 0.3 * heat } else { 0.024 },
+            );
+            b.gradient(
+                [
+                    v(x, y - 0.27, -1.),
+                    v(x + 1.062, y - 0.27, -1.),
+                    v(x + 1.062, y, -1.),
+                    v(x, y, -1.),
+                ],
+                [Vec3::Z; 4],
+                [brick, brick, edge, edge],
+            );
+        }
+    }
+    b
 }
 
 // The high camera on a lob or a floor change sees below the authored roof

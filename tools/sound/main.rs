@@ -21,6 +21,7 @@ mod omens;
 mod orchard;
 mod pottery;
 mod pulse;
+mod rule_cues;
 mod ruins;
 mod soldiers;
 mod suits;
@@ -113,6 +114,7 @@ fn cards(c: &mut Collection) {
 fn depths(c: &mut Collection) {
     trench::render(c);
     omens::render(c);
+    rule_cues::render(c);
 }
 fn harbor(c: &mut Collection) {
     marine::render(c);
@@ -195,7 +197,7 @@ mod tests {
         let mut c = Collection::default();
         depths(&mut c);
         c.check();
-        assert_eq!(c.0.len(), 19 + 16 + 6);
+        assert_eq!(c.0.len(), 19 + 16 + 6 + 12);
         for id in [
             "raid_lower",
             "raid_upper",

@@ -73,10 +73,58 @@ fn prompt(choice: &str) -> &'static str {
     }
 }
 
+fn field_cue(e: &Value) -> Option<&str> {
+    let kind = tag(e, "kind");
+    Some(match kind {
+        "unearth" => "buried_cache",
+        "ring_guard" | "raid_lower" | "raid_upper" | "shell_drop" | "hoist_fall" | "dazzle"
+        | "bridge_board" | "worm_mound" | "worm_emerge" | "worm_break" | "trench_stone" => kind,
+        "boss_volley" => match e["percent"].as_i64()? {
+            0 => return None,
+            1.. => "boss_volley_gain",
+            _ => "boss_volley_loss",
+        },
+        "move" => match tag(e, "move") {
+            m @ ("hoist_pin" | "hoist_pair" | "hoist_arc" | "hoist_sweep" | "hoist_storm"
+            | "wisp_bolt" | "wisp_drain" | "wisp_collapse" | "wisp_rest" | "trench_climb") => m,
+            _ => return None,
+        },
+        "status" => match (tag(e, "status"), e["value"].as_i64()?) {
+            ("trench_stop", 1..) => "trench_stop",
+            ("plates", 0) => "plates_break",
+            ("wisp_shield", 1..) => "wisp_shield",
+            _ => return None,
+        },
+        _ => return None,
+    })
+}
+
 fn card_cue(e: &Value) -> Option<&str> {
     let kind = tag(e, "kind");
     Some(match kind {
-        "boss_rule" => kind,
+        "boss_rule" | "boss_practice" => match tag(e, "rule") {
+            "tether" => "rule_tether",
+            "fury" => "rule_fury",
+            "brood" => "rule_brood",
+            "rime" => "rule_rime",
+            "duet" => "rule_duet",
+            "reprisal" => "rule_reprisal",
+            "plates" => "rule_plates",
+            "fuse" => "rule_fuse",
+            "ring_guard" => "ring_guard",
+            "floor_raid" => "raid_lower",
+            "hoist" => "hoist_rise",
+            "dazzle" => "dazzle",
+            "wisps" => "wisp_shield",
+            _ => "boss_rule",
+        },
+        "choose" => match (tag(e, "choice"), tag(e, "option")) {
+            ("card", "redraw") => "route_redraw",
+            ("elite", "gamble") => "elite_gamble",
+            ("elite", "plain") => "elite_plain",
+            ("toll", _) => "route_toll",
+            _ => return None,
+        },
         "card_collapse" => "cardhouse",
         "paper_fall" => "land",
         "court_spawn" => "card_deal",
@@ -505,6 +553,20 @@ impl Mixer {
             for c in &s.cues[s.begin..s.next] {
                 let e = &c.event;
                 let side = pan(c.at[0]);
+                // Unrevealed monsters never give away their position by sound.
+                let speaker = e["source"].as_str().or_else(|| e["target"].as_str());
+                let audible = !g.dark() || speaker.is_some_and(|id| public_unit(g, id).is_some());
+                if audible {
+                    if let Some(key) = field_cue(e) {
+                        self.once(key, 0.56, side);
+                    } else if c.kind() == "float"
+                        && g.units.iter().any(|u| {
+                            u.id == c.target() && u.status("hoist") > 0 && c.at[1] > c.from()[1]
+                        })
+                    {
+                        self.once("hoist_rise", 0.57, side);
+                    }
+                }
                 match c.kind() {
                     "wave_start" => self.once("route_wave", 0.63, 0.),
                     "flare" => {
@@ -656,7 +718,15 @@ impl Mixer {
                     }
                     _ => {
                         if let Some(key) = card_cue(e) {
-                            self.once(key, 0.58, side);
+                            self.once(
+                                key,
+                                0.58,
+                                if matches!(c.kind(), "boss_rule" | "boss_practice") {
+                                    0.
+                                } else {
+                                    side
+                                },
+                            );
                         }
                     }
                 }
@@ -787,6 +857,55 @@ mod tests {
         assert_eq!(m.voices.len(), 2);
         assert_eq!(m.voices[1].key, "flare_glow");
         assert_eq!(m.voices[1].pan, 0.5);
+    }
+
+    #[test]
+    fn rule_cues_follow_the_revealed_rule_and_the_sign_of_the_bonus() {
+        let _ = crate::tests::duel();
+        let mut keys = std::collections::BTreeSet::new();
+        for rule in [
+            "tether",
+            "fury",
+            "brood",
+            "rime",
+            "duet",
+            "reprisal",
+            "plates",
+            "fuse",
+            "ring_guard",
+            "floor_raid",
+            "hoist",
+            "dazzle",
+            "wisps",
+        ] {
+            let key = card_cue(&json!({"kind":"boss_rule", "rule":rule}))
+                .unwrap()
+                .to_owned();
+            assert_eq!(
+                card_cue(&json!({"kind":"boss_practice", "rule":rule})),
+                Some(key.as_str())
+            );
+            assert!(voxel::assets().join(format!("sound/{key}.wav")).is_file());
+            assert!(keys.insert(key));
+        }
+        for (percent, key) in [
+            (20, Some("boss_volley_gain")),
+            (-35, Some("boss_volley_loss")),
+            (0, None),
+        ] {
+            assert_eq!(
+                field_cue(&json!({"kind":"boss_volley", "percent":percent})),
+                key
+            );
+        }
+        assert_eq!(
+            field_cue(&json!({"kind":"status", "status":"plates", "value":0})),
+            Some("plates_break")
+        );
+        assert_eq!(
+            field_cue(&json!({"kind":"status", "status":"plates", "value":1})),
+            None
+        );
     }
 
     #[test]

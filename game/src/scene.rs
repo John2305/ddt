@@ -537,6 +537,16 @@ fn frame(
             weather.pendant = at.extend(table.level);
             weather.lamplight = crate::geo::rgb(table.glow).powf(2.2).extend(1.);
         }
+        if g.map().name == "harbor_mist"
+            && let Some(lamp) = g.units.iter().find(|u| u.status("lit") == 1)
+        {
+            weather.beacon = Vec4::new(
+                lamp.x as f32,
+                lamp.value("reach") as f32 / 1000.,
+                g.map().ground as f32,
+                clock,
+            );
+        }
         shade::light(&mut materials, &glow.material, &weather);
         if style == WorldStyle::Tower || run.is_some() {
             shade::light(&mut materials, &glow.shell, &weather);
@@ -692,7 +702,13 @@ fn foliage(
                 + if t.world == "isles" { 3.4 } else { 0. }
                 + 0.22
                 + (hash(seed + 2) * 7.5
-                    + clock * drift * if t.mote == "ember" { 1.1 } else { -0.67 })
+                    + clock
+                        * drift
+                        * if matches!(t.mote.as_str(), "ember" | "kiln_ember") {
+                            1.1
+                        } else {
+                            -0.67
+                        })
                 .rem_euclid(7.5);
             let x = x + 0.18 * (y * 3. + hash(seed + 5) * 9.).cos();
             let size = 0.26 + hash(seed + 3) * 0.34;

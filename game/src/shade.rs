@@ -37,6 +37,7 @@ pub struct Weather {
     air: Vec4,
     pendant: Vec4,
     lamplight: Vec4,
+    beacon: Vec4,
 }
 impl Weather {
     /// Take over the light of a map.
@@ -48,6 +49,7 @@ impl Weather {
         self.air = Vec4::new(l.clouds, l.wind, l.night, l.bleach);
         self.pendant = l.pendant;
         self.lamplight = l.lamplight;
+        self.beacon = l.beacon;
     }
 }
 #[derive(Asset, TypePath, AsBindGroup, Clone, Debug)]
@@ -328,6 +330,7 @@ impl Plugin for ShadePlugin {
                 air: Vec4::ZERO,
                 pendant: Vec4::ZERO,
                 lamplight: Vec4::ZERO,
+                beacon: Vec4::ZERO,
             },
             map: image.clone(),
             translucent: false,

@@ -137,6 +137,8 @@ Reply to each `choose` using the zero-based index in `options`. Read `choice` fo
 
 Select any subset of [curses](../config/expedition/curses.toml) before departure. Each is worth one to three points. The final multiplier is one plus one tenth of their sum. The `wither` curse also removes the healing school from the draw. Watch for the announced terrain hazard with `calamity`. It hits monsters harder than players. No persistent progression depends on the score.
 
+The `volatile` curse makes defeated monsters explode. Every blast uses the base damage shown in the curse preview, including chain reactions from newly spawned fragments. Enemy attack multipliers and party-size pressure do not amplify this hazard. Shields and defenses still apply.
+
 For an aim preview, first recreate the current arena, visible units and effective rules from the public messages. Call `game.public_expedition(&view)?` to restore the public combat modifiers. This operation does not draw a route or spawn hidden monsters. It cannot forecast hidden information or future rewards.
 
 Use `session.checkpoint().save(file)?` for an unfinished match. Read it with `Checkpoint::load(file)?`, supply the original number of seats, and call `Session::resume(checkpoint, bots, batch, label)?`. The checkpoint replays the recorded input prefix and trailing automatic actions, verifies the position and restores the active timer. Supply the same version and game data. Bot executables and their private memory are outside the save.

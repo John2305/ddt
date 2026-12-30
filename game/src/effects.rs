@@ -1,4 +1,5 @@
 //! A volley is sampled only from its recorded contact and flight points.
+mod chambers;
 pub(crate) mod expedition;
 mod jungle;
 mod letters;
@@ -48,6 +49,9 @@ impl Effects {
             expedition::draw(props, cast, &mut b, glow, g, play, clock);
         } else if !g.selecting() && g.result.is_none() {
             warnings(&mut b, g, play, clock);
+            if matches!(g.map().surface.as_str(), "kiln" | "harbor") {
+                chambers::draw(&mut b, glow, g, play, clock);
+            }
             if g.retries() {
                 if g.map().name == "gate" {
                     if self.branches.is_empty() {
@@ -71,7 +75,7 @@ impl Effects {
         if let Some(show) = play {
             projectiles(props, cast, glow, &mut b, c, show);
             if let Some(attack) = &show.attack
-                && attack.skill == "quake"
+                && matches!(attack.skill.as_str(), "quake" | "potter_stamp")
             {
                 quake(&mut b, g, glow, (show.time - attack.hit) as f32);
             }
@@ -131,7 +135,13 @@ impl Effects {
                     {
                         orchard::splat(&mut b, at, t, cue.event["ammo"] == "fruit_up")
                     }
-                    "explosion" => burst(props, cast, glow, &mut b, &id, cue, t),
+                    "explosion" => {
+                        if let Some((_, tone, edge)) = chambers::shot(&g.actor().kind) {
+                            chambers::impact(&mut b, glow, at, t, tone, edge, &g.actor().kind)
+                        } else {
+                            burst(props, cast, glow, &mut b, &id, cue, t)
+                        }
+                    }
                     "ricochet" => motifs::rays(&mut b, at.extend(0.35), t, 0.67, 0xffdc69),
                     "drill" if t < 0.28 => {
                         let entry = xy(cue.from()).extend(1.04);
@@ -293,6 +303,8 @@ fn projectiles(
         ("shot_fork", 0xffd2ea, 0xe46195)
     } else if a.count("double") > 0 {
         ("shot_double", 0xffcd6f, 0xee5231)
+    } else if let Some(shot) = chambers::shot(&a.kind) {
+        shot
     } else if a.kind == "pitcher" {
         ("seed", 0xc2ff77, 0x43993a)
     } else if matches!(a.kind.as_str(), "captain" | "elder" | "younger" | "slinger") {
@@ -478,6 +490,9 @@ fn projectiles(
         let ahead = flight(path, show.time + DT).map_or(p, |v| v.0);
         let d = (ahead - before).normalize_or_zero();
         let angle = d.y.atan2(d.x);
+        if chambers::projectile(b, p, angle, elapsed as f32, &a.kind, tone, edge) {
+            continue;
+        }
         let rotation = if show.motion.plane {
             Quat::from_rotation_z(d.y * 0.15 * d.x.signum())
                 * Quat::from_rotation_y(FRAC_PI_2 * d.x.signum())
@@ -887,7 +902,10 @@ fn numbers(
     let point = timeline::point(&e["impact"]);
     let front = (point[0] - cue.at[0]) * cue.facing.unwrap_or(u.facing).sign() >= 0.;
     let blocked = e["blocked"].as_i64().unwrap_or(0);
-    if u.kind.starts_with("joker_") && val == 0 && blocked == 0 {
+    // A pan, bell or jar registers a strike without losing health. Its
+    // moving weight, ringing note or refill is the feedback for that hit.
+    let mechanism = u.passive && matches!(g.map().surface.as_str(), "kiln" | "harbor");
+    if (u.kind.starts_with("joker_") || mechanism) && val == 0 && blocked == 0 {
         return;
     }
     let reflected = cue.kind() == "damage"

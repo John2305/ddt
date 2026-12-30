@@ -270,6 +270,7 @@ impl Game {
         (m, true)
     }
     pub(crate) fn intents(&mut self) {
+        harbor::sync(self);
         for i in self.seats..self.units.len() {
             if self.units[i].alive() && !self.units[i].passive {
                 if self.joker_intent(i) {
@@ -316,6 +317,7 @@ impl Game {
                         target.map(Unit::feet).into_iter().collect()
                     }
                     "gaze" => gaze::preview(self, i, &next),
+                    "harbor" => harbor::targets(self, &next),
                     "kiln" if next.id == "kiln_draft" => kiln::draft_targets(self),
                     "drake" if next.id == "breathe" => drake::preview(self, i, &next),
                     "jump" => {

@@ -1,0 +1,13 @@
+title = "雾鲸"
+hp = 4540
+speed = 45
+width = 3.55
+height = 2.35
+model = "fog_whale"
+weak = [1,1,1]
+boss = true
+traits = [{effect="harbor",id="fog",scale=0.10,count=25}]
+moves = [
+    {id="mist_breath",title="雾息",description="喷雾伤害灯圈外的人，随后两灯换班。",effect="harbor",damage=490},
+    {id="tail_wave",title="尾浪",description="用尾巴掀起浪头，扫过全队。",effect="harbor",damage=255}
+]

@@ -1,0 +1,13 @@
+title = "乐贝"
+role = "object"
+passive = true
+passable = true
+fixed_hp = true
+hp = 1
+speed = 1
+width = 1.4
+height = 1.35
+model = "bell_shell"
+weak = [1,1,1]
+traits = [{effect="harbor",id="bell",damage=175,scale=6}]
+moves = []

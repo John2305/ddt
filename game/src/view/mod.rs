@@ -135,7 +135,7 @@ impl Canvas {
             .unwrap_or_else(|| original.to_owned())
     }
     pub fn local_player(&self, rank: usize) -> String {
-        if self.pads.connected.get(rank) == Some(&true) {
+        if self.pads.active && self.pads.connected.get(rank) == Some(&true) {
             self.word("pad_player")
                 .replace("{0}", &(rank + 1).to_string())
         } else {

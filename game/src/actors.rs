@@ -1,4 +1,5 @@
 //! Keep motion linked to the world's displacement and each clip's contact time.
+mod chambers;
 mod expedition;
 mod orchard;
 mod temple;
@@ -621,12 +622,14 @@ impl Actors {
             if menu {
                 p.x = if i == 0 { 8.55 } else { 15.45 };
             }
-            let mut place = if matches!(name, "trench_builder" | "trench_worm" | "iron_hog") {
-                // The trench rigs face the camera and advance toward +X.
-                Transform::from_scale(Vec3::new(facing.sign() as f32, 1., 1.))
-            } else {
-                turn(name, facing)
-            };
+            let chamber = !u.human() && matches!(g.map().surface.as_str(), "harbor" | "kiln");
+            let mut place =
+                if chamber || matches!(name, "trench_builder" | "trench_worm" | "iron_hog") {
+                    // These rigs face the camera and advance toward +X.
+                    Transform::from_scale(Vec3::new(facing.sign() as f32, 1., 1.))
+                } else {
+                    turn(name, facing)
+                };
             if let Some((was, k)) = play.and_then(|s| s.swivel(u)) {
                 let yaw = was.sign() as f32 * (1. - 2. * k);
                 if k < 0.5 {
@@ -648,6 +651,11 @@ impl Actors {
                 take
             } else if g.retries()
                 && let Some(take) = orchard::take(g, u, play, clock)
+            {
+                take
+            } else if chamber
+                && u.alive()
+                && let Some(take) = chambers::action(u, play, clock)
             {
                 take
             } else if let Some(take) = tower::special(u, play) {
@@ -674,6 +682,9 @@ impl Actors {
             let mut pose = actor.sample(props, name, clip, t, delta);
             if g.retries() {
                 orchard::place(g, u, play, clip, t, &mut place);
+            }
+            if chamber && u.alive() {
+                chambers::overlay(props, u, &mut pose, clock);
             }
             if g.map().surface == "tower" && !u.human() {
                 tower::pose(props, u, play, clip, t, facing, &mut place, &mut pose);

@@ -194,10 +194,12 @@ impl Client {
             }
             if ok {
                 if let Some((id, _)) = m.trip.curses.get(m.row) {
-                    if !m.trip.chosen.insert(id.clone()) {
+                    m.cue = Some(if m.trip.chosen.insert(id.clone()) {
+                        "route_curse"
+                    } else {
                         m.trip.chosen.remove(id);
-                    }
-                    m.cue = Some("confirm");
+                        "back"
+                    });
                 } else {
                     m.open(Page::Expedition, 3);
                 }

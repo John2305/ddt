@@ -263,6 +263,25 @@ fn mechanic(data: &Data, m: &Move, ids: &BTreeSet<&str>) -> Check {
     }
     // Custom effects may use any fields in params. Check required operands of built-ins.
     match m.effect.as_str() {
+        "harbor" => match m.id.as_str() {
+            "pan" | "downbeat" | "mist_breath" | "tail_wave" => {
+                numbers!(m, >, damage);
+            }
+            "bell" => {
+                numbers!(m, >, damage, scale);
+            }
+            "lamp" => {
+                numbers!(m, >, radius);
+            }
+            "score" | "shell_guard" | "fog" => {
+                ensure!(m.scale > 0. && m.scale < 1., "scale: expected a fraction");
+                ensure!(
+                    m.id != "fog" || (1..=100).contains(&m.count),
+                    "count: expected a percent"
+                );
+            }
+            _ => return Err(format!("id: unknown harbor action {:?}", m.id)),
+        },
         "kiln" if m.id == "stoke" => {
             let bound = |key: &str| {
                 m.params

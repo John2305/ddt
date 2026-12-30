@@ -199,7 +199,11 @@ impl Game {
         if self.court_guard(i, source, amount, impact) {
             return;
         }
-        let amount = if source >= self.seats && i < self.seats {
+        // Volatile is a fixed environmental blast on both teams. Newly
+        // spawned fragments can detonate before they have an attack preview.
+        let amount = if self.cause == "volatile" {
+            amount
+        } else if source >= self.seats && i < self.seats {
             self.incoming(source, amount)
         } else if source >= self.seats && self.units[i].role == "ally" {
             self.incoming_ally(amount)

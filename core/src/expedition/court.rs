@@ -1039,6 +1039,33 @@ mod tests {
     }
 
     #[test]
+    fn volatile_leaves_use_the_announced_blast_damage_even_under_high_pressure() {
+        let mut g = table();
+        let e = g.data.expedition.as_mut().unwrap();
+        e.curses.push("volatile".into());
+        let settings = std::sync::Arc::make_mut(&mut e.settings);
+        settings.pressure.fill(5.);
+        settings.theme_pressure.clear();
+        let damage = settings.volatile_damage;
+        let club = put(&mut g, 3, 2, 4.5);
+        assert!(g.incoming(club, f64::from(damage)) > 400.);
+        g.units[0].shield = 95;
+        g.start_action();
+        g.hurt(club, 120., g.units[club].feet());
+        let hits: Vec<_> = g
+            .events
+            .iter()
+            .filter(|e| e["kind"] == "damage" && e["target"] == "p0")
+            .collect();
+        assert!(hits.len() >= 2);
+        for hit in hits {
+            let total = hit["value"].as_i64().unwrap() + hit["blocked"].as_i64().unwrap();
+            assert_eq!(total, i64::from(damage));
+        }
+        assert!(!g.counts.contains_key("unwarned"));
+    }
+
+    #[test]
     fn clubs_leave_three_independent_bodies_but_no_second_generation() {
         let mut g = table();
         let i = put(&mut g, 3, 2, 5.);

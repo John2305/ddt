@@ -1,0 +1,64 @@
+title = "月汐灯港"
+order = 6
+hard = [
+    {kind="balloon_ray",action="bubble_arc",field="error",value=2.02,hint="气囊鳐投得更准，留心同伴间距。"},
+    {kind="ink_puff",action="ink_splash",field="error",value=1.85,hint="墨泡瞄得更准，进灯圈后别挤在一起。"}
+]
+
+[[stages]]
+name = "harbor_balance"
+title = "借潮称重"
+hint = "打数字小的秤盘，每炮加一砣。两盘一样重，潮水就会冲击两只怪。"
+surface = "harbor"
+size = [26,13]
+ground = 3
+blocks = [[0,0,26,2.85,2]]
+players = [4.2,3.1,5.3]
+params = {solo_damage=0.65,duo_damage=0.78}
+spawns = [
+    {kind="tide_pan",x=8.6},
+    {kind="tide_pan",x=17.6},
+    {kind="brass_crab",x=13.4},
+    {kind="balloon_ray",x=21.5}
+]
+clear = "all"
+fail = "party_down"
+
+[[stages]]
+name = "harbor_melody"
+title = "替海鸟伴奏"
+hint = "按指挥头顶的三音谱，依次打对应的乐贝。每炮只算一个音，错音从头来，奏完三音重创指挥。"
+surface = "harbor"
+size = [26,13]
+ground = 3
+blocks = [[0,0,26,2.85,2]]
+players = [4.2,3.1,5.3]
+params = {solo_damage=0.77,duo_damage=0.83}
+spawns = [
+    {kind="bell_shell",x=9},
+    {kind="bell_shell",x=12.4},
+    {kind="bell_shell",x=15.8},
+    {kind="baton",id="conductor",x=19.2},
+    {kind="whistler",x=22.5}
+]
+clear = "conductor"
+fail = "party_down"
+
+[[stages]]
+name = "harbor_mist"
+title = "最后一班守灯人"
+hint = "站在亮灯的光圈里打雾鲸，雾息只伤圈外的人。喷完雾两灯换班。尾浪扫全队，半血后更疼。"
+surface = "harbor"
+size = [26,13]
+ground = 3
+blocks = [[0,0,26,2.85,2]]
+players = [6.5,4.9,9.6]
+params = {solo_damage=0.78,duo_damage=0.84}
+spawns = [
+    {kind="harbor_lamp",x=4.55},
+    {kind="harbor_lamp",x=13.4},
+    {kind="fog_whale",id="whale",x=21.5},
+    {kind="ink_puff",x=16.5}
+]
+clear = "whale"
+fail = "party_down"

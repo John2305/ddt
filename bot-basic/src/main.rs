@@ -1,6 +1,7 @@
 mod breakout;
 mod expedition;
 mod hand;
+mod harbor;
 mod letters;
 mod orchard;
 mod sample;
@@ -158,6 +159,9 @@ fn decide_base(t: &Turn, r: &Rules) -> Action {
         units: &units,
         me,
     };
+    if let Some(a) = harbor::decide(&board) {
+        return a;
+    }
     if let Some(a) = kiln::decide(&board) {
         return a;
     }

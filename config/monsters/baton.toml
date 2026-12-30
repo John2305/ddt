@@ -1,0 +1,11 @@
+title = "指挥鱼"
+hp = 4650
+speed = 24
+width = 1.7
+height = 1.55
+model = "baton"
+weak = [1,1,1]
+traits = [{effect="harbor",id="score",scale=0.24}]
+moves = [
+    {id="downbeat",title="重拍",description="指挥棒落下，重拍震伤全队。",effect="harbor",damage=182}
+]

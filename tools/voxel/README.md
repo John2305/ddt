@@ -126,3 +126,8 @@ Use `quay.py harbor --cover` for the menu card. Add
 `--images encounters.jpg icons.jpg` for three example stagings and
 a scale and contrast proof. This does not predict actual spawn points.
 Use check_sets.py to check icon names, release ticks and state tracks.
+
+For the kiln, run kiln_landscape.py, wicks.py, glaze.py, stoke.py,
+sparks.py and pottery.py from sculpt. Use `quay.py kiln --cover` for
+the card or `quay.py kiln --images kiln.jpg pottery.jpg` for a lighting
+study on level ground and a scale proof. Run check_sets.py for both sets.

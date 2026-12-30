@@ -4,6 +4,7 @@ use crate::{Client, State, scene::Target, timeline::tag, voxel};
 use bevy::prelude::*;
 use ddt_core::DT;
 use std::{collections::HashMap, io::Write, path::Path, sync::Arc};
+mod chambers;
 #[cfg(windows)]
 mod device;
 mod expedition;
@@ -419,7 +420,16 @@ impl Mixer {
         }
         if self.choice.take().is_some() {
             self.once("confirm", 0.58, 0.);
-            if key == "tower" || g.retries() {
+            if matches!(key, "kiln" | "harbor") {
+                if let Some(u) = g
+                    .units
+                    .iter()
+                    .filter(|u| !u.human() && u.alive() && !u.passive)
+                    .max_by_key(|u| (u.boss, u.status("wick")))
+                {
+                    self.once(&format!("{}_call", u.kind), 0.48, pan(u.x));
+                }
+            } else if key == "tower" || g.retries() {
                 for u in g.units.iter().filter(|u| {
                     !u.human()
                         && u.alive()
@@ -485,7 +495,8 @@ impl Mixer {
         }
         let Some(show) = show else {
             if self.was_playing {
-                self.voices.retain(|v| v.looped || v.at >= 0.);
+                self.voices
+                    .retain(|v| v.looped || v.at >= 0. || chambers::rings_out(&v.key));
             }
             self.diving = false;
             self.last_id = None;
@@ -594,11 +605,14 @@ impl Mixer {
             let ahead = crate::lens::flight(path, show.time + DT).unwrap().0;
             let speed = (ahead - pos).length() as f64 / DT;
             let rate = (0.78 + speed * 0.036).clamp(0.78, 1.45);
+            // Leave the gull's whistle and the three playable pitches distinct
+            // from the player's projectile in the music room.
+            let melody = g.map().name == "harbor_melody" && a.human() && !show.motion.plane;
             self.continuous(
                 "fly",
                 if matches!(a.kind.as_str(), "heart" | "clock") {
                     0.10
-                } else if show.motion.plane {
+                } else if show.motion.plane || melody {
                     0.15
                 } else {
                     0.30
@@ -615,7 +629,9 @@ impl Mixer {
             {
                 self.play(
                     "dive",
-                    if g.duel && show.rate >= 4. {
+                    if melody {
+                        0.17
+                    } else if g.duel && show.rate >= 4. {
                         0.32
                     } else {
                         0.51
@@ -643,6 +659,9 @@ impl Mixer {
             for cue in &show.cues[show.begin..show.next] {
                 let v = &cue.event;
                 let side = pan(cue.at[0]);
+                if matches!(g.map().surface.as_str(), "kiln" | "harbor") {
+                    self.chamber(cue, show, side);
+                }
                 match cue.kind() {
                     "clock_tick" => self.once("clock_tick", 0.70, side),
                     "chime" => self.once("clock_chime", 0.79, side),
@@ -740,14 +759,25 @@ impl Mixer {
                                         && o.kind() == "impact"
                                         && o.event["what"] == "tile"
                                 });
-                            let gain = if g.duel && show.rate >= 4. && show.finish.is_none() {
+                            let accent = chambers::near_accent(show, cue);
+                            let gain = if accent {
+                                0.21
+                            } else if g.duel && show.rate >= 4. && show.finish.is_none() {
                                 0.61
                             } else {
                                 0.85
                             };
                             self.once(if stone { "stone" } else { "earth" }, gain, side);
                             if earth && !(g.duel && show.rate >= 4. && show.finish.is_none()) {
-                                self.play("debris", 0.51, side, 1., 0.13 / show.rate, false, false);
+                                self.play(
+                                    "debris",
+                                    if accent { 0.12 } else { 0.51 },
+                                    side,
+                                    1.,
+                                    0.13 / show.rate,
+                                    false,
+                                    false,
+                                );
                             }
                         }
                     },
@@ -761,6 +791,11 @@ impl Mixer {
                     }
                     "damage" | "down" | "spawn" => {
                         if let Some(u) = g.units.iter().find(|u| u.id == cue.target()) {
+                            if cue.kind() == "damage"
+                                && (u.kind == "bell_shell" || v["signal"].is_string())
+                            {
+                                continue;
+                            }
                             if u.human() && cue.kind() == "damage" {
                                 if show.finish.is_some() {
                                     self.play("hit", 0.79, side, 0.74, 0., false, false);
@@ -810,7 +845,13 @@ impl Mixer {
                                     "down" => "down",
                                     _ => "call",
                                 };
-                                let mut level = if key == "hit" { 0.50 } else { 0.62 };
+                                let mut level = if key != "hit" {
+                                    0.62
+                                } else if chambers::near_accent(show, cue) {
+                                    0.19
+                                } else {
+                                    0.50
+                                };
                                 if key == "call"
                                     && let Some(passive) = Self::material_cue(&u.kind)
                                 {

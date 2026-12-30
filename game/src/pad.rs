@@ -23,7 +23,6 @@ pub(crate) struct Pads {
     pub ports: [Option<Sample>; 4],
     pub hints: Hints,
     charging: Option<usize>,
-    used: bool,
     previous_walk: i32,
     fine: f64,
     seat: Option<usize>,
@@ -307,15 +306,15 @@ impl Client {
         let allowed = |i: usize| seat.is_none_or(|owner| i == owner);
         if desktop || self.menu.binding.is_some() {
             self.pads.hints.active = false;
-            self.pads.used = true;
-        } else if (!self.pads.used && self.pads.hints.connected.contains(&true))
-            || frames.iter().enumerate().any(|(i, f)| {
-                allowed(i)
-                    && (f.activity || (self.pads.charging == Some(i) && f.released & RT != 0))
-            })
-        {
+        } else if frames.iter().enumerate().any(|(i, f)| {
+            // Connecting a pad or nudging an unused stick in a menu isn't input.
+            allowed(i)
+                && (f.hit != 0
+                    || f.nav != 0
+                    || (seat.is_some() && f.activity)
+                    || (self.pads.charging == Some(i) && f.released & RT != 0))
+        }) {
             self.pads.hints.active = true;
-            self.pads.used = true;
         }
         if !self.pads.hints.connected.contains(&true) {
             return;

@@ -22,7 +22,7 @@ What makes it its own game:
 - **Computer players are separate programs.** They get what a person can see and answer over a small text protocol. Write
   one in any language.
 
-There are the expedition, five dungeons with eighteen stages, each of them normal or hard, and five arenas for one against one. Every
+There are the expedition, seven dungeons with twenty-four stages, each of them normal or hard, and five arenas for one against one. Every
 fight is recorded and can be watched again. The game speaks English, Chinese and Japanese and starts in the language of
 your Windows. DDT is a working title.
 
@@ -36,6 +36,8 @@ your Windows. DDT is a working title.
 | The old temple: a wall of ice against the dragon's fire | The letter dungeon, a bow to the first dungeon games |
 | ![The tower](docs/images/tower.jpg) | ![The orchard](docs/images/orchard.jpg) |
 | The tower: its heart only takes so much a round | The unreasonable orchard, where the fruit falls on you |
+| ![Moonlit Harbor](docs/images/harbor.jpg) | ![The night kiln](docs/images/kiln.jpg) |
+| Moonlit Harbor: get into the light before the whale breathes fog | The night kiln: a low fire wants a soft shot, a high fire a hard one |
 | ![Two islands](docs/images/islands.jpg) | ![A round hill](docs/images/mound.jpg) |
 | One against one on two floating islands | And over a hill you may dig through |
 
@@ -78,7 +80,7 @@ wherever they go.
 
 ## Running it (Windows)
 
-Download `DDT-v0.5.0-windows.zip` from the [Releases page](../../releases), unzip it and double-click `ddt-game.exe`. On
+Download `DDT-v0.6.0-windows.zip` from the [Releases page](../../releases), unzip it and double-click `ddt-game.exe`. On
 the title choose Adventures, take a dungeon, then Pick a Team and Start. The first seat is you, the other two are computer
 players. The very first stage may take up to ten seconds to begin, while Windows looks at the new files.
 

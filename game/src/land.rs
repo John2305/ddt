@@ -113,6 +113,8 @@ fn strip(
         "steps" => 0x655839,
         "pillars" => 0x493158,
         "bowl" => 0x964226,
+        "kiln" => 0xad4a2d,
+        "harbor" => 0x40818c,
         _ => 0x543129,
     };
 

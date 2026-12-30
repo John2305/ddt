@@ -147,6 +147,9 @@ impl Playback {
                 event: e.clone(),
             });
         }
+        if before.map().surface == "kiln" {
+            kiln_signals(&before, after, &mut cues);
+        }
         let trip = before.data.expedition.is_some();
         let wave = trip && wave::arrange(&mut cues, &mut motion, seen);
         let flare = trip && cues.iter().any(|c| c.kind() == "flare");
@@ -370,6 +373,25 @@ impl Playback {
             apply(&mut self.before, c, after);
             self.next += 1;
         }
+        // The rules resolve the wave and reload the pans on the same tick.
+        // Keep the balance visible through the splash. The next action opens
+        // on the real reset weights, including after a skip.
+        if self.before.map().name == "harbor_balance"
+            && let Some(n) = self.cues[self.begin..self.next]
+                .iter()
+                .find(|e| e.kind() == "ballast_even")
+                .and_then(|e| e.event["ballast"].as_i64())
+        {
+            for u in self
+                .before
+                .units
+                .iter_mut()
+                .filter(|u| u.kind == "tide_pan")
+            {
+                u.statuses.insert("ballast".into(), n);
+                u.statuses.remove("light_pan");
+            }
+        }
         if self.next != self.begin && self.before.data.expedition.is_some() {
             crate::expedition::invalidate();
         }
@@ -514,6 +536,48 @@ impl Playback {
                 .is_some_and(|p| lens::flight(p, self.time).is_some_and(|(_, done)| !done))
     }
 }
+// The rule book counts resisted shots, but only a status change or a
+// damaging impact has a position and time. Annotate those presentation
+// cues without changing the recorded events or the resulting game.
+fn kiln_signals(g: &Game, after: &Game, cues: &mut [Cue]) {
+    let changed = |id: &str| after.counts.get(id) > g.counts.get(id);
+    let mut dry = changed("glaze_dry");
+    let mut missed = changed("stoke_miss");
+    let mut dim = changed("wick_dim");
+    let mut refilled = changed("glaze_refill");
+    for c in cues {
+        let Some(u) = g.units.iter().find(|u| u.id == c.target()) else {
+            continue;
+        };
+        let signal = match c.kind() {
+            "status" => match tag(&c.event, "status") {
+                "wick" if c.event["value"] == 1 => "kiln_wick",
+                "glaze" if c.event["value"] == u.value("glaze_max") && refilled => {
+                    refilled = false;
+                    "kiln_glaze"
+                }
+                "glaze" => "kiln_spend",
+                "stoke" => "kiln_stoke",
+                _ => continue,
+            },
+            "damage" if u.kind == "bisque_elephant" && dry => {
+                dry = false;
+                "kiln_empty"
+            }
+            "damage" if u.kind == "kiln_maw" && missed => {
+                missed = false;
+                "kiln_miss"
+            }
+            "damage" if dim && u.kind.starts_with("wick_") && u.status("wick") == 0 => {
+                dim = false;
+                "kiln_dim"
+            }
+            _ => continue,
+        };
+        c.event["signal"] = signal.into();
+    }
+}
+
 fn apply(g: &mut Game, c: &Cue, after: &Game) {
     let e = &c.event;
     let target = c.target();
@@ -767,6 +831,13 @@ fn apply(g: &mut Game, c: &Cue, after: &Game) {
         "status" => {
             let key = tag(e, "status").to_owned();
             let val = field("value") as i64;
+            if key == "next_pitch"
+                && g.stage == after.stage
+                && u.kind == "baton"
+                && let Some(baton) = after.units.iter().find(|other| other.id == target)
+            {
+                u.counters.insert("melody".into(), baton.value("melody"));
+            }
             if matches!(key.as_str(), "panting" | "stuck")
                 && let Some(end) = after.units.iter().find(|x| x.id == target)
             {

@@ -5,12 +5,14 @@ use super::*;
 use crate::Page;
 use std::io::Write;
 
-const RUNS: [(&str, u64); 6] = [
+const RUNS: [(&str, u64); 8] = [
     ("jungle", 57),
     ("temple", 801),
     ("letters", 901),
     ("tower", 1001),
     ("orchard", 1101),
+    ("harbor", 1201),
+    ("kiln", 1251),
     ("bowl", 1307),
 ];
 

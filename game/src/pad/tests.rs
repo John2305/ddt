@@ -29,6 +29,37 @@ fn setup() -> Client {
 }
 
 #[test]
+fn title_and_seats_stay_on_keyboard_until_the_first_pad_action() {
+    let _ = duel();
+    let mut c = Client::load_front();
+    ready(&mut c);
+    let title = c.canvas.word("title_keys");
+    let keys = c.canvas.word("keyboard");
+    for rx in [0, 8500, -9100, 0] {
+        frame(
+            &mut c,
+            Some(Sample { rx, ..press(0) }),
+            Some(press(0)),
+            None,
+        );
+        assert!(!c.h.pad);
+        assert_eq!(c.canvas.local_player(0), keys);
+        assert_eq!(c.canvas.word("title_keys"), title);
+    }
+    frame(&mut c, Some(press(DOWN)), Some(press(0)), None);
+    assert!(c.h.pad);
+    assert_ne!(c.canvas.word("title_keys"), title);
+    assert_ne!(c.canvas.local_player(0), keys);
+    ready(&mut c);
+    assert!(c.h.pad);
+    frame(&mut c, Some(press(0)), Some(press(0)), Some(ArrowUp));
+    ready(&mut c);
+    assert!(!c.h.pad);
+    assert_eq!(c.canvas.word("title_keys"), title);
+    assert_eq!(c.canvas.local_player(1), keys);
+}
+
+#[test]
 fn discovery_ignores_held_controls_and_keeps_the_other_port() {
     let mut p = Pads::default();
     let pushed = Sample {

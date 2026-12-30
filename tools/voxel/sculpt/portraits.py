@@ -4,8 +4,8 @@ import argparse
 import math
 import numpy as np
 from PIL import Image
-from emblems import Form, OUT, X,Y,Z, dart, heart, plus, radial, render_icon
-from preview import PAL, PLAYERS, actor, fitted, shot
+from emblems import Form, OUT, X,Y,Z, dart, heart, radial, render_icon
+from preview import PAL, PLAYERS, actor, shot
 from voxels import ASSETS, load_model, load_clips, assemble, rotation, place
 
 FOREST = "crawler pitcher spark captain old_tree".split()
@@ -70,25 +70,12 @@ def temple(name):
         f.plate(radial(0,13,3.5,4),17,2,"g")
         eyes(f,-1,15,8,3,ink,True)
         f.line([(-7,-11),(7,-11)],13,1.6,"7" if old else "T")
-    if name=="drake":
-        for s in [-1,1]:
-            f.pipe([(s*13,5,0),(s*19,15,-6),(s*21,22,-9)],[7,4,1.2],"v")
-            f.line([(s*10,-3),(s*24,6)],-4,[10,1.2],"a")
-            f.line([(s*12,-5),(s*23,-1)],-3,[8,1.3],"H")
-        f.ball((0,1,0),(17,16,14),"b",2.5)
-        for k in range(3):
-            f.plate(radial(0,9+k*4,6-k,4),14-k*2,2,"y" if k==0 else "H")
-        eyes(f,3,9,10,3.5,"j",True)
-        f.ball((0,-10,11),(14,9,10),"H",2.8)
-        for s in [-1,1]:
-            f.ball((s*6,-8,20),(2,1.8,1.8),"D")
-            f.line([(s*10,-12),(s*9,-20)],16,[3,.7],"v")
     return f
 
 
 def glyph(letter):
     f=Form()
-    ink=dict(zip("BSHXNLOMF@","NChOLyJuqI"))[letter]
+    ink=dict(zip("BSHXNLOF@","NChOLyJqI"))[letter]
     strokes={
         "B":[[(-13,-19),(-13,19),(3,19),(11,16),(13,10),(10,4),(4,1),(-12,1)],
              [(2,1),(12,-2),(15,-10),(11,-17),(4,-19),(-13,-19)]],
@@ -98,7 +85,6 @@ def glyph(letter):
         "X":[[(-14,-19),(14,19)],[(-14,19),(14,-19)]],
         "N":[[(-14,-19),(-14,19),(14,-19),(14,19)]],
         "L":[[(-12,19),(-12,-19),(15,-19)]],
-        "M":[[(-19,-18),(-19,18),(0,-3),(19,18),(19,-18)]],
         "F":[[(-12,-19),(-12,19),(15,19)],[(-12,1),(9,1)]],
     }
     if letter=="O":
@@ -111,7 +97,7 @@ def glyph(letter):
     else:
         for s in strokes[letter]:
             f.line(s,0,5.2,ink)
-    x,y={"B":(-6,1),"O":(0,19),"N":(0,0),"L":(-12,11),"M":(0,-1),
+    x,y={"B":(-6,1),"O":(0,19),"N":(0,0),"L":(-12,11),
          "F":(-4,1),"@":(0,20)}.get(letter,(0,0))
     for j in [-1,1]:
         f.ball((x+2.7*j,y,5),(2.6,3.5,2.1),"w")
@@ -119,16 +105,44 @@ def glyph(letter):
     return f
 
 
+def jelly(name):
+    # Bring the swallowed object to the front of the droplet. The icon
+    # is opaque and the real translucent shell hides it at 29 pixels.
+    ink,deep,glint={
+        "glob":("h","g","@"),
+        "glob_mid":("J","P","I"),
+        "glob_small":("N","r","O"),
+    }[name]
+    f=Form()
+    f.ball((0,-1,0),(23,20,16),ink,2.5)
+    f.ball((-7,13,0),(11,11,10),ink).ball((5,12,0),8,ink)
+    for s in (-1,1):
+        f.ball((s*16,-14,0),(9,7,10),ink)
+    f.tint(Y < -5+.012*X**2,deep)
+    f.tint((Y < -17) | ((Y>13)&(X<0)),glint)
+    f.line([(-15,11),(-12,15),(-8,17)],9.5,[1.45,2.4,1.9],"S")
+    f.ball((16,10,9),2,glint)
+    eyes(f,7,15,9,3.3)
+    f.ball((0,4,16),(3.7,2.3,1.65),"j")
+    f.ball((0,3,17.6),(1.9,1,1),"t")
+    if name=="glob":
+        f.ring((-9,-9,16),5.4,2.5,"0")
+        f.line([(-4,-8),(15,-8)],16,2.45,"0")
+        for x in (8,15):
+            f.line([(x,-9),(x,-14)],16,2.14,"y")
+    elif name=="glob_mid":
+        f.plate([(-16,-3),(-5,-9),(-16,-15)],14,4,"0")
+        f.ball((3,-9,15),(11,7,5),"Y")
+        f.line([(-2,-14),(-3,-9),(-2,-4)],19,1.85,"0")
+        f.ball((8,-8,19),2.04,"j")
+    else:
+        f.plate(radial(0,-9,11,5,inner=5.35),16,4,"0")
+        f.ball((0,-9,18),3.05,"W")
+    return f
+
+
 def tower(name):
     f=Form()
-    if name.startswith("glob"):
-        ink={"glob":"h","glob_mid":"J","glob_small":"N"}[name]
-        f.ball((0,-4,0),(22,18,16),ink,2.4)
-        f.ball((-8,11,0),9,ink).ball((5,9,0),7,ink)
-        f.ball((-10,9,10),(4.6,2.6,2),"S")
-        f.ball((-16,4,9),2.3,"K")
-        f.ball((0,-11,15),(4.5,2,1.7),"g")
-        eyes(f,-4,15)
     if name in ("chanter","warden"):
         helm=name=="warden"
         f.ball((0,0,0),(18,20,15),"f" if helm else "N",3)
@@ -142,13 +156,6 @@ def tower(name):
             f.plate(radial(0,13,6,4),16,3,"X")
             f.line([(-17,-13),(0,-18),(17,-13)],17,3,"v")
         eyes(f,-1,18,7,2.5,"X" if helm else "K")
-    if name=="clock":
-        f.ring((0,0,0),19,4,"H").ball((0,0,0),(18,18,5),"v")
-        for i in range(12):
-            a=i*math.pi/6
-            f.line([(r*math.cos(a),r*math.sin(a)) for r in [13,16]],5,1.15,"E")
-        f.line([(-7,5),(0,0),(9,9)],7,1.7,"e").ball((0,0,8),2.6,"y")
-        eyes(f,-6,6,5,2)
     if name=="heart":
         heart(f,0,0,0,20,"M")
         for s in [-1,1]:
@@ -171,14 +178,24 @@ def orchard(name):
         f.ball((0,0,0),(17,23,7),"F",5).ball((0,0,5),(13,20,5),"q",5)
         f.ball((7,-4,10),3.2,"y")
         f.plate(radial(0,10,6,4),10,2,"L")
-    elif name in ("thorn_wall","spike"):
+    elif name=="thorn_wall":
+        # Sideways barbs, distinct from the upward spikes on the floor.
+        vine=[(-12,-22),(-10,-14),(-14,-7),(-10,0),(-14,8),(-10,15),(-12,23)]
+        f.line(vine,0,6.4,"A")
+        f.line(vine,4,3.7,"B")
+        for y in (-15,0,15):
+            f.line([(-11,y),(-22,y+5)],0,[3.6,.45],"B")
+            f.line([(-6,y),(1,y),(23,y+6)],1,[6.1,6.6,.5],"N")
+            f.line([(-1,y),(3,y+1),(23,y+6)],4,[4.7,4.25,.5],"O")
+            f.line([(1,y+2),(15,y+5)],7,[1.8,.45],"t")
+    elif name=="spike":
         for i in range(-1,2):
             x=i*13
-            f.line([(x,-14),(x+3,18-7*abs(i))],0,[8,.9],"T" if name=="spike" else "N")
-            f.line([(x,-12),(x+3,13-7*abs(i))],4,[4,.8],"w" if name=="spike" else "O")
+            f.line([(x,-14),(x+3,18-7*abs(i))],0,[8,.9],"T")
+            f.line([(x,-12),(x+3,13-7*abs(i))],4,[4,.8],"w")
         f.line([(-20,-14),(20,-14)],1,4,"7")
     else:
-        c={"fruit_down":"H","fruit_up":"C","crown":"B","roller":"c"}[name]
+        c={"fruit_down":"H","fruit_up":"C"}[name]
         f.ball((0,-3,0),(20,19,17),c)
         f.line([(0,11),(5,21)],0,2.7,"E")
         f.line([(3,16),(-7,19),(-15,16)],3,[2,6,1],"C" if c!="C" else "B")
@@ -187,17 +204,63 @@ def orchard(name):
         f.line([(-3,-8),(0,-10),(3,-8)],16,1.3,"D")
         for s in [-1,1]:
             f.ball((s*12,-8,12),(2.8,1.6,1.3),"t")
-            if name=="roller":
-                f.line([(s*11,10),(s*16,1),(s*14,-11)],9,2,"F")
-        if name=="crown":
-            for x,y in [(-15,13),(0,18),(15,12)]:
-                f.ball((x,y,7),5,"H")
     return f
 
 
-def save_portrait(name,scene,pitch=9):
-    icon=render_icon(scene,pitch)
-    icon.save(OUT/"portrait"/(name+".png"))
+def on_stage(name, pose, yaw, pitch, keep=(), folder=ASSETS):
+    """Pose the actual rig, framing only the parts that read in the turn queue."""
+    rig=load_model(name,PAL,folder)
+    group=assemble(rig,pose,place(rotation(0,yaw,0),(0,0,0)))
+    return render_icon([(p.grid,t,True) for p,t in group
+                        if not keep or p.name.startswith(keep)],pitch)
+
+
+def portrait(name,forest_folder=ASSETS):
+    if name in FOREST:
+        pose=load_clips(name,Path(forest_folder)/"anim")["idle"].sample(0)
+        if name!="old_tree":
+            return on_stage(name,pose,19,9,folder=forest_folder)
+        # Clear the trunk and fists from the whiskers. Keep all three buds.
+        pose["crown"]={"scale":(.93,.77,.90)}
+        for side in "lr":
+            pose["canopy_"+side]={"scale":(.78,)*3}
+            pose["eye_"+side]={"scale":(1.2,1.3,1.23)}
+        return on_stage(name,pose,9,6,
+                        ("head","eye_","iris_","brow_","whisker_","horn_","canopy_","crown"),forest_folder)
+    if name=="drake":
+        pose={"jaw":{"rot":(23,0,0)}}
+        for side in "lr":
+            pose["eye_"+side]={"scale":(1.15,)*3}
+        return on_stage(name,pose,-21,5,("head","jaw","eye_","tongue"))
+    if name=="medusa":
+        # Keep a gap between the snakes, and the diagonal strokes of the M clear.
+        pose={"body":{"scale":(1.22,1,1)}}
+        for side in "lr":
+            pose["adder_"+side]={"scale":(1.04,1.13,1.27)}
+            pose["eye_"+side]={"scale":(1.1,)*3}
+        return on_stage(name,pose,0,2)
+    if name=="clock":
+        pose={"minute":{"rot":(0,0,-50)},"weight":{"rot":(0,0,9)}}
+        return on_stage(name,pose,-4,5)
+    if name=="crown":
+        pose={"trunk":{"scale":(1,.76,1)},"top":{"scale":(1.22,1.58,1.31)}}
+        for j in range(3):
+            pose["fruit_"+str(j)]={"scale":(1.39,)*3}
+        return on_stage(name,pose,6,5)
+    if name=="roller":
+        pose=load_clips(name,Path(ASSETS)/"anim")["stuck"].sample(0)
+        pose["eyes"]={"scale":(1.26,1.22,1)}
+        pose["leaf"]={"scale":(1.3,1.34,1.2)}
+        for side in "lr":
+            for n in "01":
+                pose["hand_"+side+n]["scale"]=(.64,)*3
+        return on_stage(name,pose,0,5)
+    if name in LETTERS:
+        return render_icon([glyph(LETTERS[name]).part(turn=(0,-10,0))],6)
+    if name.startswith("glob"):
+        return render_icon([jelly(name).part()],5)
+    make=temple if name in TEMPLE else tower if name in TOWER else orchard
+    return render_icon([make(name).part(turn=(0,16,0))])
 
 
 def cast():
@@ -213,14 +276,6 @@ def cast():
         scene=actor(name,turn={"post":29,"tide":-19,"star":-12}[name],pose=pose)
         pic=shot(scene,480,480,14.2,(0,25,0),pitch=7,ss=3)
         pic.resize((256,256),Image.Resampling.LANCZOS).save(OUT/"portrait"/(name+".png"))
-
-
-def creatures(folder):
-    for name in FOREST:
-        m=load_model(name,PAL,folder)
-        pose=load_clips(name,Path(folder)/"anim")["idle"].sample(0)
-        group=assemble(m,pose,place(rotation(0,19,0),(0,0,0)))
-        save_portrait(name,[(p.grid,t,True) for p,t in group])
 
 
 def status():
@@ -305,10 +360,6 @@ if __name__=="__main__":
     args=parser.parse_args()
     (OUT/"portrait").mkdir(parents=True,exist_ok=True)
     cast()
-    creatures(args.forest)
-    for group,make in [(TEMPLE,temple),(TOWER,tower),(ORCHARD,orchard)]:
-        for name in group:
-            save_portrait(name,[make(name).part(turn=(0,16,0))])
-    for name,letter in LETTERS.items():
-        save_portrait(name,[glyph(letter).part(turn=(0,-10,0))],6)
+    for name in [*FOREST,*TEMPLE,*LETTERS,*TOWER,*ORCHARD]:
+        portrait(name,args.forest).save(OUT/"portrait"/(name+".png"))
     status()

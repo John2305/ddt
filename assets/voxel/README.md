@@ -306,3 +306,15 @@ to align with its simulation event.
 * fog_whale opens the lower jaw for mist_breath at 36, swings the tail
   down at tail_wave 39 and grows gold brows in rage. ink_puff squirts
   ink_splash at 23.
+
+### Kiln
+
+* Overlay the wick clip only on the marked lamp. Keep its wick_line,
+  wick_notch, wick_spark and wick_ember tracks during attacks. The cat,
+  heron and toad launch oil_drop, tile_beak and wick_pop at 34, 37 and 36.
+* The jar releases glaze_spout at 24. Show glaze_1 through glaze_N on the
+  elephant for N remaining drops. It launches clay_ball at 33 and lands
+  potter_stamp at 40. The finch launches tea_seed at 25.
+* Sample gate, pilot, blaze_l, blaze_mid and blaze_r from soft or hard
+  on kiln_maw. Its kiln_coal and kiln_draft events are at 36 and 38.
+  The badger releases coal_puff at 32.

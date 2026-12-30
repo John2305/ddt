@@ -1,0 +1,11 @@
+title = "铜钳蟹"
+hp = 2420
+speed = 26
+width = 1.45
+height = 1.15
+model = "brass_crab"
+weak = [1,1,1]
+traits = [{effect="harbor",id="shell_guard",scale=0.19}]
+moves = [
+    {id="clamp_spray",title="双钳挤水",description="合拢铜钳，向最近的人挤出一股水柱。",effect="throw",error=2.1,damage=395}
+]

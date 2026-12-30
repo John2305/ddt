@@ -1,6 +1,6 @@
 //! Place health and intent near the matching silhouette. Avoid drawing labels
 //! across an actual projectile, its rider or a teammate's preview.
-use super::tactics::tower;
+use super::tactics::{chambers, tower};
 use super::*;
 use crate::lens::flight;
 use ddt_core::{Game, Unit};
@@ -205,7 +205,10 @@ pub fn name(c: &Canvas, h: &Hud, g: &Game, i: usize) -> String {
     title
 }
 pub fn statuses(u: &Unit) -> Vec<&'static str> {
-    let mut list = vec![];
+    let mut list = Vec::new();
+    if let Some(symbol) = chambers::badge(u) {
+        list.push(symbol);
+    }
     for (yes, key) in [
         (!u.alive() && !u.human(), "down"),
         (u.frozen, "frozen"),
@@ -395,6 +398,7 @@ impl Names {
         order.sort_by_key(|i| (*i != g.current, !g.units[*i].human(), !g.units[*i].boss));
         let mut sides = [0; 2];
         let in_tower = g.map().surface == "tower";
+        let chamber = matches!(g.map().surface.as_str(), "kiln" | "harbor");
         for i in order {
             let u = &g.units[i];
             if table
@@ -452,7 +456,8 @@ impl Names {
                 .chat
                 .iter()
                 .any(|b| clock - b.spoken < 2.5 && b.target.as_ref() == Some(&u.id));
-            let track = active || marked || u.human() || u.boss || u.role == "ally" || in_tower;
+            let track =
+                active || marked || u.human() || u.boss || u.role == "ally" || in_tower || chamber;
             let vertical =
                 (0..W).contains(&x) && !((if u.boss { 192 } else { 159 })..552).contains(&y);
             if !(0..W).contains(&x) || vertical && track {
@@ -466,21 +471,26 @@ impl Names {
                         "→"
                     };
                     let px = if side == 0 { 11 } else { W - 211 };
-                    let py = if in_tower || g.retries() || g.data.expedition.is_some() {
+                    let py = if in_tower || chamber || g.retries() || g.data.expedition.is_some() {
                         168
                     } else {
                         105
                     } + sides[side];
                     let measure = range_from_party(g, i);
-                    let line = if let Some(d) = measure {
-                        let near = if !actor.human() {
-                            c.word("nearest")
-                        } else {
-                            String::new()
-                        };
-                        format!("{dir} {title}  {near} {d:.1}{}", c.word("distance"))
+                    let (line, details) = if chamber {
+                        chambers::edge(c, u, &title, dir, measure, !actor.human())
                     } else {
-                        format!("{dir} {title}")
+                        let line = if let Some(d) = measure {
+                            let near = if !actor.human() {
+                                c.word("nearest")
+                            } else {
+                                String::new()
+                            };
+                            format!("{dir} {title}  {near} {d:.1}{}", c.word("distance"))
+                        } else {
+                            format!("{dir} {title}")
+                        };
+                        (line, format!("{} / {}", u.hp, u.hp_max))
                     };
                     let skill = if u.frozen || fallen {
                         ""
@@ -489,7 +499,19 @@ impl Names {
                     } else {
                         &u.next_move
                     };
-                    let high = if skill.is_empty() { 59 } else { 87 };
+                    // Three offscreen teammates can share an edge with a
+                    // mechanism. Keep its counter and symbol below the stack.
+                    let beside_pan =
+                        g.map().name == "harbor_balance" && u.human() && skill.is_empty();
+                    let high = if beside_pan {
+                        35
+                    } else if !skill.is_empty() {
+                        87
+                    } else if chamber {
+                        51
+                    } else {
+                        59
+                    };
                     if py + high >= 538 {
                         continue;
                     }
@@ -505,18 +527,21 @@ impl Names {
                         c.round(px - 3, py - 3, 206, high + 6, 15, 0xff663a);
                     }
                     c.round(px, py, 200, high, 13, 0x182c32);
-                    c.icon(px + 5, py + 6, 46, &super::battle::icon(g, h, i));
-                    if marked {
-                        c.icon(px + 32, py + 28, 25, "signal/attack");
+                    if beside_pan {
+                        c.icon(px + 4, py + 1, 33, &super::battle::icon(g, h, i));
+                        if marked {
+                            c.icon(px + 23, py + 15, 20, "signal/attack");
+                        }
+                        c.words_fit(px + 45, py, 148, 14, 0xffda8c, &line);
+                        c.words_fit(px + 45, py + 17, 148, 13, LIGHT, &details);
+                    } else {
+                        c.icon(px + 5, py + 6, 46, &super::battle::icon(g, h, i));
+                        if marked {
+                            c.icon(px + 32, py + 28, 25, "signal/attack");
+                        }
+                        c.words_fit(px + 57, py + 6, 133, 16, 0xffda8c, &line);
+                        c.words_fit(px + 57, py + 30, 133, 14, LIGHT, &details);
                     }
-                    c.words_fit(px + 57, py + 6, 133, 16, 0xffda8c, &line);
-                    c.text(
-                        px + 57,
-                        py + 30,
-                        14,
-                        LIGHT,
-                        &format!("{} / {}", u.hp, u.hp_max),
-                    );
                     if !skill.is_empty() {
                         c.round(px + 6, py + 52, 188, 29, 9, 0x723325);
                         c.icon(px + 12, py + 49, 35, &super::info::intent_icon(u, skill));
@@ -538,8 +563,22 @@ impl Names {
                 let (x, y) = c.pos(u.feet());
                 c.label(x, y + 6, &c.word("spent"), 0xffbd55);
             }
+            let title = if chamber {
+                chambers::label(c, u, title)
+            } else {
+                title
+            };
             let tint = if u.human() {
                 TEAM[i]
+            } else if chambers::instrument(u) {
+                if matches!(u.kind.as_str(), "tide_pan" | "harbor_lamp")
+                    && u.status("lit") == 0
+                    && u.status("light_pan") == 0
+                {
+                    0x80959f
+                } else {
+                    GOLD
+                }
             } else if u.role == "ally" {
                 0x98ef9a
             } else if u.boss {
@@ -618,7 +657,7 @@ impl Names {
             let symbols = statuses(u);
             let intent = if !u.human()
                 && u.alive()
-                && (u.boss || active || in_tower || u.next_move.starts_with("trench_"))
+                && (u.boss || active || in_tower || chamber || u.next_move.starts_with("trench_"))
                 && !u.frozen
             {
                 if active {
@@ -652,6 +691,7 @@ impl Names {
                     ) + 37,
                 );
             }
+            w = w.max(symbols.len() as i32 * 23 + 4);
             let ih = if intent.is_empty() { 0 } else { 29 };
             let sh = if symbols.is_empty() { 0 } else { 23 };
             let headroom = if u.cage > 0 {

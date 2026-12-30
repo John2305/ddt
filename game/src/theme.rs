@@ -22,6 +22,8 @@ pub enum WorldStyle {
     Letters,
     Tower,
     Orchard,
+    Harbor,
+    Kiln,
 }
 #[derive(Clone, Copy, Default)]
 pub struct Palette {
@@ -51,6 +53,7 @@ pub struct Light {
     pub transfer: f32,
     pub pendant: Vec4,
     pub lamplight: Vec4,
+    pub beacon: Vec4,
 }
 
 #[derive(Clone, Copy)]
@@ -68,6 +71,8 @@ impl WorldStyle {
             "letters" => Self::Letters,
             "tower" => Self::Tower,
             "orchard" => Self::Orchard,
+            "harbor" => Self::Harbor,
+            "kiln" => Self::Kiln,
             _ => Self::Jungle,
         }
     }
@@ -102,6 +107,14 @@ impl WorldStyle {
                 0x314581, 0xffab87, 0xb77f97, 0x67477c, 0x403361, 0x7e7fa2, 0xf6ba59, 0x816667,
                 0x65506a, 0x27223d, 0x435075, 0xffcc58,
             ],
+            Self::Harbor => [
+                0x162b55, 0x83ddd4, 0x5988a3, 0x396982, 0x183558, 0x428583, 0x97dcc7, 0x3b6575,
+                0x45506a, 0x202340, 0x39435b, 0xffc159,
+            ],
+            Self::Kiln => [
+                0x281537, 0xff9962, 0xaa5954, 0x753846, 0x401e34, 0x992e27, 0xffcf61, 0xaf5835,
+                0x8d443c, 0x351826, 0x593145, 0xffc159,
+            ],
             Self::Orchard => [
                 0x50b9f4, 0xfff9bd, 0xbcd986, 0x97bd67, 0x5e9346, 0xb9db45, 0xfff277, 0xc17a39,
                 0xcd7441, 0x7d3844, 0x766782, 0xff4647,
@@ -125,6 +138,8 @@ impl WorldStyle {
     pub fn light(self, wind: f32) -> Light {
         let warm = match self {
             Self::Jungle => Vec3::new(1.18, 0.99, 0.73),
+            Self::Harbor => Vec3::new(1.09, 0.98, 0.87),
+            Self::Kiln => Vec3::new(1.29, 0.88, 0.64),
             Self::Orchard => Vec3::new(1.25, 1.1, 0.85),
             Self::Temple => Vec3::new(1.16, 0.74, 0.44),
             Self::Letters => Vec3::new(0.56, 0.48, 0.88),
@@ -142,6 +157,7 @@ impl WorldStyle {
             transfer: 0.,
             pendant: Vec4::ZERO,
             lamplight: Vec4::ZERO,
+            beacon: Vec4::ZERO,
         }
     }
 }
@@ -149,6 +165,26 @@ impl WorldStyle {
 #[cfg(test)]
 mod table_tests {
     use super::*;
+
+    #[test]
+    fn harbor_keeps_the_water_under_the_moon_and_the_lamps_in_the_mist() {
+        crate::tests::duel();
+        let mut room = Theme::open("harbor", WorldStyle::of("harbor"));
+        let level = room.layers.iter().find_map(|l| l.waterline).unwrap();
+        let moon = room
+            .layers
+            .iter()
+            .flat_map(|l| &l.items)
+            .find(|(name, _)| name == "crescent")
+            .unwrap()
+            .1;
+        assert!(moon.y > level && level > 0.);
+        let sky = room.palette.zenith;
+        room.arrange("harbor_mist");
+        assert_ne!(sky, room.palette.zenith);
+        assert!(room.smooth && room.table.is_none());
+        assert!(WorldStyle::of("kiln") != WorldStyle::Jungle);
+    }
 
     #[test]
     fn only_house_of_cards_loads_the_pendant_and_keeps_the_chips() {
@@ -182,6 +218,7 @@ mod table_tests {
 pub struct Layer {
     pub z: f32,
     pub scroll: f32,
+    pub waterline: Option<f32>,
     pub tone: u32,
     pub fog: f32,
     pub items: Vec<(String, Vec3)>,
@@ -315,6 +352,7 @@ impl Theme {
             };
             let mut layer = Layer {
                 z: z.clamp(-80., -2.),
+                waterline: d.get("waterline").and_then(real),
                 scroll: d.get("scroll").and_then(real).unwrap_or(1.).clamp(0., 1.),
                 tone: match d.get("tone").and_then(|t| t.as_str()).unwrap_or("") {
                     "far" => p.far,
@@ -585,6 +623,37 @@ impl Theme {
     // Keep the same set of landmarks through each temple room. The light,
     // plant cover and spacing of the ruins change along the route.
     pub fn arrange(&mut self, map: &str) {
+        if self.world == "harbor" || self.world == "kiln" {
+            match map {
+                "harbor_melody" => {
+                    self.palette.horizon = 0xa0e8e6;
+                    self.palette.zenith = 0x363373;
+                    self.light.sky = Vec3::new(0.67, 0.8, 1.1);
+                }
+                "harbor_mist" => {
+                    self.palette.horizon = 0x80a8bd;
+                    self.palette.zenith = 0x091b36;
+                    for layer in &mut self.layers {
+                        if layer.z < -10. && layer.z > -50. {
+                            layer.tone = 0x758ca5;
+                            layer.fog = (layer.fog + 0.15).min(0.93);
+                        }
+                    }
+                }
+                "kiln_glaze" => {
+                    self.palette.horizon = 0x9a7193;
+                    self.palette.zenith = 0x161d48;
+                    self.light.sky = Vec3::new(0.58, 0.76, 1.06);
+                }
+                "kiln_fire" => {
+                    self.palette.horizon = 0xff8132;
+                    self.light.below = Vec3::new(0.73, 0.29, 0.18);
+                    self.density *= 1.45;
+                }
+                _ => (),
+            }
+            return;
+        }
         if matches!(map, "mound" | "bowl" | "isles" | "steps" | "pillars") {
             for layer in &mut self.layers {
                 for (name, p) in &mut layer.items {

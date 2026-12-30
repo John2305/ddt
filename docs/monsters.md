@@ -1,6 +1,6 @@
 # Monsters and stages
 
-For existing rooms, see [Jungle](#jungle), [Temple](#temple), [Letters](#letters), [Tower](#tower), [Orchard](#orchard) and [Night kiln](kiln.md). For adding content, start with the [monster](#a-monster-in-one-file) and [dungeon](#one-new-dungeon) examples. The [stage files](../config/dungeons) select encounters and the [monster files](../config/monsters) supply their base numbers.
+For existing rooms, see [Jungle](#jungle), [Temple](#temple), [Letters](#letters), [Tower](#tower), [Orchard](#orchard), [Moonlit Harbor](harbor.md) and [Night kiln](kiln.md). For adding content, start with the [monster](#a-monster-in-one-file) and [dungeon](#one-new-dungeon) examples. The [stage files](../config/dungeons) select encounters and the [monster files](../config/monsters) supply their base numbers.
 
 ## A monster in one file
 

@@ -1,5 +1,42 @@
 use crate::*;
 
+#[test]
+fn players_can_leave_either_end_of_every_platform_after_the_soil_is_gone() {
+    let mut blocked = vec![];
+    for stage in 1..=3 {
+        for dir in [1., -1.] {
+            let mut data = Data::load("kiln").unwrap();
+            data.isolate(stage).unwrap();
+            let mut g = Game::new(data, false, 2, 7);
+            while g.selecting() {
+                g.choose(0).unwrap();
+            }
+            // Check the route itself, without a live guard standing on it.
+            g.units.truncate(g.seats);
+            for tile in &mut g.ground.tiles {
+                if *tile == 1 {
+                    *tile = 0;
+                }
+            }
+            let x = if dir > 0. { 0.5 } else { g.ground.span() - 0.5 };
+            let y = g.ground.surface(x, g.ground.top(), g.r().width).unwrap();
+            for player in &mut g.units[..2] {
+                player.x = x;
+                player.y = y;
+                player.plane_left = 0;
+            }
+            g.act(&Action::Walk { dx: 3.75 * dir }).unwrap();
+            let muzzle = [g.actor().x, g.actor().y + g.r().origin];
+            if g.units[1 - g.current].rect().gap(muzzle) <= g.r().radius
+                || (g.actor().x - x).abs() < 3.7
+            {
+                blocked.push((stage, dir));
+            }
+        }
+    }
+    assert!(blocked.is_empty(), "{blocked:?}");
+}
+
 // Keep the normal three-seat queue and projectile simulation. Use a stone
 // floor and delay enemy turns so each shot tests only the room's mechanic.
 fn room(n: usize) -> Game {

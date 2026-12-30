@@ -45,5 +45,23 @@ def harbor():
         assert sum(visible(p,n) for n in ("peg_l","peg","peg_r"))==k
 
 
+def kiln():
+    from pottery import KILN
+    import sparks
+    moves=[("wick_cat","oil_drop",34),("wick_heron","tile_beak",37),
+           ("wick_toad","wick_pop",36),("glaze_jar","glaze_spout",24),
+           ("bisque_elephant","clay_ball",33),("bisque_elephant","potter_stamp",40),
+           ("spoon_finch","tea_seed",25),("bellows_badger","coal_puff",32),
+           ("kiln_maw","kiln_coal",36),("kiln_maw","kiln_draft",38)]
+    complete("kiln",KILN,moves,sparks.groups(),24)
+    for name in ("wick_cat","wick_heron","wick_toad"):
+        assert visible(clips(name)["wick"].sample(0),"wick_line")
+    for heat in ("soft","hard"):
+        flames=("pilot","blaze_l","blaze_mid","blaze_r")
+        pose=clips("kiln_maw")[heat].sample(0)
+        assert [visible(pose,key) for key in flames]==[heat=="soft"]+[heat=="hard"]*3
+
+
 if __name__=="__main__":
     harbor()
+    kiln()

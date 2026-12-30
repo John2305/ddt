@@ -80,6 +80,104 @@ fn tap_hold_and_release_at_three_refresh_rates() {
 }
 
 #[test]
+fn balance_stays_level_for_the_wave_while_the_next_turn_is_already_reset() {
+    let _ = duel();
+    let mut data = Data::load("harbor").unwrap();
+    data.isolate(1).unwrap();
+    let mut g = Game::new(data, false, 3, 127);
+    while g.selecting() {
+        g.choose(0).unwrap();
+    }
+    for (i, u) in g.units.iter_mut().enumerate() {
+        u.x = if i == g.current {
+            2.5
+        } else if i == g.seats {
+            5.
+        } else {
+            8. + 2. * i as f64
+        };
+    }
+    g.units[g.seats].statuses.insert("ballast".into(), 2);
+    g.wind = 0.;
+    let before = g.clone();
+    g.act(&Action::Shoot {
+        facing: Facing::Right,
+        angle: 6,
+        power: 75,
+    })
+    .unwrap();
+    let mut show = Playback::from_action(before, &g, 1., true);
+    let at = show
+        .cues
+        .iter()
+        .find(|e| e.kind() == "ballast_even")
+        .unwrap()
+        .end;
+    // Step through the impact pause at recording speed.
+    for _ in 0..600 {
+        show.advance(1. / 60., &g);
+        if show.time >= at + 0.18 {
+            break;
+        }
+    }
+    assert!(show.time >= at + 0.18 && show.time < show.duration);
+    let counts = |room: &Game| {
+        room.units
+            .iter()
+            .filter(|u| u.kind == "tide_pan")
+            .map(|u| u.status("ballast"))
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(counts(&show.before), [3, 3]);
+    assert_eq!(counts(&g), [3, 1]);
+}
+
+#[test]
+fn harbor_and_kiln_have_a_cover_and_a_per_move_performance() {
+    let _ = duel();
+    let root = voxel::assets();
+    let kit = props::Kit::load(Handle::default()).unwrap();
+    let wave = |name: &str| assert!(root.join(format!("sound/{name}.wav")).is_file(), "{name}");
+    for chapter in ["harbor", "kiln"] {
+        let data = Data::load(chapter).unwrap();
+        let theme = theme::Theme::open(chapter, theme::WorldStyle::of(chapter));
+        assert!(theme.smooth && theme.layers.len() >= 3);
+        for (id, _) in theme.layers.iter().flat_map(|l| &l.items) {
+            assert!(kit.library.models.contains_key(id), "{chapter} {id}");
+        }
+        assert!(root.join(format!("themes/covers/{chapter}.png")).is_file());
+        wave(chapter);
+        wave(&format!("{chapter}_boss"));
+        for u in data.dungeon.stages.iter().flat_map(|s| &s.spawns) {
+            let id = &u.kind;
+            let m = &data.monsters[id];
+            assert!(kit.library.models.contains_key(&m.model), "{id}");
+            assert!(
+                root.join(format!("icons/portrait/{id}.png")).is_file(),
+                "{id}"
+            );
+            for suffix in ["call", "hit", "down"] {
+                wave(&format!("{id}_{suffix}"));
+            }
+            for skill in &m.moves {
+                let key = actors::motion_id(id, &skill.id);
+                assert!(
+                    kit.clips[&m.model].find(key).unwrap().release.is_some(),
+                    "{key}"
+                );
+                assert!(
+                    root.join(format!("icons/intent/{id}_{key}.png")).is_file(),
+                    "{id}_{key}"
+                );
+                for suffix in ["prep", "cast"] {
+                    wave(&format!("{id}_{key}_{suffix}"));
+                }
+            }
+        }
+    }
+}
+
+#[test]
 fn tap_turn_walk_and_stop() {
     for rate in [60, 143, 240] {
         let mut g = duel();
@@ -1675,4 +1773,75 @@ fn pause_suppresses_signals_and_number_bindings_have_one_owner() {
     assert!(mapped.just_pressed(KeyZ));
     assert!(!mapped.just_pressed(Digit1));
     assert!(mapped.just_pressed(Digit2));
+}
+
+#[test]
+fn kiln_feedback_follows_the_resolved_volley_without_editing_the_tape() {
+    let _ = duel();
+    for (room, kind, power, wanted) in [
+        (1, "lit", 75, "kiln_wick"),
+        (1, "dark", 75, "kiln_dim"),
+        (2, "glaze_jar", 75, "kiln_glaze"),
+        (2, "bisque_elephant", 75, "kiln_empty"),
+        (3, "kiln_maw", 60, "kiln_stoke"),
+        (3, "kiln_maw", 69, "kiln_miss"),
+    ] {
+        let mut data = Data::load("kiln").unwrap();
+        data.isolate(room).unwrap();
+        data.dungeon.stages[0].blocks = vec![[0., 0., 24., 3., 2.]];
+        let mut after = Game::new(data, false, 3, 127);
+        while after.selecting() {
+            after.choose(0).unwrap();
+        }
+        let target = (after.seats..after.units.len())
+            .find(|&i| {
+                let u = &after.units[i];
+                match kind {
+                    "lit" => u.status("wick") == 1,
+                    "dark" => u.status("wick") == 0,
+                    _ => u.kind == kind,
+                }
+            })
+            .unwrap();
+        for (i, u) in after.units.iter_mut().enumerate() {
+            u.x = if i == after.current {
+                2.5
+            } else if i == target {
+                5.
+            } else {
+                8. + 2. * i as f64
+            };
+        }
+        after.wind = 0.;
+        after
+            .act(&Action::Item {
+                id: "double".into(),
+            })
+            .unwrap();
+        let before = after.clone();
+        after
+            .act(&Action::Shoot {
+                facing: Facing::Right,
+                angle: 6,
+                power,
+            })
+            .unwrap();
+        let tape = after.events.clone();
+        let anim = Playback::from_action(before, &after, 1., false);
+        assert_eq!(tape, after.events);
+        let signals = anim
+            .cues
+            .iter()
+            .filter(|e| e.event["signal"] == wanted)
+            .collect::<Vec<_>>();
+        assert_eq!(signals.len(), 1, "{wanted} {:?}", after.counts);
+        if matches!(wanted, "kiln_stoke" | "kiln_wick" | "kiln_glaze") {
+            assert!(
+                anim.cues
+                    .iter()
+                    .filter(|e| e.kind() == "impact")
+                    .all(|e| e.end <= signals[0].end)
+            );
+        }
+    }
 }

@@ -194,7 +194,13 @@ impl Unit {
                 && self.passable
                 && matches!(
                     self.kind.as_str(),
-                    "flag" | "flag_false" | "door" | "thorn_wall" | "spike" | "fruit_up"
+                    "flag"
+                        | "flag_false"
+                        | "door"
+                        | "thorn_wall"
+                        | "spike"
+                        | "fruit_up"
+                        | "harbor_lamp"
                 )
     }
     pub fn human(&self) -> bool {
@@ -336,6 +342,8 @@ impl Game {
         *self.counts.entry(name.into()).or_default() += 1;
     }
 }
+#[cfg(test)]
+mod harbor;
 #[cfg(test)]
 mod kiln;
 #[cfg(test)]

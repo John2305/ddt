@@ -63,7 +63,7 @@ For inspection, the `tour` scene navigates from the title to a game using keyboa
 
 ## Windows gamepads
 
-The focused game window reads up to two XInput controllers. Open **Settings → Gamepad Controls** with a pad to see the diagram. Use a key or move the mouse to restore the desktop prompts and keyboard binding editor. The two layouts are independent.
+The focused game window reads up to two XInput controllers. A connected but idle pad leaves keyboard hints in place. Use a gamepad button, navigate with the left stick or aim on your turn to switch the prompts. Open **Settings → Gamepad Controls** with a pad to see the diagram. Use a key or move the mouse to restore the desktop prompts and keyboard binding editor. The two layouts are independent.
 
 In the team lobby, press Start on pad 1 to take the first seat or Start on pad 2 to make both seats local. Pads follow the first two human players in order, skipping bots and empty seats. For a keyboard and pad duel, set the second seat to a human and leave the second pad disconnected. The keyboard and mouse can operate any local turn. A third human can use the keyboard.
 
@@ -212,6 +212,24 @@ Use `--film campaign --map orchard --seed 1101 --speed 4 --rate 60 --frames 1200
 * Stage 1 supports `hanging`, `fruit_shot`, `windfall`, `kept_life`, `spikes`, `checkpoint`, `flag_teeth`, `door_run`, `wall_return` and `last_life`.
 * Stage 2 supports `rain_down`, `rain_up` and `lockout`.
 * Stage 3 supports `rebound`.
+
+## Moonlit Harbor
+
+The sixth cover opens [Moonlit Harbor](harbor.md). Watch the numbers above the pans, the bracketed note over the conductor and the two gold markers on the pier.
+
+* Aim at the lighter pan. One shot adds one weight. Equal weights send a wave through both guards, then the pans reset.
+* Ring the three shells in order. Each right note hurts the conductor. The third completes the chord for extra damage. A wrong note starts the phrase over. A volley plays just one note.
+* Stand between the gold markers to hit the whale at full strength. Mist Breath hurts players outside the light, then the other lamp takes over. The tail wave reaches everyone.
+
+## Night Kiln
+
+The seventh cover opens [Night Kiln](kiln.md). Hold Tab for the room rules, distances and enemy plans.
+
+* Follow the gold seam from lamp to lamp. When a shot lands it moves after the last shell of the volley.
+* Shoot the jar to fill the shared glaze reserve. Each damaging shot at the elephant costs one drop, even if the shot fires several shells. The drops over its head show what the whole team has left.
+* Match the marked band on the power bar. Blue accepts up to 60 and orange starts at 70. A hit in the band changes the flame for the next shot.
+
+For a full run with three Basic players, use `--film campaign --map harbor --seed 1500001 --speed 2 --rate 60 --frames 10400 --until-result --trace` or substitute `--map kiln --seed 3400001`. Add `--raw` for RGB frames and the offline mix. With a recording from the same build, use `--film replay --replay <file> --stage 2 --speed 1 --rate 60 --frames 1800 --raw` to watch the middle room for 30 seconds.
 
 ## Duels
 

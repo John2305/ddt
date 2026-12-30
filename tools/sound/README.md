@@ -247,3 +247,42 @@ ddt-sound dub tools/sound/soldiers.txt garden.wav 314
 ddt-sound dub tools/sound/court.txt palace.wav 513
 ddt-sound dub tools/sound/jokers.txt masks.wav 670
 ```
+
+## Expedition rules and trenches
+
+`ddt-sound depths` renders 53 one-shots. Use one centered cue for a
+public `boss_rule` or `boss_practice` announcement. The first eight
+rules have short calls named `rule_<id>` for tether, fury, brood, rime,
+duet, reprisal, plates and fuse. Keep `boss_rule` as a fallback.
+The later rules have their own action cues.
+
+- `raid_lower` and `raid_upper` sound two octaves apart. Play the one
+  matching the threatened floor. Use `ring_guard` when the guard changes
+  its target.
+- `hoist_rise` and `hoist_fall` mark movement. Use the matching
+  `hoist_pin`, `hoist_pair`, `hoist_arc`, `hoist_sweep` or `hoist_storm`
+  for the attack. A lift and an attack can occur in the same turn.
+- `dazzle` marks a stun. Use `wisp_bolt`, `wisp_drain`, `wisp_rest`,
+  `wisp_collapse` or `wisp_shield` when that effect happens.
+- The sign of `boss_volley.percent` selects `boss_volley_gain` or
+  `boss_volley_loss`. Play once per volley. `plates_break` marks the last
+  plate and `shell_drop` marks the delayed shell landing.
+- Use `bridge_board`, `trench_climb`, `trench_stone` and `trench_stop`
+  for crossing and stopping. `worm_mound`, `worm_emerge`, `worm_break`
+  and `hog_plate` follow visible changes in the ground or armor.
+
+## Harbor and kiln
+
+Both banks follow the same creature and move naming pattern as the
+earlier rooms. Each includes two stereo loops with a shared melody.
+Use one move cue for the whole group when several copies cast together.
+
+| Bank | Music | Action cues |
+| --- | --- | --- |
+| `ddt-sound harbor` (53 files) | `harbor` and `harbor_boss`, 6/8 at 96 and 120 dotted quarters per minute | `ballast_drop` and `ballast_even` distinguish adjusting a pan from balancing both. `lamp_lit` and `lamp_out` mark the lamps. `lamplight` is a softer change at the player. |
+| `ddt-sound kiln` (51 files) | `kiln` and `kiln_boss`, 4/4 at 100 and 128 BPM | Use `kiln_wick` for the seam. The jar uses `kiln_glaze`, `kiln_spend` and `kiln_empty`. The furnace uses `kiln_stoke`, `kiln_miss` and `kiln_brick`. |
+
+For a correct `shell_ring`, use `shell_1`, `shell_2` or `shell_3` at
+normal pitch (E-flat, G, C). For a wrong note play only `shell_error`.
+Let the final correct note lead into `shell_phrase`. Keep the visible
+score available to players who have muted the game.

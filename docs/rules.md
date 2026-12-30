@@ -112,3 +112,11 @@ Every third party activation that ends with the acting player alive can produce 
 Normally the party loses when everyone is down. While an ally survives, a downed player becomes an untargetable ghost. A ghost can float a total of ten units per activation and pass genuine pickups to the living ally with the least HP, breaking ties by seat. Skip to end a ghost turn.
 
 The orchard uses a shared allowance of 4, 7 or 12 deaths for one, two or three players across all three rooms. Reaching the limit loses the run. Below it, even a full wipe is recoverable. Downed players return at full HP at the start of their next slot, near a lit checkpoint or starting position. The return clears shield, temporary statuses, stored bonuses and plane cooldown, preserving remaining plane uses. See [monsters](monsters.md) for individual goals and hazards.
+
+## Replay stress test
+
+Build the [soak example](../protocol/examples/soak.rs) in `ddt-protocol` with the release profile. From the project root, run `soak 1 100000 4` with the path to the executable. The three arguments are the first seed, game count and worker count. To reproduce one case, keep the same configuration and run `soak SEED 1 1`.
+
+The test mixes complete dungeons, isolated rooms, duels and expeditions without extra curses. Actions include random shots, aimed shots with varied flight times, movement, items and upgrade choices. Each input takes a JSON round trip before replay in a second game. The test compares both games after each input and automatic step, including events, terrain, unit state and flight paths. It also checks for nonfinite values. Most starts reuse parsed configuration. A sample of starts reloads it through the replay reader.
+
+A mismatch, invalid action, game exceeding 10,000 steps or worker without progress for 90 seconds fails the test and reports the seed. These limits apply only to the test. Use the per-stage and upgrade counts to check coverage. Win rates from random inputs do not measure difficulty.

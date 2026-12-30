@@ -886,6 +886,28 @@ fn power(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32)
             c.round(px - 4, top - 2, 8, 5, 2, tint);
         }
     }
+    if g.map().name == "kiln_fire"
+        && !h.plane
+        && g.actor().human()
+        && g.actor().count("ice") == 0
+        && g.actor().count("heal") == 0
+        && let Some(maw) = g.units.iter().find(|u| u.alive() && u.kind == "kiln_maw")
+    {
+        let (high, limit) = tactics::chambers::heat(maw);
+        let split = x + (limit.min(cap) * w / cap);
+        let (left, right) = if high { (split, x + w) } else { (x, split) };
+        c.fill(left, 650, right - left, 6, 0x112426);
+        c.fill(
+            left,
+            651,
+            right - left,
+            4,
+            if high { 0xff9b41 } else { 0x8cffe5 },
+        );
+        for edge in [left, right] {
+            c.fill(edge - 2, 644, 4, 12, 0xfff7b3);
+        }
+    }
     if active {
         let edge = x + length.clamp(12, w - 12);
         let dir = if h.returning(g) { -1. } else { 1. };

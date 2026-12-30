@@ -104,3 +104,9 @@ headland and a moving reflection beneath the crescent. In the last
 fight dim the inlet outside active lights, preserving the silhouettes.
 Draw the full lit interval on the ground and mark the players in it.
 See the [cover](covers/harbor.png) and [lighting study](../../tools/voxel/quay.py).
+
+[Kiln](kiln.toml) layers a crescent and stars, distant stacks, terraced
+furnaces, working sheds and a pottery shelf. The three rooms share the
+night sky and clay bank. Keep the drifting embers behind the fighters.
+Use the stage blocks for the brick platforms. The [cover](covers/kiln.png)
+shows the three flames of the hot furnace.

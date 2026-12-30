@@ -266,23 +266,27 @@ fn atlas(c: &mut Canvas, m: &Menu) {
         if m.hard { GOLD } else { DIM },
         &c.word(if m.hard { "hard_guide" } else { "atlas_guide" }),
     );
-    let n = m.dungeons.len().min(5);
+    let n = m.dungeons.len().min(7);
+    let step = (660 / n as i32).min(132);
+    let w = step - 12;
+    let h = w * 9 / 16;
+    let y = 595 - h / 2;
     let offset = m.dungeon.saturating_sub(n / 2).min(m.dungeons.len() - n);
     for i in 0..n {
         let j = i + offset;
-        let x = 421 - 66 * n as i32 + i as i32 * 132;
+        let x = 421 - step * n as i32 / 2 + i as i32 * step;
         let on = j == m.dungeon;
-        c.round(x - 3, 557, 126, 76, 5, if on { GOLD } else { PAGES });
+        c.round(x - 3, y - 4, w + 6, h + 8, 5, if on { GOLD } else { PAGES });
         c.picture(
             x,
-            561,
-            120,
-            68,
+            y,
+            w,
+            h,
             &format!("cover/{}", m.dungeons[j]),
             if on { 0xffffff } else { 0xb4b7be },
             255,
         );
-        c.zone(x - 3, 552, 129, 85, Hit::Chapter(j));
+        c.zone(x - 5, 552, step - 1, 85, Hit::Chapter(j));
     }
     footer(c, "atlas_hint");
 }

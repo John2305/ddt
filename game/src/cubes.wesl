@@ -22,6 +22,8 @@ struct Weather {
     // Centre of the hanging light, uncut felt height, linear colour and enable flag.
     pendant: vec4<f32>,
     lamplight: vec4<f32>,
+    // Lit beacon, horizontal reach, deck level, current animation time.
+    beacon: vec4<f32>,
 }
 @group(constants::MATERIAL_BIND_GROUP) @binding(0) var<uniform> weather: Weather;
 @group(constants::MATERIAL_BIND_GROUP) @binding(1) var map: texture_2d<f32>;
@@ -139,6 +141,25 @@ fn surface(in: Point) -> vec4<f32> {
     let p = in.world;
 
     let kind = i32(round(in.local.w));
+    if kind == -11 {
+        // Broken moonlight below the headland. The waterline is local y = 0.
+        let uv = in.local.xy / 40.0;
+        let drift = globals.time * 1.5;
+        let ripple = sin(uv.y * 53.0 + sin(uv.x * 2.4 + drift) * 2.5 - drift)
+            + sin(uv.y * 87.0 + sin(uv.x * 4.4 - drift * 0.45));
+        let lane = abs(uv.x + 0.55 * ripple - 1.2 * sin(0.105 * globals.time));
+        let moon = (1.0 - smoothstep(0.05, 1.3 - uv.y * 0.24, lane)) * smoothstep(0.25, 1.4, ripple);
+        let edge = smoothstep(-0.09, 0.0, uv.y);
+        let wash = in.tint * (0.88 + ripple * 0.08) + vec3(0.01, 0.07, 0.13);
+        return vec4(wash + vec3(0.69, 0.88, 0.81) * (moon + edge * 0.33), 1.0);
+    }
+    if kind == 11 {
+        // Keep the night palette on distant props. A little edge light
+        // separates neighboring roofs without the daylight haze.
+        let key = max(0.0, dot(n, weather.sun.xyz));
+        let light = vec3(0.67 + 0.17 * n.y + in.glow) + 0.48 * key * weather.warm.xyz;
+        return vec4(in.tint * light, 1.0);
+    }
     if kind == -3 {
         let light = max(0.0, dot(n,weather.sun.xyz));
         let lum = sqrt(dot(in.tint,vec3(0.23,0.62,0.15)));
@@ -266,6 +287,25 @@ fn fragment(in: Point) -> @location(0) vec4<f32> {
         return base;
     }
     var colour = base.rgb;
+    if weather.beacon.y > 0.0 {
+        let p = in.world.xyz;
+        let height = p.y - 0.176327 * p.z - weather.beacon.z;
+        let d = abs(p.x - weather.beacon.x) - weather.beacon.y;
+        // Both edges are vertical. Height above a crater is irrelevant.
+        let beam = 1.0 - smoothstep(-0.055, 0.055, d);
+        // Distant sails catch a diffuse reflection, never a hard line.
+        let glow = 1.0 - smoothstep(0.0, weather.beacon.y + 0.75, length(vec2(
+            p.x - weather.beacon.x, height - 1.2)));
+        let fade = smoothstep(1.0, 2.0, -p.z);
+        let wash = 1.0 - smoothstep(1.8, 6.0, abs(height));
+        let mist = 0.08 + 0.04 * sin(height * 4.0 + 0.7 * weather.beacon.w + sin(1.8 * p.x));
+        let behind = p.z < -1.01;
+        let haze = vec3(0.21,0.43,0.64) * mist;
+        let dim = select(colour * vec3(0.74, 0.82, 0.92), colour * 0.48 + haze, behind);
+        let lit = colour * vec3(1.1,1.01,0.92) + vec3(0.12,0.062,0.006) * wash;
+        let span = mix(beam * wash, 0.88 * glow, fade);
+        colour = mix(dim, lit, span);
+    }
     if weather.air.z > 0.0 || weather.air.w > 0.0 {
         // Project the vault onto the same plane as the moving lamps.
         let p = in.world.xy - vec2(0.0, in.world.z * 0.176327);

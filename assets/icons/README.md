@@ -85,3 +85,12 @@ Use ballast plus a number for weight and light_pan to mark the lighter
 side. Pitch markers pitch_1 through pitch_3 show one to three notes.
 Use harbor_lit for a live lamp (status lit), lamplight on a player inside its beam and
 mist for the obscured area. Keep the melody and weight numerals legible.
+
+### Kiln
+
+Use the eight [portraits](../../tools/voxel/sculpt/pottery.py) for turn
+order. Only the live status tells which lamp is lit and how many drops
+remain. Use wick for the target and glaze, glaze_2 or glaze_3 for one to
+three drops. At zero omit the drops. Use stoke_soft for one flame and
+stoke_hard for three. The ten [intents](../../tools/voxel/sculpt/sparks.py)
+use the model and move keys joined with an underscore.

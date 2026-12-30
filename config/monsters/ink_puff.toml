@@ -1,0 +1,11 @@
+title = "墨泡"
+hp = 810
+speed = 24
+width = 1.1
+height = 1
+model = "ink_puff"
+weak = [1,1,1]
+traits = []
+moves = [
+    {id="ink_splash",title="泼墨",description="瞄准最近的人，吐出一团墨汁。",effect="throw",error=1.9,damage=640}
+]

@@ -1,0 +1,12 @@
+title = "口哨鸥"
+hp = 950
+speed = 25
+width = 1.2
+height = 1
+hover = 1.7
+model = "whistler"
+weak = [1,1,1]
+traits = []
+moves = [
+    {id="whistle",title="尖哨",description="向最近的人吹出一记尖哨。",effect="throw",error=2.2,damage=425}
+]
