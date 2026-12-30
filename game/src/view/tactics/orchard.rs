@@ -202,8 +202,8 @@ pub(super) fn hint(c: &Canvas, g: &Game, h: &Hud, p: Option<&Playback>) -> Optio
                         .data
                         .monsters
                         .get(kind)
-                        .map(|m| m.title.as_str())
-                        .unwrap_or("");
+                        .map(|m| c.localized(&format!("enemy_{kind}"), &m.title))
+                        .unwrap_or_default();
                     return display(
                         &format!("portrait/{kind}"),
                         format!("{who}  ·  {label}"),

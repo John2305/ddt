@@ -8,8 +8,10 @@ ROOT = Path(ASSETS)
 PLAYERS = {"post":52,"tide":-52,"star":-52}
 MOVES = set("idle walk aim charge shoot item hurt fall land fly ghost frozen caged cheer down".split())
 BOSSES = set("captain old_tree elder younger drake medusa mirror glob clock heart crown roller".split())
+BOSSES.add("eclipse")
 SMALL = set(("crawler pitcher spark mudling slinger beetle bat snake hob mimic nymph leprechaun "
              "orc flytrap glob_mid glob_small chanter warden fruit_down fruit_up flag_false door").split())
+SMALL.update("exp_bat exp_snake exp_t exp_d exp_z".split())
 
 
 def check_feet(model, walk):

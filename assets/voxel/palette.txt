@@ -76,3 +76,12 @@ H saddle        #DA8847
 L copper        #F1AA58
 M paper_stamp   #BD4161
 P paper_blue    #407895
+
+# expedition inlays
+0 honey         #FFD25D 0.11
+! ember         #FF7950 0.12
+% cobalt        #83AEFF 0.08
++ ochre         #D49D70 0.05
+@ rime          #6FE8F6 0.14
+^ lilac         #CA9DF7 0.09
+~ clover        #77E296 0.10

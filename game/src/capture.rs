@@ -1,5 +1,7 @@
 //! Deterministic, silent display fixture. No window or audio plugin.
 mod journey;
+mod survey;
+mod walkthrough;
 use crate::{
     Client, State,
     scene::{Display, Quality, Target},
@@ -33,6 +35,9 @@ type Script = Vec<(f64, KeyCode, f64)>;
 struct Film {
     journey: journey::Journey,
     mouse: bool,
+    skip_after: Option<f64>,
+    survey: Option<survey::Survey>,
+    field: Option<bool>,
     script: Vec<(f64, KeyCode, bool)>,
     from: f64,
     frames: u32,
@@ -73,7 +78,7 @@ pub(super) fn scene(name: &str, dir: &str, stage: usize) -> Result<(Client, Scri
     let mut keys = vec![];
     match name {
         "atlas" | "lobby" | "options" | "bindings" | "help" | "archive" | "tour" | "mouse"
-        | "preferences" | "duel_setup" => {
+        | "preferences" | "languages" | "duel_setup" => {
             use crate::Page;
             let m = &mut client.menu;
             let basic = m
@@ -121,6 +126,44 @@ pub(super) fn scene(name: &str, dir: &str, stage: usize) -> Result<(Client, Scri
                         keys.push((sec, key, sec + 0.065));
                     }
                 }
+                "languages" => {
+                    for (sec, key) in [
+                        (0.8, ArrowDown),
+                        (1.0, ArrowDown),
+                        (1.2, ArrowDown),
+                        (1.5, Enter),
+                        (2.1, ArrowUp),
+                        (2.3, ArrowUp),
+                        (2.5, ArrowUp),
+                        (3.6, ArrowRight),
+                        (5.3, Escape),
+                        (6.1, ArrowDown),
+                        (6.4, Enter),
+                        (8.6, Escape),
+                        (9.1, ArrowUp),
+                        (9.4, Enter),
+                        (10., ArrowUp),
+                        (10.2, ArrowUp),
+                        (10.4, ArrowUp),
+                        (11., ArrowRight),
+                        (12.6, Escape),
+                        (13.25, ArrowDown),
+                        (13.55, Enter),
+                        (15.85, Escape),
+                        (16.25, ArrowUp),
+                        (16.55, Enter),
+                        (17., ArrowUp),
+                        (17.2, ArrowUp),
+                        (17.4, ArrowUp),
+                        (18., ArrowRight),
+                        (19.55, Escape),
+                        (20.2, ArrowDown),
+                        (20.5, Enter),
+                        (22.8, Escape),
+                    ] {
+                        keys.push((sec, key, sec + 0.065));
+                    }
+                }
                 "preferences" => {
                     for (sec, key) in [
                         (0.6, ArrowDown),
@@ -144,7 +187,8 @@ pub(super) fn scene(name: &str, dir: &str, stage: usize) -> Result<(Client, Scri
                         (6.75, ArrowLeft),
                         (7.1, ArrowDown),
                         (7.33, ArrowRight),
-                        (7.66, ArrowDown),
+                        (7.54, ArrowDown),
+                        (7.72, ArrowDown),
                         (7.92, Enter),
                         (8.35, Enter),
                         (9.07, KeyA),
@@ -821,6 +865,22 @@ fn press(
     *step = TimeUpdateStrategy::ManualDuration(Duration::from_secs_f64(dt));
     film.clock += dt;
     let now = film.clock;
+    if let Some(mut survey) = film.survey.take() {
+        let mut client = state.0.lock().unwrap();
+        if let Some(key) = survey
+            .input(&mut client, &mut film)
+            .expect("Navigation check")
+        {
+            let duration = if key == client.menu.prefs.keys.0[7] {
+                8.
+            } else {
+                1.
+            };
+            film.script
+                .extend([(now, key, true), (now + duration * dt, key, false)]);
+        }
+        film.survey = Some(survey);
+    }
     if film.mouse {
         const CLICKS: &[(f64, f32, f32)] = &[
             (0.72, 224., 442.),
@@ -850,6 +910,24 @@ fn press(
         if let Some(&(t, x, y)) = CLICKS.iter().rev().find(|v| v.0 <= now) {
             let down = now - t < dt;
             client.pointer.set(Some(Vec2::new(x, y)), down, down);
+        }
+    }
+    if let Some(plane) = film.field
+        && let Some(next) = walkthrough::play(&state.0.lock().unwrap(), now, plane)
+    {
+        film.script.extend(
+            next.into_iter()
+                .flat_map(|(a, k, b)| [(a, k, true), (b, k, false)]),
+        );
+        film.field = None;
+    }
+    // Exercise the same skip key as a spectator, only during an animation.
+    if film.skip_after.is_some_and(|t| now > t) && film.shown % 4 == 0 {
+        let client = state.0.lock().unwrap();
+        if client.show.is_some() && client.h.watching {
+            let key = client.menu.prefs.keys.0[6];
+            film.script
+                .extend([(now, key, true), (now + dt, key, false)]);
         }
     }
     let due: Vec<_> = film.script.iter().filter(|k| k.0 <= now).copied().collect();
@@ -1045,6 +1123,29 @@ pub fn run(args: &[String]) -> Result<(), String> {
             }
             (client, vec![], 0.)
         }
+    } else if name == "field" || name == "remap_all" {
+        let mut client = Client::load_front();
+        if args.iter().any(|v| v == "--save") {
+            client.restore_settings();
+        }
+        let script = if name == "field" {
+            let seed = option("--seed")
+                .unwrap_or_else(|| "57".into())
+                .parse()
+                .map_err(|_| "Invalid seed")?;
+            let map = option("--map").unwrap_or_else(|| "jungle".into());
+            let hard = option("--difficulty").as_deref() == Some("hard");
+            walkthrough::field(
+                &mut client,
+                &map,
+                seed,
+                hard,
+                args.iter().any(|v| v == "--clock"),
+            )?
+        } else {
+            walkthrough::keys()
+        };
+        (client, script, 0.)
     } else if name == "archive_play" {
         let client = Client::load_front();
         let file = option("--replay").ok_or("Specify a replay file")?;
@@ -1069,7 +1170,11 @@ pub fn run(args: &[String]) -> Result<(), String> {
         (client, script, 0.)
     } else {
         scene(
-            if name == "campaign" { "menu" } else { &name },
+            if matches!(name.as_str(), "campaign" | "survey") {
+                "menu"
+            } else {
+                &name
+            },
             &option("--map").unwrap_or_else(|| "jungle".into()),
             (number("--stage").unwrap_or(1.) as usize).saturating_sub(1),
         )?
@@ -1090,6 +1195,19 @@ pub fn run(args: &[String]) -> Result<(), String> {
             .parse()
             .map_err(|_| "Invalid seed")?;
         script = journey::start(&mut session, seed, number("--speed").unwrap_or(1.) as u32)?;
+    }
+    if name == "survey" && !args.iter().any(|v| v == "--save") {
+        return Err(
+            "The survey needs --save in a disposable folder to open its last replay".into(),
+        );
+    }
+    if matches!(name.as_str(), "languages" | "survey") && args.iter().any(|v| v == "--save") {
+        session.restore_settings();
+    }
+    if let Some(code) = option("--lang") {
+        let lang = crate::Language::parse(&code).ok_or("Expected --lang zh, en or ja")?;
+        session.menu.prefs.language = lang;
+        session.canvas.change_language(lang);
     }
     if let Some(id) = option("--avatar")
         && let Some(i) = session.h.members.iter().position(|&name| name == id)
@@ -1135,7 +1253,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
     } else {
         None
     };
-    let opening = name == "opening";
+    let opening = matches!(name.as_str(), "opening" | "field" | "remap_all");
     let film = Film {
         journey: journey::Journey {
             stop: args.iter().any(|v| v == "--until-result"),
@@ -1143,6 +1261,9 @@ pub fn run(args: &[String]) -> Result<(), String> {
             ..default()
         },
         mouse: name == "mouse",
+        skip_after: number("--skip-after"),
+        survey: (name == "survey").then(survey::Survey::default),
+        field: (name == "field").then(|| args.iter().any(|v| v == "--fly")),
         script: script
             .into_iter()
             .flat_map(|(a, k, b)| [(a, k, true), (b, k, false)])
@@ -1185,6 +1306,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
         ..default()
     };
     let mut app = App::new();
+    app.init_resource::<crate::scene::Preload>();
     if opening {
         app.init_resource::<crate::scene::Opening>();
     }

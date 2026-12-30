@@ -4,7 +4,7 @@ use ddt_core::{Game, Unit};
 
 pub fn stage(c: &Canvas, g: &Game) -> String {
     let title = if !g.map().title.is_empty() {
-        g.map().title.clone()
+        c.localized(&format!("map_{}", g.map().name), &g.map().title)
     } else if g.duel {
         c.word("duel")
     } else {
@@ -12,21 +12,34 @@ pub fn stage(c: &Canvas, g: &Game) -> String {
     };
     if g.duel {
         title
-    } else if g.data.hard {
-        format!(
-            "{} · {}{} {title}",
-            c.word("hard"),
-            g.stage + 1,
-            c.word("stage")
-        )
     } else {
-        format!(
-            "{}{}{}  {title}",
-            c.word("level"),
-            g.stage + 1,
-            c.word("stage")
-        )
+        let n = (g.stage + 1).to_string();
+        let key = if g.data.hard {
+            "stage_hard"
+        } else {
+            "stage_normal"
+        };
+        c.word(key).replace("{0}", &n).replace("{1}", &title)
     }
+}
+pub(super) fn stage_hint(c: &Canvas, g: &Game) -> String {
+    let room = g.map();
+    let Some(text) = c.words.get(&format!("tip_{}", room.name)) else {
+        return room.hint.clone();
+    };
+    let mut hint = text.to_owned();
+    if g.data.hard && !g.duel {
+        for change in &g.data.dungeon.hard {
+            if room.hint.contains(&change.hint) {
+                hint.push(' ');
+                hint.push_str(&c.localized(
+                    &format!("extra_{}_{}", change.kind, change.action),
+                    &change.hint,
+                ));
+            }
+        }
+    }
+    hint
 }
 pub(super) fn acting_skill<'a>(g: &Game, u: &'a Unit, p: Option<&'a Playback>) -> &'a str {
     if let Some(s) = p {
@@ -119,7 +132,10 @@ pub fn move_name(c: &Canvas, g: &Game, u: &Unit, skill: &str) -> String {
                 .iter()
                 .find(|a| a.id == skill && !a.title.is_empty())
         })
-        .map_or_else(|| c.word(skill), |a| a.title.clone())
+        .map_or_else(
+            || c.word(skill),
+            |a| c.localized(&format!("skill_{}_{skill}", u.kind), &a.title),
+        )
 }
 pub fn intent_icon(u: &Unit, id: &str) -> String {
     let id = if id == "approaching" {
@@ -170,7 +186,7 @@ pub fn description(c: &Canvas, g: &Game, u: &Unit, skill: &str, announced: i32) 
             return c.word("wind_test");
         }
         if let Some(m) = g.data.monsters[&u.kind].moves.first() {
-            return m.description.clone();
+            return c.localized(&format!("desc_{}_{}", u.kind, m.id), &m.description);
         }
     }
     if !u.alive() && matches!(u.kind.as_str(), "elder" | "younger") {
@@ -187,13 +203,18 @@ pub fn description(c: &Canvas, g: &Game, u: &Unit, skill: &str, announced: i32) 
                 .word(&format!("move_{skill}"))
                 .replace("{0}", &announced.to_string());
         }
-        return m.description.clone();
+        return c.localized(&format!("desc_{}_{}", u.kind, m.id), &m.description);
     }
     if let Some(v) = c.words.get(&format!("move_{skill}")) {
         return v.clone();
     }
-    if let Some(v) = def.traits.iter().find(|m| !m.description.is_empty()) {
-        return v.description.clone();
+    if let Some((idx, v)) = def
+        .traits
+        .iter()
+        .enumerate()
+        .find(|(_, m)| !m.description.is_empty())
+    {
+        return c.localized(&format!("note_{}_{idx}", u.kind), &v.description);
     }
     match u.kind.as_str() {
         "sprout" => return c.word("tree_help"),
@@ -216,12 +237,26 @@ pub fn ruler(c: &mut Canvas, g: &Game, h: &Hud) {
         .filter(|(_, u)| u.visible())
         .filter(|(_, u)| u.human() || u.alive() || matches!(u.kind.as_str(), "elder" | "younger"))
         .collect();
-    let columns = (ids.len().div_ceil(10)).clamp(1, 3);
-    let count = ids.len().div_ceil(columns);
-    let row = 31.min(224 / count.max(1) as i32);
-    let top = H - row * count as i32 - 29;
+    let columns = if ids.len() > 10 { 2 } else { 1 };
+    let count = ids.len().div_ceil(columns).max(1);
+    let w = (W - 26) / columns as i32;
+    let width = w - 343;
+    // Only grow the rows with a long explanation. The rest of the ruler
+    // remains visible even on a crowded orchard map.
+    let lines = ids
+        .iter()
+        .map(|(_, u)| description(c, g, u, &u.next_move, u.next_value))
+        .collect::<Vec<_>>();
+    let mut heights = vec![31.min(246 / count as i32); count];
+    for (j, desc) in lines.iter().enumerate() {
+        if c.width(desc, 13) > width {
+            heights[j % count] = 39;
+        }
+    }
+    let top = H - heights.iter().sum::<i32>() - 29;
     let y = top - 27;
     let mut markers = vec![];
+    let above = std::mem::replace(&mut c.layer, Layer::Grid);
     for i in 0..=span {
         // Screen-space projection of a vertical line is straight. Measure the
         // tick at its exact intersection with the baseline, also while zooming.
@@ -248,6 +283,7 @@ pub fn ruler(c: &mut Canvas, g: &Game, h: &Hud) {
         }
         markers.push((i, x));
     }
+    c.layer = above;
     c.round(8, y - 6, W - 16, 34, 9, INK);
     for (i, x) in markers {
         c.fill(x, y - 6, 2, if i % 5 == 0 { 11 } else { 7 }, GOLD);
@@ -262,31 +298,48 @@ pub fn ruler(c: &mut Canvas, g: &Game, h: &Hud) {
     let hint = if g.map().hint.is_empty() {
         c.word("guide_duel")
     } else {
-        g.map().hint.clone()
+        stage_hint(c, g)
     };
-    c.round(80, 107, 1120, 40, 11, INK);
-    c.center(
-        640,
-        113,
-        18,
+    let summary = format!("{}   ·   {hint}", stage(c, g));
+    let (first, second) = c.pair(&summary, W - 380, 16);
+    let height = if second.is_empty() { 40 } else { 52 };
+    c.round(14, 107, W - 28, height, 11, INK);
+    let who = tags::name(c, h, g, g.current);
+    c.round(21, 111, 290, 32, 9, 0x594124);
+    c.words_fit(
+        33,
+        115,
+        268,
+        16,
         GOLD,
-        &format!("{}    ·    {hint}", stage(c, g)),
+        &c.word("ruler_origin").replace("{0}", &who),
     );
-    let w = (W - 26) / columns as i32;
+    if second.is_empty() {
+        c.words_fit(328, 113, W - 361, 18, LIGHT, first);
+    } else {
+        c.words_fit(328, 109, W - 361, 16, LIGHT, first);
+        c.words_fit(328, 131, W - 361, 16, LIGHT, second);
+    }
     c.panel("slate", 8, top, W - 16, H - top - 5);
     for (j, (i, u)) in ids.iter().enumerate() {
         let x = 16 + (j / count) as i32 * w;
-        let y = top + 12 + (j % count) as i32 * row;
+        let base = top + 12 + heights[..j % count].iter().sum::<i32>();
+        let row = heights[j % count];
+        let y = base + (row - 29) / 2;
         let sz = 15.min(row - 4).max(11);
-        if j % 2 == 0 {
-            c.round(x + 3, y, w - 6, row, 5, 0x304343);
+        let origin = *i == g.current;
+        if origin {
+            c.round(x + 3, base, w - 6, row, 5, 0x594124);
+            c.fill(x + 3, base + 2, 3, row - 4, GOLD);
+        } else if j % 2 == 0 {
+            c.round(x + 3, base, w - 6, row, 5, 0x304343);
         }
         let ink = battle::tint(g, *i);
-        c.icon(x + 5, y, row, &battle::icon(g, h, *i));
+        c.icon(x + 5, y, 29, &battle::icon(g, h, *i));
         let title = tags::name(c, h, g, *i);
-        c.words_fit(x + 40, y + 4, 90, sz, ink, &title);
+        c.words_fit(x + 40, y + 4, 111, sz, ink, &title);
         let hp = format!("{} / {}", u.hp.max(0), u.hp_max);
-        c.words_fit(x + 131, y + 4, 100, sz, LIGHT, &hp);
+        c.words_fit(x + 163, y + 4, 81, sz, LIGHT, &hp);
         let dx = u.x - g.actor().x;
         let dir = if dx < -0.05 {
             "←"
@@ -296,16 +349,26 @@ pub fn ruler(c: &mut Canvas, g: &Game, h: &Hud) {
             ""
         };
         let d = dx.abs();
+        let distance = if origin {
+            c.word("ruler_zero")
+        } else {
+            format!("{dir}{d:.1}{}", c.word("distance"))
+        };
         c.words_fit(
-            x + 234,
+            x + 249,
             y + 4,
-            65,
+            68,
             sz,
-            0xd2cbb3,
-            &format!("{dir}{d:.1}{}", c.word("distance")),
+            if origin { GOLD } else { 0xd2cbb3 },
+            &distance,
         );
-        let words = description(c, g, u, &u.next_move, u.next_value);
-        c.words_fit(x + 300, y + 4, w - 314, sz, 0xd9e8df, &words);
+        if row >= 39 && c.width(&lines[j], 13) > width {
+            let (a, b) = c.pair(&lines[j], width, 13);
+            c.words_fit(x + 325, base, width, 14, 0xd9e8df, a);
+            c.words_fit(x + 325, base + 18, width, 14, 0xd9e8df, b);
+        } else {
+            c.words_fit(x + 325, y + 4, width, sz, 0xd9e8df, &lines[j]);
+        }
     }
 }
 pub fn error(c: &mut Canvas, e: &str) {
@@ -336,20 +399,44 @@ pub fn error(c: &mut Canvas, e: &str) {
     let top = (H - panel) / 2 + 12;
     c.panel("slate", 92, top, 1096, panel);
     c.panel("wood", 387, top - 28, 506, 76);
-    c.center(W / 2, top - 9, 27, 0xfff1cf, &c.word("error_title"));
+    let settings = e.starts_with("ddt.local.json");
+    let replay =
+        !settings && (e.contains("replays/") || e.contains("replays\\") || e.contains(".json  "));
+    let title = if settings {
+        "error_settings"
+    } else if replay {
+        "error_replay"
+    } else {
+        "error_title"
+    };
+    c.centered(W / 2, top - 9, 458, 27, 0xfff1cf, &c.word(title));
     c.round(141, top + 78, 998, height, 12, 0x102328);
     let mut y = top + 99;
     for line in lines {
         c.text(176, y, 19, LIGHT, &line);
         y += 28;
     }
-    let hint = if e.contains("unknown field") {
+    let hint = if settings {
+        "settings_readonly"
+    } else if replay {
+        "replay_check"
+    } else if e.contains("unknown field") {
         "unknown_field"
     } else {
         "error_hint"
     };
-    c.center(W / 2, top + panel - 91, 19, 0xffda89, &c.word(hint));
-    c.center(W / 2, top + panel - 54, 17, 0xcde2d0, &c.word("dismiss"));
+    c.centered(W / 2, top + panel - 91, 980, 19, 0xffda89, &c.word(hint));
+    c.center(
+        W / 2,
+        top + panel - 54,
+        17,
+        0xcde2d0,
+        &c.word(if settings || replay {
+            "dismiss_error"
+        } else {
+            "dismiss"
+        }),
+    );
 }
 
 #[test]

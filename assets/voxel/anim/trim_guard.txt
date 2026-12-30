@@ -1,0 +1,30 @@
+clip idle
+length 48
+loop
+key 0 smooth
+  bracer0 pos 0.42 0 0
+  bracer2 pos 0.42 0 0
+key 6 smooth
+  bracer0 pos 0.3 -0.53 0
+  bracer2 pos 0.3 0.53 0
+key 12 smooth
+  bracer0 pos 0 -0.75 0
+  bracer2 pos 0 0.75 0
+key 18 smooth
+  bracer0 pos -0.3 -0.53 0
+  bracer2 pos -0.3 0.53 0
+key 24 smooth
+  bracer0 pos -0.42 -0 0
+  bracer2 pos -0.42 0 0
+key 30 smooth
+  bracer0 pos -0.3 0.53 0
+  bracer2 pos -0.3 -0.53 0
+key 36 smooth
+  bracer0 pos -0 0.75 0
+  bracer2 pos -0 -0.75 0
+key 42 smooth
+  bracer0 pos 0.3 0.53 0
+  bracer2 pos 0.3 -0.53 0
+key 48 smooth
+  bracer0 pos 0.42 0 0
+  bracer2 pos 0.42 -0 0

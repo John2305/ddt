@@ -1,0 +1,119 @@
+clip idle
+length 32
+loop
+key 0 smooth
+  cage rot 0 0 0
+  tail rot 0 0 0 scale 1
+  flame rot 0 0 0 scale 1
+  root scale 0.5
+key 6 smooth
+  cage rot -5 0 0
+  tail rot 0 0 5 scale 0.88 1.14 1
+  flame rot 0 0 10 scale 1.1
+key 12 smooth
+  cage rot 3 0 0
+  tail rot 0 0 -3 scale 1.04 0.96 1
+  flame rot 0 0 -6 scale 0.96
+key 21 smooth
+  cage rot -4 0 0
+  tail rot 0 0 4 scale 0.93 1.08 1
+  flame rot 0 0 8 scale 1.06
+key 27 smooth
+  cage rot 4 0 0
+  tail rot 0 0 -4 scale 1.02 0.98 1
+  flame rot 0 0 -8 scale 0.94
+key 32 smooth
+  cage rot 0 0 0
+  tail rot 0 0 0 scale 1
+  flame rot 0 0 0 scale 1
+  root scale 0.5
+
+clip burst
+length 34
+event release 6
+key 0 smooth
+  cage scale 1
+  tail scale 1
+  flame scale 1
+  rim scale 0
+  ray_0 pos 0 0 0 rot 0 0 0 scale 0
+  ray_1 pos 0 0 0 rot 0 0 0 scale 0
+  ray_2 pos 0 0 0 rot 0 0 0 scale 0
+  ray_3 pos 0 0 0 rot 0 0 0 scale 0
+  ray_4 pos 0 0 0 rot 0 0 0 scale 0
+  ray_5 pos 0 0 0 rot 0 0 0 scale 0
+  ray_6 pos 0 0 0 rot 0 0 0 scale 0
+  ray_7 pos 0 0 0 rot 0 0 0 scale 0
+  root scale 0.5
+key 3 smooth
+  cage scale 0.83
+  tail scale 0.41
+  flame scale 1.26
+key 4 smooth
+  ray_0 pos 0 0 0 rot 0 0 0 scale 0
+  ray_2 pos 0 0 0 rot 0 0 90 scale 0
+  ray_4 pos 0 0 0 rot 0 0 180 scale 0
+  ray_6 pos 0 0 0 rot 0 0 270 scale 0
+key 6 out
+  cage scale 0.7
+  tail scale 0
+  flame scale 2.75
+  rim scale 0.56
+key 6 smooth
+  ray_1 pos 0 0 0 rot 0 0 45 scale 0
+  ray_3 pos 0 0 0 rot 0 0 135 scale 0
+  ray_5 pos 0 0 0 rot 0 0 225 scale 0
+  ray_7 pos 0 0 0 rot 0 0 315 scale 0
+key 8 smooth
+  ray_0 pos 5 0 0 rot 0 0 0 scale 1.26
+  ray_2 pos 0 5 0 rot 0 0 90 scale 1.26
+  ray_4 pos -5 0 0 rot 0 0 180 scale 1.26
+  ray_6 pos -0 -5 0 rot 0 0 270 scale 1.26
+key 10 out
+  cage scale 0
+  flame scale 1.88
+  rim scale 1.44
+key 10 smooth
+  ray_1 pos 3.54 3.54 0 rot 0 0 45 scale 1.26
+  ray_3 pos -3.54 3.54 0 rot 0 0 135 scale 1.26
+  ray_5 pos -3.54 -3.54 0 rot 0 0 225 scale 1.26
+  ray_7 pos 3.54 -3.54 0 rot 0 0 315 scale 1.26
+key 16 smooth
+  flame scale 1.11
+  rim scale 1.92
+  ray_0 pos 18 0 0 rot 0 0 0 scale 0.88
+  ray_2 pos 0 18 0 rot 0 0 90 scale 0.88
+  ray_4 pos -18 0 0 rot 0 0 180 scale 0.88
+  ray_6 pos -0 -18 0 rot 0 0 270 scale 0.88
+key 18 smooth
+  ray_1 pos 12.73 12.73 0 rot 0 0 45 scale 0.88
+  ray_3 pos -12.73 12.73 0 rot 0 0 135 scale 0.88
+  ray_5 pos -12.73 -12.73 0 rot 0 0 225 scale 0.88
+  ray_7 pos 12.73 -12.73 0 rot 0 0 315 scale 0.88
+key 21 smooth
+  flame scale 0.73
+  rim scale 0
+key 28 smooth
+  ray_0 pos 31 0 0 rot 0 0 0 scale 0
+  ray_2 pos 0 31 0 rot 0 0 90 scale 0
+  ray_4 pos -31 0 0 rot 0 0 180 scale 0
+  ray_6 pos -0 -31 0 rot 0 0 270 scale 0
+key 30 smooth
+  ray_1 pos 21.92 21.92 0 rot 0 0 45 scale 0
+  ray_3 pos -21.92 21.92 0 rot 0 0 135 scale 0
+  ray_5 pos -21.92 -21.92 0 rot 0 0 225 scale 0
+  ray_7 pos 21.92 -21.92 0 rot 0 0 315 scale 0
+key 34 smooth
+  cage scale 0
+  tail scale 0
+  flame scale 0
+  rim scale 0
+  ray_0 pos 0 0 0 rot 0 0 0 scale 0
+  ray_1 pos 0 0 0 rot 0 0 0 scale 0
+  ray_2 pos 0 0 0 rot 0 0 0 scale 0
+  ray_3 pos 0 0 0 rot 0 0 0 scale 0
+  ray_4 pos 0 0 0 rot 0 0 0 scale 0
+  ray_5 pos 0 0 0 rot 0 0 0 scale 0
+  ray_6 pos 0 0 0 rot 0 0 0 scale 0
+  ray_7 pos 0 0 0 rot 0 0 0 scale 0
+  root scale 0.5

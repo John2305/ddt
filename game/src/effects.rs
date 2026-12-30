@@ -181,6 +181,30 @@ impl Effects {
                         }
                     }
                     "dig" => debris(&mut b, &g.ground, cue, t, palette),
+                    "land" if show.lost_plane => {
+                        if t < 0.61 {
+                            let k = t / 0.61;
+                            let p = at.extend(0.15);
+                            motifs::ring(
+                                &mut b,
+                                p,
+                                0.22 + 1.1 * k,
+                                0.064 * (1. - k),
+                                FRAC_PI_2,
+                                0xb5ecff,
+                            );
+                            for i in 0..19 {
+                                let side = if i % 2 == 0 { 1. } else { -1. };
+                                let offset = Vec3::new(
+                                    side * (0.2 + hash(i) * 1.45) * k,
+                                    (1.8 + hash(i + 7) * 2.6) * k * (1. - k),
+                                    hash(i + 21) * 0.36,
+                                );
+                                let r = (1. - k) * 0.096;
+                                b.oval(p + offset, Vec3::new(r, 1.46 * r, r), 0xe0faff, 8);
+                            }
+                        }
+                    }
                     "land" if t < 0.29 && !show.orchard_interception() => {
                         dust(&mut b, at, t, palette.root, 0.92)
                     }
@@ -265,6 +289,7 @@ fn projectiles(
     } else {
         ("shot_normal", 0xffffbf, 0xff8d24)
     };
+    let mut markers = Vec::<i32>::new();
     for (i, path) in show.motion.paths.iter().enumerate() {
         let Some((p, done)) = flight(path, show.time) else {
             continue;
@@ -391,7 +416,11 @@ fn projectiles(
                 let tr = Transform::from_translation(p.extend(0.))
                     .with_rotation(Quat::from_rotation_y(dir * FRAC_PI_2));
                 cast.draw(props, &format!("shot{i}"), model, tr, &default(), false);
-            } else if show.motion.plane && !show.orchard_interception() && elapsed - tail < 0.24 {
+            } else if show.motion.plane
+                && !show.lost_plane
+                && !show.orchard_interception()
+                && elapsed - tail < 0.24
+            {
                 // Fold the wings into the landing puff, then sweep the tip away.
                 let t = (elapsed - tail) as f32 / 0.24;
                 let dir = (p.x - xy(path.points[0]).x).signum();
@@ -408,7 +437,7 @@ fn projectiles(
         }
         let screen = c.lens.project(p);
         if !matches!(model, "loose_brick" | "brass_gear" | "thorn_ray")
-            && (screen.y < 99. || !(18.0..1262.).contains(&screen.x))
+            && (screen.y < 133. || !(18.0..1262.).contains(&screen.x))
         {
             let dir = if screen.x < 18. {
                 "←"
@@ -417,12 +446,16 @@ fn projectiles(
             } else {
                 "↑"
             };
-            c.label(
-                (screen.x as i32).clamp(68, W - 68),
-                99,
-                &format!("{dir} {:.1}", p.y),
-                tone,
-            );
+            let x = (screen.x as i32).clamp(55, W - 55);
+            if let Some(px) = (0..=markers.len() as i32)
+                .flat_map(|n| [x - 82 * n, x + 82 * n])
+                .find(|&v| {
+                    (55..=W - 55).contains(&v) && markers.iter().all(|&m| (m - v).abs() >= 80)
+                })
+            {
+                markers.push(px);
+                c.label(px, 144, &format!("{dir} {:.1}", p.y), tone);
+            }
         }
         let before = flight(path, (show.time - DT).max(path.delay as f64 * DT)).map_or(p, |v| v.0);
         let ahead = flight(path, show.time + DT).map_or(p, |v| v.0);
@@ -675,7 +708,13 @@ pub fn chip(g: &Ground, p: Vec2, mut velocity: Vec2, t: f32, r: f32) -> (Vec2, u
     }
     (at, bounces)
 }
-pub fn feedback(c: &mut Canvas, g: &Game, s: &Playback, tags: &mut crate::view::tags::Names) {
+pub fn feedback(
+    c: &mut Canvas,
+    g: &Game,
+    h: &Hud,
+    s: &Playback,
+    tags: &mut crate::view::tags::Names,
+) {
     let grouped = s
         .attack
         .as_ref()
@@ -711,15 +750,24 @@ pub fn feedback(c: &mut Canvas, g: &Game, s: &Playback, tags: &mut crate::view::
                 facing: cue.facing,
                 event,
             };
-            numbers(c, g, &summary, s.elapsed(cue), tags, false);
+            numbers(c, g, h, &summary, s.elapsed(cue), tags, false);
         } else {
-            numbers(c, g, cue, s.elapsed(cue), tags, !s.motion.paths.is_empty())
+            numbers(
+                c,
+                g,
+                h,
+                cue,
+                s.elapsed(cue),
+                tags,
+                !s.motion.paths.is_empty(),
+            )
         }
     }
 }
 fn numbers(
     c: &mut Canvas,
     g: &Game,
+    h: &Hud,
     cue: &Cue,
     t: f32,
     tags: &mut crate::view::tags::Names,
@@ -740,7 +788,12 @@ fn numbers(
     if heal && val == 0 {
         return;
     }
-    let Some(u) = g.units.iter().find(|u| u.id == cue.target()) else {
+    let Some((seat, u)) = g
+        .units
+        .iter()
+        .enumerate()
+        .find(|(_, u)| u.id == cue.target())
+    else {
         return;
     };
     let point = timeline::point(&e["impact"]);
@@ -875,23 +928,39 @@ fn numbers(
     } else {
         c.word(badge)
     };
+    let label = if !heal && u.human() && g.actor().kind == "roller" {
+        let target = crate::view::tags::name(c, h, g, seat);
+        if label.is_empty() {
+            target
+        } else {
+            format!("{target} · {label}")
+        }
+    } else {
+        label
+    };
     let dw = c.width(&digits, size);
-    let width = dw.max(c.width(&label, 15) + 4);
-    let pad = if badge.is_empty() { 0 } else { 18 };
-    let (x, top) = tags.number(
-        at.x as i32 - dw / 2,
+    let lw = c.width(&label, 15);
+    let width = dw.max(lw) + 8;
+    let pad = if label.is_empty() { 0 } else { 19 };
+    let (left, top) = tags.number(
+        at.x as i32 - width / 2,
         at.y as i32 - 22 - pad,
         width,
         size + pad + 8,
     );
+    let x = left + (width - dw) / 2;
     let y = top + pad;
     for (dx, dy) in [(-2, -1), (-2, 2), (2, -1), (2, 2), (0, 3)] {
         c.text(x + dx, y + dy, size, shadow, &digits);
     }
     c.text(x, y, size, color, &digits);
-    if !badge.is_empty() {
-        c.text(x + 4, y - 15, 15, shadow, &label);
-        c.text(x + 3, y - 17, 15, color, &label);
+    if !label.is_empty() {
+        let x = left + (width - lw) / 2;
+        for dx in [-1, 1] {
+            c.text(x + dx, top + 2, 15, shadow, &label);
+            c.text(x + dx, top, 15, shadow, &label);
+        }
+        c.text(x, top + 1, 15, color, &label);
     }
 }
 

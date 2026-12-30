@@ -65,6 +65,7 @@ pub struct Playback {
     pub attack: Option<actors::Attack>,
     pub auto_draw: f64,
     pub finish: Option<(f64, Point)>,
+    pub lost_plane: bool,
 }
 impl Playback {
     pub fn from_action(mut before: Game, after: &Game, rate: f64, automated: bool) -> Self {
@@ -203,6 +204,22 @@ impl Playback {
         } else {
             tail
         };
+        // An out-of-bounds plane downs its rider without updating the rule
+        // position. The cutaway follows the last observed flight sample.
+        // Leave the events in the tape and in the resolved game untouched.
+        let lost_plane = before.duel
+            && motion.plane
+            && after.result.is_some()
+            && cues
+                .iter()
+                .any(|c| c.kind() == "land" && c.event["out"] == true);
+        if lost_plane && let Some(end) = motion.paths.first().and_then(|p| p.points.last()) {
+            for c in &mut cues {
+                if c.target() == before.actor().id && matches!(c.kind(), "land" | "down") {
+                    c.at = *end;
+                }
+            }
+        }
         let finish = if before.duel && after.result.is_some() {
             cues.iter()
                 .rev()
@@ -232,6 +249,7 @@ impl Playback {
             attack: None,
             auto_draw,
             finish,
+            lost_plane,
         };
         play.advance(0., after);
         play
@@ -379,6 +397,9 @@ impl Playback {
         self.cues
             .iter()
             .find(|e| e.kind() == "fire" && e.event["shot"].as_u64() == Some(shot as u64))
+    }
+    pub fn departed(&self) -> bool {
+        self.lost_plane && self.finish.is_some_and(|(at, _)| self.time + 1e-8 >= at)
     }
     pub fn flying(&self) -> bool {
         if self.orchard_airborne() {

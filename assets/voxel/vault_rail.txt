@@ -1,0 +1,282 @@
+# Static ceiling rail. Centre at the origin. Repeat every 80 voxels on x.
+model vault_rail
+
+part track_0
+joint 0 0 0
+pivot 40 3 6
+size 20 6 12
+layer 0
+....................
+ffff............ffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffff............ffff
+....................
+layer 1
+....................
+ffff....zzzz....ffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+ffff....zzzz....ffff
+....................
+layer 2-3
+iiii.....LL.....iiii
+iiii....zLLz....iiii
+iiii...8zzzz8...iiii
+iiii...8zzzz8...iiii
+iiiieee8zzzz8eeeiiii
+iiiieee8zzzz8eeeiiii
+iiiieee8zzzz8eeeiiii
+iiiieee8zzzz8eeeiiii
+iiii...8zzzz8...iiii
+iiii...8zzzz8...iiii
+iiii....zLLz....iiii
+iiii.....LL.....iiii
+layer 4
+....................
+ffff....zzzz....ffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+ffff....zzzz....ffff
+....................
+layer 5
+....................
+ffff............ffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+ffff............ffff
+....................
+
+part track_1
+joint 0 0 0
+pivot 20 3 6
+size 20 6 12
+layer 0
+....................
+ffff............ffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffff............ffff
+....................
+layer 1
+....................
+ffff....zzzz....ffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+ffff....zzzz....ffff
+....................
+layer 2-3
+iiii.....LL.....iiii
+iiii....zLLz....iiii
+iiii...8zzzz8...iiii
+iiii...8zzzz8...iiii
+iiiieee8zzzz8eeeiiii
+iiiieee8zzzz8eeeiiii
+iiiieee8zzzz8eeeiiii
+iiiieee8zzzz8eeeiiii
+iiii...8zzzz8...iiii
+iiii...8zzzz8...iiii
+iiii....zLLz....iiii
+iiii.....LL.....iiii
+layer 4
+....................
+ffff....zzzz....ffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+ffff....zzzz....ffff
+....................
+layer 5
+....................
+ffff............ffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+ffff............ffff
+....................
+
+part track_2
+joint 0 0 0
+pivot 0 3 6
+size 20 6 12
+layer 0
+....................
+ffff............ffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffff............ffff
+....................
+layer 1
+....................
+ffff....zzzz....ffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+ffff....zzzz....ffff
+....................
+layer 2-3
+iiii.....LL.....iiii
+iiii....zLLz....iiii
+iiii...8zzzz8...iiii
+iiii...8zzzz8...iiii
+iiiieee8zzzz8eeeiiii
+iiiieee8zzzz8eeeiiii
+iiiieee8zzzz8eeeiiii
+iiiieee8zzzz8eeeiiii
+iiii...8zzzz8...iiii
+iiii...8zzzz8...iiii
+iiii....zLLz....iiii
+iiii.....LL.....iiii
+layer 4
+....................
+ffff....zzzz....ffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+ffff....zzzz....ffff
+....................
+layer 5
+....................
+ffff............ffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+ffff............ffff
+....................
+
+part track_3
+joint 0 0 0
+pivot -20 3 6
+size 20 6 12
+layer 0
+....................
+ffff............ffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffffiii888888iiiffff
+ffff............ffff
+....................
+layer 1
+....................
+ffff....zzzz....ffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+ffff....zzzz....ffff
+....................
+layer 2-3
+iiii.....LL.....iiii
+iiii....zLLz....iiii
+iiii...8zzzz8...iiii
+iiii...8zzzz8...iiii
+iiiieee8zzzz8eeeiiii
+iiiieee8zzzz8eeeiiii
+iiiieee8zzzz8eeeiiii
+iiiieee8zzzz8eeeiiii
+iiii...8zzzz8...iiii
+iiii...8zzzz8...iiii
+iiii....zLLz....iiii
+iiii.....LL.....iiii
+layer 4
+....................
+ffff....zzzz....ffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+fffffff8zzzz8fffffff
+ffff....zzzz....ffff
+....................
+layer 5
+....................
+ffff............ffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+fffffff888888fffffff
+ffff............ffff
+....................

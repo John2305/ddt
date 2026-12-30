@@ -230,6 +230,16 @@ impl Default for Rules {
         toml::from_str(include_str!("../../config/rules.toml")).unwrap()
     }
 }
+/// The data files lie beside the program. Cargo starts tests inside their own
+/// package, one folder further down.
+pub(crate) fn folder() -> &'static Path {
+    let (here, above) = (Path::new("config"), Path::new("../config"));
+    if !here.is_dir() && above.is_dir() {
+        above
+    } else {
+        here
+    }
+}
 fn parse<T: serde::de::DeserializeOwned>(path: &Path, text: &str) -> Result<T, String> {
     toml::from_str(text).map_err(|e| {
         let message = e.message();
@@ -281,9 +291,9 @@ impl Data {
         Ok(())
     }
     pub fn dungeons() -> Result<Vec<String>, String> {
-        let dir = Path::new("config/dungeons");
+        let dir = folder().join("dungeons");
         let mut entries = Vec::new();
-        for entry in fs::read_dir(dir).map_err(|e| format!("{}: {e}", dir.display()))? {
+        for entry in fs::read_dir(&dir).map_err(|e| format!("{}: {e}", dir.display()))? {
             let p = entry.map_err(|e| e.to_string())?.path();
             if p.extension().is_some_and(|e| e == "toml") {
                 let dungeon: Dungeon = read(&p)?;
@@ -300,7 +310,7 @@ impl Data {
         Ok(entries.into_iter().map(|(_, s)| s).collect())
     }
     pub fn load(name: &str) -> Result<Self, String> {
-        Self::load_from(Path::new("config"), name)
+        Self::load_from(folder(), name)
     }
     fn load_from(root: &Path, name: &str) -> Result<Self, String> {
         if name.trim().is_empty() || name.contains(['/', '\\', ':']) || matches!(name, "." | "..") {

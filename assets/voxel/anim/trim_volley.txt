@@ -1,0 +1,30 @@
+clip idle
+length 48
+loop
+key 0 smooth
+  pearl0 pos 0 -1.21 0
+  pearl2 pos 0 1.21 0
+key 6 smooth
+  pearl0 pos 1.07 -0.86 -1.06
+  pearl2 pos 1.07 0.86 1.06
+key 12 smooth
+  pearl0 pos 1.51 -0 -1.5
+  pearl2 pos 1.51 0 1.5
+key 18 smooth
+  pearl0 pos 1.07 0.86 -1.06
+  pearl2 pos 1.07 -0.86 1.06
+key 24 smooth
+  pearl0 pos 0 1.21 -0
+  pearl2 pos 0 -1.21 0
+key 30 smooth
+  pearl0 pos -1.07 0.86 1.06
+  pearl2 pos -1.07 -0.86 -1.06
+key 36 smooth
+  pearl0 pos -1.51 0 1.5
+  pearl2 pos -1.51 -0 -1.5
+key 42 smooth
+  pearl0 pos -1.07 -0.86 1.06
+  pearl2 pos -1.07 0.86 -1.06
+key 48 smooth
+  pearl0 pos -0 -1.21 0
+  pearl2 pos -0 1.21 -0

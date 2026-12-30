@@ -65,18 +65,73 @@ fn lanes(b: &mut Batch, u: &Unit, t: f32) {
         }
     }
 }
+// Find a shell-wide run of columns around this sight. A narrow bore
+// through the middle does not clear the two lips. Both limits in the
+// rolling rule are strict, even at exact multiples of a cell.
+fn gap(g: &Game, u: &Unit, x: f64) -> (f64, f64, bool) {
+    const EPS: f64 = 1e-8;
+    let ground = &g.ground;
+    let c = ground.cell;
+    let rim = ((g.map().ground / c).round() as usize).min(ground.height);
+    let depth = g.data.monsters[&u.kind]
+        .moves
+        .iter()
+        .find(|m| m.id == "roll")
+        .map_or(u.height * 0.5, |m| m.radius);
+    let needed = ((u.width + EPS) / c).floor() as usize + 1;
+    let cols = ground.cols(x - u.width, x + u.width);
+    let first = cols.start;
+    let heights: Vec<_> = cols
+        .map(|i| {
+            let mut h = rim;
+            while h > 0 && ground.tiles[(h - 1) * ground.width + i] == 0 {
+                h -= 1;
+            }
+            h
+        })
+        .collect();
+    let blocked = |h: usize| (rim - h) as f64 * c <= depth + EPS;
+    let center = |start: usize| ((first + start) as f64 + 0.5 * needed as f64) * c;
+    let Some((i, span)) = heights.windows(needed).enumerate().min_by_key(|(i, run)| {
+        (
+            run.iter().filter(|&&h| blocked(h)).count(),
+            ((center(*i) - x).abs() / c * 100.).round() as usize,
+        )
+    }) else {
+        return (x, rim as f64 * c, false);
+    };
+    // Aim at the remaining soil, not the empty original midpoint.
+    if let Some((j, &h)) = span
+        .iter()
+        .enumerate()
+        .filter(|(_, h)| blocked(**h))
+        .min_by_key(|(j, h)| {
+            let col = first + i + j;
+            let stone = **h > 0 && ground.tiles[(**h - 1) * ground.width + col] == 2;
+            (
+                stone,
+                (((col as f64 + 0.5) * c - x).abs() / c * 100.).round() as usize,
+            )
+        })
+    {
+        return (((first + i + j) as f64 + 0.5) * c, h as f64 * c, false);
+    }
+    (
+        center(i),
+        span.iter().max().copied().unwrap_or(0) as f64 * c,
+        true,
+    )
+}
+
 fn track(b: &mut Batch, g: &Game, u: &Unit, p: Option<&Playback>, t: f32) {
     let active = p
         .and_then(|s| s.attack.as_ref().filter(|a| s.time >= a.hit))
         .is_some()
         && g.actor().id == u.id;
     let y = g.map().ground as f32;
-    for [x, marker] in g.pit_markers() {
-        let floor = g
-            .ground
-            .surface(x, g.ground.top(), g.r().cell)
-            .unwrap_or(0.);
-        if floor < marker - 0.28 {
+    for [marker, _] in g.pit_markers() {
+        let (x, floor, open) = gap(g, u, marker);
+        if open {
             if u.status("stuck") == 0 {
                 motifs::mark(b, Vec2::new(x as f32, floor as f32), 0.76, t, 0x61ffc9);
             }
@@ -426,17 +481,26 @@ pub(super) fn branch(b: &mut Batch, anchor: Vec2, t: f32) {
     let joint = tip + Vec3::new(direction * 0.16, 0.18, -0.12);
     let arm = joint + Vec3::new(direction * 0.75, 0.22, -0.18);
     let elbow = arm + Vec3::new(direction * 0.5, 0.16, -0.3);
-    b.rod(tip, joint, 0.028, 0x735125);
-    b.rod(joint, arm, 0.055, 0x90512b);
-    b.rod(arm, elbow, 0.09, 0x804527);
     let base = elbow + Vec3::new(direction * 0.18, 0.75, -0.14);
-    b.rod(elbow, base, 0.12, 0x6d3b29);
     let fork = base + Vec3::new(direction * 0.32, 0.51, -0.94);
     let trunk = fork + Vec3::new(direction * 0.52, -2.36, -0.67);
     let foot = Vec3::new(trunk.x + 0.24 * direction, 2.36, -2.51);
-    b.rod(fork, base, 0.17, 0x744529);
-    b.rod(fork, trunk, 0.204, 0x825737);
-    b.rod(trunk, foot, 0.28, 0x775334);
+    let wood = [
+        (tip, 0.021, 0x735125),
+        (joint, 0.045, 0x90512b),
+        (arm, 0.069, 0x804527),
+        (elbow, 0.093, 0x6d3b29),
+        (base, 0.125, 0x744529),
+        (fork, 0.186, 0x825737),
+        (trunk, 0.231, 0x775334),
+        (foot, 0.35, 0x775334),
+    ];
+    for (i, &(p, r, tone)) in wood.iter().enumerate() {
+        b.oval(p, Vec3::splat(r), tone, 10);
+        if let Some(&(next, nr, _)) = wood.get(i + 1) {
+            b.taper(p, next, r, nr, tone);
+        }
+    }
     for i in 0..8 {
         let angle = i as f32 * TAU / 8.;
         let q = fork + Vec3::new(angle.cos() * 0.89, 0.48 + angle.sin() * 0.67, -0.32);
@@ -448,7 +512,7 @@ pub(super) fn branch(b: &mut Batch, anchor: Vec2, t: f32) {
         );
     }
     let twig = joint + Vec3::new(-direction * 0.41, 0.21, -0.14);
-    b.rod(joint, twig, 0.034, 0x794922);
+    b.taper(joint, twig, 0.038, 0.016, 0x794922);
     for j in 0..10 {
         let a = j as f32 * 2.4;
         let r = if j < 2 {
@@ -471,4 +535,38 @@ pub(super) fn branch(b: &mut Batch, anchor: Vec2, t: f32) {
             10,
         );
     }
+}
+
+#[test]
+fn only_a_contiguous_opening_wider_than_the_shell_turns_green() {
+    let _ = crate::tests::duel();
+    let (client, _, _) = crate::capture::scene("rebound", "orchard", 2).unwrap();
+    let mut g = client.mode.as_ref().unwrap().game().clone();
+    let u = g.units.iter().find(|v| v.kind == "roller").unwrap().clone();
+    let x = g.pit_markers()[0][0];
+    let (target, _, open) = gap(&g, &u, x);
+    assert!(!open);
+    let c = g.ground.cell;
+    let rim = (g.map().ground / c).round() as usize;
+    let col = (target / c).floor() as usize;
+    let paint = |g: &mut Game, i: usize, depth: f64| {
+        let h = rim - (depth / c).round() as usize;
+        for j in 0..rim {
+            g.ground.tiles[j * g.ground.width + i] = u8::from(j < h);
+        }
+    };
+    paint(&mut g, col, 1.05);
+    let (remaining, _, open) = gap(&g, &u, x);
+    assert!(!open && (target - remaining).abs() > c * 0.9);
+    let left = ((x - u.width * 0.5) / c).round() as usize;
+    let end = left + (u.width / c).round() as usize;
+    for i in g.ground.cols(x - u.width, x + u.width) {
+        paint(&mut g, i, if (left..end).contains(&i) { 1.05 } else { 0. });
+    }
+    assert!(!gap(&g, &u, x).2);
+    paint(&mut g, end, 0.8);
+    assert!(!gap(&g, &u, x).2);
+    paint(&mut g, end, 0.8 + c);
+    assert!(gap(&g, &u, x).2);
+    assert!(!gap(&g, &u, g.pit_markers()[1][0]).2);
 }

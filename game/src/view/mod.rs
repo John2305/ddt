@@ -2,6 +2,8 @@ mod battle;
 mod cards;
 mod duel;
 mod info;
+#[cfg(test)]
+mod layout_tests;
 mod skin;
 pub mod sound;
 pub mod tactics;
@@ -28,8 +30,30 @@ const MUTED: Ink = 0xb5c4d3;
 const GOLD: Ink = 0xffda61;
 const TEAM: [Ink; 3] = [0x37c47c, 0xff922f, 0x6fdcff];
 
+/// Keep steady panels in their own draw lists. A change in the length
+/// of a trajectory or a new damage number should not rebuild the deck.
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+pub(crate) enum Layer {
+    Grid,
+    #[default]
+    World,
+    Names,
+    Hits,
+    Objective,
+    Queue,
+    Map,
+    Wind,
+    Role,
+    Aim,
+    Items,
+    Details,
+    Overlay,
+    Alert,
+}
+const LAYERS: usize = Layer::Alert as usize + 1;
 #[derive(Clone, PartialEq)]
 struct Mark {
+    layer: Layer,
     x: i32,
     y: i32,
     w: i32,
@@ -44,29 +68,27 @@ struct Mark {
 pub struct Canvas {
     pub hot: Vec<([i32; 4], Hit)>,
     marks: Vec<Mark>,
-    old: Vec<(Entity, Mark)>,
+    pub(crate) layer: Layer,
+    old: [Vec<(Entity, Mark)>; LAYERS],
     art: BTreeMap<String, Option<Handle<Image>>>,
-    words: BTreeMap<String, String>,
+    pub language: Language,
+    words: crate::language::Words,
     metrics: Option<fontdue::Font>,
     pub scale: f64,
     pub lens: Lens,
     hud: battle::Interface,
+    terrain: skin::Profile,
 }
 impl Canvas {
     pub fn new() -> Self {
-        let mut words: BTreeMap<String, String> =
-            toml::from_str(include_str!("../../../config/zh.toml")).unwrap();
-        if let Ok(s) = std::fs::read_to_string("config/zh.toml")
-            && let Ok(custom) = toml::from_str::<BTreeMap<String, String>>(&s)
-        {
-            words.extend(custom)
-        }
         Self {
             hot: vec![],
             marks: vec![],
-            old: vec![],
+            layer: default(),
+            old: default(),
             art: default(),
-            words,
+            language: Language::Zh,
+            words: Language::Zh.load(),
             metrics: std::fs::read(crate::voxel::assets().join("font/NotoSansSC.ttf"))
                 .ok()
                 .and_then(|data| {
@@ -75,6 +97,7 @@ impl Canvas {
             scale: 75.,
             lens: default(),
             hud: default(),
+            terrain: default(),
         }
     }
     pub fn hit(&self, p: Vec2) -> Option<Hit> {
@@ -85,6 +108,23 @@ impl Canvas {
     }
     pub fn zone(&mut self, x: i32, y: i32, w: i32, h: i32, hit: Hit) {
         self.hot.push(([x, y, w, h], hit))
+    }
+    pub fn change_language(&mut self, language: Language) {
+        if self.language != language {
+            self.language = language;
+            self.words = language.load();
+        }
+    }
+    pub fn title(&self) -> Option<&str> {
+        self.words.get("title").map(String::as_str)
+    }
+    /// Leave names and tips from user-added levels intact when a catalog
+    /// predates the level.
+    pub fn localized(&self, key: &str, original: &str) -> String {
+        self.words
+            .get(key)
+            .cloned()
+            .unwrap_or_else(|| original.to_owned())
     }
     pub fn word(&self, id: &str) -> String {
         self.words.get(id).cloned().unwrap_or_else(|| id.into())
@@ -97,6 +137,7 @@ impl Canvas {
             return;
         }
         self.marks.push(Mark {
+            layer: self.layer,
             x,
             y,
             w,
@@ -112,6 +153,7 @@ impl Canvas {
     pub fn text(&mut self, x: i32, y: i32, size: i32, ink: u32, s: &str) {
         if !s.is_empty() {
             self.marks.push(Mark {
+                layer: self.layer,
                 x,
                 y,
                 w: 0,
@@ -133,6 +175,7 @@ impl Canvas {
             return;
         }
         self.marks.push(Mark {
+            layer: self.layer,
             x,
             y,
             w,
@@ -145,25 +188,33 @@ impl Canvas {
             sprite: Some(key.to_string()),
         })
     }
+    // Fontdue measures the base instance of the variable font. The UI uses
+    // the wider semibold instance. Reserve its extra Latin advance before
+    // fitting panels, including in mixed-language labels.
+    fn advance(&self, ch: char, size: i32) -> f32 {
+        let em = size as f32;
+        let Some(font) = self.metrics.as_ref() else {
+            return if ch.is_ascii() { em * 0.64 } else { em };
+        };
+        let base = font.metrics(ch, em).advance_width;
+        let extra = if ch.is_ascii_alphabetic() {
+            0.065
+        } else if ch.is_ascii_digit() {
+            0.027
+        } else if ch.is_ascii_punctuation() || ch == ' ' {
+            0.021
+        } else {
+            0.
+        };
+        base + extra * em
+    }
     pub fn width(&self, s: &str, size: i32) -> i32 {
-        s.chars()
-            .map(|c| {
-                self.metrics
-                    .as_ref()
-                    .map(|f| f.metrics(c, size as f32).advance_width)
-                    .unwrap_or(if c.is_ascii() {
-                        size as f32 * 0.61
-                    } else {
-                        size as f32
-                    })
-            })
-            .sum::<f32>()
-            .ceil() as i32
+        s.chars().map(|c| self.advance(c, size)).sum::<f32>().ceil() as i32
     }
     pub fn center(&mut self, x: i32, y: i32, size: i32, ink: u32, s: &str) {
         self.text(x - self.width(s, size) / 2, y, size, ink, s)
     }
-    pub fn flush(
+    pub fn finish(
         &mut self,
         commands: &mut Commands,
         camera: Entity,
@@ -172,8 +223,15 @@ impl Canvas {
     ) {
         let vw = |x: i32| vw(x as f32 * 100. / W as f32);
         let vh = |y: i32| vh(y as f32 * 100. / H as f32);
-        for (j, m) in self.marks.drain(..).enumerate() {
-            if self.old.get(j).is_some_and(|(_, prev)| *prev == m) {
+        self.terrain.update(&mut self.art, images);
+        self.layer = Layer::World;
+        let mut counts = [0usize; LAYERS];
+        for m in self.marks.drain(..) {
+            let section = m.layer as usize;
+            let batch = &mut self.old[section];
+            let j = counts[section];
+            counts[section] += 1;
+            if batch.get(j).is_some_and(|(_, prev)| *prev == m) {
                 continue;
             }
             let color = Color::srgb_u8((m.ink >> 16) as u8, (m.ink >> 8) as u8, m.ink as u8);
@@ -184,7 +242,7 @@ impl Canvas {
                 border_radius: BorderRadius::all(vh(m.round)),
                 ..default()
             };
-            let entity = if let Some((id, old)) = self.old.get(j) {
+            let entity = if let Some((id, old)) = batch.get(j) {
                 if old.text.is_some() == m.text.is_some()
                     && old.sprite.is_some() == m.sprite.is_some()
                 {
@@ -197,13 +255,13 @@ impl Canvas {
                 commands.spawn_empty().id()
             };
             let mut e = commands.entity(entity);
-            if m.rot != 0 || self.old.get(j).is_some_and(|(_, mark)| mark.rot != 0) {
+            if m.rot != 0 || batch.get(j).is_some_and(|(_, mark)| mark.rot != 0) {
                 e.insert(UiTransform {
                     rotation: Rot2::radians(m.rot as f32 / 10000.),
                     ..default()
                 });
             }
-            let same = self.old.get(j).is_some_and(|(_, old)| {
+            let same = batch.get(j).is_some_and(|(_, old)| {
                 old.text == m.text
                     && old.sprite == m.sprite
                     && old.opacity == m.opacity
@@ -217,10 +275,13 @@ impl Canvas {
                     node.height = vh(m.h);
                 }
                 e.insert(node);
-                self.old[j] = (entity, m);
+                batch[j] = (entity, m);
                 continue;
             }
-            e.insert((UiTargetCamera(camera), GlobalZIndex(j as i32)));
+            e.insert((
+                UiTargetCamera(camera),
+                GlobalZIndex(((section as i32) << 20) + j as i32),
+            ));
             if let Some(key) = &m.sprite {
                 node.width = vw(m.w);
                 node.height = vh(m.h);
@@ -287,24 +348,16 @@ impl Canvas {
                     })),
                 ));
             }
-            if j >= self.old.len() {
-                self.old.push((entity, m));
+            if j >= batch.len() {
+                batch.push((entity, m));
             } else {
-                self.old[j] = (entity, m);
+                batch[j] = (entity, m);
             }
         }
-    }
-    pub fn finish(
-        &mut self,
-        commands: &mut Commands,
-        camera: Entity,
-        font: &Handle<Font>,
-        images: &mut Assets<Image>,
-    ) {
-        let n = self.marks.len();
-        self.flush(commands, camera, font, images);
-        while self.old.len() > n {
-            commands.entity(self.old.pop().unwrap().0).despawn();
+        for (batch, keep) in self.old.iter_mut().zip(counts) {
+            for (id, _) in batch.drain(keep..) {
+                commands.entity(id).despawn();
+            }
         }
     }
     pub fn pos(&self, p: Point) -> (i32, i32) {
@@ -341,6 +394,7 @@ impl Canvas {
         self.hud = hud;
     }
     pub fn notice(&mut self, error: Option<&str>, h: &Hud, g: Option<&Game>) {
+        self.layer = Layer::Alert;
         if let Some((message, _)) = &h.toast
             && !g
                 .and_then(|g| h.signal.and_then(|i| g.units.get(i)))

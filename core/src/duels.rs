@@ -11,9 +11,9 @@ fn valid_id(s: &str) -> bool {
 impl Data {
     /// File IDs only. Menus can add a separate random choice.
     pub fn duel_maps() -> Result<Vec<String>, String> {
-        let dir = Path::new("config/duels");
+        let dir = crate::config::folder().join("duels");
         let mut ids = vec![];
-        for entry in fs::read_dir(dir).map_err(|e| format!("{}: {e}", dir.display()))? {
+        for entry in fs::read_dir(&dir).map_err(|e| format!("{}: {e}", dir.display()))? {
             let p = entry.map_err(|e| e.to_string())?.path();
             if p.extension().is_some_and(|e| e == "toml") {
                 let id = p
@@ -43,7 +43,7 @@ impl Data {
         } else {
             return Err(format!("config/duels: invalid map name {name:?}"));
         };
-        let file = Path::new("config/duels").join(format!("{id}.toml"));
+        let file = crate::config::folder().join("duels").join(format!("{id}.toml"));
         let map: Stage = read(&file)?;
         let bad = |msg: String| format!("{}: {msg}", file.display());
         if map.name != id {

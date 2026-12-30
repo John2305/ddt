@@ -1,0 +1,128 @@
+clip idle
+length 84
+loop
+key 0 smooth
+  frame pos 0 0 0 rot 0 0 0
+  shine scale 1
+  jewel scale 1
+  drop rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  root scale 0.5
+key 19 smooth
+  frame pos 0 0.79 0 rot 0 -5 2
+  shine scale 1.26
+  jewel scale 1.04
+  drop rot 0 0 -8
+  wing_l rot 0 -2.54 -6.2
+  wing_r rot 0 2.54 6.2
+key 42 smooth
+  frame pos 0 0.16 0 rot 0 -1 0.4
+  shine scale 1.05
+  jewel scale 1.01
+  drop rot 0 0 -1.6
+  wing_l rot 0 -0.51 -1.24
+  wing_r rot 0 0.51 1.24
+key 63 smooth
+  frame pos 0 -0.65 0 rot 0 4.1 -1.64
+  shine scale 0.79
+  jewel scale 0.96
+  drop rot 0 0 6.56
+  wing_l rot 0 2.08 5.08
+  wing_r rot 0 -2.08 -5.08
+key 84 smooth
+  frame pos 0 0 0 rot 0 0 0
+  shine scale 1
+  jewel scale 1
+  drop rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  root scale 0.5
+
+clip drop
+length 44
+event release 24
+key 0 smooth
+  frame pos 0 48 0 rot 0 -27 18 scale 1
+  wing_l rot 0 7.38 18
+  wing_r rot 0 -7.38 -18
+  drop rot 0 0 0
+  shine scale 1
+  root scale 0.5
+key 9 smooth
+  frame pos 0 43 0 rot -2 -17 12
+  drop rot 0 0 14
+key 23 smooth
+  wing_l rot 0 -5.33 -13
+  wing_r rot 0 5.33 13
+key 24 in
+  frame pos 0 0 0 rot 0 0 -3 scale 1.07 0.94 1
+  shine scale 1.49
+key 29 out
+  frame pos 0 5.36 0 rot 0 4 2
+  drop rot 0 0 -9
+key 32 smooth
+  wing_l rot 0 2.87 7
+  wing_r rot 0 -2.87 -7
+key 36 in
+  frame pos 0 0 0
+  drop rot 0 0 5
+key 44 smooth
+  frame pos 0 0 0 rot 0 0 0 scale 1
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  drop rot 0 0 0
+  shine scale 1
+  root scale 0.5
+
+clip lift
+length 42
+event release 19
+key 0 smooth
+  frame pos 0 0 0 rot 0 0 0
+  shine scale 1
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  drop rot 0 0 0
+  glint_l pos 0 0 0 rot 0 0 0 scale 0
+  glint_r pos 0 0 0 rot 0 0 0 scale 0
+  root scale 0.5
+key 7 smooth
+  frame pos 0 -1.65 0 rot 0 0 -4
+  shine scale 0.72
+  wing_l rot 0 -7.38 -18
+  wing_r rot 0 7.38 18
+key 11 smooth
+  glint_l pos -11 1 2 rot 0 0 -22 scale 0
+  glint_r pos 11 1 2 rot 0 0 22 scale 0
+key 18 smooth
+  wing_l rot 0 6.56 16
+  wing_r rot 0 -6.56 -16
+key 19 smooth
+  frame pos 0 18 0 rot 0 8 3
+  shine scale 1.37
+  drop rot 0 0 -13
+key 20 smooth
+  glint_l pos -18 10 2 rot 0 0 -40 scale 0.82
+  glint_r pos 18 10 2 rot 0 0 40 scale 0.82
+key 28 smooth
+  glint_l pos -21 18 2 rot 0 0 -56 scale 0.61
+  glint_r pos 21 18 2 rot 0 0 56 scale 0.61
+key 30 smooth
+  wing_l rot 0 -3.28 -8
+  wing_r rot 0 3.28 8
+key 31 out
+  frame pos 0 38 0 rot 0 4 0
+  drop rot 0 0 4
+key 39 smooth
+  glint_l pos -18 27 2 rot 0 0 -78 scale 0
+  glint_r pos 18 27 2 rot 0 0 78 scale 0
+key 42 smooth
+  frame pos 0 36 0 rot 0 0 0
+  shine scale 1
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  drop rot 0 0 0
+  glint_l pos 0 0 0 rot 0 0 0 scale 0
+  glint_r pos 0 0 0 rot 0 0 0 scale 0
+  root scale 0.5

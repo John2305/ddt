@@ -62,25 +62,28 @@ impl Offer {
         c.dim(162);
         c.panel("wood", 420, 38, 440, 81);
         let title = format!("{}   ·   {}", info::stage(c, g), c.word("boost"));
-        c.center(640, 57, 28, 0xfff4cf, &title);
+        c.centered(640, 57, 388, 28, 0xfff4cf, &title);
         let name = tags::name(c, h, g, g.current);
-        c.center(
-            640,
-            133,
-            21,
-            0xfff2ce,
-            &format!("{name}   {}", c.word("choose_for")),
+        let local = !h.watching && !h.replay && h.controllers[g.current].is_empty();
+        let operator = h.operator(c, g.current);
+        let progress = format!("{} {}/{}", c.word("chosen_count"), g.chosen.len(), g.seats);
+        let line = format!(
+            "{name} · {operator}   {}     {progress}",
+            c.word("choose_for")
         );
+        c.centered(640, 133, 1100, 21, 0xfff2ce, &line);
         if !g.map().hint.is_empty() {
-            c.center(640, 606, 16, 0xffefcb, &g.map().hint);
+            c.centered(640, 606, 1152, 16, 0xffefcb, &info::stage_hint(c, g));
         }
         let count = g.options.len() as i32;
         let spacing = 286.min(1180 / count.max(1));
         let width = spacing - 26;
         for (j, id) in g.options.iter().enumerate() {
             let center = 640 + (2 * j as i32 + 1 - count) * spacing / 2;
-            c.zone(center - width / 2, 176, width, 316, Hit::Row(j, 0));
-            let active = h.card == j;
+            if local {
+                c.zone(center - width / 2, 176, width, 316, Hit::Row(j, 0));
+            }
+            let active = local && h.card == j;
             let z = ((self.age - j as f32 * 0.066) / 0.36).clamp(0., 1.);
             let z = z * z * (3. - 2. * z);
             let face = z >= 0.5;
@@ -104,16 +107,18 @@ impl Offer {
             if turn < 0.96 {
                 continue;
             }
-            c.center(center, y + 168, 22, 0x492c26, &c.word(id));
+            c.centered(center, y + 163, width - 34, 22, 0x492c26, &c.word(id));
             let text = effect(c, g, id);
-            let sz = if c.width(&text, 17) > width - 29 {
-                15
-            } else {
-                17
-            };
-            c.center(center, y + 211, sz, 0x62422d, &text);
-            let key = h.bindings.key(8 + j.min(4));
-            c.key(center - (c.width(&key, 14) + 12).max(23) / 2, y + 248, &key);
+            let (a, b) = c.pair(&text, width - 34, 17);
+            let line = if b.is_empty() { 211 } else { 198 };
+            c.centered(center, y + line, width - 34, 17, 0x62422d, a);
+            if !b.is_empty() {
+                c.centered(center, y + line + 21, width - 34, 17, 0x62422d, b);
+            }
+            if local {
+                let key = h.bindings.key(8 + j.min(4));
+                c.key(center - (c.width(&key, 14) + 12).max(23) / 2, y + 248, &key);
+            }
         }
         let span = 292;
         for i in 0..g.seats {
@@ -135,16 +140,17 @@ impl Offer {
             }
         }
         c.round(390, 640, 500, 41, 20, 0x13252b);
-        c.center(
-            640,
-            647,
-            17,
-            0xffecd1,
-            &c.word("boost_tip").replace(
+        let tip = if local {
+            c.word("boost_tip").replace(
                 "{0}",
                 &format!("{} {}", h.bindings.key(0), h.bindings.key(1)),
-            ),
-        );
+            )
+        } else if h.replay {
+            c.word("replay_choice")
+        } else {
+            c.word("auto_choice").replace("{0}", &operator)
+        };
+        c.centered(640, 647, 475, 17, 0xffecd1, &tip);
     }
 }
 

@@ -1,0 +1,21 @@
+clip idle
+length 48
+loop
+key 0 linear
+  screw rot 0 0 0
+key 6 linear
+  screw rot 45 0 0
+key 12 linear
+  screw rot 90 0 0
+key 18 linear
+  screw rot 135 0 0
+key 24 linear
+  screw rot 180 0 0
+key 30 linear
+  screw rot 225 0 0
+key 36 linear
+  screw rot 270 0 0
+key 42 linear
+  screw rot 315 0 0
+key 48 linear
+  screw rot 360 0 0

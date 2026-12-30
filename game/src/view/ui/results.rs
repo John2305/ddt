@@ -24,13 +24,21 @@ pub(super) fn archive(c: &mut Canvas, m: &Menu) {
         c.text(166, y + 10, 17, TEAL, &format!("{:02}", i + 1));
         let name = recording.name.trim_end_matches(".json");
         let tint = if active { GOLD } else { LIGHT };
-        if let Some(description) = recording.label(c, m) {
-            c.words_fit(231, y + 9, 467, 18, tint, description);
-            c.words_fit(709, y + 11, 301, 15, if active { CREAM } else { DIM }, name);
+        if let Some((description, detail)) = recording.label(c, m) {
+            c.words_fit(231, y + 9, 443, 18, tint, description);
+            let value = detail.unwrap_or_else(|| format!("{}   {name}", c.word("legacy_file")));
+            c.words_fit(
+                685,
+                y + 11,
+                342,
+                16,
+                if active { CREAM } else { DIM },
+                &value,
+            );
         } else {
             c.words_fit(231, y + 8, 759, 19, tint, name);
         }
-        c.text(1046, y + 9, 18, CREAM, &c.word("view_replay"));
+        c.words_fit(1040, y + 9, 90, 18, CREAM, &c.word("view_replay"));
         c.zone(144, y, 992, 46, Hit::Row(i, 0));
     }
     if n > 7 {
@@ -82,21 +90,31 @@ pub(crate) fn result(c: &mut Canvas, m: &Menu, g: &Game, h: &Hud, report: &Repor
         let total = g.data.dungeon.stages.len();
         format!(
             "{} · {}     {}   {n} / {total}",
-            g.data.dungeon.title,
+            c.localized(&format!("chapter_{}", m.dungeon()), &g.data.dungeon.title),
             c.word(if g.data.hard { "hard" } else { "normal" }),
             c.word("clear_count")
         )
     };
-    let mut overview = format!("{line}      ·      {}  {}", g.turn, c.word("turn"));
+    let mut overview = format!(
+        "{line}      ·      {}",
+        c.word("numbered_turn").replace("{0}", &g.turn.to_string())
+    );
     if report.new_best {
         overview.push_str(&format!("      ·      {}", c.word("new_best")));
     }
     centered(c, 640, 132, 890, 20, GOLD, &overview);
     for (x, id) in [
         (268, "member"),
-        (464, "damage_total"),
-        (628, "healing"),
-        (756, "downs"),
+        (
+            464,
+            if g.duel {
+                "round_damage"
+            } else {
+                "damage_total"
+            },
+        ),
+        (628, if g.duel { "round_healing" } else { "healing" }),
+        (756, if g.duel { "round_downs" } else { "downs" }),
         (
             978,
             if g.duel {
@@ -106,7 +124,20 @@ pub(crate) fn result(c: &mut Canvas, m: &Menu, g: &Game, h: &Hud, report: &Repor
             },
         ),
     ] {
-        c.center(x, 184, 17, TEAL, &c.word(id));
+        c.centered(
+            x,
+            184,
+            if x == 978 {
+                306
+            } else if x == 464 {
+                155
+            } else {
+                120
+            },
+            17,
+            TEAL,
+            &c.word(id),
+        );
     }
     let count = g.seats as i32;
     let row = 255 / count;
@@ -115,7 +146,8 @@ pub(crate) fn result(c: &mut Canvas, m: &Menu, g: &Game, h: &Hud, report: &Repor
         let cy = y + row / 2 - 3;
         c.round(124, y, 1032, row - 7, 11, PAGES);
         c.icon(145, cy - 34, 68, &format!("portrait/{}", h.members[i]));
-        c.words_fit(230, cy - 16, 151, 22, TEAM[i], &tags::name(c, h, g, i));
+        c.words_fit(230, cy - 28, 151, 21, TEAM[i], &tags::name(c, h, g, i));
+        c.words_fit(230, cy + 4, 151, 15, DIM, &h.operator(c, i));
         let stats = &g.stats[i];
         for (x, n, tint) in [
             (464, stats.damage, GOLD),
@@ -147,17 +179,26 @@ pub(crate) fn result(c: &mut Canvas, m: &Menu, g: &Game, h: &Hud, report: &Repor
         let width = 91.min(328 / chosen.len().max(1) as i32);
         for (j, id) in chosen.iter().enumerate() {
             let x = 978 + (2 * j as i32 + 1 - chosen.len() as i32) * width / 2;
-            let side = 45.min(width - 4);
-            c.icon(x - side / 2, cy - 33, side, &format!("boost/{id}"));
-            centered(c, x, cy + 12, width - 3, 14, CREAM, &c.word(id));
+            let label = c.word(id);
+            let (a, b) = c.pair(&label, width - 4, 13);
+            let side = (if b.is_empty() { 45 } else { 35 }).min(width - 4);
+            c.icon(x - side / 2, cy - 34, side, &format!("boost/{id}"));
+            if b.is_empty() {
+                centered(c, x, cy + 12, width - 4, 14, CREAM, a);
+            } else {
+                centered(c, x, cy, width - 4, 13, CREAM, a);
+                centered(c, x, cy + 16, width - 4, 13, CREAM, b);
+            }
         }
     }
     c.round(124, 477, 1032, 66, 10, 0x3b4540);
-    c.text(157, 494, 21, GOLD, &c.word("highlight"));
+    c.words_fit(157, 494, 191, 21, GOLD, &c.word("highlight"));
     if let Some(best) = &report.totals.best {
         let name = c.word(h.members[best.before.current]);
         let text = format!(
-            "{name}    ·    {}°    ·    {} {}    ·    {} {}",
+            "{name}    ·    {}    ·    {}°    ·    {} {}    ·    {} {}",
+            c.word("numbered_turn")
+                .replace("{0}", &best.before.turn.to_string()),
             best.angle,
             c.word("power"),
             best.power,

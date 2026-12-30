@@ -5,7 +5,7 @@ use crate::{
 use bevy::prelude::*;
 use ddt_core::{DT, Game, Point};
 
-const PITCH: f32 = 10. * std::f32::consts::PI / 180.;
+pub(crate) const PITCH: f32 = 10. * std::f32::consts::PI / 180.;
 const DIST: f32 = 46.;
 #[derive(Clone, Copy, Debug)]
 pub struct Lens {
@@ -105,8 +105,15 @@ impl Lens {
                 let chase = p.lerp(ahead, 0.58).lerp(land, lead);
                 goal = chase + Vec2::Y * 0.54;
                 goal.y = goal.y.min(floor + width / self.aspect * 0.29);
-                if g.duel {
+                // A rider stays in frame. For a high lob keep the battlefield
+                // visible below its altitude cue, even on a hillside.
+                if play.motion.plane {
                     goal.y = goal.y.max(chase.y - width / self.aspect * 0.19);
+                } else if path.impact {
+                    let ground = floor + (land.y - floor) * lead;
+                    goal.y = (chase.y + 0.54).min(ground + width / self.aspect * 0.225);
+                } else {
+                    goal.y = goal.y.min(floor + width / self.aspect * 0.225);
                 }
                 let start = (play.time as f32 * 5.).clamp(0., 1.);
                 goal = (xy(a.feet()) + Vec2::new(h.facing.sign() as f32 * 2.15, 1.17))
@@ -358,8 +365,8 @@ impl Lens {
                     let k = t * t * (3. - 2. * t);
                     let mut contact = xy(point);
                     contact.y = contact.y.max(0.2);
-                    let center = contact + Vec2::Y * 0.73;
-                    width = width.lerp(7.8, k);
+                    let center = contact + Vec2::Y * if s.lost_plane { 1.39 } else { 0.73 };
+                    width = width.lerp(if s.lost_plane { 9.8 } else { 7.8 }, k);
                     goal = goal.lerp(center, k);
                     follow = follow.max(11.);
                 }

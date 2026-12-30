@@ -11,12 +11,12 @@ pub(super) fn card(c: &mut Canvas, m: &Menu) {
     let title = if m.arena == 0 {
         c.word("random_arena")
     } else {
-        arena.title.clone()
+        c.localized(&format!("map_{}", arena.id), &arena.title)
     };
     let hint = if m.arena == 0 {
         c.word("random_tip")
     } else {
-        arena.hint.clone()
+        c.localized(&format!("tip_{}", arena.id), &arena.hint)
     };
     let (sky, ground, rim) = match arena.id.as_str() {
         "isles" => (0x3c659f, 0x7798be, 0xe1f6ff),
@@ -86,7 +86,7 @@ pub(super) fn card(c: &mut Canvas, m: &Menu) {
             }
         }
     }
-    let (l, r) = hint.split_at(story_break(&hint));
+    let (l, r) = c.pair(&hint, 281, 15);
     for (i, line) in [l, r].iter().enumerate() {
         centered(c, 1004, 298 + i as i32 * 23, 286, 15, DARK, line);
     }

@@ -102,7 +102,7 @@ impl Data {
                 }
             }
         }
-        let root = Path::new("config");
+        let root = crate::config::folder();
         validation::check(
             &d,
             root,

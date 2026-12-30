@@ -30,12 +30,12 @@ pub(super) fn entry(c: &mut Canvas, g: &Game, h: &Hud, t: f32) {
         c.round(x - 37, y + 12, 74, 74, 37, tint);
         c.round(x - 33, y + 16, 66, 66, 33, INK);
         c.icon(x - 34, y + 14, 68, &format!("portrait/{}", h.members[i]));
-        c.center(name_x, y + 30, 23, CREAM, &tags::name(c, h, g, i));
+        c.centered(name_x, y + 30, 130, 23, CREAM, &tags::name(c, h, g, i));
         c.center(point, y + 19, 38, tint, &score[i].to_string());
     }
     c.center(640, y + 31, 23, GOLD, "VS");
     if !g.map().hint.is_empty() {
-        let text = &g.map().hint;
+        let text = &info::stage_hint(c, g);
         let w = (c.width(text, 17) + 58).min(1160);
         c.round(640 - w / 2, y + 110, w, 42, 21, 0x12232b);
         c.words_fit(640 - w / 2 + 29, y + 118, w - 54, 17, CREAM, text);

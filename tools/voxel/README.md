@@ -74,3 +74,29 @@ Rebuild the title first if the landscape or the cast changes. Use
 `covers.py reel -o title.rgb` for a 960 by 540 RGB24 stream at 60 Hz.
 The reel samples every tick of the six-second loop. See the
 [placement guide](../../assets/themes/README.md).
+
+## Expedition
+
+Run sculpt/insignia.py, sculpt/relic_post.py, sculpt/relic_tools.py,
+sculpt/stations.py and sculpt/strata.py to rebuild the cast and tokens.
+Run atlas.py for the chart and cover. Use check_expedition.py for the
+colours, loops, icons and all 35 sets of four schools.
+
+Use `journey.py journey -o route.jpg` for an illustrative branching run.
+The collection and strata commands render the icon guide and a deep cut.
+Use `volley.py gear -o gear.jpg` for pins and projectiles. The reel command
+writes 288 RGB24 frames, 960 by 592 at 60 Hz. It demonstrates three waves
+of five shots on a sample trajectory.
+
+For the letter vault, run living.py, arms.py, vault_items.py, eclipse.py,
+relic_vault.py and underworld.py from sculpt, then `vault.py cover`.
+Use `vault.py panel -o vault.jpg` for the lighting progression or
+`vault.py icons -o finds.jpg` for the 45 icons. In room mode select
+a single view with --phase 0 through 3. Use capture.py with exp_bat,
+exp_snake, exp_t, exp_d, exp_z, shot_flare, amulet and exit_stair for
+the short clips. Render eclipse separately for the longer sequence.
+
+Run sculpt/relic_grove.py, sculpt/relic_palace.py and sculpt/relic_finds.py
+for the other five regional collections and the three extra common
+items. Use `shelf.py -o finds.jpg` for this set. The expedition checks
+verify all 83 relics together.

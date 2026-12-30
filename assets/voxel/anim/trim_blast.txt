@@ -1,0 +1,21 @@
+clip idle
+length 48
+loop
+key 0 smooth
+  fire scale 1 1.22 1
+key 6 smooth
+  fire scale 1.11 1 1
+key 12 smooth
+  fire scale 1 0.78 1
+key 18 smooth
+  fire scale 0.89 1 1
+key 24 smooth
+  fire scale 1 1.22 1
+key 30 smooth
+  fire scale 1.11 1 1
+key 36 smooth
+  fire scale 1 0.78 1
+key 42 smooth
+  fire scale 0.89 1 1
+key 48 smooth
+  fire scale 1 1.22 1

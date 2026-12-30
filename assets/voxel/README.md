@@ -192,3 +192,40 @@ its jaw at 18, biting at 28. The flag pole is the placement origin.
   Continue the last orientation through braking or align for the stuck
   pose at the bottom of the pit. Loop stuck while the four hands flail.
   Escape releases at tick 24.
+
+## Expedition
+
+The seven school IDs match [the chart](../themes/expedition.toml).
+Stack up to four trim_ID models in the local frame of shot_normal.
+Their idle loops last 48 ticks and point along +x. Keep the unmodified
+projectile for collision. The small golden escorts are decorative.
+
+Pin badge_ID near the back of a right-facing prone actor. A single pin
+uses offset (-8, 13, 13.8) and multiplier 0.76. For several, use
+(-14 + 6.5 column, 15.6 - 5.8 row, 13.8) and 0.53 in a two-column grid
+starting at zero. Mirror the group with the player. Run idle on each pin
+for a 96-tick shimmer. See [the flight study](../../tools/voxel/volley.py)
+for example combinations.
+
+### The letter vault
+
+The expedition uses exp_bat, exp_snake, exp_t, exp_d and exp_z. Keep
+their strokes legible by reversing the walk cycle when travelling left.
+All five face +Z. Their release ticks are bite 21 and 17, club 24,
+toss 26 and smash 28 respectively.
+
+* Set eclipse at the centre of the cage floor. Its top ring is 80 cubes
+  above this point. Use cage_shift tick 18 for a change of platform,
+  cage_lock 12 when the light arrests it and cage_swing 40 for the
+  pendulum strike. Allow a full unit of air under the suspended cage.
+* Play cage_drop with the slam at 32, then loop bound with the captive
+  inside the bars. Play cage_open to 32 to release a monster and hold
+  the open loop afterwards. The prize is part of the cage until down
+  tick 24. At that tick, add a separate amulet on its drop track.
+* Place amulet at its resting centre, ten cubes above ground. It starts
+  24 cubes higher, lands at 24 and can be raised with lift to rest
+  another 18 cubes above its anchor. Play idle there while carried.
+* shot_flare points along +x. On impact use burst, with peak light at
+  tick 6. Repeat vault_rail at 80-cube intervals along x. The bottom
+  centre of exit_stair is its anchor. Open lights the steps at tick 30
+  and stays lit on frame 50.

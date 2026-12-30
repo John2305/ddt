@@ -62,6 +62,7 @@ struct Voice {
     looped: bool,
     music: bool,
     active: bool,
+    fade_out: Option<f64>,
 }
 #[derive(Resource, Default)]
 pub struct Mixer {
@@ -83,16 +84,18 @@ pub struct Mixer {
     menu: Option<usize>,
     choice: Option<(usize, usize, usize)>,
     picked: Option<(u64, usize)>,
+    countdown: Option<(usize, u64, u32)>,
     paused: bool,
     was_playing: bool,
     last_fall: bool,
+    quick_volley: bool,
     #[cfg(windows)]
     output: Option<std::sync::mpsc::SyncSender<Vec<i16>>>,
 }
 impl Mixer {
-    fn new(offline: bool) -> Self {
+    pub(crate) fn load() -> Self {
         let mut m = Mixer {
-            offline,
+            offline: true,
             ..default()
         };
         for file in std::fs::read_dir(voxel::assets().join("sound"))
@@ -128,11 +131,14 @@ impl Mixer {
                 },
             );
         }
-        #[cfg(windows)]
-        if !offline {
-            m.output = device::connect();
-        }
         m
+    }
+    pub(crate) fn set_target(&mut self, target: &Target) {
+        self.offline = target.0.is_some();
+        #[cfg(windows)]
+        if !self.offline {
+            self.output = device::connect();
+        }
     }
     fn play(
         &mut self,
@@ -175,6 +181,17 @@ impl Mixer {
                 looped,
                 music,
                 active: true,
+                // Keep the attack and event timing intact. Fade reverberation
+                // on a short real-time envelope while watching at 4x.
+                fade_out: if self.quick_volley
+                    && !looped
+                    && (key.starts_with("shoot_")
+                        || matches!(key, "stone" | "earth" | "hit" | "ice" | "heal" | "dive"))
+                {
+                    Some(0.18 * RATE as f64 * clip.speed * rate)
+                } else {
+                    None
+                },
             });
         }
     }
@@ -222,6 +239,7 @@ impl Mixer {
             self.menu = Some(client.menu.row);
             self.choice = None;
             self.picked = None;
+            self.countdown = None;
             self.turn = None;
             self.finished = false;
             self.last_id = None;
@@ -261,7 +279,7 @@ impl Mixer {
             }
             return;
         }
-        if !client.report.playing {
+        if !client.report.playing() {
             self.finished = false;
         }
         let key = client.menu.dungeon();
@@ -375,6 +393,30 @@ impl Mixer {
             self.once("confirm", 0.4, side);
         }
         self.picked = Some((g.turn, a.items.len()));
+        // The pause menu leaves the last audible second in place.
+        if show.is_none()
+            && mode.human()
+            && !h.watching
+            && !h.replay
+            && h.limit > 0
+            && h.time > 0.
+            && h.time <= 5.
+        {
+            let left = h.time.ceil() as u32;
+            let beat = (g.stage, g.turn, left);
+            if self.countdown != Some(beat) {
+                self.play(
+                    "menu",
+                    0.28,
+                    0.,
+                    1.18 + (5 - left) as f64 * 0.09,
+                    0.,
+                    false,
+                    false,
+                );
+                self.countdown = Some(beat);
+            }
+        }
         if let Some((id, x)) = self.actor
             && id == g.current
         {
@@ -408,6 +450,7 @@ impl Mixer {
             self.last_fall = false;
             return;
         };
+        self.quick_volley = g.duel && show.rate >= 4. && show.finish.is_none();
         if g.retries() {
             self.orchard(show, pan);
         }
@@ -740,6 +783,7 @@ impl Mixer {
                     "pickup" => self.once("collect", 0.61, side),
                     "box" => self.once("drop", 0.48, side),
                     "land" if show.orchard_interception() => (),
+                    "land" if show.lost_plane => self.once("fall", 0.63, side),
                     "land" => {
                         self.once(if show.no_landing() { "back" } else { "land" }, 0.65, side)
                     }
@@ -756,6 +800,7 @@ impl Mixer {
             self.once(if falling { "fall" } else { "land" }, 0.58, side);
             self.last_fall = falling;
         }
+        self.quick_volley = false;
     }
     fn mix(&mut self, n: usize, vol: [f32; 3]) -> Vec<i16> {
         let mut out = vec![[0f32; 2]; n];
@@ -786,8 +831,17 @@ impl Mixer {
                     i + 1
                 };
                 let f = v.at.fract() as f32;
+                let gain = if let Some(end) = v.fade_out {
+                    if v.at >= end {
+                        break;
+                    }
+                    let k = ((1. - v.at / end) * 2.).min(1.) as f32;
+                    v.gain * k * k * (3. - 2. * k)
+                } else {
+                    v.gain
+                };
                 for c in 0..2 {
-                    sample[c] += (samples[i][c] * (1. - f) + samples[j][c] * f) * v.gain * gains[c];
+                    sample[c] += (samples[i][c] * (1. - f) + samples[j][c] * f) * gain * gains[c];
                 }
                 v.at += v.clip.speed * v.rate;
             }
@@ -796,7 +850,7 @@ impl Mixer {
             if v.looped {
                 v.active || v.gain > 0.00001
             } else {
-                v.at < v.clip.data.len() as f64
+                v.at < v.clip.data.len() as f64 && v.fade_out.is_none_or(|end| v.at < end)
             }
         });
         out.into_iter()
@@ -828,9 +882,6 @@ impl Mixer {
         }
         out.flush()
     }
-}
-pub fn setup(mut commands: Commands, target: Res<Target>) {
-    commands.insert_resource(Mixer::new(target.0.is_some()));
 }
 pub fn update(
     mut mixer: ResMut<Mixer>,
@@ -912,4 +963,68 @@ fn each_guardian_pebble_has_a_distinct_release() {
         mixer.mix(400, [1.; 3]);
     }
     assert_eq!(releases, 3);
+}
+
+#[test]
+fn quick_volley_keeps_the_onset_and_fades_only_the_tail() {
+    let mut m = Mixer::default();
+    m.library.insert(
+        "earth".into(),
+        Clip {
+            data: Arc::new(vec![[0.4; 2]; RATE as usize]),
+            speed: 1.,
+        },
+    );
+    let mix = |m: &mut Mixer, quick| {
+        m.voices.clear();
+        m.quick_volley = quick;
+        m.once("earth", 1., 0.);
+        m.mix(RATE as usize / 4, [1.; 3])
+    };
+    let normal = mix(&mut m, false);
+    let quick = mix(&mut m, true);
+    let first = (RATE as usize / 12) * 2;
+    assert_eq!(normal[..first], quick[..first]);
+    assert!(normal[RATE as usize * 2 / 5] > 0);
+    assert!(quick[RATE as usize * 2 / 5..].iter().all(|&v| v == 0));
+    assert!(m.voices.is_empty());
+}
+
+#[test]
+fn final_seconds_sound_once_and_only_for_the_keyboard() {
+    let game = crate::tests::duel();
+    let mut c = Client::new(game.r());
+    c.menu.duel = true;
+    c.menu.seats = [0; 3];
+    c.start(game, 99).unwrap();
+    c.h.entry = None;
+    c.h.limit = 10;
+    let mut mixer = Mixer::default();
+    mixer.library.insert(
+        "menu".into(),
+        Clip {
+            data: Arc::new(vec![[0.; 2]; 100]),
+            speed: 1.,
+        },
+    );
+    let mut check = |c: &Client, expected: bool| {
+        mixer.voices.clear();
+        mixer.events(c);
+        assert_eq!(mixer.voices.iter().any(|v| v.key == "menu"), expected);
+    };
+    c.h.time = 5.01;
+    check(&c, false);
+    c.h.time = 5.;
+    check(&c, true);
+    c.h.paused = true;
+    check(&c, false);
+    c.h.paused = false;
+    check(&c, false);
+    c.h.time = 4.;
+    c.h.replay = true;
+    check(&c, false);
+    c.h.replay = false;
+    check(&c, true);
+    c.h.time = 0.;
+    check(&c, false);
 }

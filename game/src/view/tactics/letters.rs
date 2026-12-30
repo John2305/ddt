@@ -103,7 +103,7 @@ pub(super) fn hint(c: &Canvas, g: &Game, h: &Hud, p: Option<&Playback>) -> Optio
                                 "back" => "look_away",
                                 _ => "as_stone",
                             };
-                            format!("{}{}", here(r.target()), c.word(key))
+                            format!("{} · {}", here(r.target()), c.word(key))
                         })
                         .collect::<Vec<_>>();
                     return Some((

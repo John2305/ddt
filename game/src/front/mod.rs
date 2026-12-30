@@ -61,7 +61,7 @@ impl Pointer {
 }
 pub struct Chapter {
     pub title: String,
-    pub names: Vec<String>,
+    pub names: Vec<(String, String)>,
     pub hint: String,
 }
 impl Chapter {
@@ -78,11 +78,13 @@ impl Chapter {
                 names: stages
                     .iter()
                     .map(|s| {
-                        if s.title.is_empty() {
-                            s.name.clone()
-                        } else {
-                            s.title.clone()
-                        }
+                        (s.name.clone(), {
+                            if s.title.is_empty() {
+                                s.name.clone()
+                            } else {
+                                s.title.clone()
+                            }
+                        })
                     })
                     .collect(),
             };
@@ -270,6 +272,7 @@ impl Menu {
             5 => p.shake = !p.shake,
             6 => p.pace = cycle(p.pace, dir, 3),
             7 => p.friendly_ice = !p.friendly_ice,
+            8 => p.language = p.language.step(dir),
             _ => (),
         }
     }
@@ -343,11 +346,10 @@ impl Client {
         if y != 0 {
             for _ in 0..m.rows() {
                 m.row = cycle(m.row, y, m.rows());
-                if m.page == Page::Settings && m.row == 8
-                    || m.page == Page::Seats
-                        && m.row % 2 == 1
-                        && m.row / 2 < m.places()
-                        && m.empty(m.row / 2)
+                if m.page == Page::Seats
+                    && m.row % 2 == 1
+                    && m.row / 2 < m.places()
+                    && m.empty(m.row / 2)
                 {
                     continue;
                 }
@@ -405,8 +407,9 @@ impl Client {
             Page::Settings if x != 0 || ok => match m.row {
                 9 if ok => m.open(Page::Keys, 0),
                 10 if ok => m.back(),
-                i if i < 8 => {
+                i if i <= 8 => {
                     m.change_setting(dir);
+                    self.canvas.change_language(m.prefs.language);
                     m.cue = Some("menu");
                     return self.keep_settings();
                 }
@@ -536,6 +539,8 @@ impl Client {
             keys.press(if scroll > 0. { ArrowUp } else { ArrowDown });
         }
         let result = self.tick(&keys, pointer.held && hit.is_none(), delta, scroll, dt);
+        // Input can finish a turn or hand the cards to a different seat.
+        self.h.watching = self.mode.as_ref().is_some_and(|m| !m.human());
         self.menu.prefs.apply(&mut self.h, &mut self.canvas);
         result
     }

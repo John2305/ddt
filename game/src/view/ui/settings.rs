@@ -14,9 +14,10 @@ pub(super) fn page(c: &mut Canvas, m: &Menu) {
         if active {
             c.round(x - 8, y - 8, 531, 62, 10, 0x3e534b);
         }
-        c.text(
+        c.words_fit(
             x + 9,
             y + 9,
+            if i < 3 { 104 } else { 164 },
             19,
             if active { GOLD } else { CREAM },
             &c.word(front::OPTIONS[i]),
@@ -54,18 +55,20 @@ pub(super) fn page(c: &mut Canvas, m: &Menu) {
                 5 => code(p.shake),
                 6 => ["slow", "normal", "fast"][p.pace],
                 7 => code(p.friendly_ice),
-                _ => "zh",
+                _ => p.language.code(),
             };
-            if i == 8 {
-                c.round(x + 182, y, 309, 46, 10, PAGES);
-                c.center(x + 336, y + 10, 18, DIM, &c.word(id));
-            } else {
-                arrows(c, m, i, x + 182, y, 309, &c.word(id));
-            }
+            arrows(c, m, i, x + 182, y, 309, &c.word(id));
         }
     }
     button(c, m, 10, 498, 569, 284, 55, "return");
-    footer(c, "settings_hint");
+    footer(
+        c,
+        if m.prefs.read_only {
+            "settings_readonly"
+        } else {
+            "settings_hint"
+        },
+    );
 }
 
 pub(super) fn bindings(c: &mut Canvas, m: &Menu) {
@@ -125,9 +128,10 @@ pub(super) fn guide(c: &mut Canvas, m: &Menu) {
         let y = 148 + (i / 3) as i32 * 185;
         c.panel("card", x, y, 356, 169);
         c.icon(x + 20, y + 20, 78, pic);
-        c.text(
+        c.words_fit(
             x + 119,
             y + 21,
+            204,
             20,
             DARK,
             &format!("{}   {}", i + 1, c.word(id)),
@@ -138,21 +142,10 @@ pub(super) fn guide(c: &mut Canvas, m: &Menu) {
             .join(if i == 3 { "   " } else { "  /  " });
         c.round(x + 118, y + 59, 183, 34, 8, 0x21383a);
         centered(c, x + 209, y + 64, 168, 16, GOLD, &keys);
-        let line = c.word(text);
-        for (j, chars) in line
-            .chars()
-            .collect::<Vec<_>>()
-            .chunks(20)
-            .take(2)
-            .enumerate()
-        {
-            c.text(
-                x + 23,
-                y + 106 + j as i32 * 22,
-                15,
-                0x643b28,
-                &chars.iter().collect::<String>(),
-            );
+        let line = c.word(text).replace("{0}", &keys);
+        let (first, second) = c.pair(&line, 306, 15);
+        for (j, words) in [first, second].into_iter().enumerate() {
+            c.words_fit(x + 23, y + 103 + j as i32 * 22, 308, 15, 0x643b28, words);
         }
     }
     let chat = (13..17)

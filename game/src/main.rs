@@ -9,6 +9,8 @@ mod front;
 use front::{Bindings, Menu, Page, Pointer, Report};
 pub mod geo;
 mod land;
+mod language;
+use language::Language;
 mod lens;
 pub mod props;
 mod scene;
@@ -41,10 +43,12 @@ fn dungeons() -> Vec<String> {
     }
     out
 }
+#[derive(Clone)]
 struct Hud {
     bindings: Bindings,
     volume: [f32; 3],
     members: [&'static str; 3],
+    controllers: [String; 3],
     signal: Option<usize>,
     limit: u32,
     time: f64,
@@ -67,6 +71,8 @@ struct Hud {
     pan: Point,
     paused: bool,
     invalid: f64,
+    attempt: Option<usize>,
+    landed: f64,
     replay: bool,
     watching: bool,
     toast: Option<(String, f64)>,
@@ -78,6 +84,7 @@ impl Hud {
             bindings: Bindings::default(),
             volume: [0.84, 0.56, 0.87],
             members: ["post", "tide", "star"],
+            controllers: Default::default(),
             signal: None,
             time: limit as f64,
             angle: r.initial_angle as f64,
@@ -99,9 +106,20 @@ impl Hud {
             pan: [0., 0.],
             paused: false,
             invalid: 0.,
+            attempt: None,
+            landed: 0.,
             replay: false,
             watching: false,
             toast: None,
+        }
+    }
+    fn operator(&self, c: &Canvas, seat: usize) -> String {
+        if self.replay {
+            c.word("replay")
+        } else if self.controllers[seat].is_empty() {
+            c.word("keyboard")
+        } else {
+            c.word(&self.controllers[seat])
         }
     }
     fn reset(&mut self, g: &Game) {
@@ -116,6 +134,8 @@ impl Hud {
         self.plane = false;
         self.charge = None;
         self.invalid = 0.;
+        self.attempt = None;
+        self.landed = 0.;
         self.card = 0;
         self.limit_angle(g);
     }
@@ -248,6 +268,7 @@ fn main() -> Result<(), String> {
     let title = client.canvas.word("title");
     let mode = window_mode(client.menu.prefs.full);
     App::new()
+        .init_resource::<scene::Preload>()
         .insert_resource(scene::Quality(client.menu.prefs.quality))
         .insert_resource(State(Mutex::new(client)))
         .init_resource::<scene::Opening>()
@@ -333,6 +354,12 @@ fn update(
         time.delta_secs_f64(),
     ) {
         client.error = Some(e);
+    }
+    if let Some(mut window) = windows.iter_mut().next()
+        && let Some(title) = client.canvas.title()
+        && window.title != title
+    {
+        window.title = title.to_owned();
     }
     if quality.0 != client.menu.prefs.quality {
         quality.0 = client.menu.prefs.quality;

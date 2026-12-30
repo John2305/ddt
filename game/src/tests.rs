@@ -522,7 +522,7 @@ fn keyboard_access_to_every_setting_and_help() {
         tap(&mut c, k)
     }
     assert_eq!(c.menu.page, Page::Settings);
-    for i in 0..8 {
+    for i in 0..9 {
         assert_eq!(c.menu.row, i);
         let initial = c.menu.prefs.export();
         tap(&mut c, ArrowRight);
@@ -554,18 +554,38 @@ fn highlight_uses_damage_per_action_and_leaves_the_result_untouched() {
         let before = g.clone();
         g.stats[0].damage += points;
         g.turn += 1;
-        c.report.note(&before, &g, Some(&action), i + 2);
+        c.report
+            .note(&before, &g, Some(&action), i + 2, &[i as i32 * 47, 0, 0]);
     }
     assert_eq!(c.report.totals.best.as_ref().unwrap().value, 900);
     c.start(g, 13).unwrap();
     if let Some(Mode::Live(s)) = &mut c.mode {
         s.game.result = Some(0);
     }
+    c.h.speed = 4;
+    c.h.last = [28, 43, 56];
+    c.h.older = [63, 50, 18];
+    c.h.pan = [-2., 1.];
+    c.h.angle = 32.;
     tap(&mut c, ArrowLeft);
-    tap(&mut c, Enter);
-    assert!(c.report.playing);
-    tap(&mut c, KeyP);
-    assert!(!c.report.playing);
+    for exit in [Some(Escape), Some(KeyP), Some(Enter), None] {
+        tap(&mut c, Enter);
+        assert!(c.report.playing());
+        assert_eq!(c.h.older[0], 47);
+        assert_eq!(c.h.speed, 1);
+        if let Some(key) = exit {
+            tap(&mut c, key);
+        } else {
+            c.tick(&ButtonInput::default(), false, Vec2::ZERO, 0., 16.)
+                .unwrap();
+        }
+        assert!(!c.report.playing());
+        assert_eq!(c.h.speed, 4);
+        assert_eq!(c.h.last, [28, 43, 56]);
+        assert_eq!(c.h.older, [63, 50, 18]);
+        assert_eq!(c.h.pan, [-2., 1.]);
+        assert_eq!(c.h.angle, 32.);
+    }
     assert_eq!(c.mode.as_ref().unwrap().game().stats[0].damage, 1512);
     assert_eq!(c.menu.page, Page::Result);
 }
@@ -1487,4 +1507,67 @@ fn finishing_clock_and_lens_share_the_contact_point_across_speeds() {
         assert!(slow_frames >= 30 && close_frames >= 8);
         assert!(!p.before.units[1].alive());
     }
+}
+
+#[test]
+fn a_plane_crossing_the_island_gap_exits_at_the_last_flight_sample() {
+    let _ = duel();
+    let mut data = Data::load("jungle").unwrap();
+    data.select_duel("isles", 1204).unwrap();
+    let g = Game::new(data, true, 2, 1204);
+    let mut after = g.clone();
+    after
+        .act(&Action::Plane {
+            angle: 52,
+            power: 43,
+            facing: g.actor().facing,
+        })
+        .unwrap();
+    assert!(
+        after
+            .events
+            .iter()
+            .any(|e| e["kind"] == "land" && e["out"] == true)
+    );
+    let original = after.events.clone();
+    let mut show = Playback::from_action(g.clone(), &after, 1., false);
+    let at = *show.motion.paths[0].points.last().unwrap();
+    assert_ne!(at, g.actor().feet());
+    assert!(show.lost_plane);
+    let (time, center) = show.finish.unwrap();
+    assert_eq!(center, at);
+    assert!(!show.departed());
+    show.advance(time + 0.7, &after);
+    assert!(show.departed());
+    assert_eq!(show.before.actor().feet(), at);
+    assert_eq!(original, after.events);
+}
+
+#[test]
+fn a_keyboard_turn_preserves_the_countdown_during_pause_and_explains_conflicts() {
+    let g = duel();
+    let mut c = Client::new(g.r());
+    c.menu.duel = true;
+    c.menu.seats = [0; 3];
+    c.start(g, 99).unwrap();
+    c.h.entry = None;
+    c.h.limit = 10;
+    c.h.time = 4.1;
+    tap(&mut c, Escape);
+    let left = c.h.time;
+    c.tick(&ButtonInput::default(), false, Vec2::ZERO, 0., 2.)
+        .unwrap();
+    assert_eq!(left, c.h.time);
+    tap(&mut c, Escape);
+    tap(&mut c, Digit3);
+    tap(&mut c, Digit4);
+    assert_eq!(c.h.attempt, Some(3));
+    assert!(c.h.invalid > 0.);
+    assert_eq!(c.mode.as_ref().unwrap().game().actor().count("ice"), 0);
+    assert!(c.h.time < left);
+    let g = c.mode.as_ref().unwrap().game();
+    c.h.charge = Some(g.r().charge_time * 0.9);
+    assert!(!c.h.returning(g));
+    c.h.charge = Some(g.r().charge_time * 1.1);
+    assert!(c.h.returning(g));
 }

@@ -19,11 +19,21 @@ def look(n):
 
 def frame(n,c,t):
     lift=0
+    if n=="amulet":
+        lift=10
+    if n=="shot_flare":
+        lift=11
     if (n,c) in (("fruit_down","drop"),("fruit_up","rise")):
         # Show a short world-space trajectory in addition to the spring impulse.
         distance=np.clip((t-19)/11,0,1)*23
         lift=23-distance if n=="fruit_down" else distance
     scene=actor(n,c,t,at=(0,lift,0),turn=look(n))
+    if n=="eclipse" and c=="down" and t>=24:
+        scene+=actor("amulet","drop",t-24,at=(0,10,8))
+    if n=="eclipse" and c=="bound":
+        scene+=actor("post","caged",t,at=(0,6,0))
+    if n=="eclipse" and c=="open":
+        scene+=actor("exp_bat","walk",t,at=(0,10,0))
     if n=="mimic" and c=="reveal":
         scene+=actor("box_heal","still" if t<6 else "break",max(0,t-6))
     # These shots and burst are separate instances, as they are in play.
@@ -58,6 +68,8 @@ def frame(n,c,t):
 def camera(n):
     glyphs=dict(bat=44.,snake=39.,hob=62.,mimic=46.)
     glyphs.update(nymph=65.,leprechaun=55.,chanter=60.,warden=125.)
+    glyphs.update(exp_bat=40.,exp_snake=39.,exp_t=68.,exp_d=60.,exp_z=73.,eclipse=173.,
+                  shot_flare=39.,amulet=62.,exit_stair=105.)
     glyphs.update(glob=105.,glob_mid=71.,glob_small=43.,clock=132.,heart=119.)
     glyphs.update(thorn_wall=239.,spike=43.,fruit_down=52.,fruit_up=52.,
                   flag=66.,flag_false=66.,door=81.,crown=205.,roller=122.)
@@ -85,6 +97,10 @@ def tile(n,c,t,h,size,ss=2,marks=False):
         h=max(h,68.)
     if n=="drake" and c=="fire":
         h=max(h,260.)
+    if n=="eclipse" and c=="cage_swing":
+        h=218.
+    if n=="shot_flare" and c=="burst":
+        h=63.
     scene=frame(n,c,t)
     scale=size/h
     y=(.28*h)/math.cos(math.radians(10))
@@ -167,6 +183,12 @@ def sheet(names,path,blind=False,copy=None):
                     ticks=[6,17,25,34]
                 if name=="triple":
                     ticks=[15,21,30,39]
+                if n=="eclipse" and name=="down":
+                    ticks=[12,23,35,53]
+                if n=="eclipse" and name=="cage_swing":
+                    ticks=[8,24,40,56]
+                if n=="eclipse" and name=="cage_open":
+                    ticks=[1,18,28,52]
             for j,t in enumerate(ticks):
                 out.paste(tile(n,name,t,h,121),(x+123*j,z+26))
         y+=53+r*162

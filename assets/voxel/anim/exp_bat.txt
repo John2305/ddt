@@ -1,0 +1,298 @@
+clip idle
+length 72
+loop
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0
+  wing_l rot 7 -16 0
+  bowl_l rot 0 0 0
+  foot_l rot 8 0 -6
+  wing_r rot -7 16 0
+  bowl_r rot 0 0 0
+  foot_r rot 8 0 6
+  ear_l rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.55
+key 12 smooth
+  body pos 0 1.5 0 rot 0 2.25 1.5
+  wing_l rot 7 -12 26
+  bowl_l rot -4.16 2.91 1.37
+  foot_l rot -5.52 0 1.28
+  wing_r rot -7 12 -26
+  bowl_r rot 4.16 -2.91 -1.37
+  foot_r rot -5.52 0 -1.28
+key 14 smooth
+  ear_l rot -31 0 22
+key 19 smooth
+  ear_l rot 8 0 -5
+key 24 smooth
+  body pos 0 2.8 0 rot 0 4.2 2.8
+  wing_l rot 7 -38 -16
+  bowl_l rot 2.56 -1.79 -0.84
+  foot_l rot 16.32 0 -10.48
+  wing_r rot -7 38 16
+  bowl_r rot -2.56 1.79 0.84
+  foot_r rot 16.32 0 10.48
+key 26 smooth
+  ear_l rot 0 0 0
+key 36 smooth
+  body pos 0 0.6 0 rot 0 0.9 0.6
+  wing_l rot 7 -5 30
+  bowl_l rot -4.8 3.36 1.58
+  foot_l rot -7.6 0 2.4
+  wing_r rot -7 5 -30
+  bowl_r rot 4.8 -3.36 -1.58
+  foot_r rot -7.6 0 -2.4
+key 40 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 43 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 46 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 48 smooth
+  body pos 0 0.23 0 rot 0 0.35 0.23
+  wing_l rot 7 -35 -21
+  bowl_l rot 3.36 -2.35 -1.11
+  foot_l rot 18.92 0 -11.88
+  wing_r rot -7 35 21
+  bowl_r rot -3.36 2.35 1.11
+  foot_r rot 18.92 0 11.88
+key 60 smooth
+  body pos 0 1.4 0 rot 0 2.1 1.4
+  wing_l rot 7 -8 24
+  bowl_l rot -3.84 2.69 1.27
+  foot_l rot -4.48 0 0.72
+  wing_r rot -7 8 -24
+  bowl_r rot 3.84 -2.69 -1.27
+  foot_r rot -4.48 0 -0.72
+key 72 smooth
+  body pos 0 0 0 rot 0 0 0
+  wing_l rot 7 -16 0
+  bowl_l rot 0 0 0
+  foot_l rot 8 0 -6
+  wing_r rot -7 16 0
+  bowl_r rot 0 0 0
+  foot_r rot 8 0 6
+  ear_l rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.55
+
+clip walk
+length 28
+loop
+stride 11
+key 0 smooth
+  body pos 0 0 0 rot 3 6 -5
+  wing_l rot 7 -33.2 -20
+  bowl_l rot 3.2 -2.24 -1.06
+  foot_l rot 18.4 0 -11.6
+  wing_r rot -7 33.2 20
+  bowl_r rot -3.2 2.24 1.06
+  foot_r rot 18.4 0 11.6
+  root scale 0.55
+key 7 smooth
+  body pos 0 3 0 rot 3 6 0
+  wing_l rot 7 -12.32 38
+  bowl_l rot -6.08 4.26 2.01
+  foot_l rot -11.76 0 4.64
+  wing_r rot -7 12.32 -38
+  bowl_r rot 6.08 -4.26 -2.01
+  foot_r rot -11.76 0 -4.64
+key 14 smooth
+  body pos 0 5.3 0 rot 3 6 4
+  wing_l rot 7 -31.76 -16
+  bowl_l rot 2.56 -1.79 -0.84
+  foot_l rot 16.32 0 -10.48
+  wing_r rot -7 31.76 16
+  bowl_r rot -2.56 1.79 0.84
+  foot_r rot 16.32 0 10.48
+key 21 smooth
+  body pos 0 2.5 0 rot 3 6 -2
+  wing_l rot 7 -14.12 33
+  bowl_l rot -5.28 3.7 1.74
+  foot_l rot -9.16 0 3.24
+  wing_r rot -7 14.12 -33
+  bowl_r rot 5.28 -3.7 -1.74
+  foot_r rot -9.16 0 -3.24
+key 28 smooth
+  body pos 0 0 0 rot 3 6 -5
+  wing_l rot 7 -33.2 -20
+  bowl_l rot 3.2 -2.24 -1.06
+  foot_l rot 18.4 0 -11.6
+  wing_r rot -7 33.2 20
+  bowl_r rot -3.2 2.24 1.06
+  foot_r rot 18.4 0 11.6
+  root scale 0.55
+
+clip bite
+length 40
+event release 21
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  jaw scale 1
+  wing_l rot 0 0 0
+  bowl_l rot 0 0 0
+  foot_l rot 0 0 0
+  wing_r rot 0 0 0
+  bowl_r rot 0 0 0
+  foot_r rot 0 0 0
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+  root scale 0.55
+key 8 smooth
+  body pos -1 2 -2 rot -6 -6 5
+  jaw scale 0.95 0.53 1
+  wing_l rot 7 -48 -16
+  bowl_l rot 0 0 0
+  foot_l rot 16.32 0 -10.48
+  wing_r rot -7 48 16
+  bowl_r rot 0 0 0
+  foot_r rot 16.32 0 10.48
+key 16 smooth
+  body pos -1 5 0 rot -9 5 7
+  jaw scale 1.26 1.9 1.31
+  wing_l rot 7 8 -27
+  bowl_l rot 7 -4.9 -2.31
+  foot_l rot 22.04 0 -13.56
+  wing_r rot -7 -8 27
+  bowl_r rot -7 4.9 2.31
+  foot_r rot 22.04 0 13.56
+  ear_l rot 32 0 17
+  ear_r rot 32 0 -17
+key 21 in
+  body pos 3 -0.6 3 rot 9 11 -7 scale 1.07 0.9 1
+  jaw scale 1.1 0.83 1
+  wing_l rot 7 -2 34
+  bowl_l rot -5 3.5 1.65
+  foot_l rot -9.68 0 3.52
+  wing_r rot -7 2 -34
+  bowl_r rot 5 -3.5 -1.65
+  foot_r rot -9.68 0 -3.52
+key 24 out
+  body pos 2 -0.8 2 rot 5 6 -4
+  jaw scale 1 0.32 0.9
+key 30 smooth
+  body pos 0 1 0
+  jaw scale 1
+  wing_l rot 7 -25 9
+  bowl_l rot 0 0 0
+  foot_l rot 3.32 0 -3.48
+  wing_r rot -7 25 -9
+  bowl_r rot 0 0 0
+  foot_r rot 3.32 0 3.48
+key 40 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  jaw scale 1
+  wing_l rot 0 0 0
+  bowl_l rot 0 0 0
+  foot_l rot 0 0 0
+  wing_r rot 0 0 0
+  bowl_r rot 0 0 0
+  foot_r rot 0 0 0
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+  root scale 0.55
+
+clip hurt
+length 22
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  ear_l rot 0 0 0
+  bowl_l rot 0 0 0
+  foot_l rot 0 0 0
+  bowl_r rot 0 0 0
+  foot_r rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.55
+key 1 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 4 out
+  body pos -1.4 1 0 rot 8 -11 14 scale 1.08 0.86 0.9
+  wing_l rot -8 -26 -40
+  wing_r rot 9 20 -36
+  ear_l rot -40 0 0
+key 4 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 7 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 12 smooth
+  body pos 0 1.2 0 rot -2 8 -5
+  wing_l rot 7 -25 -18
+  wing_r rot -7 25 18
+  bowl_l rot 0 0 0
+  foot_l rot 17.36 0 -11.04
+  bowl_r rot 0 0 0
+  foot_r rot 17.36 0 11.04
+key 22 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  ear_l rot 0 0 0
+  bowl_l rot 0 0 0
+  foot_l rot 0 0 0
+  bowl_r rot 0 0 0
+  foot_r rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.55
+
+clip down
+length 38
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0
+  wing_l rot 0 0 0
+  bowl_l rot 0 0 0
+  foot_l rot 0 0 0
+  wing_r rot 0 0 0
+  bowl_r rot 0 0 0
+  foot_r rot 0 0 0
+  jaw scale 1
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.55
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+key 8 out
+  body pos 0 5 0 rot -5 15 -9
+  wing_l rot 7 -15 -20
+  bowl_l rot 0 0 0
+  foot_l rot 18.4 0 -11.6
+  wing_r rot -7 15 20
+  bowl_r rot 0 0 0
+  foot_r rot 18.4 0 11.6
+  jaw scale 1 0.25 1
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 18 in
+  body pos 0 0 0
+  wing_l rot 7 -48 23
+  bowl_l rot 0 0 0
+  foot_l rot -3.96 0 0.44
+  wing_r rot -7 48 -23
+  bowl_r rot 0 0 0
+  foot_r rot -3.96 0 -0.44
+  root scale 0.57 0.16 0.55
+  ear_l rot 46 0 0
+  ear_r rot 46 0 0
+key 22 out
+  wing_l rot 7 -56 8
+  bowl_l rot 0 0 0
+  foot_l rot 3.84 0 -3.76
+  wing_r rot -7 56 -8
+  bowl_r rot 0 0 0
+  foot_r rot 3.84 0 3.76
+  root scale 0.55 0.21 0.55
+key 29 smooth
+  root scale 0.5 0.14 0.5
+key 38 in
+  root scale 0

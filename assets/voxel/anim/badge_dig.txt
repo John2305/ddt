@@ -1,0 +1,18 @@
+clip idle
+length 96
+loop
+key 0
+  root scale 0.66
+  pin rot 0 0 0
+key 24
+  root scale 0.66
+  pin rot 0 17 0
+key 48
+  root scale 0.66
+  pin rot 0 0 0
+key 72
+  root scale 0.66
+  pin rot 0 -17 0
+key 96
+  root scale 0.66
+  pin rot 0 0 0

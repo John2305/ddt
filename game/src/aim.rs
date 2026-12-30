@@ -3,7 +3,7 @@ use KeyCode::*;
 
 /// Integrate between key edges. The press frame belongs to the previous
 /// state, the release frame to the held state. Never count both.
-#[derive(Default)]
+#[derive(Default, Clone)]
 pub(super) struct Keys {
     dir: i32,
     age: f64,
@@ -118,6 +118,11 @@ impl Hud {
         let raw = self.charge.unwrap_or(0.) * r.power[1] as f64 / r.charge_time;
         let cap = limit.max(1) as f64;
         (cap - (raw % (2. * cap) - cap).abs() + 1e-8).round() as i32
+    }
+    pub fn returning(&self, g: &Game) -> bool {
+        let cap = self.ceiling(g).max(1) as f64;
+        let raw = self.charge.unwrap_or(0.) * g.r().power[1] as f64 / g.r().charge_time;
+        raw.rem_euclid(2. * cap) >= cap
     }
     pub fn preview_power(&self, g: &Game) -> i32 {
         let r = g.r();

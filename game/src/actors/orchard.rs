@@ -212,3 +212,19 @@ pub(super) fn place(
         _ => (),
     }
 }
+
+// Keep the pushed players in front of the shell. Move along the view
+// axis only after ground fitting, leaving their contact points intact.
+pub(super) fn separate(g: &Game, u: &Unit, place: &mut Transform) {
+    let dz = if u.kind == "roller" {
+        -0.49
+    } else if u.human()
+        && let Some(shell) = g.units.iter().find(|v| v.kind == "roller" && v.alive())
+    {
+        let x = ((1.88 - (u.x - shell.x).abs()) / 0.83).clamp(0., 1.) as f32;
+        0.79 * x * x * (3. - 2. * x)
+    } else {
+        return;
+    };
+    place.translation += Vec3::new(0., crate::lens::PITCH.tan(), 1.) * dz;
+}

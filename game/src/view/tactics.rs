@@ -24,38 +24,53 @@ pub fn draw(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>) {
         return;
     };
     let pad = 47;
-    let lhs = c.width(&head, 17);
-    let rhs = c.width(&body, 16);
-    let width = (pad + lhs + 36 + rhs + 18).min(if g.retries() { 690 } else { 790 });
+    let limit = if g.retries() { 690 } else { 790 };
+    let width = (pad + c.width(&head, 17) + 54 + c.width(&body, 16)).min(limit);
+    // Reserve room for the entire counter before giving the cue extra space.
+    let avail = width - pad - 46;
+    let min_head = c.width(&head, 12);
+    let min_body = c.width(&body, 12);
+    let stacked = min_head + min_body > avail;
+    let lhs = if stacked {
+        avail * min_head / (min_head + min_body)
+    } else {
+        c.width(&head, 17)
+            .min((avail - c.width(&body, 15)).max(min_head))
+    };
+    let height = if stacked { 48 } else { 38 };
     let x = ((W - width) / 2).max(if g.retries() { 301 } else { 0 });
     let y = 104;
-    c.round(x, y + 3, width, 38, 18, 0x172627);
+    c.round(x, y + 3, width, height, 18, 0x172627);
     c.round(
         x,
         y,
         width,
-        38,
+        height,
         18,
         if critical { 0x873323 } else { 0x19393c },
     );
-    c.round(x + 4, y + 3, 32, 32, 16, 0x12212c);
-    c.icon(x + 2, y, 37, &icon);
-    c.text(x + pad, y + 6, 17, 0xffdc71, &head);
+    let offset = (height - 38) / 2;
+    c.round(x + 4, y + offset + 3, 32, 32, 16, 0x12212c);
+    c.icon(x + 2, y + offset, 37, &icon);
     c.fill(
         x + pad + lhs + 15,
         y + 9,
         2,
-        20,
+        height - 18,
         if critical { 0xe49c6a } else { 0x508283 },
     );
-    c.words_fit(
-        x + pad + lhs + 31,
-        y + 7,
-        width - pad - lhs - 38,
-        16,
-        0xfff3d7,
-        &body,
-    );
+    for (start, w, size, tint, text) in [
+        (x + pad, lhs, 17, 0xffdc71, head),
+        (x + pad + lhs + 31, avail - lhs, 16, 0xfff3d7, body),
+    ] {
+        if stacked && c.width(&text, 14) > w {
+            let (a, b) = c.pair(&text, w, 14);
+            c.words_fit(start, y + 2, w, 14, tint, a);
+            c.words_fit(start, y + 22, w, 14, tint, b);
+        } else {
+            c.words_fit(start, y + (height - size - 8) / 2, w, size, tint, &text);
+        }
+    }
 }
 
 type Hint = (String, String, String, bool);

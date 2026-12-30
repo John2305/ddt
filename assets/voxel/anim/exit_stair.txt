@@ -1,0 +1,92 @@
+clip idle
+length 92
+loop
+key 0 smooth
+  mark pos 0 0 0 scale 1
+  root scale 1.25
+key 23 smooth
+  mark pos 0.64 0.62 0 scale 1.04
+key 56 smooth
+  mark pos -0.45 -0.38 0
+key 92 smooth
+  mark pos 0 0 0 scale 1
+  root scale 1.25
+
+clip open
+length 50
+event release 30
+key 0 smooth
+  guide_0 scale 0
+  guide_1 scale 0
+  guide_2 scale 0
+  guide_3 scale 0
+  guide_4 scale 0
+  guide_5 scale 0
+  guide_6 scale 0
+  guide_7 scale 0
+  mark pos 0 0 0 scale 1
+  lit scale 0
+  root scale 1.25
+key 2 smooth
+  guide_0 scale 0
+key 5 smooth
+  guide_1 scale 0
+key 7 smooth
+  guide_0 scale 1.47
+key 8 smooth
+  guide_2 scale 0
+key 10 smooth
+  guide_1 scale 1.47
+key 11 smooth
+  guide_3 scale 0
+key 13 smooth
+  guide_2 scale 1.47
+key 14 smooth
+  guide_0 scale 1
+  guide_4 scale 0
+key 16 smooth
+  guide_3 scale 1.47
+key 17 smooth
+  guide_1 scale 1
+  guide_5 scale 0
+key 19 smooth
+  guide_4 scale 1.47
+  mark pos -1.93 0 0 scale 0.83
+  lit scale 0.26
+key 20 smooth
+  guide_2 scale 1
+  guide_6 scale 0
+key 22 smooth
+  guide_5 scale 1.47
+key 23 smooth
+  guide_3 scale 1
+  guide_7 scale 0
+key 25 smooth
+  guide_6 scale 1.47
+key 26 smooth
+  guide_4 scale 1
+key 28 smooth
+  guide_7 scale 1.47
+key 29 smooth
+  guide_5 scale 1
+key 30 out
+  mark pos 2.24 0.49 0 scale 1.15
+  lit scale 1
+key 32 smooth
+  guide_6 scale 1
+key 35 smooth
+  guide_7 scale 1
+key 40 smooth
+  mark pos -0.58 0 0
+key 50 smooth
+  guide_0 scale 1
+  guide_1 scale 1
+  guide_2 scale 1
+  guide_3 scale 1
+  guide_4 scale 1
+  guide_5 scale 1
+  guide_6 scale 1
+  guide_7 scale 1
+  mark pos 0 0 0 scale 1
+  lit scale 1
+  root scale 1.25

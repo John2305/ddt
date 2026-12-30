@@ -23,6 +23,13 @@ impl Client {
     }
     pub(super) fn start(&mut self, game: Game, seed: u64) -> Result<(), String> {
         let m = &self.menu;
+        for (i, &slot) in m.seats[..game.seats].iter().enumerate() {
+            self.h.controllers[i] = if slot == 0 {
+                String::new()
+            } else {
+                m.bots[slot - 1].name.clone()
+            };
+        }
         let seats = m.seats[..game.seats]
             .iter()
             .map(|i| {
@@ -63,7 +70,10 @@ impl Client {
         scroll: f32,
         dt: f64,
     ) -> Result<(), String> {
-        self.h.invalid = (self.h.invalid - dt).max(0.);
+        if !self.h.paused {
+            self.h.invalid = (self.h.invalid - dt).max(0.);
+            self.h.landed = (self.h.landed - dt).max(0.);
+        }
         if let Some((_, t)) = &mut self.h.toast {
             *t -= dt;
             if *t <= 0. {
@@ -83,10 +93,11 @@ impl Client {
                 return Ok(());
             }
         }
-        if self.report.playing && (k.just_pressed(Escape) || k.just_pressed(Enter)) {
-            self.report.playing = false;
+        if self.report.playing()
+            && (k.just_pressed(Escape) || k.just_pressed(Enter) || k.just_pressed(F5))
+        {
+            self.report.restore(&mut self.h);
             self.show = None;
-            self.h.charge = None;
             return Ok(());
         }
         if self.show.is_none()
@@ -265,7 +276,7 @@ impl Client {
             if k.just_pressed(Digit1) || k.just_pressed(Digit2) || k.just_pressed(Digit4) {
                 show.rate = self.h.speed as f64;
             }
-            let target = if self.report.playing {
+            let target = if self.report.playing() {
                 &self.report.totals.best.as_ref().unwrap().after
             } else {
                 mode.game()
@@ -279,13 +290,19 @@ impl Client {
                 });
             }
             if show.time >= show.duration || k.just_pressed(KeyP) {
-                if self.report.playing {
-                    self.report.playing = false;
-                    self.h.reset(mode.game());
-                } else if show.before.turn == mode.game().turn
-                    && show.before.stage == mode.game().stage
-                {
+                if self.report.playing() {
+                    self.report.restore(&mut self.h);
+                    self.show = None;
+                    return Ok(());
+                }
+                if show.before.turn == mode.game().turn && show.before.stage == mode.game().stage {
                     self.h.facing = mode.game().actor().facing;
+                    if show.motion.plane
+                        && show.cues.iter().any(|e| e.kind() == "touchdown")
+                        && mode.game().actor().alive()
+                    {
+                        self.h.landed = 2.2;
+                    }
                 } else {
                     self.h.reset(mode.game())
                 }
@@ -316,6 +333,17 @@ impl Client {
                 if let Some(action) = input {
                     self.h.invalid = 0.;
                     if s.submit(action).is_err() {
+                        self.h.attempt = match &submitted {
+                            Some(Input::Do {
+                                action: Action::Item { id },
+                                ..
+                            }) => ITEMS.iter().position(|x| *x == id.as_str()),
+                            Some(Input::Do {
+                                action: Action::Plane { .. },
+                                ..
+                            }) => Some(5),
+                            _ => None,
+                        };
                         self.h.invalid = 1.25;
                         return Ok(());
                     }
@@ -342,7 +370,8 @@ impl Client {
             Mode::Replay { index, .. } => *index,
         };
         let g = mode.game();
-        self.report.note(&before, g, submitted.as_ref(), tape_len);
+        self.report
+            .note(&before, g, submitted.as_ref(), tape_len, &self.h.last);
         if let Some(Input::Do {
             action:
                 Action::Shoot {
@@ -455,7 +484,11 @@ impl Client {
                 || a.status("trapped") > 0)
         {
             h.invalid = 1.25;
+            h.attempt = Some(5);
             h.plane = false;
+        }
+        if h.plane || h.charge.is_some() {
+            h.landed = 0.;
         }
         h.limit_angle(g);
         h.angles[g.current] = h.angle;

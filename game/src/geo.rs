@@ -114,6 +114,33 @@ impl Batch {
             }
         }
     }
+    /// A tapered shaft between rounded joints. The two radii follow the
+    /// same surface normals so the shaft stays solid through each bend.
+    pub fn taper(&mut self, a: Vec3, b: Vec3, ra: f32, rb: f32, c: u32) {
+        let d = b - a;
+        let Some(axis) = d.try_normalize() else {
+            return;
+        };
+        let q = Quat::from_rotation_arc(Vec3::Y, axis);
+        let start = self.pos.len() as u32;
+        let slope = (ra - rb) / d.length();
+        const N: u32 = 10;
+        for (p, r) in [(a, ra), (b, rb)] {
+            for i in 0..N {
+                let (x, z) = (i as f32 * std::f32::consts::TAU / N as f32).sin_cos();
+                self.point(
+                    p + q * Vec3::new(x * r, 0., z * r),
+                    q * Vec3::new(x, slope, z),
+                    c,
+                );
+            }
+        }
+        for i in 0..N {
+            let j = start + i;
+            let k = start + (i + 1) % N;
+            self.join(j, k, k + N, j + N);
+        }
+    }
     pub fn rod(&mut self, a: Vec3, b: Vec3, r: f32, c: u32) {
         let d = b - a;
         if d.length_squared() < 1e-9 {

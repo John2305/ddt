@@ -1,0 +1,21 @@
+clip idle
+length 48
+loop
+key 0 smooth
+  cross scale 1
+key 6 smooth
+  cross scale 1.1
+key 12 smooth
+  cross scale 1.14
+key 18 smooth
+  cross scale 1.1
+key 24 smooth
+  cross scale 1
+key 30 smooth
+  cross scale 0.9
+key 36 smooth
+  cross scale 0.86
+key 42 smooth
+  cross scale 0.9
+key 48 smooth
+  cross scale 1

@@ -20,8 +20,8 @@ What makes it its own game:
   one in any language.
 
 There are five dungeons with eighteen stages, each of them normal or hard, and five arenas for one against one. Every
-fight is recorded and can be watched again. The menus are in Chinese so far, English and Japanese are being made. DDT is a
-working title.
+fight is recorded and can be watched again. The game speaks English, Chinese and Japanese and starts in the language of
+your Windows. DDT is a working title.
 
 | | |
 |---|---|
@@ -38,9 +38,9 @@ working title.
 
 ## Running it (Windows)
 
-Download `DDT-v0.1.0-windows.zip` from the [Releases page](../../releases), unzip it and double-click `ddt-game.exe`. On
-the title choose 挑战副本 (dungeons), pick one, then 选择队员 (team) and 开始 (start). The first seat is you, the other two
-are computer players. The very first stage may take up to ten seconds to begin, while Windows looks at the new files.
+Download `DDT-v0.2.0-windows.zip` from the [Releases page](../../releases), unzip it and double-click `ddt-game.exe`. On
+the title choose Adventures, take a dungeon, then Pick a Team and Start. The first seat is you, the other two are computer
+players. The very first stage may take up to ten seconds to begin, while Windows looks at the new files.
 
 To build it yourself, install [Rust](https://rustup.rs/) 1.100.1 with the MSVC toolchain and run in PowerShell, in the
 folder of the repository:
@@ -68,7 +68,7 @@ target/release/ddt-game.exe
   the top shows who comes next.
 - The closer a shell lands, the more it hurts. It digs a crater either way, and whoever loses the ground falls.
 - When you are down you float on as a ghost and can carry boxes to the living.
-- All keys can be changed under 游戏设置 (settings), and menus also work with the mouse.
+- The language and all keys can be changed under Settings, and menus also work with the mouse.
 
 The numbers are in [config/rules.toml](config/rules.toml), every monster and every dungeon is a file of its own in
 [config](config).

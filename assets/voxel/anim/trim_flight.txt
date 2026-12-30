@@ -1,0 +1,30 @@
+clip idle
+length 48
+loop
+key 0 smooth
+  wing0 rot 0 0 -10
+  wing2 rot 0 0 10
+key 6 smooth
+  wing0 rot -20.51 0 -7.07
+  wing2 rot 20.51 0 7.07
+key 12 smooth
+  wing0 rot -29 0 -0
+  wing2 rot 29 0 0
+key 18 smooth
+  wing0 rot -20.51 0 7.07
+  wing2 rot 20.51 0 -7.07
+key 24 smooth
+  wing0 rot -0 0 10
+  wing2 rot 0 0 -10
+key 30 smooth
+  wing0 rot 20.51 0 7.07
+  wing2 rot -20.51 0 -7.07
+key 36 smooth
+  wing0 rot 29 0 0
+  wing2 rot -29 0 -0
+key 42 smooth
+  wing0 rot 20.51 0 -7.07
+  wing2 rot -20.51 0 7.07
+key 48 smooth
+  wing0 rot 0 0 -10
+  wing2 rot -0 0 10

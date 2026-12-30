@@ -1,0 +1,21 @@
+clip idle
+length 48
+loop
+key 0 smooth
+  crystal rot 0 0 0 scale 1.11
+key 6 smooth
+  crystal rot 0 0 5.66 scale 1.08
+key 12 smooth
+  crystal rot 0 0 8 scale 1
+key 18 smooth
+  crystal rot 0 0 5.66 scale 0.92
+key 24 smooth
+  crystal rot 0 0 0 scale 0.89
+key 30 smooth
+  crystal rot 0 0 -5.66 scale 0.92
+key 36 smooth
+  crystal rot 0 0 -8 scale 1
+key 42 smooth
+  crystal rot 0 0 -5.66 scale 1.08
+key 48 smooth
+  crystal rot 0 0 -0 scale 1.11

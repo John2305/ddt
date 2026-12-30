@@ -27,7 +27,7 @@ use bevy::{
     shader::ShaderRef,
 };
 
-#[derive(Clone, Copy, Debug, ShaderType)]
+#[derive(Clone, Copy, Debug, ShaderType, PartialEq)]
 pub struct Weather {
     sun: Vec4,
     warm: Vec4,
@@ -54,6 +54,17 @@ pub struct Cubes {
     #[sampler(2)]
     map: Handle<Image>,
     translucent: bool,
+}
+pub fn light(materials: &mut Assets<Cubes>, handle: &Handle<Cubes>, l: &Light) {
+    if let Some(m) = materials.get(handle) {
+        let mut weather = m.weather;
+        weather.shine(l);
+        if m.weather != weather
+            && let Some(mut changed) = materials.get_mut(handle)
+        {
+            changed.weather = weather;
+        }
+    }
 }
 impl Material for Cubes {
     fn alpha_mode(&self) -> AlphaMode {
@@ -117,6 +128,8 @@ pub struct Glow {
     /// Closeness of the solids, and what it was made from.
     close: Vec<f32>,
     known: Vec<(Vec2, f32)>,
+    previous_lamps: Vec<(Vec2, Vec2, Vec3, f32)>,
+    previous_blobs: Vec<(Vec2, f32, f32)>,
 }
 /// Corner of the map in the world, its size in cells and texels per cell.
 const CORNER: Vec2 = Vec2::new(-2., -2.);
@@ -167,43 +180,48 @@ impl Glow {
                 }
             }
         }
-        let mut light = vec![Vec3::ZERO; WIDE * DEEP];
-        for &(at, half, color, reach) in &self.lamps {
-            let (xs, ys) = Self::span(at, half + reach);
-            for y in ys {
-                for x in xs.clone() {
-                    let gap = ((Self::texel(x, y) - at).abs() - half).max(Vec2::ZERO);
-                    let v = (1. - gap.length() / reach).max(0.);
-                    light[y * WIDE + x] += color * v * v;
-                }
+        // The two halves share a row. Write only lit texels instead of
+        // converting the entire field to RGB on every frame of an explosion.
+        let mut data = vec![0u8; WIDE * DEEP * 8];
+        if !self.solids.is_empty() {
+            for (i, v) in self.close.iter().enumerate() {
+                data[(i + i / WIDE * WIDE) * 4 + 3] = (v * 255.) as u8;
             }
         }
-        let mut shade = vec![0f32; WIDE * DEEP];
+        if !self.lamps.is_empty() {
+            let mut light = vec![Vec3::ZERO; WIDE * DEEP];
+            let mut touched = Vec::new();
+            for &(at, half, color, reach) in &self.lamps {
+                let (xs, ys) = Self::span(at, half + reach);
+                for y in ys {
+                    for x in xs.clone() {
+                        let gap = ((Self::texel(x, y) - at).abs() - half).max(Vec2::ZERO);
+                        let v = 1. - gap.length() / reach;
+                        if v > 0. {
+                            let i = y * WIDE + x;
+                            if light[i] == Vec3::ZERO {
+                                touched.push(i);
+                            }
+                            light[i] += color * v * v;
+                        }
+                    }
+                }
+            }
+            for i in touched {
+                let rgb = (light[i] / 3. * 255.).min(Vec3::splat(255.));
+                let k = (i + i / WIDE * WIDE) * 4;
+                data[k..k + 3].copy_from_slice(&[rgb.x as u8, rgb.y as u8, rgb.z as u8]);
+            }
+        }
         for &(at, radius, strength) in &self.blobs {
             let (xs, ys) = Self::span(at, Vec2::splat(radius * 1.5));
             for y in ys {
                 for x in xs.clone() {
                     let d = (Self::texel(x, y) - at).length() / radius;
                     let v = strength * (1.5 - d).clamp(0., 1.);
-                    let old = &mut shade[y * WIDE + x];
-                    *old = old.max(v);
+                    let texel = &mut data[((y * 2 + 1) * WIDE + x) * 4];
+                    *texel = (*texel).max((v * 255.) as u8);
                 }
-            }
-        }
-        let mut data = Vec::with_capacity(WIDE * 2 * DEEP * 4);
-        for y in 0..DEEP {
-            for x in 0..WIDE {
-                let i = y * WIDE + x;
-                let rgb = (light[i] / 3. * 255.).min(Vec3::splat(255.));
-                data.extend([
-                    rgb.x as u8,
-                    rgb.y as u8,
-                    rgb.z as u8,
-                    (self.close[i] * 255.) as u8,
-                ]);
-            }
-            for x in 0..WIDE {
-                data.extend([(shade[y * WIDE + x] * 255.) as u8, 0, 0, 0]);
             }
         }
         data
@@ -216,13 +234,28 @@ pub fn clear(mut glow: ResMut<Glow>) {
     glow.solids.clear();
 }
 /// Bring the map to the graphics card.
-pub fn paint(mut glow: ResMut<Glow>, mut images: ResMut<Assets<Image>>, mut last: Local<Vec<u8>>) {
-    let data = glow.paint();
-    if *last != data
-        && let Some(mut image) = images.get_mut(&glow.image)
+pub fn paint(
+    mut glow: ResMut<Glow>,
+    mut images: ResMut<Assets<Image>>,
+    mut materials: ResMut<Assets<Cubes>>,
+) {
+    let g = &mut *glow;
+    if g.known == g.solids && g.previous_lamps == g.lamps && g.previous_blobs == g.blobs {
+        return;
+    }
+    g.previous_lamps.clone_from(&g.lamps);
+    g.previous_blobs.clone_from(&g.blobs);
+    let data = g.paint();
+    if images.get(&g.image).and_then(|img| img.data.as_ref()) != Some(&data)
+        && let Some(mut image) = images.get_mut(&g.image)
     {
-        last.clone_from(&data);
         image.data = Some(data);
+        // Refresh both bindings when the GPU image is replaced.
+        for key in [&g.material, &g.shell] {
+            if let Some(mut m) = materials.get_mut(key) {
+                m.map = g.image.clone();
+            }
+        }
     }
 }
 
@@ -280,6 +313,8 @@ impl Plugin for ShadePlugin {
             shell,
             close: vec![0.; WIDE * DEEP],
             known: vec![],
+            previous_lamps: vec![],
+            previous_blobs: vec![],
         });
     }
 }

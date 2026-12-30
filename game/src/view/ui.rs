@@ -10,15 +10,8 @@ const DIM: Ink = 0xabc2bd;
 const DARK: Ink = 0x442517;
 const PAGES: Ink = 0x10242a;
 
-fn centered(c: &mut Canvas, x: i32, y: i32, w: i32, mut size: i32, tint: Ink, s: &str) {
-    while c.width(s, size) > w && size > 13 {
-        size -= 1
-    }
-    if c.width(s, size) > w {
-        c.words_fit(x - w / 2, y, w, size, tint, s)
-    } else {
-        c.center(x, y, size, tint, s)
-    }
+fn centered(c: &mut Canvas, x: i32, y: i32, w: i32, size: i32, tint: Ink, s: &str) {
+    c.centered(x, y, w, size, tint, s);
 }
 fn button(c: &mut Canvas, m: &Menu, row: usize, x: i32, y: i32, w: i32, h: i32, key: &str) {
     let on = m.row == row;
@@ -67,7 +60,7 @@ fn header(c: &mut Canvas, title: &str) {
     c.panel("wood", 426, 29, 428, 86);
     centered(c, 640, 48, 365, 31, CREAM, title);
     c.panel("key", 79, 92, 111, 38);
-    c.center(134, 99, 16, DARK, &c.word("esc_back"));
+    c.centered(134, 99, 98, 16, DARK, &c.word("esc_back"));
     c.zone(67, 78, 144, 63, Hit::Key(KeyCode::Escape));
 }
 fn footer(c: &mut Canvas, key: &str) {
@@ -136,35 +129,17 @@ fn title(c: &mut Canvas, m: &Menu, clock: f32) {
         } else if i < 5 && m.row != i + 1 {
             c.fill(x + 58, y + 56, w - 116, 1, 0x3b5251);
         }
-        c.center(
+        c.centered(
             x + w / 2,
             y + 10,
+            width - 73,
             23,
             if active { DARK } else { CREAM },
             &c.word(text),
         );
     }
     c.round(68, 642, 334, 42, 20, 0x142029);
-    c.center(235, 651, 16, 0xcde0cf, &c.word("title_keys"));
-}
-/// Prefer a natural clause boundary close to the middle of the two lines.
-/// The new line should never contain only a closing punctuation mark.
-fn story_break(line: &str) -> usize {
-    let n = line.chars().count();
-    let stop = |ch: char| "，。、！：？；,.!?".contains(ch);
-    line.char_indices()
-        .enumerate()
-        .skip(1)
-        .filter(|(_, (_, ch))| !stop(*ch))
-        .min_by_key(|(i, (j, _))| {
-            let distance = (i * 2).abs_diff(n);
-            if line[..*j].chars().last().is_some_and(stop) {
-                distance
-            } else {
-                distance + 7
-            }
-        })
-        .map_or(line.len(), |(_, (j, _))| j)
+    c.centered(235, 651, 309, 16, 0xcde0cf, &c.word("title_keys"));
 }
 fn atlas(c: &mut Canvas, m: &Menu) {
     header(c, &c.word("campaign"));
@@ -173,8 +148,17 @@ fn atlas(c: &mut Canvas, m: &Menu) {
     c.panel("wood", 84, 151, 674, 388);
     c.picture(101, 165, 640, 360, &format!("cover/{id}"), 0xffffff, 255);
     c.round(116, 452, 610, 62, 12, 0x10252d);
-    c.words_fit(145, 462, 395, 28, GOLD, &ch.title);
-    let count = format!("{} {}", ch.names.len(), c.word("stage"));
+    c.words_fit(
+        145,
+        462,
+        395,
+        28,
+        GOLD,
+        &c.localized(&format!("chapter_{id}"), &ch.title),
+    );
+    let count = c
+        .word("stage_count")
+        .replace("{0}", &ch.names.len().to_string());
     c.center(657, 467, 21, CREAM, &count);
     for (x, dir, glyph) in [(109, -1, "‹"), (684, 1, "›")] {
         c.round(x, 302, 48, 76, 13, PAGES);
@@ -197,18 +181,29 @@ fn atlas(c: &mut Canvas, m: &Menu) {
             m.dungeons.len()
         ),
     );
-    let split = if c.width(&line, 20) <= w {
-        line.len()
-    } else {
-        story_break(&line)
-    };
-    let (a, b) = line.split_at(split);
+    let (a, b) = c.pair(&line, w, 20);
     c.words_fit(left, 196, w, 20, CREAM, a);
     if !b.is_empty() {
         c.words_fit(left, 226, w, 20, CREAM, b);
     }
-    let names = ch.names.join("   ·   ");
-    c.words_fit(left, 273, w, 16, DIM, &names);
+    let names = ch
+        .names
+        .iter()
+        .map(|(name, title)| c.localized(&format!("map_{name}"), title))
+        .collect::<Vec<_>>()
+        .join("  ·  ");
+    let (a, b) = c.pair(&names, w, 16);
+    c.words_fit(
+        left,
+        if b.is_empty() { 273 } else { 257 },
+        w,
+        16,
+        DIM,
+        a.trim_end_matches([' ', '·']),
+    );
+    if !b.is_empty() {
+        c.words_fit(left, 281, w, 16, DIM, b.trim_start_matches([' ', '·']));
+    }
     c.fill(left, 312, w, 2, 0x4d6460);
     let best = m.prefs.scores.get(&m.record_key()).copied();
     let cleared = best.is_some_and(|v| v.0 >= ch.names.len() && v.0 > 0);
@@ -225,7 +220,11 @@ fn atlas(c: &mut Canvas, m: &Menu) {
     );
     let score = best.map_or_else(
         || c.word("none_yet"),
-        |(a, b)| format!("{a} {}   {b} {}", c.word("stage"), c.word("turn")),
+        |(a, b)| {
+            c.word("best_line")
+                .replace("{0}", &a.to_string())
+                .replace("{1}", &b.to_string())
+        },
     );
     c.words_fit(
         left,
@@ -281,7 +280,10 @@ fn seats(c: &mut Canvas, m: &Menu) {
     } else {
         format!(
             "{} · {}",
-            m.chapters[m.dungeon].title,
+            c.localized(
+                &format!("chapter_{}", m.dungeon()),
+                &m.chapters[m.dungeon].title
+            ),
             c.word(if m.hard { "hard" } else { "normal" })
         )
     };
@@ -357,7 +359,7 @@ fn seats(c: &mut Canvas, m: &Menu) {
     } else {
         format!("{} {}", m.seconds(), c.word("seconds"))
     };
-    c.text(243, 564, 19, TEAL, &c.word("limit"));
+    c.words_fit(226, 564, 105, 19, TEAL, &c.word("limit"));
     arrows(c, m, 6, 339, 553, 234, &time);
     let watch = m.duel && m.slots[..2].iter().all(|&s| s > 0);
     button(

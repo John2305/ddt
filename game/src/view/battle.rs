@@ -38,8 +38,20 @@ impl Interface {
             && p.time >= at - 0.32
         {
             // Clear future turns and controls from the final close-up.
-            c.round(495, 36, 290, 46, 23, 0x573226);
-            c.center(640, 43, 22, GOLD, &c.word("finisher"));
+            if !p.lost_plane || p.departed() {
+                c.round(495, 36, 290, 46, 23, 0x573226);
+                c.center(
+                    640,
+                    43,
+                    22,
+                    GOLD,
+                    &c.word(if p.lost_plane {
+                        "out_of_bounds"
+                    } else {
+                        "finisher"
+                    }),
+                );
+            }
             let w = c.key(1144, 655, &h.bindings.key(6));
             c.text(1149 + w, 655, 16, LIGHT, &c.word("skip"));
             c.zone(1128, 620, 150, 94, Hit::Key(KeyCode::KeyP));
@@ -54,17 +66,22 @@ impl Interface {
         } else {
             self.offer = cards::Offer::default();
             status(c, g, h);
+            c.layer = Layer::Queue;
             self.track.draw(c, g, h, dt);
+            c.layer = Layer::Map;
             map(c, g, play, clock);
+            c.layer = Layer::Wind;
             weather(c, g, h, play, clock);
             if g.retries() && !h.ruler {
                 super::tactics::orchard::counter(c, g, play);
             }
             if h.ruler {
+                c.layer = Layer::Details;
                 info::ruler(c, g, h);
             } else if play.and_then(|s| s.latest("clear", "")).is_none() {
                 let zone = c.hot.len();
                 let marks = c.marks.len();
+                c.layer = Layer::Role;
                 deck(c, g, h, play, clock);
                 if matches!(
                     g.map().name.as_str(),
@@ -76,6 +93,7 @@ impl Interface {
                     for (r, _) in &mut c.hot[zone..] {
                         r[1] -= 25;
                     }
+                    c.layer = Layer::Details;
                     type_line(c, g, h);
                 }
             }
@@ -167,9 +185,10 @@ fn status(c: &mut Canvas, g: &Game, h: &Hud) {
     let done = obj["done"].as_i64().unwrap_or(0);
     let total = obj["total"].as_i64().unwrap_or(1).max(1);
     c.round(26, 48, 244, 26, 8, 0x482527);
-    c.words_fit(37, 50, 148, 16, 0xffdc84, &label);
     let count = format!("{done} / {total}");
-    c.text(258 - c.width(&count, 16), 50, 16, LIGHT, &count);
+    let end = 258 - c.width(&count, 16);
+    c.words_fit(37, 50, end - 45, 16, 0xffdc84, &label);
+    c.text(end, 50, 16, LIGHT, &count);
 }
 
 #[derive(Default)]
@@ -216,11 +235,12 @@ impl Queue {
     fn draw(&mut self, c: &mut Canvas, g: &Game, h: &Hud, dt: f32) {
         self.update(g, dt);
         c.panel("slate", 294, 8, 586, 66);
-        c.text(318, 21, 14, SOFT, &c.word("next"));
-        c.text(318, 38, 15, CREAM, &c.word("incoming"));
+        c.words_fit(316, 21, 68, 14, SOFT, &c.word("next"));
+        c.words_fit(316, 38, 68, 15, CREAM, &c.word("incoming"));
+        let next = self.places.iter().position(|&(i, _)| i == g.current);
         for focused in [false, true] {
             for (j, &(i, p)) in self.places.iter().enumerate() {
-                if (i == g.current) != focused {
+                if (Some(j) == next) != focused {
                     continue;
                 }
                 let x = 411 + (p * 48.).round() as i32;
@@ -275,7 +295,7 @@ impl Queue {
                     }
                 }
                 if focused {
-                    c.round(x - 13, 60, 26, 4, 2, GOLD);
+                    c.round(x - 14, 60, 28, 5, 2, GOLD);
                 }
             }
         }
@@ -290,11 +310,15 @@ fn map(c: &mut Canvas, g: &Game, play: Option<&Playback>, clock: f32) {
     let w = 530;
     let bottom = 94;
     let x = |v: f32| left + (w as f32 * (v / span).clamp(0., 1.)).round() as i32;
-    let y = |v: f32| bottom - (v * 14. / g.ground.top() as f32).clamp(0., 14.) as i32;
+    c.terrain.sample(&g.ground);
+    let y = c.terrain.projection(g.ground.top() as f32);
     c.round(left - 8, 73, w + 16, 26, 10, 0x17282e);
     let a = x(c.lens.focus.x - c.lens.width / 2.);
     let b = x(c.lens.focus.x + c.lens.width / 2.);
     c.round(a, 76, b - a, 20, 7, 0x496668);
+    c.picture(left, 77, w, 18, "@terrain", 0xffffff, 255);
+    c.fill(a, 77, 2, 17, 0xfaf3c4);
+    c.fill(b - 2, 77, 2, 17, 0xfaf3c4);
     c.fill(a + 3, 76, b - a - 6, 2, 0xbbceae);
     c.fill(a + 3, 94, b - a - 6, 2, 0x94b598);
     for b in &g.boxes {
@@ -303,7 +327,11 @@ fn map(c: &mut Canvas, g: &Game, play: Option<&Playback>, clock: f32) {
         c.fill(px - 4, py - 5, 9, 9, 0xffb42d);
         c.fill(px - 1, py - 5, 3, 9, 0xffeba0);
     }
-    for j in (0..g.units.len()).rev().chain(std::iter::once(g.current)) {
+    for j in (0..g.units.len())
+        .rev()
+        .filter(|&i| i != g.current)
+        .chain(std::iter::once(g.current))
+    {
         let u = &g.units[j];
         if !u.visible() || !u.alive() && (!u.human() || g.retries()) {
             continue;
@@ -366,9 +394,10 @@ fn weather(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f3
     } else {
         c.center(940, 23, 15, SOFT, &c.word("no_wind"));
     }
-    c.text(
-        985,
+    c.words_fit(
+        982,
         17,
+        89,
         20,
         tint,
         &format!("{} {:.1}", c.word("wind"), g.wind.abs()),
@@ -420,7 +449,22 @@ fn weather(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f3
             if h.time <= 5. { 0xffb497 } else { CREAM },
         )
     };
-    c.center(1182, 17, 20, tone, &label);
+    if !h.replay
+        && !h.watching
+        && play.is_none()
+        && g.actor().human()
+        && h.limit > 0
+        && h.time <= 5.
+    {
+        c.round(1106, 16, 150, 30, 8, 0x6e261e);
+        c.round(1111, 42, 140, 4, 2, 0x3a1219);
+        let left = (h.time.max(0.) * 28.).round() as i32;
+        c.round(1111, 42, left, 4, 2, 0xffbd60);
+        for i in 1..5 {
+            c.fill(1111 + i * 28, 42, 2, 4, 0x6e261e);
+        }
+    }
+    c.centered(1182, 17, 148, 20, tone, &label);
     if h.watching || h.replay || play.is_some() {
         c.zone(
             1097,
@@ -436,7 +480,7 @@ fn weather(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f3
     }
     let w = c.key(1108, 47, &h.bindings.key(7));
     if w <= 52 {
-        c.text(1114 + w, 48, 14, 0xffedac, &c.word("hints"));
+        c.words_fit(1114 + w, 48, 85 - w, 14, 0xffedac, &c.word("hints"));
     }
     c.zone(1099, 44, 96, 33, Hit::Key(KeyCode::Tab));
     c.zone(1195, 44, 64, 33, Hit::Key(KeyCode::Escape));
@@ -470,11 +514,14 @@ fn role(c: &mut Canvas, g: &Game, h: &Hud) {
     c.round(28, 594, 64, 64, 32, color);
     c.round(31, 597, 58, 58, 29, 0x183239);
     c.icon(26, 588, 68, &icon(g, h, i));
-    c.words_fit(101, 593, 115, 20, CREAM, &tags::name(c, h, g, i));
+    c.words_fit(99, 591, 110, 19, CREAM, &tags::name(c, h, g, i));
+    if a.human() {
+        c.words_fit(100, 613, 108, 14, color, &h.operator(c, i));
+    }
     c.words_fit(
         101,
-        618,
-        120,
+        if a.human() { 629 } else { 618 },
+        110,
         15,
         0xdbf9e4,
         &format!("{} / {}", a.hp.max(0), a.hp_max),
@@ -482,9 +529,9 @@ fn role(c: &mut Canvas, g: &Game, h: &Hud) {
     bar(
         c,
         102,
-        642,
+        if a.human() { 648 } else { 642 },
         104,
-        10,
+        if a.human() { 8 } else { 10 },
         a.hp as f64 / a.hp_max.max(1) as f64,
         0x53c785,
     );
@@ -515,7 +562,14 @@ fn role(c: &mut Canvas, g: &Game, h: &Hud) {
                 c.word("distance")
             )
         };
-        c.text(33, 660, 16, CREAM, &value);
+        c.words_fit(
+            33,
+            660,
+            if a.shield > 0 { 111 } else { 173 },
+            16,
+            CREAM,
+            &value,
+        );
         if a.alive() && a.free_walk > 1e-5 {
             c.round(30, 648, 61, 17, 8, 0x163736);
             c.center(
@@ -645,34 +699,58 @@ fn power(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32)
             0x997347,
         );
     }
-    for (v, tint) in [
-        (h.older[g.current], 0xb09c84),
-        (h.last[g.current], 0xfff2cd),
+    for (v, tint, top, height) in [
+        (h.older[g.current], 0xb29a78, 635, 19),
+        (h.last[g.current], 0xfff2cd, 623, 35),
     ] {
         if v > 0 && v <= cap {
             let px = x + v * w / cap;
-            c.fill(px - 2, 623, 4, 35, 0x422825);
-            c.fill(px - 1, 623, 2, 35, tint);
-            c.round(px - 4, 621, 8, 5, 2, tint);
+            c.fill(px - 2, top, 4, height, 0x422825);
+            c.fill(px - 1, top, 2, height, tint);
+            c.round(px - 4, top - 2, 8, 5, 2, tint);
+        }
+    }
+    if active {
+        let edge = x + length.clamp(12, w - 12);
+        let dir = if h.returning(g) { -1. } else { 1. };
+        if val == cap {
+            c.round(edge - 9, 631, 18, 18, 9, 0xfff9c4);
+            c.round(edge - 5, 635, 10, 10, 5, 0xa83b20);
+        } else {
+            for dy in [-6., 6.] {
+                c.line(edge as f32 + 4. * dir, 640., -8. * dir, dy, 7, 0x592621);
+                c.line(edge as f32 + 4. * dir, 640., -8. * dir, dy, 3, 0xfffbdf);
+            }
         }
     }
     let a = g.actor();
     if h.invalid > 0. {
-        c.words_fit(
-            x,
-            670,
-            w,
-            16,
-            0xffcc7b,
-            &c.word(if g.plane_locked() {
-                "no_flight"
-            } else {
-                "item_disabled"
-            }),
-        );
+        c.words_fit(x, 670, w, 16, 0xffcc7b, &rejection(c, g, h));
     } else if h.replay || h.watching || play.is_some() {
-        if play.is_some() {
-            let s = if flying {
+        if let Some(p) = play {
+            let s = if p.motion.plane && p.latest("touchdown", "").is_some() {
+                c.word("touchdown")
+            } else if p.motion.plane && p.latest("land", "").is_some() && p.no_landing() {
+                c.word(if p.orchard_interception() {
+                    "plane_hit"
+                } else {
+                    "no_landing"
+                })
+            } else if !g.duel
+                && a.human()
+                && !p.motion.plane
+                && a.count("heal") == 0
+                && let Some(i) = p
+                    .recent()
+                    .filter(|e| e.kind() == "impact" && e.event["what"] == "body")
+                    .find_map(|e| {
+                        g.units[..g.seats]
+                            .iter()
+                            .position(|v| v.id == e.target() && v.id != g.actor().id && v.cage == 0)
+                    })
+            {
+                c.word("blocked_by").replace("{0}", &tags::name(c, h, g, i))
+            } else if flying {
                 c.word(if h.plane { "on_plane" } else { "in_air" })
             } else {
                 c.word("auto")
@@ -698,7 +776,7 @@ fn power(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32)
                 &format!(
                     "{}   1 / 2 / 4 ×     ·     Esc  {}",
                     c.word("auto"),
-                    c.word("paused")
+                    c.word("pause_action")
                 ),
             );
         }
@@ -709,7 +787,18 @@ fn power(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32)
             w,
             16,
             0xafe6fc,
-            &c.word("plane_tip").replace("{0}", &h.bindings.key(4)),
+            &c.word(if active { "plane_tip" } else { "plane_ready" })
+                .replace("{0}", &h.bindings.key(4))
+                .replace("{1}", &h.bindings.key(5)),
+        );
+    } else if h.landed > 0. {
+        c.words_fit(
+            x,
+            670,
+            w,
+            16,
+            0xb6f7c0,
+            &c.word("plane_landed").replace("{0}", &h.bindings.key(4)),
         );
     } else {
         for (i, dx, w, label) in [
@@ -746,6 +835,51 @@ fn power(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32)
         );
     }
 }
+fn rejection(c: &Canvas, g: &Game, h: &Hud) -> String {
+    let a = g.actor();
+    if h.attempt == Some(5) {
+        if g.plane_locked() {
+            return c.word("no_flight");
+        }
+        if a.status("trapped") > 0 {
+            return c.word("plane_trapped");
+        }
+        if a.plane_left <= 0 {
+            return c.word("plane_spent");
+        }
+        return c
+            .word("plane_wait")
+            .replace("{0}", &a.plane_wait.to_string());
+    }
+    let Some(&id) = h.attempt.and_then(|i| ITEMS.get(i)) else {
+        return c.word("item_disabled");
+    };
+    let name = c.word(id);
+    if (matches!(id, "ice" | "heal") && a.count(id) > 0)
+        || (id == "damage" && a.count(id) >= g.r().power_limit)
+    {
+        return c.word("item_limit").replace("{0}", &name);
+    }
+    if matches!(id, "ice" | "heal" | "damage")
+        && let Some(other) = a.items.iter().find(|other| {
+            other.as_str() != id && matches!(other.as_str(), "ice" | "heal" | "damage")
+        })
+    {
+        return c
+            .word("item_conflict")
+            .replace("{0}", &name)
+            .replace("{1}", &c.word(other));
+    }
+    let short = (a.cost(g.r(), id) - a.stamina).ceil() as i32;
+    if short > 0 {
+        return c
+            .word("item_short")
+            .replace("{0}", &name)
+            .replace("{1}", &short.to_string());
+    }
+    c.word("item_disabled")
+}
+
 pub(super) fn can_pick(g: &Game, id: &str) -> bool {
     let a = g.actor();
     a.human()
@@ -776,10 +910,10 @@ fn inventory(c: &mut Canvas, g: &Game, h: &Hud, wait: bool) {
                     && a.plane_wait == 0
                     && a.status("trapped") == 0
             } else {
-                can_pick(g, id) && !h.plane
+                can_pick(g, id)
             };
         c.panel(
-            if selected && (available || plane) {
+            if selected {
                 "active"
             } else if available {
                 "slot"
@@ -802,10 +936,8 @@ fn inventory(c: &mut Canvas, g: &Game, h: &Hud, wait: bool) {
             58,
             58,
             &icon,
-            if available {
+            if available || selected {
                 0xffffff
-            } else if selected {
-                0xccc3bc
             } else {
                 0x909299
             },
@@ -828,9 +960,10 @@ fn inventory(c: &mut Canvas, g: &Game, h: &Hud, wait: bool) {
         }
         if n > 0 {
             c.round(x + 29, 595, 52, 21, 10, GOLD);
-            c.center(
+            c.centered(
                 x + 55,
                 596,
+                47,
                 13,
                 0x411e18,
                 &format!("{}×{n}", c.word("selected")),
@@ -843,7 +976,7 @@ fn inventory(c: &mut Canvas, g: &Game, h: &Hud, wait: bool) {
         } else {
             0xc3b9b0
         };
-        c.center(x + 42, 648, 16, tone, &c.word(id));
+        c.centered(x + 42, 648, 73, 16, tone, &c.word(id));
         if plane {
             c.round(x + 55, 595, 28, 21, 10, 0x20212c);
             c.center(x + 69, 595, 14, 0xacf4ff, &format!("×{}", a.plane_left));
@@ -858,19 +991,27 @@ fn inventory(c: &mut Canvas, g: &Game, h: &Hud, wait: bool) {
             } else {
                 format!("{} {}", c.word("wait_next"), a.plane_wait)
             };
-            c.center(
+            c.centered(
                 x + 42,
                 670,
+                77,
                 14,
                 if available { 0xa4eaff } else { 0xe2b797 },
                 &label,
             );
         } else {
-            c.center(
+            c.centered(
                 x + 42,
                 670,
+                77,
                 15,
-                if available { 0x9cedee } else { 0xc6aca0 },
+                if available {
+                    0x9cedee
+                } else if selected {
+                    0xffe0ae
+                } else {
+                    0xc6aca0
+                },
                 &format!("{} {:.0}", c.word("stamina"), a.cost(g.r(), id)),
             );
         }
@@ -971,8 +1112,10 @@ fn deck(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32) 
     role(c, g, h);
     let a = g.actor();
     if a.human() && a.alive() && !a.frozen && a.cage == 0 && a.status("stone") == 0 {
+        c.layer = Layer::Aim;
         gauge(c, g, h);
         power(c, g, h, play, clock);
+        c.layer = Layer::Items;
         inventory(c, g, h, play.is_some() || h.replay || h.watching);
     } else {
         let skill = info::acting_skill(g, a, play);
@@ -1014,7 +1157,7 @@ fn deck(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32) 
         };
         c.panel("slot", 232, 594, 932, 102);
         c.icon(248, 599, 88, &pic);
-        c.text(355, 606, 22, GOLD, &title);
+        c.words_fit(355, 606, 787, 22, GOLD, &title);
         c.words_fit(355, 646, 787, 18, CREAM, &desc);
         c.key(1187, 610, &h.bindings.key(6));
         c.zone(1175, 600, 76, 82, Hit::Key(KeyCode::KeyP));
@@ -1023,6 +1166,7 @@ fn deck(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32) 
 }
 
 fn pause(c: &mut Canvas, h: &Hud) {
+    c.layer = Layer::Overlay;
     c.hot.clear();
     c.dim(142);
     c.panel("slate", 439, 181, 402, 358);
@@ -1050,7 +1194,7 @@ fn pause(c: &mut Canvas, h: &Hud) {
             &c.word(key),
         );
     }
-    c.center(W / 2, 482, 16, SOFT, &c.word("pause_hint"));
+    c.centered(W / 2, 482, 430, 16, SOFT, &c.word("pause_hint"));
 }
 
 #[cfg(test)]

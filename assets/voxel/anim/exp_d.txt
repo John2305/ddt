@@ -1,0 +1,314 @@
+clip idle
+length 94
+loop
+key 0 smooth
+  belly scale 1
+  pilot scale 1
+  vent scale 1
+  spout_l rot 0 0 0
+  spout_r rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.83
+key 19 smooth
+  belly scale 1.06 1 1.06
+  pilot scale 1.18
+  vent scale 0.94 1.06 1
+  spout_l rot 0 0 6.6
+  spout_r rot 0 0 -6.6
+key 37 smooth
+  belly scale 0.98 1 0.98
+  pilot scale 0.75
+  vent scale 1.02 0.98 1
+  spout_l rot 0 0 -2.2
+  spout_r rot 0 0 2.2
+key 47 smooth
+  belly scale 1.03 1 1.03
+  pilot scale 1.3
+  vent scale 0.97 1.03 1
+  spout_l rot 0 0 3.3
+  spout_r rot 0 0 -3.3
+key 50 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 53 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 54 smooth
+  belly scale 0.93 1 0.93
+  pilot scale 0.65
+  vent scale 1.07 0.93 1
+  spout_l rot 0 0 -7.7
+  spout_r rot 0 0 7.7
+key 56 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 59 smooth
+  belly scale 1.04 1 1.04
+  pilot scale 1.22
+  vent scale 0.96 1.04 1
+  spout_l rot 0 0 4.4
+  spout_r rot 0 0 -4.4
+key 66 smooth
+  belly scale 0.98 1 0.98
+  pilot scale 1
+  vent scale 1.02 0.98 1
+  spout_l rot 0 0 -2.2
+  spout_r rot 0 0 2.2
+key 77 smooth
+  belly scale 1.05 1 1.05
+  pilot scale 0.85
+  vent scale 0.95 1.05 1
+  spout_l rot 0 0 5.5
+  spout_r rot 0 0 -5.5
+key 94 smooth
+  belly scale 1
+  pilot scale 1
+  vent scale 1
+  spout_l rot 0 0 0
+  spout_r rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.83
+
+clip walk
+length 28
+loop
+stride 6.64
+key 0 linear
+  foot_l pos 2 0 0
+  foot_r pos -2 0 0
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0
+  belly scale 1 1 1
+  vent rot 0 0 0
+  root scale 0.83
+key 1 linear
+  foot_r pos -1.95 0.45 0
+key 2 linear
+  foot_r pos -1.8 0.88 0
+key 3 linear
+  foot_r pos -1.56 1.26 0
+key 4 linear
+  foot_r pos -1.25 1.58 0
+key 5 linear
+  foot_r pos -0.87 1.82 0
+key 6 linear
+  foot_r pos -0.45 1.97 0
+key 7 linear
+  foot_r pos -0 2.02 0
+key 7 smooth
+  body pos 0 0.76 0 rot 0 7 2.8
+  belly scale 0.96 1 1
+  vent rot 0 8 0
+key 8 linear
+  foot_r pos 0.45 1.97 0
+key 9 linear
+  foot_r pos 0.87 1.82 0
+key 10 linear
+  foot_r pos 1.25 1.58 0
+key 11 linear
+  foot_r pos 1.56 1.26 0
+key 12 linear
+  foot_r pos 1.8 0.88 0
+key 13 linear
+  foot_r pos 1.95 0.45 0
+key 14 linear
+  foot_l pos -2 0 0
+  foot_r pos 2 0 0
+key 14 smooth
+  body pos 0 0 0 rot 0 0 0
+  belly scale 1 1 1
+  vent rot 0 0 0
+key 15 linear
+  foot_l pos -1.95 0.45 0
+key 16 linear
+  foot_l pos -1.8 0.88 0
+key 17 linear
+  foot_l pos -1.56 1.26 0
+key 18 linear
+  foot_l pos -1.25 1.58 0
+key 19 linear
+  foot_l pos -0.87 1.82 0
+key 20 linear
+  foot_l pos -0.45 1.97 0
+key 21 linear
+  foot_l pos -0 2.02 0
+key 21 smooth
+  body pos 0 0.76 0 rot 0 -7 -2.8
+  belly scale 1.04 1 1
+  vent rot 0 -8 0
+key 22 linear
+  foot_l pos 0.45 1.97 0
+key 23 linear
+  foot_l pos 0.87 1.82 0
+key 24 linear
+  foot_l pos 1.25 1.58 0
+key 25 linear
+  foot_l pos 1.56 1.26 0
+key 26 linear
+  foot_l pos 1.8 0.88 0
+key 27 linear
+  foot_l pos 1.95 0.45 0
+key 28 linear
+  foot_l pos 2 0 0
+  foot_r pos -2 0 0
+key 28 smooth
+  body pos 0 0 0 rot 0 0 0
+  belly scale 1 1 1
+  vent rot 0 0 0
+  root scale 0.83
+
+clip toss
+length 50
+event release 26
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  belly scale 1
+  vent scale 1 rot 0 0 0
+  pilot scale 1
+  coal scale 0 rot 0 0 0 pos 0 0 0
+  spout_l rot 0 0 0
+  spout_r rot 0 0 0
+  flash scale 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.83
+key 6 smooth
+  body pos 0 -0.55 0 rot 0 -2 2 scale 0.98 0.93 1
+  belly scale 0.91 1 0.93
+  vent scale 0.86
+  pilot scale 0.6
+key 14 smooth
+  body pos 0 0.87 0 rot -4 -9 5 scale 1 1.02 1
+  belly scale 1.13 1.02 1.31
+  pilot scale 1.17
+  vent rot -2 -7 0
+  coal scale 0.76
+  spout_l rot -12 0 18
+  spout_r rot -12 0 -18
+key 20 smooth
+  body pos 0 0.74 0 rot -7 -12 4 scale 1 1.03 1
+  belly scale 1.24 1.04 1.46
+  vent scale 1.18
+  pilot scale 1.74
+  coal scale 1.32 rot 0 0 -16
+key 23 smooth
+  coal scale 0.98 rot 0 0 -59 pos 4 1 1
+  flash scale 0
+key 26 in
+  body pos 0 -0.35 0 rot 3 8 -5 scale 1.03 0.95 1
+  belly scale 0.97 0.98 0.92
+  vent scale 1.05 rot 0 8 2
+  pilot scale 1.36
+  coal scale 0 pos 11 3 3
+  flash scale 1.12
+key 26 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 29 out
+  body pos -0.65 0.35 0 rot 2 -6 7
+  belly scale 0.86 1 0.93
+  vent scale 0.78
+  pilot scale 0.27
+  flash scale 0
+key 29 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 32 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 34 smooth
+  spout_l rot 0 0 -11
+  spout_r rot 0 0 11
+key 39 smooth
+  body pos 0 0.1 0 rot 0 3 -2
+  belly scale 1.06 1 1
+  vent scale 1.13
+  pilot scale 1.16
+key 50 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  belly scale 1
+  vent scale 1 rot 0 0 0
+  pilot scale 1
+  coal scale 0 rot 0 0 0 pos 0 0 0
+  spout_l rot 0 0 0
+  spout_r rot 0 0 0
+  flash scale 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.83
+
+clip hurt
+length 23
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  belly scale 1
+  pilot scale 1
+  vent rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.83
+key 2 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 5 out
+  body pos -1 0.49 0 rot 5 -13 7 scale 0.97 0.91 0.89
+  belly scale 0.87 1.02 0.9
+  pilot scale 0.19
+  vent rot 0 -24 0
+key 5 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 8 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 13 smooth
+  body pos 0 0.1 0 rot 0 8 -2
+  belly scale 1.11 1 1
+  pilot scale 1.52
+key 23 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  belly scale 1
+  pilot scale 1
+  vent rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 0.83
+
+clip down
+length 41
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0
+  belly scale 1
+  eye_l scale 1
+  eye_r scale 1
+  pilot scale 1
+  foot_r pos 0 0 0
+  root scale 0.83
+  vent scale 1
+key 8 out
+  body pos 0 1.35 0 rot -3 2 3
+  belly scale 1.24 1.05 1.43
+  eye_l scale 1 0.1 1
+  eye_r scale 1 0.1 1
+  pilot scale 1.35
+key 11 smooth
+  foot_r pos 0 0 0
+key 18 in
+  body pos 0 0 0
+  belly scale 0.74 0.94 0.76
+  pilot scale 0
+  foot_r pos -3.15 0.31 0
+  root scale 0.83 0.64 0.83
+  vent scale 0.54
+key 24 in
+  belly scale 1.01 1 0.7
+  foot_r pos 0 0 0
+  root scale 0.96 0.18 0.91
+key 28 out
+  root scale 0.83 0.23 0.83
+key 33 smooth
+  root scale 0.83 0.15 0.83
+key 41 in
+  root scale 0

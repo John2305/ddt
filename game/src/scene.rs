@@ -8,7 +8,7 @@ use crate::{
     scenery::Vista,
     shade::{self, Cubes, Finish, Glow},
     theme::{Theme, WorldStyle},
-    view::{Canvas, W},
+    view::{Canvas, W, sound::Mixer},
     voxel,
 };
 use bevy::{
@@ -86,6 +86,25 @@ fn curtain_waits_for_complete_pictures_before_a_smooth_reveal() {
     assert_eq!(last, 0.);
 }
 
+// Start reading local assets before renderer initialization. Only CPU
+// data crosses this boundary. Device setup stays on the normal startup path.
+struct Prepared {
+    kit: Kit,
+    font: Vec<u8>,
+    mixer: Mixer,
+}
+#[derive(Resource)]
+pub(crate) struct Preload(Option<std::thread::JoinHandle<Prepared>>);
+impl Default for Preload {
+    fn default() -> Self {
+        Self(Some(std::thread::spawn(|| Prepared {
+            kit: Kit::load(default()).expect("model library"),
+            font: std::fs::read(voxel::assets().join("font/NotoSansSC.ttf")).expect("bundled font"),
+            mixer: Mixer::load(),
+        })))
+    }
+}
+
 #[derive(Resource, Default)]
 pub struct Target(pub Option<Handle<Image>>);
 #[derive(Resource)]
@@ -109,7 +128,7 @@ impl Plugin for Display {
             .init_resource::<Target>()
             .init_resource::<Quality>()
             .insert_resource(ClearColor(SKY))
-            .add_systems(Startup, (setup, title::setup, crate::view::sound::setup))
+            .add_systems(Startup, (setup, title::setup))
             .add_systems(
                 Update,
                 (
@@ -128,6 +147,7 @@ impl Plugin for Display {
 fn setup(
     mut commands: Commands,
     mut fonts: ResMut<Assets<Font>>,
+    mut preload: ResMut<Preload>,
     target: Res<Target>,
     glow: Res<Glow>,
     quality: Res<Quality>,
@@ -135,10 +155,22 @@ fn setup(
     opening: Option<Res<Opening>>,
     mut clear: ResMut<ClearColor>,
 ) {
-    let mut kit = Kit::load(glow.material.clone()).expect("model library");
+    let Prepared {
+        mut kit,
+        font: data,
+        mut mixer,
+    } = preload
+        .0
+        .take()
+        .expect("asset loader")
+        .join()
+        .expect("reading assets");
+    commands.remove_resource::<Preload>();
+    mixer.set_target(&target);
+    commands.insert_resource(mixer);
+    kit.cubes = glow.material.clone();
     kit.shell = glow.shell.clone();
     commands.insert_resource(kit);
-    let data = std::fs::read(voxel::assets().join("font/NotoSansSC.ttf")).expect("bundled font");
     let font = fonts.add(Font::from_bytes(data));
     commands.insert_resource(Stage { font });
     let mut cam = commands.spawn((
@@ -435,13 +467,10 @@ fn frame(
             }
         }
         let set = &mut *set;
-        if let Some(mut material) = materials.get_mut(&glow.material) {
-            material.weather.shine(&set.sheet.weather(g.wind as f32));
-        }
-        if style == WorldStyle::Tower
-            && let Some(mut material) = materials.get_mut(&glow.shell)
-        {
-            material.weather.shine(&set.sheet.weather(g.wind as f32));
+        let weather = set.sheet.weather(g.wind as f32);
+        shade::light(&mut materials, &glow.material, &weather);
+        if style == WorldStyle::Tower {
+            shade::light(&mut materials, &glow.shell, &weather);
         }
         c.lens.track(g, h, show.as_ref(), dt);
         c.scale = W as f64 / c.lens.width as f64;
@@ -530,13 +559,17 @@ fn frame(
                     if show.is_none() {
                         guide(c, g, h);
                     }
+                    c.layer = crate::view::Layer::Names;
                     set.tags.draw(c, g, h, show.as_ref(), clock);
                 }
                 if let Some(s) = show.as_ref() {
-                    crate::effects::feedback(c, g, s, &mut set.tags);
+                    c.layer = crate::view::Layer::Hits;
+                    crate::effects::feedback(c, g, h, s, &mut set.tags);
                 }
+                c.layer = crate::view::Layer::Objective;
                 c.battle(g, h, show.as_ref(), dt, clock);
-                if !report.playing {
+                c.layer = crate::view::Layer::Overlay;
+                if !report.playing() {
                     crate::view::tactics::draw(c, g, h, show.as_ref());
                 }
                 if let Some(t) = show
@@ -556,9 +589,14 @@ fn frame(
                             .replace("{0}", &(g.stage + 2).to_string()),
                     );
                 }
-                if report.playing {
+                if report.playing() {
                     c.hot.clear();
-                    c.label(W / 2, 118, &c.word("watch_best"), 0xffdb67);
+                    let message = format!(
+                        "{}  ·  {}",
+                        c.word("numbered_turn").replace("{0}", &g.turn.to_string()),
+                        c.word("watch_best")
+                    );
+                    c.label(W / 2, 110, &message, 0xffdb67);
                     c.zone(360, 102, 560, 50, crate::front::Hit::Key(KeyCode::Escape));
                 }
             }

@@ -1,0 +1,89 @@
+style = "smooth"
+world = "expedition"
+sky = "stars"
+
+[palette]
+zenith = 0x131c3e
+horizon = 0x418e92
+far = 0x376482
+hills = 0x1c4e63
+foliage = 0x16334e
+grass = 0x368387
+tips = 0xb6e5bd
+root = 0xa96642
+clay = 0x4f435a
+deep = 0x17243f
+rock = 0x394465
+fruit = 0xffd778
+
+[light]
+sun = [-0.52, 0.86, 0.46]
+warm = [1.17, 1.03, 0.9]
+sky = [0.62, 0.74, 1.04]
+below = [0.31, 0.4, 0.54]
+clouds = 0.22
+wind = 0.054
+
+[ground]
+surface = "meadow"
+grass = ["clover","daisy"]
+embedded = ["rock","brass_gear"]
+strata = ["grass","root","clay","deep","rock"]
+
+[air]
+particle = "pollen"
+fog = 0x7edfd6
+density = 0.16
+
+[[layers]]
+depth = -52.0
+scroll = 0.08
+models = ["star_field","crescent"]
+tone = "horizon"
+fog = 0.26
+layout = [[0,3,5.8,2.5],[0,9,6.1,3.1],[0,15,5.9,2.2],[0,23,5.7,3.3],[1,19,6.6,2.0]]
+
+[[layers]]
+depth = -25.0
+scroll = 0.29
+models = ["cloud","karst"]
+tone = "far"
+fog = 0.78
+layout = [[0,2.12,6.7,2.04],[0,12,6.5,1.3],[0,23,6.8,1.5],
+          [1,1.1,-1,6.6],[1,5.2,-1,4.64],[1,12,-1,4.5],[1,17,-1,4.15],[1,23,-1,6.5]]
+
+[[layers]]
+depth = -11.0
+scroll = 0.48
+models = ["grove","sanctuary","hall_hash","steeple","pippin"]
+tone = "hills"
+fog = 0.69
+layout = [[0,2,0,4.5],[1,6,0,3.8],[2,12,0,1.7],[3,17,0,5.65],[4,22,0,3.61]]
+
+[route]
+background = "covers/route.png"
+cover = "covers/expedition.png"
+size = [1600,720]
+inset = [100,90]
+stations = ["battle","elite","camp","event","boss","hidden","cleared","current"]
+trail = 0xfdd577
+next = 0x90f2dd
+future = 0x748695
+shadow = 0x14243a
+
+[schools]
+volley = 0xffd25d
+blast = 0xff7950
+guard = 0x83aeff
+dig = 0xd49d70
+frost = 0x6fe8f6
+flight = 0xca9df7
+heal = 0x77e296
+
+[depth]
+# Fraction of the destructible thickness, from the original surface downward.
+threshold = [0.00,0.22,0.45,0.68,0.87]
+soil = [0x955b43,0x694553,0x47435c,0x283654,0x162a46]
+seam = [0xc19059,0x975d51,0x685774,0x375777,0x27606e]
+embedded = ["rock","exp_shale","exp_fossil","exp_vein","exp_quartz"]
+glow = [0.0,0.0,0.0,0.1,0.34]

@@ -8,6 +8,7 @@ pub struct Highlight {
     pub value: i32,
     pub angle: i32,
     pub power: i32,
+    pub previous: i32,
     pub facing: Facing,
 }
 #[derive(Default, Clone)]
@@ -20,7 +21,7 @@ pub struct Report {
     pub totals: Totals,
     pub checkpoint: Totals,
     pub prefix: usize,
-    pub playing: bool,
+    pub(crate) saved_hud: Option<Box<Hud>>,
     pub replay_path: Option<String>,
     pub new_best: bool,
     pub saved: bool,
@@ -33,6 +34,7 @@ impl Report {
         after: &Game,
         submitted: Option<&Input>,
         tape_len: usize,
+        last: &[i32; 3],
     ) {
         let i = before.current;
         if before.selecting() && i < before.seats {
@@ -64,6 +66,7 @@ impl Report {
                     value,
                     angle: *angle,
                     power: *power,
+                    previous: last[i],
                     facing: *facing,
                 }));
             }
@@ -73,10 +76,22 @@ impl Report {
             self.prefix = tape_len;
         }
     }
+    pub fn playing(&self) -> bool {
+        self.saved_hud.is_some()
+    }
+    pub fn restore(&mut self, h: &mut Hud) {
+        if let Some(saved) = self.saved_hud.take() {
+            *h = *saved;
+        }
+    }
     pub fn replay_best(&mut self, show: &mut Option<Playback>, h: &mut Hud) {
         let Some(best) = &self.totals.best else {
             return;
         };
+        if self.playing() {
+            return;
+        }
+        self.saved_hud = Some(Box::new(h.clone()));
         h.paused = false;
         h.ruler = false;
         h.reset(&best.before);
@@ -84,9 +99,9 @@ impl Report {
         h.free = 0.;
         h.angle = best.angle as f64;
         h.last[best.before.current] = best.power;
+        h.older[best.before.current] = best.previous;
         h.facing = best.facing;
         h.speed = 1;
-        self.playing = true;
         *show = Some(Playback::from_action(
             best.before.clone(),
             &best.after,
@@ -97,11 +112,54 @@ impl Report {
 }
 pub struct Recording {
     pub name: String,
-    label: std::sync::OnceLock<Option<String>>,
+    label: [std::sync::OnceLock<Option<Caption>>; Language::ALL.len()],
+}
+struct Caption {
+    description: String,
+    summary: Option<(String, u64)>,
+}
+fn summary(c: &Canvas, v: &Value, duel: bool) -> Option<(String, u64)> {
+    let result = v["result"].as_u64()?;
+    let outcome = match (duel, result) {
+        (false, 0) => c.word("win"),
+        (false, 1) => c.word("loss"),
+        (true, 2) => c.word("draw"),
+        (true, 0..=1) => {
+            let key = v["members"][result as usize].as_str()?;
+            if !MEMBERS.contains(&key) {
+                return None;
+            }
+            format!("{} {}", c.word(key), c.word("won_round"))
+        }
+        _ => return None,
+    };
+    let turn = v["turn"].as_u64()?;
+    Some((
+        format!(
+            "{outcome} · {}",
+            c.word("numbered_turn").replace("{0}", &turn.to_string())
+        ),
+        v["saved_at"].as_u64()?,
+    ))
+}
+fn unix_time() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_secs()
+}
+fn age(c: &Canvas, seconds: u64) -> String {
+    let (amount, unit) = match seconds {
+        0..=59 => (seconds, "seconds_ago"),
+        60..=3599 => (seconds / 60, "minutes_ago"),
+        3600..=86399 => (seconds / 3600, "hours_ago"),
+        _ => (seconds / 86400, "days_ago"),
+    };
+    format!("{amount}{}", c.word(unit))
 }
 impl Recording {
-    pub fn label(&self, c: &Canvas, m: &Menu) -> Option<&str> {
-        self.label
+    pub fn label(&self, c: &Canvas, m: &Menu) -> Option<(&str, Option<String>)> {
+        let caption = self.label[c.language as usize]
             .get_or_init(|| {
                 // Only read files as their row becomes visible. An old or incomplete
                 // recording still has a selectable filename and a detailed open error.
@@ -116,45 +174,59 @@ impl Recording {
                 let v: Value = serde_json::from_slice(&bytes).ok()?;
                 let first = &v["actions"][0];
                 let seats = first["seats"].as_u64()?;
-                if first["duel"].as_bool()? {
+                let duel = first["duel"].as_bool()?;
+                let description = if duel {
                     let map = first["duel_map"].as_str().unwrap_or_default();
                     let name = m
                         .arenas
                         .iter()
                         .find(|a| a.id == map)
-                        .map(|a| a.title.clone())
+                        .map(|a| c.localized(&format!("map_{map}"), &a.title))
                         .unwrap_or_else(|| c.word("duel"));
                     let series = Series::load(&v["display"]["series"]).unwrap_or_default();
                     let round = c
                         .word("duel_round")
                         .replace("{0}", &series.round().to_string());
-                    Some(format!(
-                        "{name}    ·    {}    ·    {round}    {} : {}",
-                        c.word(series.key()),
-                        series.wins[0],
-                        series.wins[1]
-                    ))
+                    if series.goal == 1 {
+                        format!("{name}   ·   {}", c.word(series.key()))
+                    } else {
+                        format!(
+                            "{name} · {} · {round} · {} {} : {}",
+                            c.word(series.key()),
+                            c.word("opening_score"),
+                            series.wins[0],
+                            series.wins[1]
+                        )
+                    }
                 } else {
                     let id = first["dungeon"].as_str()?;
                     let chapter = m
                         .dungeons
                         .iter()
                         .position(|v| v == id)
-                        .map(|i| m.chapters[i].title.clone())
+                        .map(|i| c.localized(&format!("chapter_{id}"), &m.chapters[i].title))
                         .unwrap_or_else(|| c.word("campaign"));
                     let difficulty = if first["hard"] == true {
                         "hard"
                     } else {
                         "normal"
                     };
-                    Some(format!(
+                    format!(
                         "{chapter}    ·    {}    ·    {} {seats}",
                         c.word(difficulty),
                         c.word("seats")
-                    ))
-                }
+                    )
+                };
+                Some(Caption {
+                    description,
+                    summary: summary(c, &v["display"], duel),
+                })
             })
-            .as_deref()
+            .as_ref()?;
+        let detail = caption.summary.as_ref().map(|(outcome, saved)| {
+            format!("{outcome} · {}", age(c, unix_time().saturating_sub(*saved)))
+        });
+        Some((&caption.description, detail))
     }
 }
 pub fn replay_list() -> Vec<Recording> {
@@ -225,7 +297,9 @@ pub fn decode(file: &str) -> Result<(Tape, Game, [&'static str; 3], Series), Str
 }
 fn save_match(s: &Session, h: &Hud) -> Result<(), String> {
     let mut record = serde_json::to_value(&s.tape).map_err(|e| e.to_string())?;
-    record["display"] = json!({"members":h.members});
+    record["display"] = json!({
+        "members":h.members, "result":s.game.result, "turn":s.game.turn, "saved_at":unix_time()
+    });
     if s.game.duel {
         record["display"]["series"] = h.series.record();
     }
@@ -319,5 +393,32 @@ impl Client {
             }
         }
         Ok(())
+    }
+}
+
+#[test]
+fn replay_captions_keep_old_tapes_usable_and_only_resolve_game_members() {
+    let game = crate::tests::duel();
+    let c = &Client::new(game.r()).canvas;
+    let mut meta = json!({"members":["post","star"],"result":1,"turn":9,"saved_at":328});
+    let (label, time) = summary(c, &meta, true).unwrap();
+    assert_eq!(time, 328);
+    assert!(label.contains(&c.word("star")));
+    assert!(
+        summary(c, &meta, false)
+            .unwrap()
+            .0
+            .contains(&c.word("loss"))
+    );
+    meta["members"][1] = json!("unknown");
+    assert!(summary(c, &meta, true).is_none());
+    assert!(summary(c, &json!({}), false).is_none());
+    for (seconds, n, word) in [
+        (58, 58, "seconds_ago"),
+        (60, 1, "minutes_ago"),
+        (3601, 1, "hours_ago"),
+        (172801, 2, "days_ago"),
+    ] {
+        assert_eq!(age(c, seconds), format!("{n}{}", c.word(word)));
     }
 }

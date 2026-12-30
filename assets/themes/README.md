@@ -55,3 +55,23 @@ and overlay captions in the bottom quarter. The lookup key is the dungeon ID.
 | [Jungle](covers/jungle.png) | [Temple](covers/temple.png) | [Letters](covers/letters.png) | [Tower](covers/tower.png) | [Orchard](covers/orchard.png) |
 | --- | --- | --- | --- | --- |
 | Ancient tree | Fire and ice | Mirror | Clock | Trapped roller |
+
+## Expedition
+
+[The expedition menu image](covers/expedition.png) uses the same crop.
+Place live nodes over [the empty chart](covers/route.png) within the
+insets in [expedition.toml](expedition.toml). The chart is 1600 by 720.
+Draw completed connections in gold, available ones in mint and other
+branches as dotted lines. Use paired rings and a separate marker so
+colour is optional. See [the layout study](../../tools/voxel/journey.py).
+
+For deep terrain, depth.threshold measures the fraction of the original
+destructible thickness below the uncut surface. Each band sets the colour
+of the soil and upper seam, its buried object and its glow. Clip the
+objects with the active terrain mask.
+
+The [vault cover](covers/exp_letters.png) is for the expedition variant
+of [letters](letters.toml). Keep its lower quarter free for the caption.
+The example [lighting study](../../tools/voxel/vault.py) draws gold
+direction marks on light paths, a soft circle around the carrier and
+threat rings under the party. In darkness show only permitted cues.

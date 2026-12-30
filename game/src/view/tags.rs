@@ -15,6 +15,7 @@ pub struct Names {
 struct Bubble {
     last_note: String,
     last_signal: String,
+    target: Option<String>,
     words: String,
     icon: String,
     spoken: f32,
@@ -28,6 +29,11 @@ impl Bubble {
             .get(&i)
             .and_then(|v| v["kind"].as_str())
             .unwrap_or("");
+        let target = g
+            .signals
+            .get(&i)
+            .and_then(|v| v["target"].as_str())
+            .and_then(|id| g.units.iter().position(|u| u.id == id && u.visible()));
         let local = if h.signal == Some(i) {
             h.toast.as_ref()
         } else {
@@ -38,6 +44,7 @@ impl Bubble {
             && signal.is_empty()
             && (!self.last_note.is_empty() || !self.last_signal.is_empty())
             && local.is_none()
+            && self.target.is_none()
         {
             self.words.clear();
         }
@@ -45,26 +52,51 @@ impl Bubble {
             self.spoken = clock;
             self.words = note.clone();
             self.icon.clear();
+            self.target = None;
         }
-        if !signal.is_empty() && signal != self.last_signal || remaining > self.remaining {
+        if (!signal.is_empty()
+            && (signal != self.last_signal
+                || target.is_some_and(|j| self.target.as_ref() != Some(&g.units[j].id))))
+            || remaining > self.remaining
+        {
             let id = local.map_or(signal, |(key, _)| key);
             self.spoken = clock;
             self.words = c.word(id);
+            self.target = None;
+            if id == "attack"
+                && let Some(j) = target
+            {
+                self.target = Some(g.units[j].id.clone());
+                self.words = format!("{} · {}", self.words, name(c, h, g, j));
+            }
             self.icon = format!("signal/{id}");
         }
         self.last_note = note;
         self.last_signal = signal.to_owned();
         self.remaining = remaining;
     }
-    fn draw(&self, c: &mut Canvas, x: i32, y: i32, clock: f32, speaker: &str) {
+    fn draw(
+        &self,
+        c: &mut Canvas,
+        x: i32,
+        y: i32,
+        clock: f32,
+        speaker: &str,
+        plates: &mut Vec<Plate>,
+    ) {
         if self.words.is_empty() || clock - self.spoken >= 2.5 {
             return;
         }
         let line = format!("{speaker} · {}", self.words);
-        let chars = line.chars().take(51).collect::<Vec<_>>();
-        let lines = chars
-            .chunks(14)
-            .map(|a| a.iter().collect::<String>())
+        let message = line.chars().take(51).collect::<String>();
+        let (a, b) = c.pair(&message, 245, 16);
+        let lines = [a, b]
+            .into_iter()
+            .flat_map(|part| {
+                let (head, tail) = c.pair(part, 245, 16);
+                [head, tail]
+            })
+            .filter(|line| !line.is_empty())
             .collect::<Vec<_>>();
         let pad = if self.icon.is_empty() { 0 } else { 27 };
         let w = lines
@@ -75,11 +107,19 @@ impl Bubble {
             + 20
             + pad;
         let h = lines.len() as i32 * 21 + 12;
-        let x0 = (x - w / 2).clamp(5, W - w - 5);
-        let y0 = (y - h - 9).max(76);
+        let p = Plate::reserve(plates, x - w / 2 - 2, y - h - 12, w + 4, h + 8);
+        let (x0, y0) = (p.x + 2, p.y + 2);
         c.round(x0 - 2, y0 - 2, w + 4, h + 6, 13, 0x482b29);
         c.round(x0, y0, w, h, 11, 0xfff4d2);
-        c.text(x - 7, y0 + h - 7, 15, 0xfff4d2, "▼");
+        if y0 + h <= y {
+            c.text(
+                x.clamp(x0 + 11, x0 + w - 11) - 7,
+                y0 + h - 7,
+                15,
+                0xfff4d2,
+                "▼",
+            );
+        }
         if pad != 0 {
             c.icon(x0 + 5, y0 + 2, 29, &self.icon);
         }
@@ -100,7 +140,7 @@ pub fn name(c: &Canvas, h: &Hud, g: &Game, i: usize) -> String {
         .data
         .monsters
         .get(&u.kind)
-        .map(|m| m.title.clone())
+        .map(|m| c.localized(&format!("enemy_{}", u.kind), &m.title))
         .filter(|s| !s.is_empty())
         .unwrap_or_else(|| c.word(&u.kind));
     if !u.boss
@@ -186,13 +226,10 @@ impl Plate {
             && self.y < b.y + b.h + 4
             && b.y < self.y + self.h + 4
     }
-}
-impl Names {
-    /// A melee target can be under both its own badge and the attacker's.
-    /// Anchor the damage above that whole stack, including earlier numbers.
-    pub fn number(&mut self, x: i32, y: i32, w: i32, h: i32) -> (i32, i32) {
+    // Prefer a short horizontal offset over a tall stack of numbers.
+    fn reserve(plates: &mut Vec<Plate>, x: i32, y: i32, w: i32, h: i32) -> Self {
         let mut best = Plate { x, y: 149, w, h };
-        let mut fewest = usize::MAX;
+        let mut score = (usize::MAX, i32::MAX);
         for dx in [0, -w / 2, w / 2, -w - 6, w + 6, -w - 44, w + 44] {
             let mut p = Plate {
                 x: (x + dx).clamp(5, W - 5 - w),
@@ -200,29 +237,30 @@ impl Names {
                 w,
                 h,
             };
-            while let Some(top) = self
-                .plates
-                .iter()
-                .filter(|q| p.hits(**q))
-                .map(|q| q.y)
-                .min()
-            {
+            while let Some(top) = plates.iter().filter(|q| p.hits(**q)).map(|q| q.y).min() {
                 if p.y == 149 {
                     break;
                 }
                 p.y = (top - h - 5).max(149);
             }
-            let hits = self.plates.iter().filter(|q| p.hits(**q)).count();
-            if hits < fewest {
+            let hits = plates.iter().filter(|q| p.hits(**q)).count();
+            let cost = (hits, (p.x - x).abs() + (p.y - y).abs());
+            if cost < score {
                 best = p;
-                fewest = hits;
+                score = cost;
             }
-            if hits == 0 {
+            if score == (0, 0) {
                 break;
             }
         }
-        self.plates.push(best);
-        (best.x, best.y)
+        plates.push(best);
+        best
+    }
+}
+impl Names {
+    pub fn number(&mut self, x: i32, y: i32, w: i32, h: i32) -> (i32, i32) {
+        let p = Plate::reserve(&mut self.plates, x, y, w, h);
+        (p.x, p.y)
     }
     pub fn draw(&mut self, c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32) {
         self.plates.clear();
@@ -292,7 +330,9 @@ impl Names {
                 continue;
             }
             let fallen = !u.alive() && matches!(u.kind.as_str(), "elder" | "younger");
-            if !u.alive() && !u.human() && !fallen || active && play.is_some_and(Playback::flying) {
+            if !u.alive() && !u.human() && !fallen
+                || active && play.is_some_and(|s| s.flying() || s.departed())
+            {
                 continue;
             }
             let p = xy(u.feet());
@@ -314,12 +354,25 @@ impl Names {
             } else {
                 name(c, h, g, i)
             };
-            if !(0..W).contains(&x) || (u.boss && y < 166) {
-                if (g.duel || u.boss || u.role == "ally" || in_tower && !u.human()) && !h.ruler {
+            let marked = self
+                .chat
+                .iter()
+                .any(|b| clock - b.spoken < 2.5 && b.target.as_ref() == Some(&u.id));
+            let track = active || marked || u.human() || u.boss || u.role == "ally" || in_tower;
+            let vertical =
+                (0..W).contains(&x) && !((if u.boss { 192 } else { 159 })..552).contains(&y);
+            if !(0..W).contains(&x) || vertical && track {
+                if track && !h.ruler {
                     let side = usize::from(x > W / 2);
-                    let dir = if side == 0 { "←" } else { "→" };
+                    let dir = if vertical {
+                        if y >= 552 { "↓" } else { "↑" }
+                    } else if side == 0 {
+                        "←"
+                    } else {
+                        "→"
+                    };
                     let px = if side == 0 { 11 } else { W - 211 };
-                    let py = if in_tower || g.retries() { 157 } else { 102 } + sides[side];
+                    let py = if in_tower || g.retries() { 168 } else { 105 } + sides[side];
                     let measure = range_from_party(g, i);
                     let line = if let Some(d) = measure {
                         let near = if !actor.human() {
@@ -327,7 +380,7 @@ impl Names {
                         } else {
                             String::new()
                         };
-                        format!("{dir} {title}  {near}{d:.1}{}", c.word("distance"))
+                        format!("{dir} {title}  {near} {d:.1}{}", c.word("distance"))
                     } else {
                         format!("{dir} {title}")
                     };
@@ -339,8 +392,25 @@ impl Names {
                         &u.next_move
                     };
                     let high = if skill.is_empty() { 59 } else { 87 };
+                    if py + high >= 538 {
+                        continue;
+                    }
+                    let edge = Plate {
+                        x: px,
+                        y: py,
+                        w: 200,
+                        h: high,
+                    };
+                    self.plates.push(edge);
+                    occupied.push(edge);
+                    if marked {
+                        c.round(px - 3, py - 3, 206, high + 6, 15, 0xff663a);
+                    }
                     c.round(px, py, 200, high, 13, 0x182c32);
                     c.icon(px + 5, py + 6, 46, &super::battle::icon(g, h, i));
+                    if marked {
+                        c.icon(px + 32, py + 28, 25, "signal/attack");
+                    }
                     c.words_fit(px + 57, py + 6, 133, 16, 0xffda8c, &line);
                     c.text(
                         px + 57,
@@ -413,6 +483,9 @@ impl Names {
             };
             let size = if u.boss || u.human() { 14 } else { 13 };
             let mut w = (c.width(&text, size) + 12).max(if u.boss { 108 } else { 55 });
+            if marked {
+                w += 28;
+            }
             let symbols = statuses(u);
             let intent = if !u.human() && u.alive() && (u.boss || active || in_tower) && !u.frozen {
                 if active {
@@ -467,6 +540,7 @@ impl Names {
             } else {
                 0
             };
+            w = w.min(320);
             let height = 27 + ih + sh + gauge;
             let rect = |dx: i32, dy: i32| Plate {
                 x: (center + dx - w / 2).clamp(2, W - w - 2),
@@ -478,7 +552,7 @@ impl Names {
             'search: for dy in [0, 15, 31, 49, 66, 87, 111] {
                 for dx in [0, -9, 9, -18, 18, -30, 30] {
                     let r = rect(dx, dy);
-                    if !occupied.iter().any(|v| r.hits(*v)) {
+                    if r.y >= 146 && !occupied.iter().any(|v| r.hits(*v)) {
                         chosen = r;
                         break 'search;
                     }
@@ -528,10 +602,17 @@ impl Names {
                 c.text(arrow - 8, bottom - 4, 15, 0x44201b, "▼");
                 c.text(arrow - 8, bottom - 6, 15, 0xffde58, "▼");
             }
+            if marked {
+                c.round(left - 3, top - 3, w + 6, 33, 11, 0xff653c);
+            }
             c.round(left, top, w, 27, 8, 0x1b2429);
-            c.center(
-                mid,
+            if marked {
+                c.icon(left + 1, top - 1, 23, "signal/attack");
+            }
+            c.centered(
+                mid + if marked { 11 } else { 0 },
                 top + 1,
+                w - if marked { 32 } else { 10 },
                 size,
                 if u.human() { 0xfff4d3 } else { 0xffdfc7 },
                 &text,
@@ -574,7 +655,7 @@ impl Names {
                 } else {
                     format!("{} · {desc}", c.word("will_act"))
                 };
-                let width = c.width(&line, 14) + 37;
+                let width = (c.width(&line, 14) + 37).min(320);
                 let px = (mid - width / 2).clamp(2, W - width - 2);
                 let py = chosen.y;
                 c.round(
@@ -586,7 +667,7 @@ impl Names {
                     if active { 0x9f3426 } else { 0x623524 },
                 );
                 c.icon(px - 1, py - 1, 28, &icon);
-                c.text(px + 28, py + 3, 14, 0xffe7ab, &line);
+                c.words_fit(px + 28, py + 3, width - 35, 14, 0xffe7ab, &line);
             }
             if u.human() {
                 speech.push((i, mid, chosen.y))
@@ -594,7 +675,7 @@ impl Names {
         }
         for (i, x, y) in speech {
             let speaker = name(c, h, g, i);
-            self.chat[i].draw(c, x, y, clock, &speaker);
+            self.chat[i].draw(c, x, y, clock, &speaker, &mut self.plates);
         }
         if let Some(s) = play
             && s.no_landing()

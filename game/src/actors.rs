@@ -537,6 +537,16 @@ impl Actors {
             } else {
                 &g.data.monsters[&u.kind].model
             };
+            if g.duel
+                && (play.is_some_and(|p| p.departed() && i == g.current)
+                    || g.result.is_some()
+                        && !u.alive()
+                        && g.events.iter().any(|e| {
+                            e["kind"] == "land" && e["out"] == true && e["target"] == u.id
+                        }))
+            {
+                continue;
+            }
             let down_time = props
                 .kit
                 .clips
@@ -691,6 +701,9 @@ impl Actors {
                     &mut pose,
                     model,
                 );
+            }
+            if g.map().name == "roller" {
+                orchard::separate(g, u, &mut place);
             }
             if u.status("stone") > 0 && u.alive() {
                 cast.draw(props, &format!("stone/{}", u.id), name, place, &pose, true);

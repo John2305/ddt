@@ -359,6 +359,50 @@ impl Canvas {
         self.center(x + w / 2, y + 1, 14, 0x43251f, label);
         w
     }
+    pub fn centered(&mut self, x: i32, y: i32, w: i32, mut size: i32, ink: Ink, s: &str) {
+        while self.width(s, size) > w && size > 12 {
+            size -= 1;
+        }
+        if self.width(s, size) > w {
+            self.words_fit(x - w / 2, y, w, size, ink, s);
+        } else {
+            self.center(x, y, size, ink, s);
+        }
+    }
+
+    /// Split the line near its optical midpoint. Prefer English word boundaries
+    /// and keep punctuation with the phrase it closes.
+    pub fn pair<'s>(&self, text: &'s str, width: i32, size: i32) -> (&'s str, &'s str) {
+        let full = self.width(text, size);
+        if full <= width {
+            return (text, "");
+        }
+        let stop = |ch| "，。、！：？；,.!?：）」』】)]".contains(ch);
+        let mut best = (i32::MAX, text.len());
+        let mut extent = 0.0_f32;
+        let mut prev = ' ';
+        for (at, ch) in text.char_indices() {
+            if at > 0 && !stop(ch) && !"「『【（([".contains(prev) {
+                let word = prev.is_ascii_alphanumeric()
+                    && (ch.is_ascii_alphanumeric() || matches!(ch, '\'' | '%'));
+                let penalty = if word || prev == '\'' {
+                    full
+                } else if stop(prev) || ch.is_whitespace() {
+                    0
+                } else {
+                    size
+                };
+                let cost = ((extent * 2.).round() as i32 - full).abs() + penalty;
+                if cost < best.0 {
+                    best = (cost, at);
+                }
+            }
+            extent += self.advance(ch, size);
+            prev = ch;
+        }
+        let (a, b) = text.split_at(best.1);
+        (a.trim_end(), b.trim_start())
+    }
     pub fn words_fit(&mut self, x: i32, y: i32, w: i32, size: i32, ink: Ink, words: &str) {
         let mut size = size;
         while self.width(words, size) > w && size > 12 {
@@ -394,5 +438,80 @@ impl Canvas {
     pub fn dim(&mut self, amount: u8) {
         self.fill(0, 0, super::W, super::H, 0x0e1b26);
         self.marks.last_mut().unwrap().opacity = amount;
+    }
+}
+
+/// Sample the collision grid into a single reusable strip. Empty columns
+/// stay transparent, including the gap between islands and excavations.
+#[derive(Default)]
+pub(super) struct Profile {
+    tiles: Vec<u8>,
+    width: usize,
+    base: f32,
+    extent: f32,
+    image: Option<Image>,
+}
+impl Profile {
+    pub fn projection(&self, world_top: f32) -> impl Fn(f32) -> i32 + use<> {
+        let (base, extent) = (self.base, self.extent);
+        move |height| {
+            let offset = (height / world_top - base) / extent;
+            95 - (offset * 18.).round().clamp(2., 16.) as i32
+        }
+    }
+    pub fn sample(&mut self, ground: &ddt_core::Ground) {
+        if ground.width == self.width && self.tiles == ground.tiles {
+            return;
+        }
+        self.width = ground.width;
+        self.tiles.clone_from(&ground.tiles);
+        let floor = ground.tiles.iter().position(|&v| v != 0).unwrap_or(0) / ground.width;
+        let roof = 1 + ground.tiles.iter().rposition(|&v| v != 0).unwrap_or(0) / ground.width;
+        let low = floor.saturating_sub(10);
+        let high = (roof + 22.max((roof - low) / 3)).min(ground.height);
+        self.base = low as f32 / ground.height as f32;
+        self.extent = (high - low) as f32 / ground.height as f32;
+        let mut strip = Surface::new(530, 18);
+        let rows = strip.height;
+        for x in 0..strip.width {
+            let col = x * ground.width / strip.width;
+            let tile = |y: usize| ground.tiles[y * ground.width + col];
+            let mut rim = 3;
+            for row in 0..rows {
+                let y = low + (rows - 1 - row) * (high - low) / rows;
+                let v = tile(y);
+                if v == 0 {
+                    rim = 3;
+                    continue;
+                }
+                let i = (row * strip.width + x) * 4;
+                let tint = if rim > 0 {
+                    0xcde3a5
+                } else if v == 2 {
+                    0x859fae
+                } else {
+                    0xa5815e
+                };
+                strip.dots[i..i + 4].copy_from_slice(&rgba(tint, if rim > 0 { 248 } else { 215 }));
+                rim = (rim - 1).max(0);
+            }
+        }
+        self.image = Some(strip.image());
+    }
+    pub fn update(
+        &mut self,
+        art: &mut std::collections::BTreeMap<String, Option<bevy::prelude::Handle<Image>>>,
+        images: &mut bevy::prelude::Assets<Image>,
+    ) {
+        if let Some(mut image) = self.image.take() {
+            image.asset_usage = RenderAssetUsages::all();
+            if let Some(Some(handle)) = art.get("@terrain")
+                && let Some(mut old) = images.get_mut(handle)
+            {
+                *old = image;
+            } else {
+                art.insert("@terrain".into(), Some(images.add(image)));
+            }
+        }
     }
 }
