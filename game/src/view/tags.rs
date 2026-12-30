@@ -128,6 +128,18 @@ impl Bubble {
         }
     }
 }
+pub(super) fn form(u: &Unit) -> &str {
+    match u.kind.as_str() {
+        "joker_color" | "joker_plain" if u.status("joker_color") > 0 => "joker_color",
+        "joker_color" | "joker_plain" => "joker_plain",
+        _ if u.status("winch") > 0 => "winch",
+        _ if u.status("dazzle_bat") > 0 => "dazzle_bat",
+        _ if u.status("wisp") > 0 => "wisp",
+        _ if u.status("trench_counter") == 2 => "trench_builder",
+        _ if u.status("trench_counter") == 4 => "trench_worm",
+        other => other,
+    }
+}
 pub fn name(c: &Canvas, h: &Hud, g: &Game, i: usize) -> String {
     let u = &g.units[i];
     if u.human() {
@@ -136,11 +148,47 @@ pub fn name(c: &Canvas, h: &Hud, g: &Game, i: usize) -> String {
     if matches!(u.kind.as_str(), "flag" | "flag_false") && !super::tactics::orchard::known(g, u) {
         return c.word("pennant");
     }
+    if let Some(suit) = u.kind.strip_prefix("suit_")
+        && let rank @ 1..=10 = u.status("rank")
+    {
+        let rank = if rank == 1 {
+            "A".to_owned()
+        } else {
+            rank.to_string()
+        };
+        return format!("{} {rank}", c.word(&format!("xph_{suit}")));
+    }
+    if matches!(
+        form(u),
+        "joker_color"
+            | "joker_plain"
+            | "trench_builder"
+            | "trench_worm"
+            | "winch"
+            | "dazzle_bat"
+            | "wisp"
+    ) {
+        return c.word(&format!("enemy_{}", form(u)));
+    }
+    let key = if matches!(u.kind.as_str(), "bat" | "snake")
+        && g.data
+            .expedition
+            .as_deref()
+            .is_some_and(|e| e.theme == "letters")
+    {
+        if u.kind == "bat" {
+            "enemy_letter_b".into()
+        } else {
+            "enemy_letter_s".into()
+        }
+    } else {
+        format!("enemy_{}", u.kind)
+    };
     let mut title = g
         .data
         .monsters
         .get(&u.kind)
-        .map(|m| c.localized(&format!("enemy_{}", u.kind), &m.title))
+        .map(|m| c.localized(&key, &m.title))
         .filter(|s| !s.is_empty())
         .unwrap_or_else(|| c.word(&u.kind));
     if !u.boss
@@ -149,7 +197,10 @@ pub fn name(c: &Canvas, h: &Hud, g: &Game, i: usize) -> String {
         && g.units.iter().filter(|b| b.kind == u.kind).nth(1).is_some()
     {
         let n = g.units[..=i].iter().filter(|b| b.kind == u.kind).count();
-        title.push_str(&format!("{n}"));
+        if g.data.expedition.is_some() {
+            title.push(' ');
+        }
+        title.push_str(&n.to_string());
     }
     title
 }
@@ -264,7 +315,7 @@ impl Names {
     }
     pub fn draw(&mut self, c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32) {
         self.plates.clear();
-        if g.result.is_some() || g.selecting() {
+        if g.result.is_some() || g.selecting() || h.journal {
             self.chat = Default::default();
             return;
         }
@@ -314,7 +365,10 @@ impl Names {
         let in_tower = g.map().surface == "tower";
         for i in order {
             let u = &g.units[i];
-            if !u.visible() || (g.retries() && (u.passive || !u.alive() && u.human())) {
+            if !crate::expedition::visible(g, i)
+                || crate::expedition::anonymous(g, i)
+                || (g.retries() && (u.passive || !u.alive() && u.human()))
+            {
                 continue;
             }
             let active = i == g.current && !g.selecting() && g.result.is_none();
@@ -372,7 +426,11 @@ impl Names {
                         "→"
                     };
                     let px = if side == 0 { 11 } else { W - 211 };
-                    let py = if in_tower || g.retries() { 168 } else { 105 } + sides[side];
+                    let py = if in_tower || g.retries() || g.data.expedition.is_some() {
+                        168
+                    } else {
+                        105
+                    } + sides[side];
                     let measure = range_from_party(g, i);
                     let line = if let Some(d) = measure {
                         let near = if !actor.human() {
@@ -481,13 +539,48 @@ impl Names {
             } else {
                 text
             };
+            let text = if g.data.expedition.is_some() && u.boss && u.status("segments") > 1 {
+                format!(
+                    "{text}  {} {}/{}",
+                    c.word("xp_phase"),
+                    u.status("phase").max(1),
+                    u.status("segments")
+                )
+            } else {
+                text
+            };
+            let text = if g.data.expedition.is_some() && u.status("mark") > 0 {
+                let limit = crate::expedition::view(g)["mark_limit"]
+                    .as_i64()
+                    .unwrap_or(3);
+                format!(
+                    "{text}  {} {}/{limit}",
+                    c.word("xp_marks"),
+                    u.status("mark")
+                )
+            } else if g.data.expedition.is_some() && u.status("bound") > 0 {
+                format!("{text}  {} {}", c.word("caged"), u.status("bound"))
+            } else {
+                text
+            };
+            let text = if u.status("dazzle") > 0 {
+                format!("{text}  {} ×{}", c.word("dazzle"), u.status("dazzle"))
+            } else if u.status("wisp_shield") > 0 {
+                format!("{text}  {} {}%", c.word("shield"), u.status("wisp_shield"))
+            } else {
+                text
+            };
             let size = if u.boss || u.human() { 14 } else { 13 };
             let mut w = (c.width(&text, size) + 12).max(if u.boss { 108 } else { 55 });
             if marked {
                 w += 28;
             }
             let symbols = statuses(u);
-            let intent = if !u.human() && u.alive() && (u.boss || active || in_tower) && !u.frozen {
+            let intent = if !u.human()
+                && u.alive()
+                && (u.boss || active || in_tower || u.next_move.starts_with("trench_"))
+                && !u.frozen
+            {
                 if active {
                     super::info::acting_skill(g, u, play)
                 } else {

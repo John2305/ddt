@@ -1,0 +1,336 @@
+clip idle
+length 108
+loop
+key 0 smooth
+  wing_l rot -6 18 24
+  wing_r rot -6 -18 -24
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  handle rot 0 0 0
+  foot_l rot 0 0 0
+  foot_r rot 0 0 0
+  tuft rot 0 0 0
+  bill rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+key 9 smooth
+  wing_l rot 6 -18 -24
+  wing_r rot 6 18 24
+key 13 smooth
+  body pos 0 2.8 0 rot -3 5 3
+  head rot 5 -11 7
+  handle rot -4 -4 7
+  foot_l rot 14 0 0
+  foot_r rot -14 0 0
+key 18 smooth
+  wing_l rot -6 18 24
+  wing_r rot -6 -18 -24
+  tuft rot 18 0 0
+key 27 smooth
+  wing_l rot 6 -18 -24
+  wing_r rot 6 18 24
+key 36 smooth
+  wing_l rot -6 18 24
+  wing_r rot -6 -18 -24
+key 40 smooth
+  body pos 0 1.6 0 rot 3 -5 -3
+  head rot -5 11 -7
+  handle rot 4 -4 -7
+  foot_l rot -14 0 0
+  foot_r rot 14 0 0
+key 45 smooth
+  wing_l rot 6 -18 -24
+  wing_r rot 6 18 24
+  tuft rot -18 0 0
+key 52 smooth
+  bill rot 0 0 0
+key 54 smooth
+  wing_l rot -6 18 24
+  wing_r rot -6 -18 -24
+key 56 smooth
+  bill rot 26 0 0
+key 63 smooth
+  wing_l rot 6 -18 -24
+  wing_r rot 6 18 24
+  bill rot 0 0 0
+key 67 smooth
+  body pos 0 2.8 0 rot -3 5 3
+  head rot 5 -11 7
+  handle rot -4 -4 7
+  foot_l rot 14 0 0
+  foot_r rot -14 0 0
+key 72 smooth
+  wing_l rot -6 18 24
+  wing_r rot -6 -18 -24
+  tuft rot 18 0 0
+key 74 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 77 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 78 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 81 smooth
+  wing_l rot 6 -18 -24
+  wing_r rot 6 18 24
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 90 smooth
+  wing_l rot -6 18 24
+  wing_r rot -6 -18 -24
+key 94 smooth
+  body pos 0 1.6 0 rot 3 -5 -3
+  head rot -5 11 -7
+  handle rot 4 -4 -7
+  foot_l rot -14 0 0
+  foot_r rot 14 0 0
+key 99 smooth
+  wing_l rot 6 -18 -24
+  wing_r rot 6 18 24
+  tuft rot -18 0 0
+key 108 smooth
+  wing_l rot -6 18 24
+  wing_r rot -6 -18 -24
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  handle rot 0 0 0
+  foot_l rot 0 0 0
+  foot_r rot 0 0 0
+  tuft rot 0 0 0
+  bill rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+
+clip walk
+length 42
+loop
+stride 20
+key 0 smooth
+  wing_l rot -6 21 29
+  wing_r rot -6 -21 -29
+  body pos 0 2.12 0 rot 8 6 -9
+  head rot -4 6 4
+  foot_l rot 29 0 0
+  foot_r rot -29 0 0
+  handle rot -9 4 9
+  tuft rot 0 0 0
+key 7 smooth
+  wing_l rot 6 -21 -29
+  wing_r rot 6 21 29
+key 10 smooth
+  body pos 0 3.23 0 rot 4 0 -4
+  handle rot 7 0 2
+  tuft rot -21 0 0
+key 14 smooth
+  wing_l rot -6 21 29
+  wing_r rot -6 -21 -29
+key 21 smooth
+  wing_l rot 6 -21 -29
+  wing_r rot 6 21 29
+  body pos 0 2.12 0 rot 8 -6 -9
+  head rot -4 -6 4
+  foot_l rot -29 0 0
+  foot_r rot 29 0 0
+  handle rot -9 -4 9
+key 28 smooth
+  wing_l rot -6 21 29
+  wing_r rot -6 -21 -29
+key 31 smooth
+  body pos 0 3.23 0 rot 4 0 -4
+  handle rot 7 0 2
+  tuft rot -21 0 0
+key 35 smooth
+  wing_l rot 6 -21 -29
+  wing_r rot 6 21 29
+key 42 smooth
+  wing_l rot -6 21 29
+  wing_r rot -6 -21 -29
+  body pos 0 2.12 0 rot 8 6 -9
+  head rot -4 6 4
+  foot_l rot 29 0 0
+  foot_r rot -29 0 0
+  handle rot -9 4 9
+  tuft rot 0 0 0
+
+clip tea_seed
+length 50
+event release 25
+key 0 smooth
+  seed scale 0 pos 0 0 0
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  handle rot 0 0 0
+  foot_l rot 0 0 0
+  foot_r rot 0 0 0
+  bill rot 0 0 0
+  tuft rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+key 5 smooth
+  seed scale 0
+key 12 smooth
+  seed scale 1
+  body pos 1 2.24 0 rot -8 -9 -16
+  head rot -6 7 13
+  wing_l rot 0 5 14
+  wing_r rot 0 -5 32
+  handle rot -22 0 10
+  foot_l rot 25 0 0
+  foot_r rot -36 0 0
+key 18 smooth
+  body pos 1 2.4 -1 rot -10 -15 -19
+  head rot -4 17 11
+  wing_l rot 21 -8 38
+  wing_r rot 19 4 -44
+  handle rot -29 -3 14
+key 22 in
+  body pos 0 2.7 0 rot 0 2 -9
+  head rot 1 13 7
+  handle rot 8 0 7
+key 23 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 25 out
+  seed scale 1 pos 0 0.88 1.79
+  body pos 0 1.71 1.34 rot 8 12 6
+  head rot 7 6 -5
+  handle rot 37 -9 3
+  bill rot 22 0 0
+  tuft rot -28 0 0
+key 26 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 26 step
+  seed scale 0
+key 27 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 28 smooth
+  wing_l rot -7 -26 -24
+  wing_r rot -7 26 24
+  handle rot 52 -6 2
+key 30 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 33 smooth
+  body pos 0 1.63 0.65 rot 4 10 9
+  head rot -2 -11 -8
+  tuft rot 24 0 0
+key 38 smooth
+  wing_l rot 4 9 29
+  wing_r rot 4 -9 -29
+  handle rot -9 6 2
+key 43 smooth
+  body pos 0 1.75 0
+  head rot -4 0 0
+  handle rot 3 0 0
+  bill rot 0 0 0
+key 50 smooth
+  seed scale 0 pos 0 0 0
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  handle rot 0 0 0
+  foot_l rot 0 0 0
+  foot_r rot 0 0 0
+  bill rot 0 0 0
+  tuft rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+
+clip hurt
+length 25
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  handle rot 0 0 0
+  bill rot 0 0 0
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 3 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 4 out
+  body pos 0 1.45 -0.6 rot -9 -7 22
+  head rot -7 8 11
+  wing_l rot 10 -9 32
+  wing_r rot 7 11 32
+  handle rot -21 -11 18
+  bill rot 18 0 0
+key 7 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 10 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 12 smooth
+  body pos 0 0.88 0 rot 4 4 -8
+  head rot 5 0 0
+  wing_l rot -11 6 -26
+  wing_r rot -11 -6 19
+  handle rot 19 0 -8
+key 18 smooth
+  body pos 0 1.22 0
+  wing_l rot 6 -4 15
+  wing_r rot 6 4 -15
+key 25 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  handle rot 0 0 0
+  bill rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+
+clip down
+length 51
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  bill rot 0 0 0
+  handle rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  foot_l pos 0 0 0
+  foot_r pos 0 0 0
+  tuft rot 0 0 0
+key 8 smooth
+  body pos 0 2.3 0 rot -11 -8 14
+  head rot -13 0 0
+  wing_l rot 0 11 -40
+  wing_r rot 0 -11 40
+  bill rot 16 0 0
+  handle rot -18 0 -6
+key 17 smooth
+  body pos 0 1.77 0 rot 0 12 -7
+  wing_l rot 0 -14 29
+  wing_r rot 0 14 -29
+key 26 in
+  body pos 0 -2.37 0 rot 4 0 0
+  head rot 23 0 -15
+  handle rot -48 0 33
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+  foot_l pos 0 2.8 0
+  foot_r pos 0 2.8 0
+  tuft rot 35 0 0
+key 34 smooth
+  body pos 0 -1.1 0
+  head rot 11 -8 -9
+  wing_l rot 4 6 49
+  wing_r rot 4 -6 -49
+key 50 smooth
+  body pos 0 -2.4 0
+  head rot 23 -13 -22
+  bill rot 0 0 0
+  handle rot -32 3 39

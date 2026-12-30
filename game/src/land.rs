@@ -107,6 +107,7 @@ fn strip(
 ) -> Batch {
     let mut b = Batch::default();
     let colors = theme.palette;
+    let table = theme.world == "suits";
     let cut = match theme.world.as_str() {
         "isles" => 0x457da2,
         "steps" => 0x655839,
@@ -137,7 +138,15 @@ fn strip(
                 }
                 depth += (d - y - 1) as f32 * g.cell as f32;
             }
-            let grass = match g.surface_name(x as usize, y as usize) {
+            let surface = g.surface_name(x as usize, y as usize);
+            let stratum = match surface {
+                "stone" | "hard" | "hard_soil" => 1,
+                "bone" => 2,
+                "ore" => 3,
+                _ => 0,
+            };
+            let card = table && surface == "cardhouse";
+            let grass = match surface {
                 "moss" if theme.surface != "snow" => 0x5a883f,
                 "sand" => 0xe4af64,
                 _ => colors.grass,
@@ -146,6 +155,21 @@ fn strip(
                 let t = (d + 0.065 * (x as f32 * 0.072).sin()).max(0.);
                 if rock {
                     colors.rock
+                } else if card {
+                    0xfceaca
+                } else if theme.deep_room && (t >= 0.29 || stratum != 0) {
+                    let seam = if top || bottom || left || right {
+                        0.51
+                    } else {
+                        0.18 + 0.14 * (y as f32 * 0.97 + x as f32 * 0.24).sin()
+                    };
+                    blend(theme.strata.soil[stratum], theme.strata.seam[stratum], seam)
+                } else if table {
+                    if t < 0.19 {
+                        0x236b59
+                    } else {
+                        blend(0x754633, 0x3b2631, (t / 2.).min(1.))
+                    }
                 } else if exposed {
                     blend(cut, colors.deep, 0.3)
                 } else if t < 0.15 {
@@ -170,7 +194,13 @@ fn strip(
                 corner(g, x, y + 1),
             ];
             let front = pts.map(|p| p.extend(FRONT));
-            b.tag = if rock { 2 } else { 1 };
+            b.tag = if rock {
+                2
+            } else if card {
+                -7
+            } else {
+                1
+            };
             b.gradient(front, [Vec3::Z; 4], layer);
             b.tag = 0;
             for (j, boundary) in [bottom, right, top, left].into_iter().enumerate() {
@@ -207,6 +237,12 @@ fn strip(
                     });
                 let color = if rock {
                     blend(colors.rock, 0xffffff, 0.13)
+                } else if card {
+                    0xf4e3c7
+                } else if theme.deep_room && stratum != 0 {
+                    theme.strata.seam[stratum]
+                } else if table && !scar && j == 2 {
+                    0x33856a
                 } else if scar {
                     cut
                 } else if j == 2 || (top && na.y + nz.y > 0.96) {
@@ -225,13 +261,22 @@ fn strip(
                     )
                 };
                 band(&mut b, 0., BACK, mid, shade);
-                if scar {
+                if card {
+                    band(&mut b, FRONT, 0., 0xfceace, 0xfaf1dd);
+                } else if scar {
                     band(&mut b, 0.8, 0., color, mid);
                     band(&mut b, FRONT, 0.8, blend(cut, 0x14162c, 0.46), color);
                 } else {
                     band(&mut b, FRONT, 0., color, mid);
                 }
-                if j == 2 && exposed && x % 49 == 6 && y > 5 && tile(g, x, y - 3) == 1 {
+                if j == 2
+                    && exposed
+                    && !theme.deep_room
+                    && !table
+                    && x % 49 == 6
+                    && y > 5
+                    && tile(g, x, y - 3) == 1
+                {
                     let pos = (a + z) * 0.5 - Vec2::Y * 0.18;
                     let q = Quat::from_rotation_z(0.4);
                     if x % 2 == 0 {
@@ -270,7 +315,8 @@ fn strip(
                         }
                     }
                 }
-                if (j == 2 && !rock) && !exposed && !matches!(style, WorldStyle::Letters) {
+                if (j == 2 && !rock) && !exposed && !table && !matches!(style, WorldStyle::Letters)
+                {
                     let mid = face((a + z) * 0.5, -0.55 + hash(seed) * 0.43);
                     if x % 2 == 0 {
                         let tint = blend(colors.grass, colors.tips, hash(seed + 17));
@@ -301,7 +347,7 @@ fn strip(
                         b.sway = 0;
                     }
                 }
-                if j == 2 && y > 2 && !rock && !exposed && hash(seed + 111) > 0.89 {
+                if j == 2 && y > 2 && !rock && !exposed && !table && hash(seed + 111) > 0.89 {
                     let p = (a + z) * 0.5;
                     let mut r = p.extend(FRONT + 0.004);
                     for j in 1..=4 {
@@ -322,7 +368,14 @@ fn strip(
                         r = t;
                     }
                 }
-                if j == 2 && !exposed && x % 53 == 6 && y > 2 && tile(g, x, y + 2) == 0 && !rock {
+                if j == 2
+                    && !exposed
+                    && !table
+                    && x % 53 == 6
+                    && y > 2
+                    && tile(g, x, y + 2) == 0
+                    && !rock
+                {
                     // Occasional stones on the back of the ledge.
                     b.oval(
                         face((a + z) * 0.5, -0.84),
@@ -332,9 +385,46 @@ fn strip(
                     );
                 }
             }
-            if !rock && depth > 0.35 && hash(seed) > 0.990 {
+            if !rock && !table && depth > 0.35 && hash(seed) > 0.990 {
                 let r = 0.023 + hash(seed + 1).powi(3) * 0.126;
-                let color = blend(colors.clay, colors.deep, hash(seed + 3));
+                if theme.deep_room && stratum == 2 && hash(seed + 6) > 0.68 {
+                    let p = front[0] + Vec3::Z * 0.019;
+                    let axis = Quat::from_rotation_z(hash(seed + 2) * 2.6) * Vec3::X;
+                    let cross = Vec3::new(-axis.y, axis.x, 0.);
+                    for sign in [-1., 1.] {
+                        let end = p + axis * (0.098 * sign);
+                        b.rod(p, end, 0.023, 0xe1bc9b);
+                        for side in [-1., 1.] {
+                            b.oval(
+                                end + cross * (side * 0.022),
+                                Vec3::splat(0.032),
+                                0xf3d6b2,
+                                6,
+                            );
+                        }
+                    }
+                    continue;
+                }
+                if theme.deep_room && stratum == 3 {
+                    b.emission = 88;
+                    for j in 0..3 {
+                        let v = Quat::from_rotation_z(hash(seed + j) * 2. - 1.) * Vec3::Y;
+                        b.taper(
+                            front[0] + Vec3::Z * 0.022,
+                            front[0] + v * (0.073 + r) + Vec3::Z * 0.053,
+                            0.044,
+                            0.001,
+                            blend(0x40c8c9, 0xb6f4e9, hash(seed + 3 * j)),
+                        );
+                    }
+                    b.emission = 0;
+                    continue;
+                }
+                let color = if theme.deep_room {
+                    theme.strata.soil[stratum]
+                } else {
+                    blend(colors.clay, colors.deep, hash(seed + 3))
+                };
                 b.tilted(
                     front[0],
                     Vec3::new(r * 1.38, r * 0.71, r * 0.37),

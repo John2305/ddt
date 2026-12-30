@@ -1,0 +1,256 @@
+clip idle
+length 120
+loop
+key 0 smooth
+  root scale 1.53
+  fan rot 0 0 0
+  bell rot 0 0 0
+  clapper rot 0 0 0
+  pearl pos 0 0 0 rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+key 21 smooth
+  fan rot 4.2 0 0
+  bell rot 0 0 -15
+  clapper rot 0 0 12.6
+  pearl pos 0 0.7 0 rot 0 -15 3.6
+key 49 smooth
+  fan rot 0 0 0
+  bell rot 0 0 9
+  clapper rot 0 0 -7.56
+  pearl pos 0 0 0 rot 0 9 -2.16
+key 63 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 67 smooth
+  eye_l scale 1 0.2 1
+  eye_r scale 1 0.2 1
+key 72 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 73 smooth
+  fan rot 6.9 0 0
+  bell rot 0 0 -7
+  clapper rot 0 0 5.88
+  pearl pos 0 1.15 0 rot 0 -7 1.68
+key 84 smooth
+  fan rot 0.78 0 0
+  bell rot 0 0 13
+  clapper rot 0 0 -10.92
+  pearl pos 0 0.13 0 rot 0 13 -3.12
+key 96 smooth
+  fan rot 3.3 0 0
+  bell rot 0 0 -4
+  clapper rot 0 0 3.36
+  pearl pos 0 0.55 0 rot 0 -4 0.96
+key 120 smooth
+  root scale 1.53
+  fan rot 0 0 0
+  bell rot 0 0 0
+  clapper rot 0 0 0
+  pearl pos 0 0 0 rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+
+clip pitch
+length 3
+key 0 smooth
+  root scale 1.53
+key 0 step
+  peg scale 1
+  peg_l scale 0
+  peg_r scale 0
+key 1 step
+  peg scale 1
+  peg_l scale 0
+  peg_r scale 0
+key 2 step
+  peg scale 0
+  peg_l scale 1
+  peg_r scale 1
+key 3 smooth
+  root scale 1.53
+key 3 step
+  peg scale 1
+  peg_l scale 1
+  peg_r scale 1
+
+clip walk
+length 48
+loop
+stride 48.96
+key 0 smooth
+  root scale 1.53
+  bowl pos 0 0 0
+  fan rot 0 0 0
+  pearl pos 0 0 0
+  bell rot 0 0 0
+key 7 smooth
+  bowl pos 0 2 0
+  fan rot 4 0 0
+  pearl pos 0 0.24 0
+  bell rot 0 0 -4
+key 17 smooth
+  bowl pos 0 4 0
+  fan rot 12 0 0
+  pearl pos 0 0.48 0
+  bell rot 0 0 -12
+key 29 smooth
+  bowl pos 0 2 0
+  fan rot -7 0 0
+  pearl pos 0 0.24 0
+  bell rot 0 0 7
+key 36 smooth
+  bowl pos 0 1 0
+  fan rot -3 0 0
+  pearl pos 0 0.12 0
+  bell rot 0 0 3
+key 48 smooth
+  root scale 1.53
+  bowl pos 0 0 0
+  fan rot 0 0 0
+  pearl pos 0 0 0
+  bell rot 0 0 0
+
+clip ring
+length 60
+event release 19
+key 0 smooth
+  root scale 1.53
+  fan rot 0 0 0
+  pearl scale 1 pos 0 0 0
+  bell rot 0 0 0
+  clapper rot 0 0 0
+  echo_l pos 0 0 0 scale 0
+  echo_r pos 0 0 0 scale 0
+  chime pos 0 0 0 rot 0 0 0 scale 0
+  eye_l scale 1
+  eye_r scale 1
+key 7 smooth
+  fan rot 12 0 0
+  pearl scale 1.1 0.78 1.1
+  bell rot 0 0 -18
+key 10 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 14 smooth
+  fan rot 23 0 0
+  pearl scale 1.21 0.71 1.1 pos 0 -1 0
+  bell rot 0 0 -34
+  clapper rot 0 0 -22
+  eye_l scale 1 0.2 1
+  eye_r scale 1 0.2 1
+key 15 smooth
+  echo_l pos 0 0 0 scale 0
+  echo_r pos 0 0 0 scale 0
+key 18 smooth
+  chime pos 0 -3 0 rot 0 0 0 scale 0
+key 19 out
+  fan rot -7 0 0
+  pearl scale 0.94 1.14 1 pos 0 1 0
+  bell rot 0 0 16
+  clapper rot 0 0 42
+key 19 smooth
+  echo_l pos -1.96 0 0 scale 0.98
+  echo_r pos 1.96 0 0 scale 0.98
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 25 smooth
+  fan rot 4.42 0 0
+  bell rot 0 0 34
+  clapper rot 0 0 26.86
+  echo_l pos -2.36 0 0 scale 1.18
+  echo_r pos 2.36 0 0 scale 1.18
+  chime pos 3 1 0 rot 0 0 -6 scale 0.8
+key 29 smooth
+  pearl scale 1.05 0.94 1 pos 0 0 0
+key 32 smooth
+  fan rot -2.86 0 0
+  bell rot 0 0 -22
+  clapper rot 0 0 -17.38
+key 35 smooth
+  echo_l pos 0 0 0 scale 0
+  echo_r pos 0 0 0 scale 0
+  chime pos 6 8 0 rot 0 0 -12 scale 1
+key 39 smooth
+  fan rot 1.56 0 0
+  bell rot 0 0 12
+  clapper rot 0 0 9.48
+key 46 smooth
+  fan rot -0.91 0 0
+  bell rot 0 0 -7
+  clapper rot 0 0 -5.53
+key 51 smooth
+  chime pos 9 13 0 rot 0 0 -18 scale 0
+key 53 smooth
+  fan rot 0.39 0 0
+  bell rot 0 0 3
+  clapper rot 0 0 2.37
+key 60 smooth
+  root scale 1.53
+  fan rot 0 0 0
+  pearl scale 1 pos 0 0 0
+  bell rot 0 0 0
+  clapper rot 0 0 0
+  echo_l pos 0 0 0 scale 0
+  echo_r pos 0 0 0 scale 0
+  chime pos 0 0 0 rot 0 0 0 scale 0
+  eye_l scale 1
+  eye_r scale 1
+
+clip hurt
+length 29
+key 0 smooth
+  root scale 1.53
+  fan rot 0 0 0
+  pearl scale 1
+  bell rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+key 2 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 5 out
+  fan rot 29 0 0
+  pearl scale 1.21 0.56 1
+  bell rot 0 0 -24
+key 6 smooth
+  eye_l scale 1 0.2 1
+  eye_r scale 1 0.2 1
+key 11 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 13 smooth
+  fan rot -8 0 0
+  pearl scale 0.94 1.11 1
+  bell rot 0 0 18
+key 22 smooth
+  fan rot 4 0 0
+  bell rot 0 0 -7
+key 29 smooth
+  root scale 1.53
+  fan rot 0 0 0
+  pearl scale 1
+  bell rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+
+clip down
+length 41
+key 0 smooth
+  root scale 1.53
+  fan rot 0 0 0
+  pearl pos 0 0 0 scale 1
+  bell scale 1
+key 6 smooth
+  fan rot -8 0 0
+  pearl pos 0 0.5 0
+key 19 smooth
+  pearl pos 0 -2 0 scale 0.08
+  bell scale 0.15
+key 24 in
+  fan rot 90 0 0
+key 30 smooth
+  fan rot 77 0 0
+key 41 smooth
+  fan rot 90 0 0

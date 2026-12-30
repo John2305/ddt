@@ -80,6 +80,27 @@ class Stage:
         self.im.paste(rgb(color),(round(x*self.u)-radius,round(self.y-self.u*y)-radius,
                                   round(x*self.u)+radius,round(self.y-self.u*y)+radius),mask)
 
+    def inlet(self,level):
+        """Darken the water toward the pier and break reflected light into ripples."""
+        d=ImageDraw.Draw(self.im)
+        y0=round(self.y-level*self.u)
+        if y0>=self.y:
+            return
+        for y in range(y0,self.y):
+            q=(y-y0)/(self.y-y0)
+            d.line((0,y,self.w,y),fill=mix(self.c["horizon"],self.c["hills"],.19+.81*q**.57))
+        d=ImageDraw.Draw(self.im,"RGBA")
+        for _ in range(380):
+            q=self.r.random()
+            x=self.r.random()*self.w
+            y=y0+q*(self.y-y0)
+            dx=self.u*(.08+self.r.random()*.67)*(.5+q)
+            if abs(x/self.u-14)<1.6+q:
+                ink=(214,249,224,175)
+            else:
+                ink=(151,206,229,self.r.randrange(34,91))
+            d.line((x-dx,y,x+dx,y),fill=ink,width=max(1,round(self.u*.03)))
+
     def sky(self):
         c,r=self.c,self.r
         d=ImageDraw.Draw(self.im)
@@ -101,7 +122,15 @@ class Stage:
                 x,y=r.randrange(self.w),r.randrange(self.y)
                 rad=r.choice([.008,.012,.014,.023,.03])*self.u
                 d.ellipse((x-rad,y-rad,x+rad,y+rad),fill=(208,214,238))
+        if self.t["sky"]=="blue_hour":
+            self.light(14,7.6,4.4,(183,255,233),.46)
+            for _ in range(68):
+                x,y=r.random()*self.w,r.random()*.43*self.y
+                rad=r.uniform(.006,.025)*self.u
+                d.ellipse((x-rad,y-rad,x+rad,y+rad),fill=(195,241,250))
         for layer in self.t["layers"]:
+            if "waterline" in layer:
+                self.inlet(layer["waterline"])
             for i,(k,x,y,h) in enumerate(layer["layout"]):
                 n=layer["models"][k]
                 self.place(n,x,y,h,mirror=i%2==1,yaw=0,shadow=False,
@@ -113,6 +142,9 @@ class Stage:
                 if n=="torch":
                     self.light(x,y+h*.65,h*2.03,(255,122,39),.52)
                     self.light(x,y+h*.65,h*.43,(255,215,100),.84)
+                if n=="port_beacon":
+                    self.light(x,y+h*.73,h*.73,(255,179,76),.54)
+                    self.light(x,y+h*.73,h*.17,(255,242,147),.96)
         # A cool wash keeps the low silhouettes behind the bright cast.
         limit=self.h if self.name=="isles" else self.y
         veil=Image.linear_gradient("L").resize((self.w,limit)).point(lambda n:int(185*(n/255)**7))
@@ -268,6 +300,8 @@ class Stage:
 
 
 def orchard_scene(number=1):
+    if number not in (1,2,3):
+        raise ValueError("choose orchard, orchard_2 or orchard_3")
     s=Stage("orchard",span=30,base=4.7)
     x=np.arange(s.w)/s.u
     if number==1:
@@ -312,7 +346,9 @@ def orchard_scene(number=1):
 
 def stage(name):
     if name.startswith("orchard"):
-        return orchard_scene(1 if name=="orchard" else int(name[-1]))
+        if name not in {"orchard","orchard_1","orchard_2","orchard_3"}:
+            raise ValueError("unknown orchard stage")
+        return orchard_scene(1 if name=="orchard" else int(name.split("_")[1]))
     s=Stage(name).set()
     if name.startswith("tower"):
         s.place("tide",5.9,action="aim",tick=61,mirror=True)

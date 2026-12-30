@@ -51,7 +51,7 @@ The top rail shows the active objective, ten upcoming turns from `Game::order`, 
 
 The lower deck names the acting player and controller. Selected items show their count. A refused selection explains the conflict, limit or stamina shortfall. The charge pointer reverses after full power and the previous two settings have distinct ticks. A segmented clock counts down the last five seconds of a keyboard turn. Each new second sounds one short tone. Pausing stops the clock and resuming does not repeat the tone. The dial respects an angle lock except during a plane launch. Tab switches to a perspective ruler and a roster with horizontal distances from the actor. Cards get their effect values directly from the installed boost table. A choice changes the team list immediately. The draft shows the number of completed picks. Only keyboard seats display the selection keys and accept clicks.
 
-The `panel`, `ruler` and `cards` inspection scenes include timed inputs. Use `--stage 3` for the tree preview in the first dungeon. The `error` scene expects a deliberately invalid **test copy** of the config and goes through the same loader as startup. F5 reloads the menu or restarts the current stage with fresh data.
+The `panel`, `ruler` and `cards` inspection scenes include timed inputs. Use `--stage 3` for the tree preview in the first dungeon. The `error` scene expects a deliberately invalid **test copy** of the config and goes through the same loader as startup. F5 reloads the menu or restarts a fixed stage with fresh data. In a live expedition it saves the current trip.
 
 ## Front end
 
@@ -70,6 +70,47 @@ Each catalog has its own `title`, `post`, `tide` and `star`. Edit [zh.toml](../c
 Use `--film languages --lang zh --frames 1440 --rate 60 --raw` for a silent keyboard tour through all three settings and illustrated guides. Any scene accepts `--lang zh`, `--lang en` or `--lang ja`. The capture default is Chinese for reproducibility. For long spectator runs, `--skip-after 10` taps the configured skip key during animations after ten seconds. Normal AI decisions, choices and scoring still run.
 
 For a short inspection of every campaign, a duel and its replay, use `--film survey --trace --lang en --save --rate 60 --frames 7400 --raw` in a disposable installation with the Basic bot. This writes local scores and tapes. The survey visits menus, samples the roster in each stage and skips most waiting and animation time between stops. The trace marks page transitions with `VIEW` and match results with `END`. A defeat still counts as a result. Increase the frame limit if a slower bot or machine needs more time.
+
+## Expedition
+
+Open **Expedition** from the title, choose the destination, then set up one to three seats. For a repeatable trip, select the seed row and type a decimal number. Backspace removes one digit and Delete restores a random seed. Use the arrow buttons for a one-step change. In the challenge grid, arrows move between entries, Enter toggles the highlighted rule, and Backspace clears the selection. The lower panel describes the rule under the cursor. The score multiplier does not unlock or gate anything.
+
+| Action | Default control |
+| --- | --- |
+| Pick a route, reward or camp option | Left or Right, then Enter. Click the stop or the card to choose directly. |
+| Inspect the party's build during combat, at a fork or after the run | Hold I or the journal button. Turn pages with Left and Right or the mouse wheel. The map is on the last page. |
+| Speed up the action | Hold Shift or the speed strip for 3×. Release to return to the previous speed. |
+| Walk or aim | Press Left and Right to face or walk, Up and Down to aim. You can also hold the on-screen arrows. |
+| Fire | Hold Space, the power bar or its charge button. Release to fire, even if the pointer has left the bar. |
+| Light up the dungeon | Press L or click the flare icon. Aim and fire a flare, then take your normal shot. |
+| See the ruler and the target list | Hold Tab or the hints button. |
+| Keep playing after saving | F5 during a live expedition. |
+| Stop and resume later | Esc, then Save and leave. Choose Continue on the expedition screen. |
+
+The first seat picks the next stop and the team's upgrades. The ring on the map traces the route taken so far. A thin dotted path indicates a future branch. At camp, choose between recovery and improving an item for this run. The four school badges have three pips each. Completing a set adds its signature card to the party's inventory. See the [rules](expedition.md) for theme and effect details.
+
+In Letter Vault, light keeps the cage in place. A shot fired at the cage from inside it deals double damage. After the fight, follow the glowing amulet to the stairs on the right. A paper plane can carry the amulet past the pursuers. Once the party escapes, click or press Enter to move from the dedication to the summary.
+
+During a group attack, the warning rings flash together. Walks finish before the attacks. The total over each target includes the whole wave. The animation clock groups events without changing the simulation or writing presentation timestamps into the recording. In the dark, an unseen enemy can still warn of an attack through a red ring. The journal only reveals potion identities the team has discovered.
+
+A checkpoint in `saves/` holds recorded actions, the position, team setup, aim and last power values. Resume using the same game data and installed bot names. A new save supersedes the prior file for that run. Completing the run retires its save while keeping the action recording in `replays/`. A replay is read-only. A new expedition starts with a clean inventory, even with the same seed.
+
+### Inspect a route
+
+Run these examples in a test copy. Use `--save` only in a disposable directory. It exercises the same save, menu and resume code as a player.
+
+```text
+ddt-game.exe --film expedition --theme letters --seed 810013 --save --rate 60 --frames 1200 --out frames
+ddt-game.exe --film replay --replay replays/expedition-17.json --prompt route --rate 60 --frames 120 --out frames
+ddt-game.exe --film replay --replay replays/expedition-17.json --cue wave_start --nth 2 --rate 60 --frames 180 --out frames
+ddt-game.exe --film timings --replay replays/expedition-17.json
+ddt-game.exe --film cadence --replay replays/expedition-17.json
+ddt-game.exe --film replay --replay replays/expedition-17.json --jump-frames 1800 --frames 1800 --rate 60 --out frames
+```
+
+`--stop N` counts stops from one, including non-combat rooms. A seek replays the preceding inputs before starting the display clock. Use `--journal 1` or `--ruler` to hold an overlay, `--hurry-at S` for a speed change or `--film result --still` to inspect the summary. The timings pass advances the same playback events at 60 Hz without a renderer. It reports the number, sum and maximum duration in frames of each group, plus the accumulated waits for each seat. It excludes player thinking time and the time taken by external bot processes.
+
+Use `--film cadence` for the normal-speed input and animation clock. It counts frame numbers at 60 Hz for each seat's first and last shot, the longest wave, the end of play and the summary. Divide the span of the shots by the number of intervals, then by 60 for the mean time in seconds. A volley counts as one shot. For long captures, `--jump-frames N` skips the first N frames of a plain replay while advancing both game and sound. Use the same frame rate throughout. Add `--mouse-aim` to a single-player `--film expedition` capture to aim and release outside the power bar.
 
 ## Jungle encounters
 

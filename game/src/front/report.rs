@@ -28,6 +28,48 @@ pub struct Report {
     pub intermission: Option<f64>,
 }
 impl Report {
+    // Re-read the same seed, then replay the complete prefix. Re-entering
+    // the room on a clone would roll the choices and apply healing twice.
+    pub(crate) fn rebuild(
+        tape: &Tape,
+        limit: usize,
+        stage: Option<usize>,
+    ) -> Result<(Game, Self), String> {
+        if limit == 0 || limit > tape.actions.len() {
+            return Err("Missing replay prefix".into());
+        }
+        let mut game = tape.start()?;
+        let mut index = 1;
+        let mut last = [0; 3];
+        let mut report = Self::default();
+        for _ in 0..100_000 {
+            if index == limit && stage.is_none_or(|n| game.stage == n) && game.result.is_none() {
+                return Ok((game, report));
+            }
+            if game.result.is_some()
+                || (index >= limit && !game.automatic())
+                || stage.is_some_and(|n| game.stage > n)
+            {
+                break;
+            }
+            let before = game.clone();
+            let action = (!before.automatic()).then(|| &tape.actions[index]);
+            tape.next(&mut game, &mut index)?;
+            report.note(&before, &game, action, index, &last);
+            if before.stage != game.stage {
+                last = [0; 3];
+            } else if let Some(Input::Do {
+                action: Action::Shoot { power, .. } | Action::Plane { power, .. },
+                ..
+            }) = action
+                && before.current < game.seats
+            {
+                last[before.current] = *power;
+            }
+        }
+        Err("The new rules do not reproduce this stage".into())
+    }
+
     pub fn note(
         &mut self,
         before: &Game,
@@ -37,7 +79,7 @@ impl Report {
         last: &[i32; 3],
     ) {
         let i = before.current;
-        if before.selecting() && i < before.seats {
+        if before.data.expedition.is_none() && before.selecting() && i < before.seats {
             if let Some(id) = after.chosen.get(i) {
                 self.totals.boosts[i].push(id.clone());
             }
@@ -198,6 +240,14 @@ impl Recording {
                             series.wins[1]
                         )
                     }
+                } else if first["dungeon"] == "expedition" {
+                    let theme = first["theme"].as_str().unwrap_or("mixed");
+                    format!(
+                        "{} · {} · {} {seats}",
+                        c.word("expedition"),
+                        c.word(&format!("xp_theme_{theme}")),
+                        c.word("seats")
+                    )
                 } else {
                     let id = first["dungeon"].as_str()?;
                     let chapter = m
@@ -304,7 +354,13 @@ fn save_match(s: &Session, h: &Hud) -> Result<(), String> {
         record["display"]["series"] = h.series.record();
     }
     fs::create_dir_all("replays").map_err(|e| e.to_string())?;
-    let kind = if s.game.duel { "duel" } else { "dungeon" };
+    let kind = if s.game.duel {
+        "duel"
+    } else if s.game.data.expedition.is_some() {
+        "expedition"
+    } else {
+        "dungeon"
+    };
     let mut id = s.tape.seed;
     let path = loop {
         let path = format!("replays/{kind}-{id}.json");
@@ -329,6 +385,16 @@ impl Client {
         self.h.signal = None;
         self.h.ruler = false;
         self.menu.open(Page::Result, 1);
+        if let Some(g) = self.mode.as_ref().map(Mode::game)
+            && g.result == Some(0)
+            && g.data
+                .expedition
+                .as_deref()
+                .is_some_and(|e| e.theme == "letters")
+        {
+            self.h.tribute = 3.8;
+            self.menu.cue = None;
+        }
         if let Some(Mode::Live(s)) = &self.mode {
             let g = &s.game;
             if g.duel
@@ -337,20 +403,51 @@ impl Client {
             {
                 self.report.intermission = Some(3.6);
             }
-            if !g.duel {
+            let bookkeeping = if g.data.expedition.is_some() {
+                self.menu.trip.retire()
+            } else if !g.duel {
                 let cleared = g.stage + usize::from(g.result == Some(0));
                 let id = self.menu.record_key();
                 self.report.new_best = self.menu.prefs.score(&id, cleared, g.turn);
-                self.keep_settings()?;
-            }
+                self.keep_settings()
+            } else {
+                Ok(())
+            };
+            // A write error in the settings or checkpoint must not lose the match.
             if self.menu.local {
                 save_match(s, &self.h)?;
                 self.report.saved = true;
             }
+            bookkeeping?;
         }
         Ok(())
     }
     pub fn result_input(&mut self, k: &ButtonInput<KeyCode>, dt: f64) -> Result<(), String> {
+        if self.h.tribute > 0. {
+            self.h.tribute = if k.just_pressed(Enter) || k.just_pressed(Escape) {
+                0.
+            } else {
+                (self.h.tribute - dt).max(0.)
+            };
+            return Ok(());
+        }
+        if let Some(mode) = &self.mode
+            && mode.game().data.expedition.is_some()
+            && k.pressed(KeyI)
+            && !k.just_pressed(Escape)
+        {
+            if !self.h.journal {
+                self.h.journal_page = 0;
+            }
+            self.h.journal = true;
+            self.h.journal_page = cycle(
+                self.h.journal_page,
+                axis(k, ArrowLeft, ArrowRight, true),
+                view::journal_pages(mode.game()),
+            );
+            return Ok(());
+        }
+        self.h.journal = false;
         let dir = axis(k, ArrowLeft, ArrowRight, true) + axis(k, ArrowUp, ArrowDown, true);
         if dir != 0 || k.just_pressed(Enter) || self.menu.row != 1 {
             self.report.intermission = None;
@@ -386,6 +483,13 @@ impl Client {
                         if !series.finished() {
                             return self.begin_round(series);
                         }
+                    }
+                    if self.menu.trip.enabled && !self.h.replay {
+                        self.home();
+                        self.menu.trip.prepare()?;
+                        self.menu.trip.digits.clear();
+                        self.menu.open(Page::Expedition, 3);
+                        return Ok(());
                     }
                     return self.begin_game();
                 }

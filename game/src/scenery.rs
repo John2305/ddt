@@ -193,6 +193,7 @@ impl Vista {
                 let step = if style == WorldStyle::Orchard
                     && matches!(name.as_str(), "windmill" | "pickets" | "bushel")
                     || stone && (glyph || name == "torch")
+                    || name == "card_lamp"
                     || theme.world == "mound" && matches!(name.as_str(), "pickets" | "bushel")
                     || matches!(
                         name.as_str(),
@@ -219,7 +220,9 @@ impl Vista {
                     for mesh in &mut parts {
                         if let Some(Snorm8x4(values)) = mesh.attribute_mut(voxel::FACING) {
                             for n in values {
-                                n[3] = if stone {
+                                n[3] = if name == "card_lamp" {
+                                    3
+                                } else if stone {
                                     match name.as_str() {
                                         "torch" => 7,
                                         _ if glyph => 8,
@@ -250,7 +253,15 @@ impl Vista {
                     .parts
                     .iter()
                     .enumerate()
-                    .map(|(i, p)| model.rest(i).y + p.size[1] as f32 - p.pivot.y)
+                    .map(|(i, p)| {
+                        // The lamp hangs below its pivot. Other landmarks
+                        // stand above theirs.
+                        if name == "card_lamp" {
+                            p.size[1] as f32
+                        } else {
+                            model.rest(i).y + p.size[1] as f32 - p.pivot.y
+                        }
+                    })
                     .fold(1., f32::max);
                 let scale = voxel::TILE * item.z / height;
                 let reflection = if stone || copy % 2 == 0 { 1. } else { -1. };
@@ -355,6 +366,7 @@ fn backdrop(style: WorldStyle, stage: usize, layer: u32, theme: &Theme, authored
         if style == WorldStyle::Temple && stage > 0 {
             temple::sky(&mut b, stage);
         } else if style != WorldStyle::Letters
+            && theme.world != "suits"
             && !(style == WorldStyle::Tower && stage >= 2)
             && !(theme.world == "pillars" && theme.sky == "stars")
             && !(theme.world == "steps" && theme.sky == "rain")

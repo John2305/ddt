@@ -1,6 +1,7 @@
 # Voxel workshop
 
-Use Python 3.10 or later with Pillow, NumPy, SciPy and Numba. Run the commands in
+Use Python 3.10 or later with Pillow, NumPy, SciPy and Numba. On 3.10,
+install toml as well. Newer versions include tomllib. Run the commands in
 this directory. Point NUMBA_CACHE_DIR outside the source tree. The contact sheet
 uses the typeface in assets/font, falling back to DejaVu Sans when installed.
 
@@ -100,3 +101,28 @@ Run sculpt/relic_grove.py, sculpt/relic_palace.py and sculpt/relic_finds.py
 for the other five regional collections and the three extra common
 items. Use `shelf.py -o finds.jpg` for this set. The expedition checks
 verify all 83 relics together.
+
+For the table, run pips.py, courtiers.py, jesters.py and cardhouse.py
+in sculpt, then pack.py, sculpt/table_signs.py and `tabletop.py publish`.
+Run `tabletop.py panel -o table.jpg` for the four encounters. Use road
+or deck in place of panel for the chart or the complete pack.
+`curtain.py -o stage.rgb` writes 336 frames of the collapse, exchange
+and finale at 960 by 540, RGB24, 60 Hz. Run check_expedition.py to
+verify the printed deck, pips, 102 icons, release cues and materials.
+
+Run check_workshop.py to exercise invalid preview requests and verify
+that rejected clips leave existing output intact.
+
+Run sculpt/trench.py, sculpt/hedgehog.py, sculpt/buried.py, then
+sculpt/crossing.py, sculpt/odds.py and sculpt/perils.py for the
+trench encounters and penalties. Use `journey.py banks -o bank.jpg`
+for three examples at the lip and a geological section. The strata
+command omits the stone foundation. Capture the trench_builder,
+trench_worm, iron_hog, bridge_board and worm_mound clips together.
+
+For harbor run sculpt/tidelands.py, ballast.py, refrain.py and
+lamplight.py in sculpt, then sculpt/landings.py and sculpt/sonar.py.
+Use `quay.py harbor --cover` for the menu card. Add
+`--images encounters.jpg icons.jpg` for three example stagings and
+a scale and contrast proof. This does not predict actual spawn points.
+Use check_sets.py to check icon names, release ticks and state tracks.

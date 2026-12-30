@@ -1,0 +1,47 @@
+# Preview only. Frame, cue, gain, horizontal position, duration and pitch.
+# Leave the map and level up. Visit the camp and an encounter.
+0 expedition 0.28 0 1650 1 1 0 66
+18 route_step 0.71 -0.3
+60 route_event 0.64 0.22
+118 route_level 0.78 0
+188 route_relic 0.78 0.16
+248 route_camp 0.62 -0.24
+318 route_step 0.68 0.15
+354 route_boss 0.70 0
+462 route_wave 0.76 0
+# Three barrages of five. Group contacts within 60 ms.
+512 shoot_post 0.62 -0.72
+525 hit_volley_3 0.74 -0.22
+529 hit_volley_3 0.41 0.14 0 0.95
+533 hit_volley_3 0.33 0.39 0 1.05
+538 shoot_post 0.41 -0.74 0 1.055
+551 hit_volley_3 0.58 -0.32 0 1.065
+556 hit_volley_3 0.31 -0.11 0 0.96
+562 hit_volley_3 0.27 0.32 0 0.94
+570 shoot_post 0.40 -0.74 0 0.95
+583 hit_volley_3 0.57 -0.10 0 0.96
+587 hit_volley_3 0.34 0.15
+593 hit_volley_3 0.24 0.47 0 1.055
+601 route_mark 0.72 0.33
+# Single cards, pairs and three-card builds.
+655 hit_volley_1 0.74 -0.36
+694 hit_volley_2 0.74 0
+733 hit_volley_3 0.74 0.36
+790 hit_blast_1 0.74 -0.36
+829 hit_blast_2 0.74 0
+868 hit_blast_3 0.74 0.36
+925 hit_guard_1 0.74 -0.36
+964 hit_guard_2 0.74 0
+1003 hit_guard_3 0.74 0.36
+1060 hit_dig_1 0.74 -0.36
+1099 hit_dig_2 0.74 0
+1138 hit_dig_3 0.74 0.36
+1195 hit_frost_1 0.74 -0.36
+1234 hit_frost_2 0.74 0
+1273 hit_frost_3 0.74 0.36
+1330 hit_flight_1 0.74 -0.36
+1369 hit_flight_2 0.74 0
+1408 hit_flight_3 0.74 0.36
+1465 hit_heal_1 0.74 -0.36
+1504 hit_heal_2 0.74 0
+1543 hit_heal_3 0.74 0.36

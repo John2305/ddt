@@ -13,10 +13,11 @@ struct Weather {
     sun: vec4<f32>,
     warm: vec4<f32>,
     sky: vec4<f32>,
+    // Bounce light and the share of pigment held by the second joker.
     ground: vec4<f32>,
     // Corner of the map and one over its size.
     map: vec4<f32>,
-    // Strength of the drifting shade of clouds, of the wind.
+    // Clouds, wind, dungeon darkness, and the loss of colour at the table.
     air: vec4<f32>,
 }
 @group(constants::MATERIAL_BIND_GROUP) @binding(0) var<uniform> weather: Weather;
@@ -40,6 +41,7 @@ struct Point {
     @location(4) glow: f32,
     @location(5) gloss: f32,
     @location(6) local: vec4<f32>,
+    @location(7) grey: f32,
 }
 
 @vertex
@@ -53,6 +55,7 @@ fn vertex(in: Corner) -> Point {
     out.position = position_world_to_clip(p.xyz);
     out.normal = mesh_functions::mesh_normal_local_to_world(in.facing.xyz, in.instance);
     out.tint = pow(in.tint.rgb, vec3(2.2));
+    out.grey = in.tint.a;
     out.sky = in.trait_.x;
     out.local = vec4(in.position * 40.0, in.facing.w * 127.0);
     out.gloss = in.trait_.w;
@@ -72,8 +75,7 @@ fn geology(p: vec3<f32>, base: vec3<f32>, kind: i32) -> vec3<f32> {
     }
     return base * (0.93+0.13*vein+0.13*speck);
 }
-@fragment
-fn fragment(in: Point) -> @location(0) vec4<f32> {
+fn surface(in: Point) -> vec4<f32> {
     let n = normalize(in.normal);
     let p = in.world;
 
@@ -156,8 +158,25 @@ fn fragment(in: Point) -> @location(0) vec4<f32> {
     let s = max(dot(n,h),0.0);
     let rim = pow(clamp(1.0-dot(eye,n),0.0,1.0),3.0);
     let sheen = in.gloss * (weather.warm.rgb * sun * (0.33*pow(s,41.0)+0.1*pow(s,9.0)) + weather.sky.rgb * rim * 0.22);
+    if kind == -6 || kind == -8 {
+        let pigment = select(weather.ground.w, 1.0 - weather.ground.w, kind == -8);
+        let neutral = dot(pow(in.grey, 2.2) * light + sheen, vec3(0.2126, 0.7152, 0.0722));
+        return vec4(mix(vec3(neutral), in.tint * light + sheen, pigment), 1.0);
+    }
     if kind == 1 || kind == 2 {
         return vec4(geology(p.xyz,in.tint,kind) * (0.65*light+0.25),1.0);
+    }
+    if kind == -7 {
+        // Ink on the edge of a card. The mesh follows the collision grid
+        // so an excavated gap also cuts the gold and indigo borders.
+        let q = abs(fract(p.xy * vec2(1.43, 2.84)) - vec2(0.5));
+        let border = max(q.x, q.y);
+        let seam = smoothstep(0.423, 0.476, border);
+        let dye = mix(vec3(0.055, 0.113, 0.229), vec3(0.57, 0.094, 0.119),
+            step(0.5, fract(floor(p.x * 1.43) * 0.5 + floor(p.y * 2.84) * 0.5)));
+        let diamond = 1.0 - smoothstep(0.13, 0.19, q.x + q.y * 0.55);
+        let paper = mix(in.tint, dye, max(diamond, seam));
+        return vec4(paper * (light * 0.56 + 0.41), 1.0);
     }
     if kind == -4 {
         // Only the surface facing the eye contributes. The prize and facial
@@ -167,4 +186,40 @@ fn fragment(in: Point) -> @location(0) vec4<f32> {
         return vec4(in.tint * (light+0.18) + wet + sheen, 0.45);
     }
     return vec4(in.tint * light + sheen, 1.0);
+}
+
+@fragment
+fn fragment(in: Point) -> @location(0) vec4<f32> {
+    let base = surface(in);
+    let kind = i32(round(in.local.w));
+    // Signals, the last red nose and glints in the dark keep their colour.
+    if kind == -5 {
+        return base;
+    }
+    var colour = base.rgb;
+    if weather.air.z > 0.0 || weather.air.w > 0.0 {
+        // Project the vault onto the same plane as the moving lamps.
+        let p = in.world.xy - vec2(0.0, in.world.z * 0.176327);
+        let uv = (p - weather.map.xy) * weather.map.zw;
+        let mask = textureSampleLevel(map, map_sampler, vec2(0.5 + clamp(uv.x, 0.01, 0.99) * 0.5, uv.y), 0.0).g;
+        if weather.air.z > 0.0 {
+            let falloff = clamp(1.0 - max(0.0, -in.world.z - 6.0) * 0.014, 0.18, 1.0);
+            let dark = weather.air.z * (1.0 - mask * falloff);
+            var ink = vec3(0.002, 0.003, 0.011) + min(colour, vec3(1.0)) * vec3(0.036, 0.054, 0.119);
+            // Pick out the stone and its front lip without extending sight.
+            if kind == 1 || kind == 2 {
+                ink += vec3(0.007, 0.011, 0.022) + min(colour, vec3(0.55)) * vec3(0.022, 0.045, 0.079);
+            } else if kind == 0 && in.world.z > 0.72 && in.world.z <= 1.001 {
+                let lip = smoothstep(0.72, 0.96, in.world.z) * max(0.0, in.normal.y);
+                ink += vec3(0.083, 0.122, 0.183) * lip;
+            }
+            // Curved penumbra gives a soft edge even on the smallest light map.
+            colour = mix(colour, ink, 1.0 - (1.0 - dark) * (1.0 - dark));
+        } else {
+            let grey = dot(colour, vec3(0.2126, 0.7152, 0.0722));
+            let rim = 0.35 * mask * (1.0 - mask);
+            colour = mix(colour, vec3(grey), weather.air.w * (1.0 - mask)) + rim;
+        }
+    }
+    return vec4(colour, base.a);
 }

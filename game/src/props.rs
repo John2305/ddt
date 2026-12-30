@@ -47,6 +47,11 @@ impl Kit {
         meshes: &mut Assets<Mesh>,
     ) -> Arc<Vec<Handle<Mesh>>> {
         let smooth = self.smooth && !matches!(name, "tide" | "star" | "post" | "block");
+        let effect = match (name, effect) {
+            ("joker_plain", 0) => -6,
+            ("joker_color", 0) => -8,
+            _ => effect,
+        };
         let key = (name.to_owned(), smooth, effect);
         if let Some(m) = self.meshes.get(&key) {
             return m.clone();
@@ -57,6 +62,60 @@ impl Kit {
             voxel::meshes
         };
         let mut v = build(self.library.model(name), &self.library.palette, Cut::ALL);
+        if matches!(effect, -6 | -8) {
+            // Both jokers have the same rig. Store the second material's
+            // grey value in the unused vertex alpha, so changing roles does
+            // not allocate meshes or recolour the rest of the room.
+            let other = if effect == -6 {
+                "joker_color"
+            } else {
+                "joker_plain"
+            };
+            let pair = self
+                .library
+                .models
+                .get(other)
+                .map(|m| build(m, &self.library.palette, Cut::ALL));
+            for (i, mesh) in v.iter_mut().enumerate() {
+                use bevy::mesh::VertexAttributeValues::{Float32x3, Unorm8x4};
+                let same = pair
+                    .as_ref()
+                    .and_then(|list| list.get(i))
+                    .and_then(|other| {
+                        let (Some(Float32x3(a)), Some(Float32x3(b))) = (
+                            mesh.attribute(Mesh::ATTRIBUTE_POSITION),
+                            other.attribute(Mesh::ATTRIBUTE_POSITION),
+                        ) else {
+                            return None;
+                        };
+                        if a != b {
+                            return None;
+                        }
+                        let Unorm8x4(c) = other.attribute(voxel::TINT)? else {
+                            return None;
+                        };
+                        Some(c.as_slice())
+                    });
+                let Some(Unorm8x4(colors)) = mesh.attribute_mut(voxel::TINT) else {
+                    continue;
+                };
+                for (j, rgba) in colors.iter_mut().enumerate() {
+                    let alt = same.and_then(|c| c.get(j)).copied().unwrap_or(*rgba);
+                    let (paint, mono) = if effect == -6 {
+                        (alt, *rgba)
+                    } else {
+                        (*rgba, alt)
+                    };
+                    let [r, g, b, _] = mono.map(u32::from);
+                    *rgba = [
+                        paint[0],
+                        paint[1],
+                        paint[2],
+                        ((54 * r + 183 * g + 19 * b) >> 8) as u8,
+                    ];
+                }
+            }
+        }
         let gel = name.starts_with("glob");
         if name == "blast_smoke" || effect != 0 || gel {
             for (i, part) in v.iter_mut().enumerate() {

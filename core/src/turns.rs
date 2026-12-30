@@ -83,7 +83,8 @@ impl Game {
         self.start_action();
         self.reset_stage();
     }
-    fn reset_stage(&mut self) {
+    pub(crate) fn reset_stage(&mut self) {
+        self.prepare_expedition_room();
         // Resolve once for this party. The public stage, life events and loss
         // condition must all use the same number after isolation or reload.
         if self.retries() && self.seats < 3 {
@@ -95,7 +96,8 @@ impl Game {
         let map = self.map().clone();
         self.round = 1;
         self.acted.fill(false);
-        let lives = if self.retries() {
+        // Only an uninterrupted orchard expedition shares a life budget.
+        let lives = if self.retries() && self.data.expedition.is_none() {
             self.goal("lives")
         } else {
             0
@@ -104,7 +106,7 @@ impl Game {
         if lives > 0 {
             self.add_goal("lives", lives)
         }
-        self.mark(&format!("played_{}", self.stage + 1));
+
         self.add_goal(
             "pending",
             map.waves
@@ -183,6 +185,10 @@ impl Game {
                 json!({"unit":"player","hp":hp}),
             );
         }
+        if self.opening_draft() {
+            return;
+        }
+        self.mark(&format!("played_{}", self.stage + 1));
         self.initializing = true;
         for s in if self.seats == 1 && !map.solo_spawns.is_empty() {
             map.solo_spawns
@@ -194,9 +200,10 @@ impl Game {
             self.spawn(&s.kind, s.x, s.id)
         }
         self.initializing = false;
+        self.start_expedition_room();
         self.notify(crate::enemies::Phase::Spawn, None);
         self.intents();
-        if self.duel {
+        if self.duel || self.data.expedition.is_some() {
             self.begin()
         } else {
             self.offer()
@@ -228,6 +235,10 @@ impl Game {
     }
     pub fn choose(&mut self, index: usize) -> Result<(), String> {
         let id = self.options.get(index).ok_or("bad_choice")?.clone();
+        if self.data.expedition.is_some() {
+            self.start_action();
+            return self.expedition_choose(id);
+        }
         self.start_action();
         self.effect("choose", self.current, json!({"boost":id}));
         self.units[self.current].boosts.push(id.clone());
@@ -270,7 +281,8 @@ impl Game {
     // a response to the next clock strike, roll or chant-empowered slam.
     fn after_move(&self, i: usize, due: f64, party: impl Iterator<Item = f64>) -> f64 {
         let u = &self.units[i];
-        if !matches!(u.kind.as_str(), "clock" | "roller")
+        if (self.data.expedition.is_none() || i < self.seats || u.boss)
+            && !matches!(u.kind.as_str(), "clock" | "roller")
             && !(u.kind == "warden" && u.next_value > 400)
         {
             return due;
@@ -297,8 +309,9 @@ impl Game {
                 let n = self.earliest(&times);
                 times[n] += self.delay(n, 0.);
                 times[n] = self.after_move(n, times[n], times[..self.seats].iter().copied());
-                self.units[n].id.clone()
+                (n, self.units[n].id.clone())
             })
+            .filter_map(|(n, id)| (!self.dark() || self.exposed(n)).then_some(id))
             .collect()
     }
     fn begin(&mut self) {
@@ -316,6 +329,17 @@ impl Game {
         self.elapsed = 0.;
         self.ghost_left = self.r().ghost_range;
         self.advance_wind();
+        if self.cursed("storm") {
+            self.wind = (self.rand() * 2. - 1.) * self.r().wind_limit;
+        }
+        self.units[self.current].statuses.remove("flared");
+        if self.actor().status("flare_wait") > 0 {
+            self.status(
+                self.current,
+                "flare_wait",
+                self.actor().status("flare_wait") - 1,
+            );
+        }
         if self.actor().status("sticky") > 0 {
             self.status(self.current, "sticky", 0);
         }
@@ -354,6 +378,13 @@ impl Game {
     }
     pub fn auto(&mut self) {
         self.start_action();
+        if self.data.expedition.is_some() && self.current >= self.seats && !self.actor().boss {
+            self.expedition_wave();
+        } else {
+            self.auto_one();
+        }
+    }
+    pub(crate) fn auto_one(&mut self) {
         if self.actor().status("stone") > 0 {
             self.status(self.current, "stone", 0);
             self.mark("stone_skip");
@@ -407,7 +438,12 @@ impl Game {
         }
         self.counts
             .insert(format!("rounds_{}", self.stage + 1), self.round);
+        let round = self.round;
+        self.expedition_after_turn(i);
         self.end_activation(i);
+        if self.round != round {
+            self.expedition_round();
+        }
         if !self.check_end() {
             self.begin()
         } else if self.result.is_some() {
@@ -433,7 +469,9 @@ impl Game {
             }
             if self.cleared() {
                 self.effect("clear",self.current,json!({"stage":self.stage,"final":self.stage+1==self.data.dungeon.stages.len()}));
-                if self.stage + 1 == self.data.dungeon.stages.len() {
+                if self.data.expedition.is_some() {
+                    self.expedition_clear();
+                } else if self.stage + 1 == self.data.dungeon.stages.len() {
                     self.result = Some(0)
                 } else {
                     self.stage += 1;
@@ -467,10 +505,17 @@ impl Game {
                 self.mark("turn_around");
                 self.effect("face", i, json!({"facing":facing}))
             }
-            Action::Walk { .. } | Action::Plane { .. } if self.actor().status("trapped") > 0 => {
+            Action::Walk { .. } | Action::Plane { .. }
+                if self.actor().status("trapped") > 0 || self.actor().status("bound") > 0 =>
+            {
                 return Err("trapped".into());
             }
             &Action::Walk { dx } => self.walk(dx)?,
+            &Action::Flare {
+                facing,
+                angle,
+                power,
+            } => self.flare(facing, angle, power)?,
             Action::Item { id } => {
                 let a = self.actor();
                 let r = self.r();
@@ -530,6 +575,15 @@ impl Game {
                         (r.plane_interval + self.actor().bonus(r, "interval") as i32).max(1);
                     self.units[i].plane_left -= 1;
                 }
+                if let Some(e) = self.data.expedition.as_mut() {
+                    if plane {
+                        *e.usage.entry("plane".into()).or_default() += 1;
+                    } else {
+                        for id in &self.units[i].items {
+                            *e.usage.entry(id.clone()).or_default() += 1;
+                        }
+                    }
+                }
                 self.units[i].facing = facing;
                 if !plane {
                     self.units[i]
@@ -570,8 +624,10 @@ impl Game {
         }
         self.units[i].thaw_guard = false;
         self.step += 1;
+        self.expedition_gate();
         if end
             || self.reached_door()
+            || self.expedition_escaped()
             || (!self.actor().alive() && !matches!(action, Action::Float { .. }))
         {
             self.finish()

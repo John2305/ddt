@@ -74,10 +74,10 @@ pub(super) fn page(c: &mut Canvas, m: &Menu) {
 pub(super) fn bindings(c: &mut Canvas, m: &Menu) {
     header(c, &c.word("controls"));
     for (i, label) in front::COMMANDS.iter().enumerate() {
-        let x = 115 + (i / 9) as i32 * 553;
-        let y = 149 + (i % 9) as i32 * 45;
+        let x = 115 + (i / 11) as i32 * 553;
+        let y = 137 + (i % 11) as i32 * 39;
         let active = i == m.row;
-        c.round(x, y, 485, 39, 8, if active { 0x6b4526 } else { PAGES });
+        c.round(x, y, 485, 36, 8, if active { 0x6b4526 } else { PAGES });
         c.text(
             x + 23,
             y + 7,
@@ -86,12 +86,12 @@ pub(super) fn bindings(c: &mut Canvas, m: &Menu) {
             &c.word(label),
         );
         let key = m.prefs.keys.key(i);
-        c.panel("key", x + 365, y + 3, 89, 33);
+        c.panel("key", x + 365, y + 2, 89, 32);
         c.center(x + 409, y + 7, 16, DARK, &key);
         c.zone(x, y, 485, 39, Hit::Row(i, 0));
     }
-    button(c, m, 17, 675, 509, 473, 40, "defaults");
-    button(c, m, 18, 515, 576, 250, 53, "return");
+    button(c, m, front::COMMANDS.len(), 175, 576, 392, 53, "defaults");
+    button(c, m, front::COMMANDS.len() + 1, 597, 576, 507, 53, "return");
     footer(c, "remap_hint");
     if let Some(i) = m.binding {
         c.hot.clear();

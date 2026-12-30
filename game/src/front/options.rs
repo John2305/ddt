@@ -3,11 +3,11 @@ use bevy::input::keyboard::KeyCode::*;
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
 
-pub const DEFAULTS: [KeyCode; 17] = [
+pub const DEFAULTS: [KeyCode; 22] = [
     ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Space, KeyF, KeyP, Tab, Digit1, Digit2, Digit3,
-    Digit4, Digit5, KeyZ, KeyX, KeyC, KeyV,
+    Digit4, Digit5, KeyZ, KeyX, KeyC, KeyV, KeyL, KeyI, ShiftLeft, KeyH, KeyG,
 ];
-pub const COMMANDS: [&str; 17] = [
+pub const COMMANDS: [&str; 22] = [
     "walk_left",
     "walk_right",
     "aim_higher",
@@ -25,6 +25,11 @@ pub const COMMANDS: [&str; 17] = [
     "attack",
     "box",
     "wait",
+    "xp_flare",
+    "xp_journal",
+    "xp_hurry",
+    "xp_hand",
+    "xp_paint",
 ];
 const LEGAL: &[KeyCode] = &[
     ArrowLeft,
@@ -132,7 +137,7 @@ pub fn label(code: KeyCode) -> String {
     .into()
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Bindings(pub [KeyCode; 17]);
+pub struct Bindings(pub [KeyCode; 22]);
 impl Default for Bindings {
     fn default() -> Self {
         Self(DEFAULTS)
@@ -175,9 +180,19 @@ impl Bindings {
                 }
             }
         }
+        if self.0[19] == ShiftLeft && !self.0.contains(&ShiftRight) && raw.pressed(ShiftRight) {
+            k.press(ShiftLeft);
+        }
         if watching {
             for key in [Digit1, Digit2, Digit4] {
-                if raw.just_pressed(key) {
+                // A number assigned to another live action belongs to that
+                // action. It must never signal and change speed at once.
+                let occupied = self
+                    .0
+                    .iter()
+                    .position(|v| *v == key)
+                    .is_some_and(|i| !(8..=12).contains(&i));
+                if !occupied && raw.just_pressed(key) {
                     k.press(key)
                 }
             }

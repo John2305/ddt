@@ -73,14 +73,16 @@ impl Game {
     }
 
     pub(crate) fn dig(&mut self, p: Point, r: f64) {
-        let cells = self.ground.excavate(p, r);
+        let cells = self.expedition_dig(p, r);
+        self.expedition_crater(&cells);
         self.emit(
             "dig",
             Some(self.current),
             None,
             p,
             json!({"radius":r,"cells":cells}),
-        )
+        );
+        self.strata_reveal(&cells);
     }
 
     /// Restore missing soil in a circle without replacing rock.

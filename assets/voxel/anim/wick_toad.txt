@@ -1,0 +1,364 @@
+clip idle
+length 93
+loop
+key 0 smooth
+  head pos 0 0 0 rot 0 0 0
+  cheek_l scale 1
+  cheek_r scale 1
+  lotus pos 0 0 0
+  petal_l rot 0 0 0
+  petal_r rot 0 0 0
+  eyes scale 1
+  root scale 1.74
+key 18 smooth
+  head pos 0 0.42 0 rot 2 4 0
+  cheek_l scale 1.09
+  cheek_r scale 1.09
+  lotus pos 0 0.6 0
+  petal_l rot 0 0 6
+  petal_r rot 0 0 -6
+key 21 smooth
+  eyes scale 1 1 1
+key 25 smooth
+  eyes scale 1 0.12 1
+key 29 smooth
+  head pos 0 -0.22 0 rot -1.06 -2.12 0
+  cheek_l scale 0.95
+  cheek_r scale 0.95
+  lotus pos 0 -0.32 0
+  petal_l rot 0 0 -3.18
+  petal_r rot 0 0 3.18
+key 30 smooth
+  eyes scale 1 1 1
+key 59 smooth
+  head pos 0 0.3 0 rot 1.44 2.88 0
+  cheek_l scale 1.06
+  cheek_r scale 1.06
+  lotus pos 0 0.43 0
+  petal_l rot 0 0 4.32
+  petal_r rot 0 0 -4.32
+key 84 smooth
+  head pos 0 -0.26 0 rot -1.22 -2.44 0
+  cheek_l scale 0.95
+  cheek_r scale 0.95
+  lotus pos 0 -0.37 0
+  petal_l rot 0 0 -3.66
+  petal_r rot 0 0 3.66
+key 93 smooth
+  head pos 0 0 0 rot 0 0 0
+  cheek_l scale 1
+  cheek_r scale 1
+  lotus pos 0 0 0
+  petal_l rot 0 0 0
+  petal_r rot 0 0 0
+  eyes scale 1
+  root scale 1.74
+
+clip walk
+length 32
+loop
+stride 27.84
+key 0 linear
+  root pos 0 0 0
+key 0 smooth
+  head pos 0 0 0
+  lotus rot 0 0 0
+  foot_l rot 0 0 0
+  foot_r rot 0 0 0
+  petal_l rot 0 0 0
+  petal_r rot 0 0 0
+  root scale 1.74
+key 1 linear
+  root pos -0.87 0 0
+key 2 linear
+  root pos -1.74 0 0
+key 3 linear
+  root pos -2.61 0 0
+key 4 linear
+  root pos -3.48 0 0
+key 4 smooth
+  head pos 0 -0.52 0
+  lotus rot 0 0 0
+  foot_l rot 0 0 0
+  foot_r rot 0 0 0
+  petal_l rot 0 0 -10.24
+  petal_r rot 0 0 10.24
+key 5 linear
+  root pos -3.19 1.61 0
+key 6 linear
+  root pos -2.9 3.08 0
+key 7 linear
+  root pos -2.61 4.42 0
+key 8 linear
+  root pos -2.32 5.61 0
+key 9 linear
+  root pos -2.03 6.66 0
+key 10 linear
+  root pos -1.74 7.57 0
+key 11 linear
+  root pos -1.45 8.34 0
+key 11 smooth
+  head pos 0 0.8 0
+  lotus rot 0 0 7
+  foot_l rot 0 0 -28.13
+  foot_r rot 0 0 18.43
+  petal_l rot 0 0 15.52
+  petal_r rot 0 0 -15.52
+key 12 linear
+  root pos -1.16 8.97 0
+key 13 linear
+  root pos -0.87 9.46 0
+key 14 linear
+  root pos -0.58 9.81 0
+key 15 linear
+  root pos -0.29 10.02 0
+key 16 linear
+  root pos 0 10.09 0
+key 17 linear
+  root pos 0.29 10.02 0
+key 18 linear
+  root pos 0.58 9.81 0
+key 19 linear
+  root pos 0.87 9.46 0
+key 19 smooth
+  head pos 0 0.66 0
+  lotus rot 0 0 -3
+  foot_l rot 0 0 -23.49
+  foot_r rot 0 0 15.39
+  petal_l rot 0 0 12.96
+  petal_r rot 0 0 -12.96
+key 20 linear
+  root pos 1.16 8.97 0
+key 21 linear
+  root pos 1.45 8.34 0
+key 22 linear
+  root pos 1.74 7.57 0
+key 23 linear
+  root pos 2.03 6.66 0
+key 24 linear
+  root pos 2.32 5.61 0
+key 25 linear
+  root pos 2.61 4.42 0
+key 25 smooth
+  head pos 0 0.52 0
+  lotus rot 0 0 -8
+  foot_l rot 0 0 -18.27
+  foot_r rot 0 0 11.97
+  petal_l rot 0 0 10.08
+  petal_r rot 0 0 -10.08
+key 26 linear
+  root pos 2.9 3.08 0
+key 27 linear
+  root pos 3.19 1.61 0
+key 28 linear
+  root pos 3.48 0 0
+key 28 smooth
+  head pos 0 -0.58 0
+  lotus rot 0 0 0
+  foot_l rot 0 0 0
+  foot_r rot 0 0 0
+  petal_l rot 0 0 -11.36
+  petal_r rot 0 0 11.36
+key 29 linear
+  root pos 2.61 0 0
+key 30 linear
+  root pos 1.74 0 0
+key 31 linear
+  root pos 0.87 0 0
+key 32 linear
+  root pos 0 0 0
+key 32 smooth
+  head pos 0 0 0
+  lotus rot 0 0 0
+  foot_l rot 0 0 0
+  foot_r rot 0 0 0
+  petal_l rot 0 0 0
+  petal_r rot 0 0 0
+  root scale 1.74
+
+clip wick_pop
+length 60
+event release 36
+key 0 smooth
+  head rot 0 0 0 pos 0 0 0
+  lotus pos 0 0 0
+  cheek_l scale 1
+  cheek_r scale 1
+  petal_l rot 0 0 0
+  petal_r rot 0 0 0
+  eyes scale 1
+  bloom scale 0 pos 0 0 0 rot 0 0 0
+  body rot 0 0 0 pos 0 0 0
+  root scale 1.74
+key 10 smooth
+  head rot -4 -3 0
+  lotus pos 0 1.09 0
+  cheek_l scale 1.14
+  cheek_r scale 1.16
+key 21 smooth
+  lotus pos 0 1.36 0
+  cheek_l scale 1.73
+  cheek_r scale 1.72
+  head pos 0 1 0
+  petal_l rot 0 0 27
+  petal_r rot 0 0 -27
+  eyes scale 1 0.54 1
+key 24 smooth
+  bloom scale 0
+key 28 smooth
+  head rot -6 3 0
+  lotus pos 0 0.71 0
+  cheek_l scale 1.81
+  cheek_r scale 1.81
+  bloom scale 0.43
+  body rot 0 -3 4
+key 33 smooth
+  head rot -5 14 0
+  cheek_l scale 1.18
+  cheek_r scale 1.15
+  petal_l rot 0 0 -14
+  petal_r rot 0 0 14
+  bloom scale 1.08 pos 1.64 0.21 2.14 rot 0 0 16
+  body pos 1 0.6 0
+key 36 in
+  head rot -5 29 0 pos 1.27 0 0
+  cheek_l scale 0.68
+  cheek_r scale 0.68
+  eyes scale 1 0.11 1
+  body rot 0 7 -2 pos 1 0.17 0
+  bloom pos 5.21 1.14 3.24 rot 0 0 48
+key 36 step
+  bloom scale 0
+key 41 out
+  head rot 8 21 0
+  lotus pos 0 1.6 0
+  petal_l rot 0 0 17
+  petal_r rot 0 0 -17
+  body pos -1 0.61 0
+key 47 smooth
+  cheek_l scale 1.12
+  cheek_r scale 1.1
+  eyes scale 1
+  body rot 0 -3 0
+key 60 smooth
+  head rot 0 0 0 pos 0 0 0
+  lotus pos 0 0 0
+  cheek_l scale 1
+  cheek_r scale 1
+  petal_l rot 0 0 0
+  petal_r rot 0 0 0
+  eyes scale 1
+  bloom scale 0 pos 0 0 0 rot 0 0 0
+  body rot 0 0 0 pos 0 0 0
+  root scale 1.74
+
+clip hurt
+length 24
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  eyes scale 1
+  lotus pos 0 0 0
+  petal_l rot 0 0 0
+  petal_r rot 0 0 0
+  cheek_l scale 1
+  cheek_r scale 1
+  root scale 1.74
+key 4 out
+  body pos -0.88 0.55 0 rot 0 -19 6
+  head rot -14 7 5
+  eyes scale 1 0.12 1
+  lotus pos 0 1.24 0
+  petal_l rot 0 0 37
+  petal_r rot 0 0 -29
+  cheek_l scale 0.87
+  cheek_r scale 1.23
+key 12 smooth
+  body rot 0 8 -3
+  head rot 7 2 -6
+  eyes scale 1
+  lotus pos 0 -0.4 0
+key 24 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  eyes scale 1
+  lotus pos 0 0 0
+  petal_l rot 0 0 0
+  petal_r rot 0 0 0
+  cheek_l scale 1
+  cheek_r scale 1
+  root scale 1.74
+
+clip down
+length 49
+key 0 smooth
+  root pos 0 0 0 rot 0 0 0 scale 1.74
+  cheek_l scale 1
+  cheek_r scale 1
+  eyes scale 1
+  lotus pos 0 0 0
+  petal_l rot 0 0 0
+  petal_r rot 0 0 0
+key 8 smooth
+  root pos 0 1.4 0 rot 0 -5 0 scale 1.91 1.39 1.79
+  cheek_l scale 1.14
+  cheek_r scale 1.14
+  eyes scale 1 0.1 1
+key 17 out
+  root pos 0 6.33 0 rot -22 0 5 scale 1.6 1.95 1.67
+  lotus pos 0 3.14 0
+  petal_l rot 0 0 53
+  petal_r rot 0 0 -53
+key 29 in
+  root pos 0 0.9 0 rot -46 0 3 scale 1.9 0.9 1.74
+  lotus pos 0 -1.02 0
+key 35 out
+  root pos 0 2.52 0 rot -32 0 0 scale 1.5 1.27 1.58
+key 49 smooth
+  root pos 0 0 0 rot -63 0 0 scale 0.05
+
+clip wick
+length 52
+loop
+key 0 smooth
+  wick_spark pos 0.05 0.15 0 rot 0 0 -1.04 scale 1 1.01 1
+  wick_line scale 1
+  wick_notch scale 1.07
+  wick_ember pos 0 -1 0 rot 0 0 -11 scale 0.81
+  root scale 1.74
+key 9 smooth
+  wick_ember pos 0 1.54 0 rot 0 0 16.94 scale 0.92
+key 11 smooth
+  wick_spark pos 0.36 1.17 0 rot 0 0 -8 scale 1.08 1.11 1.08
+  wick_line scale 1
+  wick_notch scale 1.15
+key 15 smooth
+  wick_ember pos 0 3.49 0 rot 0 0 38.39 scale 0
+key 16 smooth
+  wick_ember pos 0 -2 0 rot 0 0 -22 scale 0
+key 19 smooth
+  wick_spark pos -0.15 -0.49 0 rot 0 0 3.36 scale 0.97 0.95 0.97
+  wick_line scale 1
+  wick_notch scale 1.02
+key 23 smooth
+  wick_ember pos 0 0 0 rot 0 0 0 scale 1
+key 30 smooth
+  wick_spark pos 0.26 0.83 0 rot 0 0 -5.68 scale 1.04 1.08 1.04
+  wick_line scale 1
+  wick_notch scale 1.13
+key 36 smooth
+  wick_ember pos 0 3.78 0 rot 0 0 41.58 scale 0
+key 38 smooth
+  wick_ember pos 0 -2 0 rot 0 0 -22 scale 0
+key 43 smooth
+  wick_spark pos -0.36 -1.17 0 rot 0 0 8 scale 0.96 0.89 0.96
+  wick_line scale 1
+  wick_notch scale 0.97
+key 46 smooth
+  wick_ember pos 0 -0.73 0 rot 0 0 -8.03 scale 0.82
+key 52 smooth
+  wick_spark pos 0.05 0.15 0 rot 0 0 -1.04 scale 1 1.01 1
+  wick_line scale 1
+  wick_notch scale 1.07
+  wick_ember pos 0 -1 0 rot 0 0 -11 scale 0.81
+  root scale 1.74

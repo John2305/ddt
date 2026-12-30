@@ -145,7 +145,7 @@ impl Survey {
                         .ok_or("Missing dungeon")?;
                 }
             }
-        } else if m.page == Page::Title && matches!(elapsed, 4 | 8) {
+        } else if m.page == Page::Title && matches!(elapsed, 4 | 8 | 12) {
             return Ok(Some(ArrowDown));
         }
         if elapsed == 16

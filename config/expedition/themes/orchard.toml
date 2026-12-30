@@ -1,0 +1,165 @@
+# Append entries to preserve draft order. Distance values are hundredths of a unit.
+
+[[cards]]
+id = "orchard_burst_pod"
+rarity = "rare"
+title = "裂荚"
+description = "每次三叉多一对弹。每颗多叠 1 印，满 15 印引爆。生命上限减 15%。"
+school = "volley"
+effects = { fork_extra = 1, mark = 1, hp_pct = -15 }
+
+[[cards]]
+id = "orchard_seed_string"
+rarity = "common"
+title = "串山楂"
+description = "连发少耗 10 体力，每关开场得 120 盾。"
+school = "volley"
+effects = { double_cost = -10, shield = 120 }
+
+[[cards]]
+id = "orchard_overripe"
+rarity = "uncommon"
+title = "熟透了"
+description = "怪倒下再炸 150 点，爆炸半径加 0.4 距，生命上限减 15%。"
+school = "blast"
+effects = { death = 150, blast = 40, hp_pct = -15 }
+
+[[cards]]
+id = "orchard_fruit_basket"
+rarity = "common"
+title = "兜果篮"
+description = "爆炸前向中心拉怪 0.55 距，每关开场得 90 盾。"
+school = "blast"
+effects = { pull = 55, shield = 90 }
+
+[[cards]]
+id = "orchard_thorn_coat"
+rarity = "uncommon"
+title = "刺栗衣"
+description = "替队友扛 30% 伤害，把受伤的 40% 存进下一炮，生命上限减 15%。"
+school = "guard"
+effects = { guard_pct = 30, return_pct = 40, hp_pct = -15 }
+
+[[cards]]
+id = "orchard_thick_rind"
+rarity = "rare"
+title = "厚瓜皮"
+description = "生命上限加 20%，每关开场得 160 盾，飞机冷却多 1 回合。"
+school = "guard"
+effects = { hp_pct = 20, shield = 160, interval = 1 }
+
+[[cards]]
+id = "orchard_root_snare"
+rarity = "common"
+title = "盘根"
+description = "爆炸前向中心拉怪 0.5 距，弹落沟底埋炮，怪踩中挨 125 点。"
+school = "dig"
+effects = { pull = 50, mine = 125 }
+
+[[cards]]
+id = "orchard_rolling_melon"
+rarity = "uncommon"
+title = "滚西瓜"
+description = "命中后外推 0.85 距，怪掉进沟里再挨 145 点，每回合少 8 体力。"
+school = "dig"
+effects = { push = 85, fall_hit = 145, stamina = -8 }
+
+[[cards]]
+id = "orchard_frost_grape"
+rarity = "common"
+title = "冰葡萄"
+description = "冰弹冻结半径加 0.65 距，治疗时给目标 80 盾。"
+school = "frost"
+effects = { ice_radius = 65, ward = 80 }
+
+[[cards]]
+id = "orchard_crisp_pear"
+rarity = "common"
+title = "脆冻梨"
+description = "击中冻住的怪多打 210 点，连发少耗 8 体力，生命上限减 12%。"
+school = "frost"
+effects = { shatter = 210, double_cost = -8, hp_pct = -12 }
+
+[[cards]]
+id = "orchard_falling_durian"
+rarity = "uncommon"
+title = "榴莲坠"
+description = "每关多飞 1 次，落地炸 235 点，生命上限减 10%。"
+school = "flight"
+effects = { planes = 1, landing = 235, hp_pct = -10 }
+
+[[cards]]
+id = "orchard_winged_seed"
+rarity = "common"
+title = "风送蒲公英"
+description = "飞机冷却减 1 回合，治疗时给目标 85 盾。"
+school = "flight"
+effects = { interval = -1, ward = 85 }
+
+[[cards]]
+id = "orchard_sour_plum"
+rarity = "common"
+title = "酸梅汤"
+description = "治疗弹少耗 12 体力，每回合多 10 体力，单发炮伤减 15%。"
+school = "heal"
+effects = { heal_cost = -12, stamina = 10, single_pct = -15 }
+
+[[cards]]
+id = "orchard_graft"
+rarity = "uncommon"
+title = "嫁接"
+description = "治疗弹多回 100 血，把受伤的 20% 存进下一炮。"
+school = "heal"
+effects = { heal = 100, return_pct = 20 }
+
+[[relics]]
+id = "orchard_hollow_pit"
+risky = true
+title = "空心果核"
+description = "每颗命中多打 15 点，撞墙碎片各打 55 点，每回合少 7 体力。"
+effects = { hit = 15, split = 55, stamina = -7 }
+
+[[relics]]
+id = "orchard_bent_ladder"
+risky = true
+title = "歪木梯"
+description = "开炮仰角至少 45°，每关多飞 2 次，落地炸 120 点。"
+effects = { lob = 45, planes = 2, landing = 120 }
+
+[[relics]]
+id = "orchard_cracked_bell"
+title = "裂口铃"
+description = "替队友扛 15% 伤害，每颗命中多叠 1 印，满 15 印引爆。"
+effects = { guard_pct = 15, mark = 1 }
+
+[[relics]]
+id = "orchard_sap_bucket"
+title = "树胶桶"
+description = "炮弹触地多弹 1 次，怪掉进沟里再挨 90 点。"
+effects = { bounce = 1, fall_hit = 90 }
+
+[[relics]]
+id = "orchard_pruning_hook"
+title = "疏果钩"
+description = "冰弹少耗 10 体力，命中后外推 0.6 距。"
+effects = { ice_cost = -10, push = 60 }
+
+[[relics]]
+id = "orchard_windfall"
+title = "落果网"
+description = "怪每陷深 1 距多挨 35 点。怪倒下再炸 95 点。"
+effects = { depth = 35, death = 95 }
+
+[[relics]]
+id = "orchard_preserve_jar"
+risky = true
+title = "蜜饯罐"
+description = "每关开场得 150 盾，治疗弹少回 40 血，多给目标 110 盾。"
+effects = { shield = 150, heal = -40, ward = 110 }
+
+[[relics]]
+id = "orchard_last_peach"
+risky = true
+title = "最后一桃"
+description = "单发炮伤加 50%，把受伤的 20% 存进下一炮，生命上限减 12%。"
+effects = { single_pct = 50, return_pct = 20, hp_pct = -12 }

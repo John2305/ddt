@@ -1,0 +1,286 @@
+clip idle
+length 96
+loop
+key 0 smooth
+  root scale 1.65
+  fish pos 0 0 0 rot 0 0 0
+  dorsal rot 0 0 0
+  caudal rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  wand rot 0 0 0
+  lips scale 1
+  eye_l scale 1
+  eye_r scale 1
+key 18 smooth
+  fish pos 0 1.24 0 rot 0 -5 2
+  dorsal rot -8 0 0
+  caudal rot 0 18 8
+  fin_l rot 0 7 -15
+  fin_r rot -8 0 9
+  wand rot 0 0 -14
+  lips scale 1.15
+key 39 smooth
+  fish pos 0 -0.37 0 rot 0 1.5 -0.6
+  dorsal rot 2.4 0 0
+  caudal rot 0 -5.4 -2.4
+  fin_l rot 0 -2.1 4.5
+  fin_r rot 2.4 0 -2.7
+  wand rot 0 0 4.2
+  lips scale 0.95
+key 48 smooth
+  fish pos 0 0 0 rot 0 0 0
+  dorsal rot 0 0 0
+  caudal rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  wand rot 0 0 0
+  lips scale 1
+key 56 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 60 smooth
+  eye_l scale 1 0.2 1
+  eye_r scale 1 0.2 1
+key 65 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 66 smooth
+  fish pos 0 0.99 0 rot 0 -4 1.6
+  dorsal rot -6.4 0 0
+  caudal rot 0 14.4 6.4
+  fin_l rot 0 5.6 -12
+  fin_r rot -6.4 0 7.2
+  wand rot 0 0 -11.2
+  lips scale 1.12
+key 80 smooth
+  fish pos 0 -0.29 0 rot 0 1.15 -0.46
+  dorsal rot 1.84 0 0
+  caudal rot 0 -4.14 -1.84
+  fin_l rot 0 -1.61 3.45
+  fin_r rot 1.84 0 -2.07
+  wand rot 0 0 3.22
+  lips scale 0.97
+key 96 smooth
+  root scale 1.65
+  fish pos 0 0 0 rot 0 0 0
+  dorsal rot 0 0 0
+  caudal rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  wand rot 0 0 0
+  lips scale 1
+  eye_l scale 1
+  eye_r scale 1
+
+clip walk
+length 44
+loop
+stride 62.7
+key 0 smooth
+  root scale 1.65
+  fish pos 0 0 0 rot 0 0 0
+  dorsal rot 0 0 0
+  caudal rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  wand rot 0 0 0
+key 9 smooth
+  fish pos 0 1.69 0 rot 0 12 6
+  dorsal rot 0 0 16
+  caudal rot 0 -29 14
+  fin_l rot 0 22 21
+  fin_r rot 0 -9 -7
+  wand rot 0 0 16
+key 22 smooth
+  fish pos 0 0 0 rot 0 0 0
+  dorsal rot 0 0 0
+  caudal rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  wand rot 0 0 0
+key 32 smooth
+  fish pos 0 1.42 0 rot 0 10.08 -5.04
+  dorsal rot 0 0 13.44
+  caudal rot 0 24.36 -11.76
+  fin_l rot 0 -18.48 -17.64
+  fin_r rot 0 7.56 5.88
+  wand rot 0 0 -13.44
+key 44 smooth
+  root scale 1.65
+  fish pos 0 0 0 rot 0 0 0
+  dorsal rot 0 0 0
+  caudal rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  wand rot 0 0 0
+
+clip downbeat
+length 68
+event release 31
+key 0 smooth
+  root scale 1.65
+  fish rot 0 0 0 pos 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0 pos 0 0 0
+  wand rot 0 0 0
+  brow_l rot 0 0 0
+  brow_r rot 0 0 0
+  caudal rot 0 0 0
+  lips scale 1
+  dorsal rot 0 0 0
+  beat_l pos 0 0 0 scale 0
+  beat_r pos 0 0 0 scale 0
+  quaver pos 0 0 0 rot 0 0 0 scale 0
+  eye_l scale 1
+  eye_r scale 1
+key 10 smooth
+  fish rot 0 -6 5
+  fin_l rot -14 -8 -24
+  fin_r rot 0 0 -7
+  wand rot 0 0 14
+  brow_l rot 0 0 -14
+  brow_r rot 0 0 14
+key 21 smooth
+  fish rot -4 7 8 pos 0 3 0
+  fin_l rot 8 -10 -32
+  fin_r rot 7 -12 28 pos 0 1 1
+  wand rot 0 5 -46
+  caudal rot 8 -12 14
+  lips scale 1.18
+key 25 in
+  fish rot 0 4 9 pos 0 3.5 0
+  fin_r rot 6 -15 24 pos 0 1 2
+  wand rot 0 -3 -26
+key 28 smooth
+  beat_l pos 0 0 0 scale 0
+  beat_r pos 0 0 0 scale 0
+key 30 smooth
+  quaver pos 0 -10 0 rot 0 0 0 scale 0
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 31 in
+  fish rot 2 -3 -3 pos 0 1.51 0
+  fin_l rot 16 -13 -38
+  fin_r rot 6 -14 -2 pos -0.6 0 3
+  wand rot 0 1 128
+  caudal rot -5 13 -19
+  lips scale 0.8
+  dorsal rot 0 0 22
+key 31 smooth
+  beat_l pos 0 0 0 scale 0.69
+  beat_r pos 0 0 0 scale 0.69
+key 34 smooth
+  eye_l scale 1 0.2 1
+  eye_r scale 1 0.2 1
+key 36 out
+  fish rot 1 -6 -5 pos 0 1.51 0
+  fin_r rot 3 -14 0 pos -1 1 3
+  wand rot 0 4 130
+key 37 smooth
+  quaver pos 4 -8 0 rot 0 0 -8 scale 0.85
+key 38 smooth
+  beat_l pos -4 0 0 scale 1.13
+  beat_r pos 4 0 0 scale 1.13
+key 39 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 45 smooth
+  fish rot 0 -2 2 pos 0 1 0
+  fin_l rot 0 10 7
+  fin_r rot 5 -10 1 pos 0 0 3
+  wand rot 0 0 112
+  beat_l pos -6 0 0 scale 0
+  beat_r pos 6 0 0 scale 0
+  quaver pos 12 -4 0 rot 0 0 -24 scale 1
+key 55 smooth
+  fin_r rot 0 0 5
+  wand rot 0 0 -11
+  caudal rot 0 -8 9
+key 57 smooth
+  quaver pos 16 5 0 rot 0 0 -32 scale 0
+key 68 smooth
+  root scale 1.65
+  fish rot 0 0 0 pos 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0 pos 0 0 0
+  wand rot 0 0 0
+  brow_l rot 0 0 0
+  brow_r rot 0 0 0
+  caudal rot 0 0 0
+  lips scale 1
+  dorsal rot 0 0 0
+  beat_l pos 0 0 0 scale 0
+  beat_r pos 0 0 0 scale 0
+  quaver pos 0 0 0 rot 0 0 0 scale 0
+  eye_l scale 1
+  eye_r scale 1
+
+clip hurt
+length 26
+key 0 smooth
+  root scale 1.65
+  fish pos 0 0 0 rot 0 0 0 scale 1
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  wand rot 0 0 0
+  caudal rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+key 3 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 4 out
+  fish pos 0 2 0 rot -12 9 19 scale 0.99 0.86 1
+  fin_l rot 0 17 -38
+  fin_r rot 0 24 32
+  wand rot 0 0 -53
+  caudal rot 0 -20 -19
+key 7 smooth
+  eye_l scale 1 0.2 1
+  eye_r scale 1 0.2 1
+key 12 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 13 smooth
+  fish rot 4 -4 -7
+  wand rot 0 0 9
+key 26 smooth
+  root scale 1.65
+  fish pos 0 0 0 rot 0 0 0 scale 1
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  wand rot 0 0 0
+  caudal rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+
+clip down
+length 52
+key 0 smooth
+  root scale 1.65
+  fish pos 0 0 0 rot 0 0 0 scale 1
+  caudal rot 0 0 0
+  wand rot 0 0 0
+  fin_r pos 0 0 0 rot 0 0 0
+  fin_l rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+key 9 smooth
+  fish pos 0 3 0 rot 0 0 23
+  caudal rot 27 -11 0
+  wand rot 0 0 -35
+key 19 smooth
+  fin_r pos 0 0 3 rot 0 0 4
+  fin_l rot 0 0 -44
+key 30 in
+  fish pos 0 0 0 rot 0 0 -58 scale 0.82 0.91 1
+  wand rot 0 0 35
+key 37 out
+  fish pos 0 1 0 rot 0 0 -61 scale 0.83 0.89 1
+key 52 smooth
+  fish pos 0 -3 0 rot 0 0 -84 scale 0.74 0.81 1
+  caudal rot 0 0 32
+  wand rot 0 0 4
+  eye_l scale 1 0.21 1
+  eye_r scale 1 0.21 1

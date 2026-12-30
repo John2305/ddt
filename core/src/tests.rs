@@ -40,6 +40,7 @@ fn game() -> Game {
     Game::new(
         Data {
             hard: false,
+            expedition: None,
             r: Rules::default(),
             monsters: Default::default(),
             dungeon: Dungeon {
@@ -199,6 +200,10 @@ fn both_tree_threats_are_public_before_damage() {
     let mut big = 0;
     while g.units[3].times < 5 {
         let charged = g.units[3].charging;
+        if charged {
+            assert_eq!(g.units[3].next_move, "release");
+            assert_eq!(g.units[3].next_value, 800);
+        }
         let cages: Vec<_> = g.units[..3]
             .iter()
             .filter(|a| a.cage > 0)

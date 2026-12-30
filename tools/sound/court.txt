@@ -1,0 +1,30 @@
+# A whole court moves together. Follow one representative per row.
+0 suits_court 0.29 0 491 1 1 0 54
+8 jack_spade_call 0.54 -0.58
+46 queen_heart_call 0.55 -0.19
+87 king_diamond_call 0.62 0.23
+117 card_deal 0.54 -0.62
+135 boss_rule 0.40 0.42
+154 queen_club_call 0.51 0.61
+181 jack_spade_hit 0.52 -0.61
+199 king_diamond_hit 0.52 0.25
+206 jack_spade_down 0.46 -0.58
+218 queen_heart_hit 0.6 -0.19
+224 king_diamond_down 0.57 0.28
+243 queen_heart_down 0.47 -0.19
+255 card_deal 0.52 -0.61
+273 card_deal 0.45 0.2 0 0.97
+292 card_deal 0.51 -0.22 0 1.04
+324 court_flip 0.63 -0.64
+342 court_flip 0.68 0.23 0 0.95
+348 jack_spade_jack_guard_prep 0.42 -0.68
+361 court_flip 0.65 -0.17 0 1.05
+371 jack_spade_jack_guard_cast 0.68 -0.68
+385 queen_heart_queen_deal_prep 0.43 -0.24
+399 king_club_king_order_cast 0.65 0.72
+417 queen_heart_queen_deal_cast 0.57 -0.24
+432 jack_spade_jack_lunge_cast 0.61 -0.7
+435 king_diamond_king_strike_prep 0.56 0.28
+448 queen_heart_queen_fan_prep 0.41 -0.23
+464 king_diamond_king_strike_cast 0.69 0.28
+474 queen_heart_queen_fan_cast 0.56 -0.23

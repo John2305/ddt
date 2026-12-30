@@ -1,0 +1,167 @@
+# Append entries to preserve draft order. Distance values are hundredths of a unit.
+
+[[cards]]
+id = "tower_ratchet_skip"
+rarity = "common"
+title = "跳齿轮"
+description = "连发少耗 15 体力，三叉多耗 5 体力，每颗命中多叠 1 印，满 15 印引爆。"
+school = "volley"
+effects = { double_cost = -15, fork_cost = 5, mark = 1 }
+
+[[cards]]
+id = "tower_full_chime"
+rarity = "rare"
+title = "满钟齐鸣"
+description = "每次三叉多出一对弹，每颗命中多打 8 点，每回合少 12 体力。"
+school = "volley"
+effects = { fork_extra = 1, hit = 8, stamina = -12 }
+
+[[cards]]
+id = "tower_quiet_strike"
+rarity = "common"
+title = "轻敲钟沿"
+description = "单发炮伤加 25%，每回合多 8 体力。"
+school = "blast"
+effects = { single_pct = 25, stamina = 8 }
+
+[[cards]]
+id = "tower_bell_crack"
+rarity = "uncommon"
+title = "震裂铜钟"
+description = "增伤多耗 12 体力，爆炸半径加 0.55 距，怪倒下再炸 90 点。"
+school = "blast"
+effects = { damage_cost = 12, blast = 55, death = 90 }
+
+[[cards]]
+id = "tower_watch_stairs"
+rarity = "common"
+title = "长廊哨"
+description = "替队友扛 20% 伤害，增伤少耗 10 体力。"
+school = "guard"
+effects = { guard_pct = 20, damage_cost = -10 }
+
+[[cards]]
+id = "tower_wound_spring"
+rarity = "common"
+title = "绞紧发条"
+description = "每回合少 12 体力，把受伤的 45% 存进下一炮。"
+school = "guard"
+effects = { stamina = -12, return_pct = 45 }
+
+[[cards]]
+id = "tower_hollow_step"
+rarity = "common"
+title = "空心台阶"
+description = "单发炮伤加 20%，弹落沟底埋炮，怪踩中挨 100 点。"
+school = "dig"
+effects = { single_pct = 20, mine = 100 }
+
+[[cards]]
+id = "tower_falling_weight"
+rarity = "uncommon"
+title = "坠钟锤"
+description = "增伤多耗 8 体力，命中后外推 0.85 距，怪落沟再挨 110 点。"
+school = "dig"
+effects = { damage_cost = 8, push = 85, fall_hit = 110 }
+
+[[cards]]
+id = "tower_frost_hand"
+rarity = "common"
+title = "结霜短针"
+description = "冰弹少耗 12 体力，击中冻住的怪多打 75 点。"
+school = "frost"
+effects = { ice_cost = -12, shatter = 75 }
+
+[[cards]]
+id = "tower_still_hour"
+rarity = "rare"
+title = "停摆时刻"
+description = "冰弹多耗 10 体力，冻结半径加 1.2 距，命中后外推 0.55 距。"
+school = "frost"
+effects = { ice_cost = 10, ice_radius = 120, push = 55 }
+
+[[cards]]
+id = "tower_stairwell"
+rarity = "uncommon"
+title = "旋梯借风"
+description = "飞机冷却减 1 回合，单发炮伤加 20%。"
+school = "flight"
+effects = { interval = -1, single_pct = 20 }
+
+[[cards]]
+id = "tower_counterfall"
+rarity = "common"
+title = "直坠井底"
+description = "飞机冷却多 1 回合，落地炸 240 点，炮弹钻土 0.25 距再炸。"
+school = "flight"
+effects = { interval = 1, landing = 240, drill = 25 }
+
+[[cards]]
+id = "tower_first_aid"
+rarity = "uncommon"
+title = "钟下义诊"
+description = "治疗弹少耗 15 体力，每回合多 6 体力。"
+school = "heal"
+effects = { heal_cost = -15, stamina = 6 }
+
+[[cards]]
+id = "tower_last_watch"
+rarity = "common"
+title = "末班值守"
+description = "治疗弹多耗 12 体力，多回 140 血，给目标 120 盾。"
+school = "heal"
+effects = { heal_cost = 12, heal = 140, ward = 120 }
+
+[[relics]]
+id = "tower_spare_tooth"
+risky = true
+title = "余齿"
+description = "每回合多 10 体力。每次连发多打一轮，连发多耗 12 体力。"
+effects = { stamina = 10, double_extra = 1, double_cost = 12 }
+
+[[relics]]
+id = "tower_bent_pendulum"
+risky = true
+title = "弯摆锤"
+description = "每第三炮打偏，伤害变为 4 倍。连发、三叉合算一炮。爆炸前拉怪 0.75 距。"
+effects = { wild = 4, pull = 75 }
+
+[[relics]]
+id = "tower_brass_token"
+risky = true
+title = "黄铜换班牌"
+description = "连发、三叉各少耗 10 体力，增伤多耗 10 体力。"
+effects = { double_cost = -10, fork_cost = -10, damage_cost = 10 }
+
+[[relics]]
+id = "tower_minute_weight"
+risky = true
+title = "分针坠子"
+description = "单发炮伤加 45%，命中后外推 0.8 距，三叉多耗 8 体力。"
+effects = { single_pct = 45, push = 80, fork_cost = 8 }
+
+[[relics]]
+id = "tower_escapement"
+title = "擒纵叉"
+description = "触地多弹 1 次，撞墙碎片各打 40 点。每颗命中多叠 1 印，满 15 印引爆。"
+effects = { bounce = 1, split = 40, mark = 1 }
+
+[[relics]]
+id = "tower_night_bell"
+risky = true
+title = "宵禁钟"
+description = "开炮仰角至少 55°，每回合多 20 体力，炮弹钻土 0.4 距再炸。"
+effects = { lob = 55, stamina = 20, drill = 40 }
+
+[[relics]]
+id = "tower_warden_key"
+title = "巡塔钥匙"
+description = "每关开场得 150 盾，把受伤的 22% 存进下一炮，治疗弹少耗 8 体力。"
+effects = { shield = 150, return_pct = 22, heal_cost = -8 }
+
+[[relics]]
+id = "tower_overwound"
+risky = true
+title = "满弦怀表"
+description = "每回合少 12 体力，增伤少耗 15 体力，每颗命中多打 22 点。"
+effects = { stamina = -12, damage_cost = -15, hit = 22 }

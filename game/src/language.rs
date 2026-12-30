@@ -232,6 +232,47 @@ stage_normal="{1} / {0}""#,
     }
 
     #[test]
+    fn expedition_content_has_names_and_descriptions_in_all_three_languages() {
+        let _ = duel();
+        let catalog = ddt_core::catalog::Catalog::for_theme("mixed").unwrap();
+        let curses = Data::curses().unwrap();
+        for lang in Language::ALL {
+            let words = lang.builtin();
+            let require = |prefix: &str, id: &str| {
+                for ending in ["", "_tip"] {
+                    let key = format!("{prefix}_{id}{ending}");
+                    assert!(
+                        words.get(&key).is_some_and(|v| !v.trim().is_empty()),
+                        "Missing {lang:?} {key}"
+                    );
+                }
+            };
+            for id in Data::expedition_themes()
+                .unwrap()
+                .iter()
+                .map(String::as_str)
+                .chain(["mixed"])
+            {
+                require("xp_theme", id);
+            }
+            for id in curses.keys() {
+                require("xp_curse", id);
+            }
+            for p in catalog.cards.iter().chain(&catalog.relics) {
+                require("xp_perk", &p.id);
+                if !p.school.is_empty() {
+                    assert!(words.contains_key(&format!("xp_school_{}", p.school)));
+                }
+            }
+            for event in &catalog.encounters {
+                require("xp_perk", &event.id);
+                for option in &event.options {
+                    require("xp_perk", &option.id);
+                }
+            }
+        }
+    }
+    #[test]
     fn every_shipped_map_monster_and_move_has_catalog_entries() {
         let _ = duel();
         let zh = Language::Zh.builtin();

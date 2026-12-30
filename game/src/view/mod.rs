@@ -1,7 +1,13 @@
 mod battle;
 mod cards;
+mod expedition;
+pub(crate) fn journal_pages(g: &Game) -> usize {
+    expedition::pages(g).max(1)
+}
 mod duel;
+mod hand;
 mod info;
+mod journey;
 #[cfg(test)]
 mod layout_tests;
 mod skin;
@@ -299,6 +305,8 @@ impl Canvas {
                     let dir = crate::voxel::assets();
                     let path = if let Some(name) = key.strip_prefix("cover/") {
                         dir.join("themes/covers").join(format!("{name}.png"))
+                    } else if let Some(name) = key.strip_prefix("cards/") {
+                        dir.join("themes/cards").join(format!("{name}.png"))
                     } else {
                         dir.join("icons").join(format!("{key}.png"))
                     };
@@ -386,7 +394,20 @@ impl Canvas {
         ui::menu(self, m, clock)
     }
     pub fn result(&mut self, m: &Menu, g: &Game, h: &Hud, report: &Report) {
-        ui::result(self, m, g, h, report);
+        if g.data.expedition.is_some() && h.tribute > 0. {
+            self.hot.clear();
+            self.layer = Layer::Overlay;
+            self.fill(0, 0, W, H, 0x08121c);
+            self.center(640, 337, 26, 0xffebbc, &self.word("xp_tribute"));
+            self.panel("slot", 1020, 642, 222, 46);
+            self.key(1034, 653, "Enter");
+            self.centered(1162, 653, 134, 16, LIGHT, &self.word("xp_summary"));
+            self.zone(0, 0, W, H, Hit::Key(KeyCode::Enter));
+        } else if g.data.expedition.is_some() && h.journal {
+            expedition::journal(self, g, h, 0.);
+        } else {
+            ui::result(self, m, g, h, report);
+        }
     }
     pub fn battle(&mut self, g: &Game, h: &Hud, play: Option<&Playback>, dt: f32, clock: f32) {
         let mut hud = std::mem::take(&mut self.hud);
@@ -403,10 +424,15 @@ impl Canvas {
                     (20..W - 20).contains(&x) && (168..H - 104).contains(&y)
                 })
         {
+            let body = if message == "xp_save_done" {
+                self.word(message)
+            } else {
+                format!("{}  {}", self.word("sent"), self.word(message))
+            };
             self.label(
                 W / 2,
-                95,
-                &format!("{}  {}", self.word("sent"), self.word(message)),
+                if h.signal.is_none() { 169 } else { 95 },
+                &body,
                 GOLD,
             );
         }

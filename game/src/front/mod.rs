@@ -5,13 +5,23 @@ use KeyCode::*;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 mod duel;
+mod trip;
 pub use duel::{Arena, ENTRANCE, Series};
+pub use trip::Trip;
 mod options;
 mod report;
 pub use options::{Bindings, COMMANDS, DEFAULTS, Preferences};
 pub use report::{Report, decode, replay_list};
 pub const MEMBERS: [&str; 3] = ["post", "tide", "star"];
-pub const TITLE: [&str; 6] = ["campaign", "duel", "replays", "settings", "manual", "quit"];
+pub const TITLE: [&str; 7] = [
+    "campaign",
+    "duel",
+    "expedition",
+    "replays",
+    "settings",
+    "manual",
+    "quit",
+];
 pub const OPTIONS: [&str; 11] = [
     "master",
     "music",
@@ -30,6 +40,8 @@ pub enum Page {
     #[default]
     Title,
     Atlas,
+    Expedition,
+    Curses,
     Seats,
     Settings,
     Keys,
@@ -40,8 +52,10 @@ pub enum Page {
 #[derive(Clone, Copy, Debug)]
 pub enum Hit {
     Chapter(usize),
+    Hand(usize),
     Row(usize, i32),
     Key(KeyCode),
+    Hold(KeyCode),
     Slider(usize, i32, i32),
 }
 #[derive(Clone, Copy, Default)]
@@ -50,6 +64,7 @@ pub struct Pointer {
     pub changed: bool,
     pub click: bool,
     pub held: bool,
+    pub grip: Option<KeyCode>,
 }
 impl Pointer {
     pub fn set(&mut self, at: Option<Vec2>, click: bool, held: bool) {
@@ -97,6 +112,7 @@ impl Chapter {
     }
 }
 pub struct Menu {
+    pub trip: Trip,
     pub page: Page,
     pub bots: Vec<Bot>,
     pub errors: Vec<String>,
@@ -136,6 +152,7 @@ impl Menu {
         let chapters = dungeons.iter().map(|s| Chapter::read(s)).collect();
         Self {
             page: Page::Title,
+            trip: Trip::default(),
             bots,
             errors,
             duel: false,
@@ -173,7 +190,11 @@ impl Menu {
         Ok(())
     }
     pub fn dungeon(&self) -> &str {
-        &self.dungeons[self.dungeon]
+        if self.trip.enabled {
+            "expedition"
+        } else {
+            &self.dungeons[self.dungeon]
+        }
     }
     pub fn record_key(&self) -> String {
         format!(
@@ -192,6 +213,8 @@ impl Menu {
         match self.page {
             Page::Title => TITLE.len(),
             Page::Atlas => 2,
+            Page::Expedition => 4 + usize::from(!self.trip.saves.is_empty()),
+            Page::Curses => self.trip.curses.len() + 1,
             Page::Seats => 8,
             Page::Settings => OPTIONS.len(),
             Page::Keys => COMMANDS.len() + 2,
@@ -223,15 +246,21 @@ impl Menu {
     pub fn back(&mut self) {
         match self.page {
             Page::Title => return,
+            Page::Seats if self.trip.enabled => self.open(Page::Expedition, 3),
+            Page::Curses => self.open(Page::Expedition, 2),
+            Page::Expedition => {
+                self.trip.enabled = false;
+                self.open(Page::Title, 2)
+            }
             Page::Seats if !self.duel => self.open(Page::Atlas, 1),
             Page::Keys => self.open(Page::Settings, 9),
             page => self.open(
                 Page::Title,
                 match page {
                     Page::Seats => 1,
-                    Page::Archive => 2,
-                    Page::Settings => 3,
-                    Page::Help => 4,
+                    Page::Archive => 3,
+                    Page::Settings => 4,
+                    Page::Help => 5,
                     _ => 0,
                 },
             ),
@@ -283,18 +312,27 @@ impl Client {
     }
     pub fn begin_round(&mut self, series: Series) -> Result<(), String> {
         let speed = self.h.speed;
-        let seed = self.menu.next_seed.take().unwrap_or_else(|| {
-            SystemTime::now()
-                .duration_since(UNIX_EPOCH)
-                .unwrap_or_default()
-                .as_nanos() as u64
-        });
+        let seed = self
+            .menu
+            .next_seed
+            .take()
+            .or_else(|| self.menu.trip.seed())
+            .unwrap_or_else(|| {
+                SystemTime::now()
+                    .duration_since(UNIX_EPOCH)
+                    .unwrap_or_default()
+                    .as_nanos() as u64
+            });
         let m = &mut self.menu;
         let members = m.pack();
         if members.is_empty() || m.duel && members.len() != 2 {
             return Err(self.canvas.word("need_seat"));
         }
-        let mut data = Data::load_difficulty(m.dungeon(), m.hard && !m.duel)?;
+        let mut data = if m.trip.enabled {
+            m.trip.draw(seed)?
+        } else {
+            Data::load_difficulty(m.dungeon(), m.hard && !m.duel)?
+        };
         if m.duel {
             if m.arenas.is_empty() {
                 m.load_arenas()?;
@@ -313,6 +351,7 @@ impl Client {
             self.h.enter_duel(&game);
         }
         self.report = Report::default();
+        self.menu.trip.active_save = None;
         self.start(game, seed)?;
         self.menu.page = Page::Seats;
         Ok(())
@@ -340,6 +379,9 @@ impl Client {
             m.back();
             return Ok(());
         }
+        if matches!(m.page, Page::Expedition | Page::Curses) {
+            return self.plan_trip(k);
+        }
         let y = axis(k, ArrowUp, ArrowDown, true);
         let x = axis(k, ArrowLeft, ArrowRight, true);
         let ok = k.just_pressed(Enter);
@@ -363,10 +405,12 @@ impl Client {
         match m.page {
             Page::Title if ok => match m.row {
                 0 => {
+                    m.trip.enabled = false;
                     m.duel = false;
                     m.open(Page::Atlas, 1)
                 }
                 1 => {
+                    m.trip.enabled = false;
                     m.load_arenas()?;
                     m.duel = true;
                     for i in 0..2 {
@@ -377,12 +421,21 @@ impl Client {
                     m.open(Page::Seats, 7)
                 }
                 2 => {
+                    m.trip.prepare()?;
+                    m.duel = false;
+                    m.open(
+                        Page::Expedition,
+                        if m.trip.saves.is_empty() { 3 } else { 4 },
+                    );
+                }
+                3 => {
+                    m.trip.enabled = false;
                     let _ = m.load_arenas();
                     m.files = report::replay_list();
                     m.open(Page::Archive, 0)
                 }
-                3 => m.open(Page::Settings, 0),
-                4 => m.open(Page::Help, 0),
+                4 => m.open(Page::Settings, 0),
+                5 => m.open(Page::Help, 0),
                 _ => m.quit = true,
             },
             Page::Atlas => {
@@ -417,10 +470,7 @@ impl Client {
             },
             Page::Keys => {
                 if x != 0 && m.row < COMMANDS.len() {
-                    m.row = (m.row + 9) % 18;
-                    if m.row == 17 {
-                        m.row = 16;
-                    }
+                    m.row = (m.row + COMMANDS.len().div_ceil(2)) % COMMANDS.len();
                 }
                 if ok {
                     if m.row == COMMANDS.len() {
@@ -466,13 +516,50 @@ impl Client {
         }
         let front = self.mode.is_none() || over || self.h.paused || self.error.is_some();
         let watching = self.mode.as_ref().is_some_and(|m| !m.human()) || self.show.is_some();
-        let mut keys = if front {
+        let run_over = over
+            && self
+                .mode
+                .as_ref()
+                .is_some_and(|mode| mode.game().data.expedition.is_some());
+        let mut keys = if front
+            && !(run_over && (raw.pressed(self.menu.prefs.keys.0[18]) || self.h.journal))
+        {
             raw.clone()
         } else {
             self.menu.prefs.keys.map(raw, watching)
         };
         let pointer = self.pointer;
         let mut hit = pointer.at.and_then(|v| self.canvas.hit(v));
+        // A press owns its control until mouse-up, even when the pointer leaves
+        // the rail. Opening a modal or changing turns cancels a pending shot.
+        if let Some(code) = pointer.grip {
+            hit = Some(Hit::Hold(code));
+            if front
+                || watching
+                || self.h.journal
+                || self.h.ruler
+                || keys.just_pressed(Escape)
+                || keys.just_pressed(F5)
+            {
+                self.pointer.grip = None;
+                if code == Space {
+                    self.h.charge = None;
+                }
+            } else if !keys.pressed(code) {
+                keys.press(code);
+                keys.clear_just_pressed(code);
+                if !pointer.held {
+                    keys.release(code);
+                }
+            }
+            if !pointer.held {
+                self.pointer.grip = None;
+            }
+        } else if self.h.journal && pointer.held && !pointer.click {
+            hit = Some(Hit::Key(KeyCode::KeyI));
+        } else if self.h.ruler && pointer.held && !pointer.click {
+            hit = Some(Hit::Key(KeyCode::Tab));
+        }
         if let Some((i, x, w)) = self.menu.drag {
             if !pointer.held || self.menu.page != Page::Settings {
                 self.menu.drag = None;
@@ -487,6 +574,12 @@ impl Client {
             && (pointer.changed || pointer.click || pointer.held)
         {
             match action {
+                Hit::Hand(i) if !self.h.paused && !front => {
+                    self.h.hand = i;
+                    if pointer.click {
+                        keys.press(Enter);
+                    }
+                }
                 Hit::Chapter(i) if pointer.click => {
                     self.menu.dungeon = i;
                     self.menu.row = 1;
@@ -508,7 +601,21 @@ impl Client {
                         });
                     }
                 }
-                Hit::Key(KeyCode::Tab) if pointer.held => keys.press(KeyCode::Tab),
+                Hit::Key(code @ (KeyCode::Tab | KeyCode::KeyI | KeyCode::ShiftLeft))
+                    if pointer.held =>
+                {
+                    keys.press(code)
+                }
+                Hit::Hold(code)
+                    if pointer.click && !front && !watching && pointer.grip.is_none() =>
+                {
+                    keys.press(code);
+                    if pointer.held {
+                        self.pointer.grip = Some(code);
+                    } else {
+                        keys.release(code);
+                    }
+                }
                 Hit::Key(code) if pointer.click => keys.press(code),
                 Hit::Slider(i, x, w) if self.menu.page == Page::Settings => {
                     if pointer.changed || pointer.click {
@@ -535,7 +642,9 @@ impl Client {
                 _ => (),
             }
         }
-        if front && scroll.abs() > 0.1 {
+        if keys.pressed(KeyI) && scroll.abs() > 0.1 {
+            keys.press(if scroll > 0. { ArrowLeft } else { ArrowRight });
+        } else if front && scroll.abs() > 0.1 {
             keys.press(if scroll > 0. { ArrowUp } else { ArrowDown });
         }
         let result = self.tick(&keys, pointer.held && hit.is_none(), delta, scroll, dt);

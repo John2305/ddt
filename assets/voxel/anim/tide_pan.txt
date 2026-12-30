@@ -1,0 +1,175 @@
+clip idle
+length 116
+loop
+key 0 smooth
+  sling rot 0 0 0
+  dish rot 0 0 0
+  root scale 1.5
+key 27 smooth
+  sling rot 0 4 2.7
+  dish rot -2 0 -3.1
+key 64 smooth
+  sling rot 0 -2.84 -1.92
+  dish rot 1.42 0 2.2
+key 92 smooth
+  sling rot 0 2.08 1.4
+  dish rot -1.04 0 -1.61
+key 116 smooth
+  sling rot 0 0 0
+  dish rot 0 0 0
+  root scale 1.5
+
+clip walk
+length 48
+loop
+stride 39
+key 0 smooth
+  hook pos 0 0 0 rot 0 0 0
+  dish rot 0 0 0
+  root scale 1.5
+key 12 smooth
+  hook pos 0 1.62 0 rot 0 0 5
+  dish rot 0 0 -5
+key 36 smooth
+  hook pos 0 0.58 0 rot 0 0 -4
+  dish rot 0 0 4
+key 48 smooth
+  hook pos 0 0 0 rot 0 0 0
+  dish rot 0 0 0
+  root scale 1.5
+
+clip ballast
+length 4
+key 0 smooth
+  weight_1 pos 0 8 0 scale 0
+  weight_2 pos 0 0 0 scale 0
+  weight_3 pos 0 0 0 scale 0
+  weight_4 pos 0 0 0 scale 0
+  root scale 1.5
+key 1 in
+  weight_1 pos 0 0 0
+key 1 out
+  weight_1 scale 1
+key 1 smooth
+  weight_2 pos 0 8 0 scale 0
+key 2 in
+  weight_2 pos 0 0 0
+key 2 out
+  weight_2 scale 1
+key 2 smooth
+  weight_3 pos 0 8 0 scale 0
+key 3 in
+  weight_3 pos 0 0 0
+key 3 out
+  weight_3 scale 1
+key 3 smooth
+  weight_4 pos 0 8 0 scale 0
+key 4 in
+  weight_4 pos 0 0 0
+key 4 out
+  weight_1 scale 1
+  weight_2 scale 1
+  weight_3 scale 1
+  weight_4 scale 1
+key 4 smooth
+  weight_1 pos 0 0 0
+  weight_2 pos 0 0 0
+  weight_3 pos 0 0 0
+  root scale 1.5
+
+clip light
+length 56
+loop
+key 0 smooth
+  arrow pos 0 0 0 scale 0.8
+  hook pos 0 0 0
+  dish rot 0 0 0
+  root scale 1.5
+key 18 smooth
+  arrow pos 0 2 0 scale 1.13
+key 22 smooth
+  hook pos 0 1.8 0
+  dish rot -3 0 0
+key 31 smooth
+  arrow pos 0 3 0 scale 0.92
+key 46 smooth
+  arrow pos 0 0.25 0 scale 0.73
+key 56 smooth
+  arrow pos 0 0 0 scale 0.8
+  hook pos 0 0 0
+  dish rot 0 0 0
+  root scale 1.5
+
+clip load
+length 39
+event release 15
+key 0 smooth
+  weight_1 pos 0 8 0 scale 0
+  hook pos 0 0 0 scale 1
+  sling rot 0 0 0
+  dish rot 0 0 0
+  pulse scale 0
+  root scale 1.5
+key 8 smooth
+  hook pos 0 1.42 0
+  sling rot -5 0 -2
+key 15 in
+  weight_1 pos 0 0 0
+  hook pos 0 0.66 0 scale 1 1.05 1
+  dish rot 7 0 4
+  pulse scale 0.51
+key 15 out
+  weight_1 scale 1
+key 20 out
+  hook scale 1 0.95 1
+  dish rot -4 0 -3
+  pulse scale 1.31
+key 25 smooth
+  pulse scale 0
+key 27 smooth
+  hook scale 1 1.02 1
+  dish rot 0 0 1
+key 39 smooth
+  weight_1 pos 0 0 0 scale 1
+  hook pos 0 0 0 scale 1
+  sling rot 0 0 0
+  dish rot 0 0 0
+  pulse scale 0
+  root scale 1.5
+
+clip hurt
+length 23
+key 0 smooth
+  sling rot 0 0 0
+  hook pos 0 0 0
+  dish rot 0 0 0
+  root scale 1.5
+key 4 out
+  sling rot -8 0 11
+  hook pos 0 1.43 0
+  dish rot 3 0 -5
+key 12 smooth
+  sling rot 3 0 -6
+  dish rot -2 0 4
+key 23 smooth
+  sling rot 0 0 0
+  hook pos 0 0 0
+  dish rot 0 0 0
+  root scale 1.5
+
+clip down
+length 44
+key 0 smooth
+  hook pos 0 0 0 rot 0 0 0 scale 1
+  dish rot 0 0 0
+  root scale 1.5
+key 10 smooth
+  hook pos 0 2 0
+  dish rot 10 0 -6
+key 21 in
+  hook pos 0 -7 0 rot 11 0 9 scale 1 0.47 1
+  dish rot -4 0 0
+key 26 out
+  hook pos 0 -6 0 rot 0 0 -3 scale 1 0.63 1
+key 44 smooth
+  hook pos 0 -17 0 rot -8 0 13 scale 0.05

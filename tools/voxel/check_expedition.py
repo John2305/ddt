@@ -127,8 +127,104 @@ def relics():
     print("35 common and 48 regional relics OK")
 
 
+def cycles(names):
+    """A complete rotation at the seam leaves the same orientation."""
+    for n in names:
+        for c in clips(n).values():
+            if not c.loop:
+                continue
+            for (part,key),track in c.tracks.items():
+                diff=np.array(track[-1][1])-track[0][1]
+                if key=="rot":
+                    diff=(diff+180)%360-180
+                assert np.allclose(diff,0,atol=1.e-5),(n,c.name,part,key)
+
+
+def trenches():
+    from crossing import MOVES, TRACKS, FINDS, groups
+    from odds import KEYS as initial
+    from perils import KEYS as extra
+    registry=groups()
+    registry["status"]+=FINDS
+    registry["curse"]=initial+extra
+    assert len(set(registry["curse"]))==23 and "scarce" not in registry["curse"]
+    assert sum(icons(k,v) for k,v in registry.items())==50
+    info=theme("expedition")
+    config=info["trench"]
+    assert config["tracks"]==TRACKS and config["finds"]==FINDS
+    assert [i//.25 for i in info["depth"]["threshold"]]==config["band"]
+    for n in [*FINDS,"trench_pebble"]:
+        assert 0<sum(faces(p.grid) for p in model(n).parts.values())<5000,n
+    for n,ts in zip(MOVES,[(44,33),(32,18,12,29),(10,20,34)],strict=True):
+        for m,t in zip(MOVES[n],ts,strict=True):
+            release(n,m,t)
+    for n in ["worm_mound","bridge_board"]:
+        release(n,"down",6)
+    assert all("board_"+str(i) in model("trench_builder").parts for i in range(1,4))
+    c=clips("iron_hog")["hog_plate"]
+    for hits in range(5):
+        pose=c.sample(10*hits)
+        for i in range(4):
+            lock="lock_"+str(i+1)
+            assert model("iron_hog").parts[lock].hidden
+            assert np.all(np.asarray(pose[lock]["scale"])>0)==(i<hits)
+    cycles([*MOVES,"bridge_board","worm_mound"])
+    print("50 trench and penalty icons, bands, release cues, armour steps and loops OK")
+
+
+def suits():
+    from table_signs import MOVES, TWINS, ROYALS, SUITS, RULES, entries
+    from tabletop import rank
+    assert sum(icons(k,v) for k,v in entries().items())==102
+    cfg=theme("suits")["table"]
+    assert cfg["lanes"]==list(SUITS)
+    assert set(cfg["rule_face"].values())==set(RULES)
+    keys=[rank(s,i) for s in SUITS for i in range(1,14)]+TWINS+["back"]
+    designs=set()
+    for n in keys:
+        im=Image.open(THEMES/cfg["faces"]/(n+".png"))
+        assert im.size==(192,288) and im.mode=="RGBA",n
+        assert im.getpixel((0,0))[3]==0 and im.getpixel((96,144))[3]==255,n
+        designs.add(im.tobytes())
+    assert len(designs)==55
+    assert Image.open(THEMES/cfg["cover"]).size==(1200,675)
+    assert Image.open(THEMES/cfg["route"]).size==(1600,960)
+    for s in SUITS:
+        n="suit_"+s
+        assert model("card_palace_"+s).count()
+        for name in ["pip_"+str(i) for i in range(1,11)]+["pip_ace"]:
+            assert model(n).parts[name].hidden==(name=="pip_ace")
+            assert not any((name,"scale") in c.tracks for c in clips(n).values())
+    ticks=dict(spade_thrust=20,spade_fill=26,spade_burrow=24,heart_mend=26,
+               heart_toss=21,diamond_dash=20,diamond_glint=13,leaf_spin=18,
+               jack_guard=23,jack_lunge=22,queen_deal=32,queen_fan=26,
+               king_order=33,king_strike=29,court_flip=23,joker_rule=31,
+               joker_juggle=28,joker_swap=24,joker_wild=27,joker_last=26)
+    for n,attacks in MOVES.items():
+        for move in attacks:
+            if move=="club_swing":
+                assert clips(n)[move].notes["event"]==[["release",str(t)] for t in (16,26,36)]
+            else:
+                release(n,move,ticks[move])
+        assert {"idle","walk","hurt","down"}<=clips(n).keys()
+        if n in ROYALS:
+            assert clips(n)["court_flip"].sample(46)["card"]["rot"][-1]==180
+    cycles([*MOVES,"card_pip"])
+    a,b=(model(n) for n in TWINS)
+    assert list(a.parts)==list(b.parts)
+    for key,p in b.parts.items():
+        assert np.array_equal(p.grid>0,a.parts[key].grid>0),key
+        if key!="last":
+            assert all(len(set(PAL.rgb[v]))==1 for v in np.unique(p.grid))
+    assert (THEMES.parent/"voxel"/"anim"/"joker_color.txt").read_bytes()==(
+        THEMES.parent/"voxel"/"anim"/"joker_plain.txt").read_bytes()
+    print("54 cards and back, 102 icons, four suits, paired materials, cues and loops OK")
+
+
 if __name__=="__main__":
     layers()
     vault()
     relics()
+    suits()
+    trenches()
     docs()

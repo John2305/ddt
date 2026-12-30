@@ -54,3 +54,34 @@ The 35 common icons include gather_ring, cracked_drum and ballast.
 Eight local relics per region use the prefixes jungle_, temple_,
 letters_, tower_, orchard_ and suits_. Preserve the full key, including
 its prefix, when looking up an icon. Show names for small thumbnails.
+
+### Cards
+
+Use [suit](suit/) and route/palace_ followed by spade, heart, diamond
+or club. [Hand](hand/) has eleven badges, including one flush per
+suit. [Law](law/) uses the rule_face mapping in [suits](../themes/suits.toml).
+Use the unnumbered portraits with a live rank label. Read the intent
+key as the complete actor ID and action joined by an underscore.
+For state badges use card_pip, card_ace, card_split and blind_side.
+
+### Trench and risk
+
+Use track_small, track_medium and track_large in status at progressively
+larger sizes. Add the barricade under a lit track and desaturate a
+passable one. trench_stop uses the same barricade, and trench_climb a
+ladder. The other terrain cues are trench_bridge, trench_fill,
+trench_burrow, trench_stone and trench_mine. For the three specialised
+throwers, their intent icons distinguish the helmet, feelers and quills.
+
+Use route/elite_plain for two rewards to choose from and elite_gamble
+for three. [Penalties](curse/) use individual run keys, with the title
+and full effect alongside. Exclude information hidden by the current run.
+
+### Harbor
+
+Use the nine model keys in portrait. For the seven attacks use model
+and action joined by an underscore in intent. See [the reliefs](../../tools/voxel/sculpt/sonar.py).
+Use ballast plus a number for weight and light_pan to mark the lighter
+side. Pitch markers pitch_1 through pitch_3 show one to three notes.
+Use harbor_lit for a live lamp (status lit), lamplight on a player inside its beam and
+mist for the obscured area. Keep the melody and weight numerals legible.

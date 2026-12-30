@@ -1,0 +1,123 @@
+clip idle
+length 102
+loop
+key 0 smooth
+  basket rot 0 0 0
+  root scale 1.88
+key 25 smooth
+  basket rot 0 0 3
+key 75 smooth
+  basket rot 0 0 -3
+key 102 smooth
+  basket rot 0 0 0
+  root scale 1.88
+
+clip lit
+length 60
+loop
+key 0 smooth
+  beam scale 1
+  crest scale 0.84
+  basket rot 0 0 -1
+  root scale 1.88
+key 30 smooth
+  beam scale 1.06
+  crest scale 1
+  basket rot 0 0 1
+key 60 smooth
+  beam scale 1
+  crest scale 0.84
+  basket rot 0 0 -1
+  root scale 1.88
+
+clip ignite
+length 32
+event release 14
+key 0 smooth
+  beam scale 0
+  crest scale 0
+  basket rot 0 0 0
+  root scale 1.88
+key 8 smooth
+  beam scale 0.08
+  crest scale 0.08
+  basket rot 0 0 9.2
+key 14 smooth
+  beam scale 1
+  crest scale 1
+  basket rot 0 0 0
+key 19 smooth
+  beam scale 1.13
+  crest scale 1.13
+  basket rot 0 0 0
+key 26 smooth
+  beam scale 1
+  crest scale 1
+  basket rot 0 0 0
+key 32 smooth
+  beam scale 1
+  crest scale 1
+  basket rot 0 0 0
+  root scale 1.88
+
+clip fade
+length 32
+event release 14
+key 0 smooth
+  beam scale 1
+  crest scale 1
+  basket rot 0 0 0
+  root scale 1.88
+key 6 smooth
+  beam scale 1
+  crest scale 1
+  basket rot 0 0 0
+key 13 smooth
+  beam scale 1.13
+  crest scale 1.13
+  basket rot 0 0 0
+key 18 smooth
+  beam scale 1
+  crest scale 1
+  basket rot 0 0 0
+key 24 smooth
+  beam scale 0.08
+  crest scale 0.08
+  basket rot 0 0 9.2
+key 32 smooth
+  beam scale 0
+  crest scale 0
+  basket rot 0 0 0
+  root scale 1.88
+
+clip hurt
+length 22
+key 0 smooth
+  base rot 0 0 0
+  basket rot 0 0 0
+  root scale 1.88
+key 5 out
+  base rot 0 0 -7
+  basket rot 0 0 -6
+key 13 smooth
+  base rot 0 0 4
+  basket rot 0 0 5
+key 22 smooth
+  base rot 0 0 0
+  basket rot 0 0 0
+  root scale 1.88
+
+clip down
+length 36
+key 0 smooth
+  base scale 1
+  basket rot 0 0 0 scale 1
+  root scale 1.88
+key 10 smooth
+  base scale 1.1 0.8 1.1
+  basket rot 0 0 18
+key 20 smooth
+  basket rot 0 0 -16
+key 36 smooth
+  base scale 0.76 0.12 0.76
+  basket scale 0.48

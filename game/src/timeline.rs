@@ -1,6 +1,7 @@
 //! Apply a resolved action once, at the presentation clock. The authoritative
 //! snapshot stays with the session and is also the destination on a skip.
 mod orchard;
+mod wave;
 use crate::*;
 use serde_json::Value;
 
@@ -86,6 +87,15 @@ impl Playback {
             }
             let id = e["shot"].as_u64().unwrap_or_default() as usize;
             match kind {
+                "flare" => {
+                    motion.paths.clone_from(&after.motion.paths);
+                    if let Some(p) = motion.paths.first() {
+                        seen = f64::max(
+                            seen,
+                            (p.delay + p.points.len().saturating_sub(1)) as f64 * DT,
+                        );
+                    }
+                }
                 "fire" | "takeoff" => {
                     motion.plane = kind == "takeoff";
                     if motion.paths.len() <= id {
@@ -110,7 +120,12 @@ impl Playback {
                 }
                 _ => (),
             }
-            let start = e["start"].as_u64().map(|v| v as f64 * DT).unwrap_or(end);
+            // A collapse starts at a tile index, not a simulation tick.
+            let start = if kind == "card_collapse" {
+                end
+            } else {
+                e["start"].as_u64().map(|v| v as f64 * DT).unwrap_or(end)
+            };
             seen = f64::max(seen, end);
             // A turn after a volley must not move the weak point for earlier hits.
             let target = tag(e, "target");
@@ -127,18 +142,42 @@ impl Playback {
                 event: e.clone(),
             });
         }
-        let reaction = if before.retries() {
+        let trip = before.data.expedition.is_some();
+        let wave = trip && wave::arrange(&mut cues, &mut motion, seen);
+        let flare = trip && cues.iter().any(|c| c.kind() == "flare");
+        if flare {
+            let end = motion.paths.first().map_or(0., |p| {
+                (p.delay + p.points.len().saturating_sub(1)) as f64 * DT
+            });
+            let mut landing = serde_json::json!({"kind":"flare_light"});
+            landing["target"] = serde_json::Value::String(before.actor().id.clone());
+            cues.push(Cue {
+                start: end,
+                end,
+                at: motion
+                    .paths
+                    .first()
+                    .and_then(|p| p.points.last())
+                    .copied()
+                    .unwrap_or_default(),
+                facing: None,
+                event: landing,
+            });
+            cues.sort_by(|a, b| a.end.total_cmp(&b.end));
+        }
+        let reaction = if before.retries() && !trip {
             orchard::fit(&before, &mut cues, &mut seen)
         } else {
             0.
         };
         before.events.clear();
         before.motion = Default::default();
-        let auto_draw: f64 = if automated && before.actor().human() && !motion.paths.is_empty() {
-            0.48
-        } else {
-            0.
-        };
+        let auto_draw: f64 =
+            if automated && before.actor().human() && !motion.paths.is_empty() && !flare {
+                if trip { 0.22 } else { 0.48 }
+            } else {
+                0.
+            };
         let intro = if !before.actor().human() {
             0.55
         } else if before.actor().status("stone") > 0 {
@@ -184,7 +223,11 @@ impl Playback {
         } else {
             tail
         };
-        let intro = intro.max(reaction);
+        let intro = if wave || flare {
+            0.
+        } else {
+            intro.max(reaction)
+        };
         let tail = if before.retries()
             && cues
                 .iter()
@@ -233,7 +276,24 @@ impl Playback {
         } else {
             None
         };
-        let duration = seen + tail;
+        let duration = if wave {
+            2.95
+        } else if flare {
+            seen + 0.15
+        } else if trip && before.actor().human() {
+            let transition = cues
+                .iter()
+                .any(|e| matches!(e.kind(), "escape" | "clear" | "loss" | "cage_shift"));
+            seen + if transition { 0.84 } else { tail.min(0.48) }
+        } else {
+            seen + tail
+        };
+        // A free light never takes longer than a second, even on a long lob.
+        let rate = if flare {
+            rate * (duration / 0.85).max(1.)
+        } else {
+            rate
+        };
         let mut play = Self {
             before,
             motion,
@@ -282,6 +342,7 @@ impl Playback {
                 break;
             }
             if c.kind() == "explosion"
+                && self.before.data.expedition.is_none()
                 && !matches!(tag(&c.event, "ammo"), "barrage" | "fruit_up" | "fruit_down")
                 && self.stop <= 0.
             {
@@ -291,6 +352,9 @@ impl Playback {
             }
             apply(&mut self.before, c, after);
             self.next += 1;
+        }
+        if self.next != self.begin && self.before.data.expedition.is_some() {
+            crate::expedition::invalidate();
         }
         // Route endpoints are sparse for a single fall or jump and dense
         // under simultaneous fire. Never integrate an extra step.
@@ -304,7 +368,10 @@ impl Playback {
                 }
                 continue;
             }
-            if !matches!(c.kind(), "walk" | "float" | "fall" | "jump" | "push") {
+            if !matches!(
+                c.kind(),
+                "walk" | "float" | "fall" | "jump" | "push" | "wisp_drift"
+            ) {
                 continue;
             }
             let t = ((self.time - c.start) / (c.end - c.start)).clamp(0., 1.);
@@ -326,6 +393,8 @@ impl Playback {
                     .any(|u| u.id == c.target() && u.kind.starts_with("fruit_"))
             {
                 p[1] = from[1] + (c.at[1] - from[1]) * t * t;
+            } else if c.kind() == "wisp_drift" {
+                p[1] += 0.33 * (std::f64::consts::PI * t).sin();
             } else if c.kind() == "jump" {
                 p[1] += 4. * t * (1. - t) * (1.1 + 0.15 * (c.at[0] - from[0]).abs()).min(2.7);
             }
@@ -418,6 +487,46 @@ fn apply(g: &mut Game, c: &Cue, after: &Game) {
     let target = c.target();
     let field = |k: &str| e[k].as_i64().unwrap_or_default() as i32;
     match c.kind() {
+        "joker_splash" => {
+            for u in &mut g.units {
+                if matches!(u.kind.as_str(), "joker_color" | "joker_plain") {
+                    u.hp = field("shared_hp").clamp(0, u.hp_max);
+                }
+            }
+        }
+        "court_flip" | "court_spawn" => {
+            if let Some(u) = g.units.iter_mut().find(|u| {
+                u.id == if target.is_empty() {
+                    tag(e, "source")
+                } else {
+                    target
+                }
+            }) && let Ok(facing) = serde_json::from_value(e["facing"].clone())
+            {
+                u.facing = facing;
+            }
+        }
+        "flare_light" | "ore_light" | "flash" if g.stage == after.stage => {
+            if let (Some(from), Some(to)) = (&mut g.data.expedition, &after.data.expedition) {
+                from.lights.clone_from(&to.lights)
+            }
+        }
+        "amulet" => {
+            if let Some(run) = g.data.expedition.as_deref_mut() {
+                run.carrier = tag(e, "carrier").into()
+            }
+        }
+        "cage_shift" => {
+            if let Some(cage) = g.units.iter_mut().find(|u| u.kind == "eclipse") {
+                [cage.x, cage.y] = c.at;
+            }
+        }
+        "experience" => {
+            if let Some(run) = g.data.expedition.as_deref_mut() {
+                run.xp = field("xp") as i64;
+                run.level = field("level") as i64;
+            }
+        }
         "dig" | "fill" => {
             for v in e["cells"].as_array().into_iter().flatten() {
                 let x = v[0].as_u64().unwrap_or_default() as usize;
@@ -527,7 +636,8 @@ fn apply(g: &mut Game, c: &Cue, after: &Game) {
         return;
     };
     match c.kind() {
-        "walk" | "float" | "jump" | "push" | "fall" | "land" | "touchdown" | "teleport" => {
+        "walk" | "float" | "jump" | "push" | "fall" | "land" | "touchdown" | "teleport"
+        | "wisp_drift" => {
             if matches!(c.kind(), "walk" | "float" | "teleport")
                 && let Ok(facing) = serde_json::from_value(e["facing"].clone())
             {
@@ -580,7 +690,11 @@ fn apply(g: &mut Game, c: &Cue, after: &Game) {
                 g.goals.insert("ram".into(), (u.hp_max - u.hp) as i64);
             }
         }
-        "escape" => {
+        "level_up" => {
+            u.hp = field("hp");
+            u.hp_max = field("hp_max");
+        }
+        "escape" if !u.human() => {
             u.hp = 0;
             u.state = "escaped".into();
         }

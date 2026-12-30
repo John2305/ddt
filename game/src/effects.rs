@@ -1,10 +1,12 @@
 //! A volley is sampled only from its recorded contact and flight points.
+pub(crate) mod expedition;
 mod jungle;
 mod letters;
 mod motifs;
 mod orchard;
 mod temple;
 mod tower;
+mod wave;
 use crate::{
     Hud, Playback,
     geo::{Batch, blend, hash, rgb},
@@ -42,7 +44,9 @@ impl Effects {
             props.despawn(e)
         }
         let mut b = Batch::default();
-        if !g.selecting() && g.result.is_none() {
+        if g.data.expedition.is_some() {
+            expedition::draw(props, cast, &mut b, glow, g, play, clock);
+        } else if !g.selecting() && g.result.is_none() {
             warnings(&mut b, g, play, clock);
             if g.retries() {
                 if g.map().name == "gate" {
@@ -79,7 +83,7 @@ impl Effects {
                 let at = xy(cue.at);
                 let id = format!("fx-{}-{}", cue.kind(), show.next - j - 1);
                 match cue.kind() {
-                    "fire" | "takeoff" if t < 0.37 && g.actor().human() => {
+                    "fire" | "takeoff" | "flare" if t < 0.37 && g.actor().human() => {
                         let dir = h.facing.sign() as f32;
                         let a = h.angle.to_radians() as f32;
                         let tip = at + Vec2::new(a.cos() * dir, a.sin()) * 0.29;
@@ -180,7 +184,9 @@ impl Effects {
                             b.emission = 0;
                         }
                     }
-                    "dig" => debris(&mut b, &g.ground, cue, t, palette),
+                    "dig" if cue.event["reason"] != "bridge_break" => {
+                        debris(&mut b, &g.ground, cue, t, palette)
+                    }
                     "land" if show.lost_plane => {
                         if t < 0.61 {
                             let k = t / 0.61;
@@ -272,7 +278,12 @@ fn projectiles(
     show: &Playback,
 ) {
     let a = show.before.actor();
-    let (model, tone, edge) = if show.motion.plane {
+    let flare =
+        show.before.data.expedition.is_some() && show.cues.iter().any(|c| c.kind() == "flare");
+    let schools = crate::theme::schools(&show.before);
+    let (model, tone, edge) = if flare {
+        ("shot_flare", 0xfffbd1, 0xf89c4b)
+    } else if show.motion.plane {
         ("plane", 0xffffef, 0x83c7f5)
     } else if a.count("heal") > 0 {
         ("shot_heal", 0xd9ffb6, 0x30c975)
@@ -309,7 +320,9 @@ fn projectiles(
             }
             continue;
         }
-        let (model, tone, edge) = if !a.human() && show.before.map().surface == "tower" {
+        let (model, tone, edge) = if show.before.data.expedition.is_some() && !a.human() {
+            expedition::enemy_shot(show, i).unwrap_or((model, tone, edge))
+        } else if !a.human() && show.before.map().surface == "tower" {
             match show.fire(i).map_or("", |e| timeline::tag(&e.event, "ammo")) {
                 "gears" => ("brass_gear", 0xffe770, 0xd8872a),
                 "spit" => ("glue_drop", 0x8cfbff, 0x2697e1),
@@ -411,7 +424,11 @@ fn projectiles(
             last = v;
         }
         if done {
-            if show.orchard_airborne() {
+            if flare && elapsed - tail < 34. / 60. {
+                let tr = Transform::from_translation(p.extend(0.));
+                let anim = sample(props, model, "burst", (elapsed - tail) as f32 * 60.);
+                cast.draw(props, &format!("shot{i}"), model, tr, &anim, false);
+            } else if show.orchard_airborne() {
                 let dir = (p.x - xy(path.points[0]).x).signum();
                 let tr = Transform::from_translation(p.extend(0.))
                     .with_rotation(Quat::from_rotation_y(dir * FRAC_PI_2));
@@ -508,6 +525,18 @@ fn projectiles(
             &sample(props, model, "idle", elapsed as f32 * 60.),
             false,
         );
+        if a.human() && !show.motion.plane && !flare && show.before.data.expedition.is_some() {
+            expedition::trim(
+                props,
+                cast,
+                &schools,
+                &show.before,
+                b,
+                i,
+                tr,
+                elapsed as f32,
+            );
+        }
         glow.lamp(p, Vec2::ZERO, rgb(tone) * 0.74, 0.72);
     }
 }
@@ -715,6 +744,10 @@ pub fn feedback(
     s: &Playback,
     tags: &mut crate::view::tags::Names,
 ) {
+    if g.data.expedition.is_some() && s.cues.iter().any(|c| c.kind() == "wave_start") {
+        wave::draw(c, g, h, s, tags);
+        return;
+    }
     let grouped = s
         .attack
         .as_ref()
@@ -796,6 +829,9 @@ fn numbers(
     else {
         return;
     };
+    if g.data.expedition.is_some() && !crate::expedition::visible(g, seat) {
+        return;
+    }
     let point = timeline::point(&e["impact"]);
     let front = (point[0] - cue.at[0]) * cue.facing.unwrap_or(u.facing).sign() >= 0.;
     let blocked = e["blocked"].as_i64().unwrap_or(0);
@@ -805,7 +841,10 @@ fn numbers(
         && g.units
             .iter()
             .any(|o| o.kind == "heart" && o.id == e["source"]);
-    let badge = if reflected {
+    let wave = e["wave_total"] == true;
+    let badge = if wave {
+        if blocked > 0 { "absorbed" } else { "" }
+    } else if reflected {
         "reflected"
     } else if e["hits"].is_number() {
         if g.actor().kind == "crown" {
@@ -853,7 +892,9 @@ fn numbers(
     } else {
         ""
     };
-    let color = if reflected && blocked == 0 {
+    let color = if wave && heal {
+        0x87ffb9
+    } else if reflected && blocked == 0 {
         0xff84bb
     } else if blocked > 0 || cue.kind() == "shield" || badge == "wall_damage" {
         0x8ffaff
@@ -868,7 +909,9 @@ fn numbers(
     } else {
         0xffcf54
     };
-    let digits = if blocked > 0 && val == 0 {
+    let digits = if wave && val == 0 {
+        "0".into()
+    } else if blocked > 0 && val == 0 {
         format!("−{blocked}")
     } else if badge == "heart_full" {
         "0".into()
@@ -921,14 +964,14 @@ fn numbers(
         format!("{} · {} {blocked}", c.word("reflected"), c.word("absorbed"))
     } else if matches!(badge, "barrage_hits" | "rain_hits") {
         format!("{} × {}", c.word(badge), e["hits"])
-    } else if blocked > 0 && val > 0 {
+    } else if !wave && blocked > 0 && val > 0 {
         format!("{} {blocked}", c.word("absorbed"))
     } else if badge.is_empty() {
         String::new()
     } else {
         c.word(badge)
     };
-    let label = if !heal && u.human() && g.actor().kind == "roller" {
+    let label = if !wave && !heal && u.human() && g.actor().kind == "roller" {
         let target = crate::view::tags::name(c, h, g, seat);
         if label.is_empty() {
             target

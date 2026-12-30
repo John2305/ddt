@@ -1,0 +1,198 @@
+clip idle
+length 108
+loop
+key 0 smooth
+  pool pos 0 0 0 rot 0 0 0 scale 1
+  carp_l rot 0 0 0
+  carp_r rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  root scale 1.64
+key 15 smooth
+  pool pos 0 -0.37 0 rot -5 0 -4 scale 1 0.77 1
+  carp_l rot 0 -6 -5
+  carp_r rot 0 6 -5
+key 21 smooth
+  fin_l rot -18 12 -15
+  fin_r rot 17 -16 -12
+key 42 smooth
+  pool pos 0 0.37 0 rot 5 0 4 scale 1 1.23 1
+  carp_l rot 0 6 5
+  carp_r rot 0 -6 5
+key 48 smooth
+  fin_l rot 18 -12 15
+  fin_r rot -17 16 12
+key 69 smooth
+  pool pos 0 -0.37 0 rot -5 0 -4 scale 1 0.77 1
+  carp_l rot 0 -6 -5
+  carp_r rot 0 6 -5
+key 75 smooth
+  fin_l rot -18 12 -15
+  fin_r rot 17 -16 -12
+key 96 smooth
+  pool pos 0 0.37 0 rot 5 0 4 scale 1 1.23 1
+  carp_l rot 0 6 5
+  carp_r rot 0 -6 5
+key 102 smooth
+  fin_l rot 18 -12 15
+  fin_r rot -17 16 12
+key 108 smooth
+  pool pos 0 0 0 rot 0 0 0 scale 1
+  carp_l rot 0 0 0
+  carp_r rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  root scale 1.64
+
+clip walk
+length 42
+loop
+stride 11.48
+key 0 smooth
+  body pos 0 0.6 0 rot 0 4 4 scale 1
+  fin_l rot 15 0 0
+  fin_r rot -15 0 0
+  pool pos 0 0 0
+  root scale 1.64
+key 6 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1.02 0.95 1.02
+key 15 smooth
+  body pos 0 1 0 rot 0 -4 -2 scale 0.99 1.02 0.99
+  pool pos 0 0.72 0
+key 21 smooth
+  body pos 0 0.6 0 rot 0 -4 -4
+  fin_l rot -15 0 0
+  fin_r rot 15 0 0
+key 27 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1.02 0.95 1.02
+key 36 smooth
+  body pos 0 1 0 rot 0 4 2 scale 0.99 1.02 0.99
+  pool pos 0 0.72 0
+key 42 smooth
+  body pos 0 0.6 0 rot 0 4 4 scale 1
+  fin_l rot 15 0 0
+  fin_r rot -15 0 0
+  pool pos 0 0 0
+  root scale 1.64
+
+clip glaze_spout
+length 57
+event release 24
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  pool pos 0 0 0 scale 1 rot 0 0 0
+  carp_l rot 0 0 0
+  carp_r rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  plume scale 0
+  foam_l scale 0 pos 0 0 0 rot 0 0 0
+  foam_r scale 0 pos 0 0 0 rot 0 0 0
+  root scale 1.64
+key 9 smooth
+  body pos 0 1.16 -0.8 rot -9 0 0 scale 1.04 0.91 1.04
+  pool pos 0 -1.5 0
+  carp_l rot 8 0 -12
+  carp_r rot 8 0 12
+  fin_l rot -23 0 0
+  fin_r rot -23 0 0
+key 17 smooth
+  body pos 0 0.4 -1 rot -4 0 0 scale 1.06 0.86 1.06
+  pool pos 0 -0.3 0
+key 18 smooth
+  plume scale 0
+key 19 smooth
+  foam_l scale 0
+key 20 in
+  plume scale 0.7 0.35 0.7
+  pool scale 1 1.46 1
+key 20 smooth
+  foam_r scale 0
+key 24 out
+  body pos 0 1.55 0 rot 11 0 0 scale 0.95 1.04 0.95
+  carp_l rot -18 0 18
+  carp_r rot -18 0 -18
+  fin_l rot 30 0 19
+  fin_r rot 30 0 -19
+  plume scale 1.16 1.42 1.22
+key 26 smooth
+  foam_l scale 1 pos 0 0 3 rot -12 0 -8
+key 27 smooth
+  foam_r scale 1 pos 0 0 3 rot -12 0 8
+key 31 smooth
+  body pos 0 0.51 0 rot -4 0 0 scale 1.02 0.96 1.02
+  plume scale 0.7 0 0.8
+key 35 smooth
+  foam_l scale 0 pos 0 -3 7 rot 15 0 2
+key 36 smooth
+  pool pos 0 0.26 0 scale 1 rot 9 0 0
+  plume scale 0
+  foam_r scale 0 pos 0 -3 7 rot 15 0 2
+key 43 smooth
+  body pos 0 0.29 0 rot 2 0 0
+  carp_l rot 8 0 0
+  carp_r rot 8 0 0
+  fin_l rot -12 0 0
+  fin_r rot -12 0 0
+key 57 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  pool pos 0 0 0 scale 1 rot 0 0 0
+  carp_l rot 0 0 0
+  carp_r rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  plume scale 0
+  foam_l scale 0 pos 0 0 0 rot 0 0 0
+  foam_r scale 0 pos 0 0 0 rot 0 0 0
+  root scale 1.64
+
+clip hurt
+length 24
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  pool pos 0 0 0
+  carp_l rot 0 0 0
+  carp_r rot 0 0 0
+  root scale 1.64
+key 4 out
+  body pos 0 1.52 -0.6 rot -8 0 7 scale 1.04 0.93 1.04
+  pool pos 0 0.54 0
+  carp_l rot 8 0 21
+  carp_r rot 8 0 -21
+key 11 smooth
+  body pos 0 0.77 0 rot 4 0 -3 scale 0.98 1.02 0.98
+  pool pos 0 -1 0
+key 17 smooth
+  body pos 0 0.2 0 rot 0 0 1 scale 1
+key 24 smooth
+  body pos 0 0 0 rot 0 0 0 scale 1
+  pool pos 0 0 0
+  carp_l rot 0 0 0
+  carp_r rot 0 0 0
+  root scale 1.64
+
+clip down
+length 46
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0
+  pool pos 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  carp_l rot 0 0 0
+  carp_r rot 0 0 0
+  root scale 1.64
+key 10 smooth
+  body pos 0 0.77 0 rot 0 5 -5
+  pool pos 0 0.95 0
+key 19 smooth
+  body pos 0 0.47 0 rot 0 -3 3
+  fin_l rot -10 0 0
+  fin_r rot -10 0 0
+key 28 smooth
+  body pos 0 0.2 0 rot 0 1 -1
+  pool pos 0 -2.75 0
+key 46 smooth
+  body pos 0 0 0 rot 0 0 0
+  pool pos 0 -3 0
+  carp_l rot 12 0 0
+  carp_r rot 12 0 0

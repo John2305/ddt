@@ -5,6 +5,7 @@ mod capture;
 pub mod clip;
 mod control;
 mod effects;
+mod expedition;
 mod front;
 use front::{Bindings, Menu, Page, Pointer, Report};
 pub mod geo;
@@ -63,6 +64,13 @@ struct Hud {
     keys: aim::Keys,
     charge: Option<f64>,
     plane: bool,
+    flare: bool,
+    fast: bool,
+    journal: bool,
+    journal_page: usize,
+    hand: usize,
+    seed: u64,
+    tribute: f64,
     speed: u32,
     series: front::Series,
     entry: Option<f64>,
@@ -98,6 +106,13 @@ impl Hud {
             keys: Default::default(),
             charge: None,
             plane: false,
+            flare: false,
+            fast: false,
+            journal: false,
+            journal_page: 0,
+            hand: 0,
+            seed: 0,
+            tribute: 0.,
             speed: 1,
             series: front::Series::default(),
             entry: None,
@@ -132,15 +147,18 @@ impl Hud {
             .unwrap_or(g.r().initial_angle as f64);
         self.keys = Default::default();
         self.plane = false;
+        self.flare = false;
+        self.journal = false;
         self.charge = None;
         self.invalid = 0.;
         self.attempt = None;
         self.landed = 0.;
         self.card = 0;
+        self.hand = 0;
         self.limit_angle(g);
     }
     fn limit_angle(&mut self, g: &Game) {
-        if !self.plane && g.actor().human() {
+        if !self.plane && !self.flare && g.actor().human() {
             let [lo, hi] = g.actor().angle_limits(g.r());
             self.angle = self.angle.clamp(lo as f64, hi as f64);
         }
@@ -205,6 +223,9 @@ impl Client {
                 .unwrap_or_default();
         }
         self.h.replay = true;
+        self.menu.trip.enabled = game.data.expedition.is_some();
+        self.h.seed = tape.seed;
+        expedition::invalidate();
         self.h.speed = speed.max(1);
         self.h.reset(&game);
         self.h.paused = false;
@@ -324,7 +345,7 @@ fn update(
             if let Some(Mode::Live(s)) = &mut client.mode {
                 s.pause(std::time::Duration::from_secs_f64(time.delta_secs_f64()))
             }
-            client.pointer.set(None, false, false);
+            client.pointer = Pointer::default();
             return;
         }
         let screen = Vec2::new(window.width(), window.height()).max(Vec2::ONE);

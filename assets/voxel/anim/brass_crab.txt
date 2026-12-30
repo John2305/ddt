@@ -1,0 +1,389 @@
+clip idle
+length 126
+loop
+key 0 smooth
+  shell pos 0 0 0 rot 0 0 0
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  stalk_l rot 0 0 0
+  stalk_r rot 0 0 0
+  jaw_r rot 0 0 0
+  claw_r rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.19
+key 13 smooth
+  jaw_r rot 0 0 0
+  claw_r rot 0 0 0
+key 19 smooth
+  jaw_r rot 0 0 -34
+  claw_r rot -4 0 -8
+key 22 smooth
+  shell pos 0 0.78 0 rot 0 0 3
+  arm_l rot 0 0 -5.13
+  arm_r rot 0 0 -3
+  stalk_l rot 0.78 6 -3
+  stalk_r rot 0.78 6 -3
+key 28 smooth
+  jaw_r rot 0 0 -6.8
+  claw_r rot -0.8 0 -1.6
+key 33 smooth
+  jaw_r rot 0 0 -34
+  claw_r rot -4 0 -8
+key 49 smooth
+  jaw_r rot 0 0 0
+  claw_r rot 0 0 0
+key 51 smooth
+  shell pos 0 -0.21 0 rot 0 0 -2
+  arm_l rot 0 0 3.42
+  arm_r rot 0 0 2
+  stalk_l rot -0.52 -4 2
+  stalk_r rot -0.52 -4 2
+key 74 smooth
+  shell pos 0 0.68 0 rot 0 0 2.38
+  arm_l rot 0 0 -4.07
+  arm_r rot 0 0 -2.38
+  stalk_l rot 0.62 4.76 -2.38
+  stalk_r rot 0.62 4.76 -2.38
+key 83 smooth
+  stalk_l rot -3 0 13
+  stalk_r rot 4 0 -15
+key 87 smooth
+  eye_l scale 1
+  eye_r scale 1
+key 91 smooth
+  eye_l scale 1 0.06 1
+  eye_r scale 1 0.06 1
+key 95 smooth
+  eye_l scale 1
+  eye_r scale 1
+key 104 smooth
+  shell pos 0 0 0 rot 0 0 -1
+  arm_l rot 0 0 1.71
+  arm_r rot 0 0 1
+  stalk_l rot -0.26 -2 1
+  stalk_r rot -0.26 -2 1
+key 126 smooth
+  shell pos 0 0 0 rot 0 0 0
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  stalk_l rot 0 0 0
+  stalk_r rot 0 0 0
+  jaw_r rot 0 0 0
+  claw_r rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.19
+
+clip walk
+length 24
+loop
+stride 14.28
+key 0 linear
+  leg_l1 pos -3 0 0
+  leg_l2 pos 3 -0 0
+  leg_l3 pos -3 0 0
+  leg_r1 pos 3 -0 0
+  leg_r2 pos -3 0 0
+  leg_r3 pos 3 -0 0
+key 0 smooth
+  shell pos 0 0 0 rot 0 0 0
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  jaw_l rot 0 0 0
+  jaw_r rot 0 0 0
+  root scale 1.19
+key 1 linear
+  leg_l1 pos -2.9 0.67 0
+  leg_l3 pos -2.9 0.67 0
+  leg_r2 pos -2.9 0.67 0
+key 2 linear
+  leg_l1 pos -2.6 1.3 0
+  leg_l3 pos -2.6 1.3 0
+  leg_r2 pos -2.6 1.3 0
+key 3 linear
+  leg_l1 pos -2.12 1.84 0
+  leg_l3 pos -2.12 1.84 0
+  leg_r2 pos -2.12 1.84 0
+key 4 linear
+  leg_l1 pos -1.5 2.25 0
+  leg_l3 pos -1.5 2.25 0
+  leg_r2 pos -1.5 2.25 0
+key 5 linear
+  leg_l1 pos -0.78 2.51 0
+  leg_l3 pos -0.78 2.51 0
+  leg_r2 pos -0.78 2.51 0
+key 6 linear
+  leg_l1 pos -0 2.6 0
+  leg_l3 pos -0 2.6 0
+  leg_r2 pos -0 2.6 0
+key 6 smooth
+  shell pos 0 0.89 0 rot 0 3 -3.4
+  arm_l rot 9 0 5
+  arm_r rot -9 0 5
+  jaw_l rot 0 0 27
+  jaw_r rot 0 0 -7
+key 7 linear
+  leg_l1 pos 0.78 2.51 0
+  leg_l3 pos 0.78 2.51 0
+  leg_r2 pos 0.78 2.51 0
+key 8 linear
+  leg_l1 pos 1.5 2.25 0
+  leg_l3 pos 1.5 2.25 0
+  leg_r2 pos 1.5 2.25 0
+key 9 linear
+  leg_l1 pos 2.12 1.84 0
+  leg_l3 pos 2.12 1.84 0
+  leg_r2 pos 2.12 1.84 0
+key 10 linear
+  leg_l1 pos 2.6 1.3 0
+  leg_l3 pos 2.6 1.3 0
+  leg_r2 pos 2.6 1.3 0
+key 11 linear
+  leg_l1 pos 2.9 0.67 0
+  leg_l3 pos 2.9 0.67 0
+  leg_r2 pos 2.9 0.67 0
+key 12 linear
+  leg_l1 pos 3 -0 0
+  leg_l2 pos -3 0 0
+  leg_l3 pos 3 -0 0
+  leg_r1 pos -3 0 0
+  leg_r2 pos 3 -0 0
+  leg_r3 pos -3 0 0
+key 12 smooth
+  shell pos 0 0 0
+key 13 linear
+  leg_l2 pos -2.9 0.67 0
+  leg_r1 pos -2.9 0.67 0
+  leg_r3 pos -2.9 0.67 0
+key 14 linear
+  leg_l2 pos -2.6 1.3 0
+  leg_r1 pos -2.6 1.3 0
+  leg_r3 pos -2.6 1.3 0
+key 15 linear
+  leg_l2 pos -2.12 1.84 0
+  leg_r1 pos -2.12 1.84 0
+  leg_r3 pos -2.12 1.84 0
+key 16 linear
+  leg_l2 pos -1.5 2.25 0
+  leg_r1 pos -1.5 2.25 0
+  leg_r3 pos -1.5 2.25 0
+key 17 linear
+  leg_l2 pos -0.78 2.51 0
+  leg_r1 pos -0.78 2.51 0
+  leg_r3 pos -0.78 2.51 0
+key 18 linear
+  leg_l2 pos -0 2.6 0
+  leg_r1 pos -0 2.6 0
+  leg_r3 pos -0 2.6 0
+key 18 smooth
+  shell pos 0 0.89 0 rot 0 -3 3.4
+  arm_l rot -9 0 -5
+  arm_r rot 9 0 -5
+  jaw_l rot 0 0 7
+  jaw_r rot 0 0 -27
+key 19 linear
+  leg_l2 pos 0.78 2.51 0
+  leg_r1 pos 0.78 2.51 0
+  leg_r3 pos 0.78 2.51 0
+key 20 linear
+  leg_l2 pos 1.5 2.25 0
+  leg_r1 pos 1.5 2.25 0
+  leg_r3 pos 1.5 2.25 0
+key 21 linear
+  leg_l2 pos 2.12 1.84 0
+  leg_r1 pos 2.12 1.84 0
+  leg_r3 pos 2.12 1.84 0
+key 22 linear
+  leg_l2 pos 2.6 1.3 0
+  leg_r1 pos 2.6 1.3 0
+  leg_r3 pos 2.6 1.3 0
+key 23 linear
+  leg_l2 pos 2.9 0.67 0
+  leg_r1 pos 2.9 0.67 0
+  leg_r3 pos 2.9 0.67 0
+key 24 linear
+  leg_l1 pos -3 0 0
+  leg_l2 pos 3 -0 0
+  leg_l3 pos -3 0 0
+  leg_r1 pos 3 -0 0
+  leg_r2 pos -3 0 0
+  leg_r3 pos 3 -0 0
+key 24 smooth
+  shell pos 0 0 0 rot 0 0 0
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  jaw_l rot 0 0 0
+  jaw_r rot 0 0 0
+  root scale 1.19
+
+clip clamp_spray
+length 56
+event release 28
+key 0 smooth
+  shell pos 0 0 0 rot 0 0 0
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  claw_l rot 0 0 0
+  claw_r rot 0 0 0
+  jaw_l rot 0 0 0
+  jaw_r rot 0 0 0
+  spray_l pos 0 0 0 rot 0 0 0 scale 0
+  spray_r pos 0 0 0 rot 0 0 0 scale 0
+  root scale 1.19
+key 11 smooth
+  shell pos -1 0.3 0 rot 2 2 2
+  arm_l rot -1.5 0 -4
+  arm_r rot -1.2 0 -4
+  claw_l rot -0.6 0 6.4
+  claw_r rot -0.6 0 6.4
+  jaw_l rot 0 0 9
+  jaw_r rot 0 0 -9
+key 20 smooth
+  shell pos -1.6 -0.82 0 rot 4 4 4
+  arm_l rot 4.1 0 -14
+  arm_r rot 3.28 0 -14
+  claw_l rot 1.64 0 22.4
+  claw_r rot 1.64 0 22.4
+  jaw_l rot 0 0 -15
+  jaw_r rot 0 0 15
+key 22 linear
+  spray_l pos 0 0 0 rot 0 0 0 scale 0
+  spray_r pos 0 0 0 rot 0 0 0 scale 0
+key 28 linear
+  spray_l pos 0 0 0 rot 0 0 0 scale 0.58
+  spray_r pos 0 0 0 rot 0 0 0 scale 0.58
+key 28 out
+  shell pos 0.48 1.54 0 rot -3 -3 -3
+  arm_l rot -7.7 0 6
+  arm_r rot -6.16 0 6
+  claw_l rot -3.08 0 -9.6
+  claw_r rot -3.08 0 -9.6
+  jaw_l rot 0 0 29
+  jaw_r rot 0 0 -29
+key 34 linear
+  spray_l pos 4 4 0 rot 0 0 -5.8 scale 1
+  spray_r pos 4 4 0 rot 0 0 -5.8 scale 1
+key 34 smooth
+  shell pos -0.66 0.65 0 rot 2 2 2
+  arm_l rot -3.25 0 1
+  arm_r rot -2.6 0 1
+  claw_l rot -1.3 0 -1.6
+  claw_r rot -1.3 0 -1.6
+  jaw_l rot 0 0 31
+  jaw_r rot 0 0 -31
+key 39 linear
+  spray_l pos 9 6.75 0 rot 0 0 -13.05 scale 0.72
+  spray_r pos 9 6.75 0 rot 0 0 -13.05 scale 0.72
+key 45 linear
+  spray_l pos 13 6.1 0 rot 0 0 -18.85 scale 0
+  spray_r pos 13 6.1 0 rot 0 0 -18.85 scale 0
+key 45 smooth
+  shell pos 0.22 -0.21 0 rot -0.5 -0.5 -0.5
+  arm_l rot 1.05 0 7
+  arm_r rot 0.84 0 7
+  claw_l rot 0.42 0 -11.2
+  claw_r rot 0.42 0 -11.2
+  jaw_l rot 0 0 5
+  jaw_r rot 0 0 -5
+key 56 smooth
+  shell pos 0 0 0 rot 0 0 0
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  claw_l rot 0 0 0
+  claw_r rot 0 0 0
+  jaw_l rot 0 0 0
+  jaw_r rot 0 0 0
+  spray_l pos 0 0 0 rot 0 0 0 scale 0
+  spray_r pos 0 0 0 rot 0 0 0 scale 0
+  root scale 1.19
+
+clip hurt
+length 22
+key 0 smooth
+  shell pos 0 0 0 rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  root scale 1.19
+key 4 out
+  shell pos -0.92 0.55 -1.15 rot -9 -7 7
+  eye_l scale 1 0.18 1
+  eye_r scale 1 0.18 1
+  arm_l rot 9 0 16
+  arm_r rot 9 0 -14
+key 12 smooth
+  shell rot 4 3 -2
+  eye_l scale 1
+  eye_r scale 1
+  arm_l rot -9 0 -7
+  arm_r rot -9 0 6
+key 22 smooth
+  shell pos 0 0 0 rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  root scale 1.19
+
+clip down
+length 48
+key 0 smooth
+  shell pos 0 0 0 rot 0 0 0 scale 1
+  jaw_l rot 0 0 0
+  jaw_r rot 0 0 0
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  stalk_l rot 0 0 0
+  stalk_r rot 0 0 0
+  leg_l1 rot 0 0 0 pos 0 0 0 scale 1
+  leg_l2 rot 0 0 0 pos 0 0 0 scale 1
+  leg_l3 rot 0 0 0 pos 0 0 0 scale 1
+  leg_r1 rot 0 0 0 pos 0 0 0 scale 1
+  leg_r2 rot 0 0 0 pos 0 0 0 scale 1
+  leg_r3 rot 0 0 0 pos 0 0 0 scale 1
+  root scale 1.19
+key 9 smooth
+  shell pos 0 2 0 rot -11 0 -3
+  jaw_l rot 0 0 31
+  jaw_r rot 0 0 -31
+  leg_l1 rot 0 0 6
+  leg_l2 rot 0 0 6
+  leg_l3 rot 0 0 6
+  leg_r1 rot 0 0 -6
+  leg_r2 rot 0 0 -6
+  leg_r3 rot 0 0 -6
+key 19 in
+  shell pos 0 -3 0 rot 6 0 4
+  arm_l rot 4 0 33
+  arm_r rot 4 0 -33
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 20 smooth
+  leg_l1 rot 0 0 -21 pos 0 -2 0 scale 0.87
+  leg_r1 rot 0 0 21 pos 0 -2 0 scale 0.87
+key 21 smooth
+  leg_l2 rot 0 0 -21 pos 0 -2 0 scale 0.87
+  leg_r2 rot 0 0 21 pos 0 -2 0 scale 0.87
+key 22 smooth
+  leg_l3 rot 0 0 -21 pos 0 -2 0 scale 0.87
+  leg_r3 rot 0 0 21 pos 0 -2 0 scale 0.87
+key 26 out
+  shell pos 0 -2.1 0 rot -2 0 -2
+  arm_l rot 2 0 19
+  arm_r rot 2 0 -19
+key 48 smooth
+  shell pos 0 -6 0 rot 3 0 0 scale 1 0.47 1
+  arm_l rot 0 0 29
+  arm_r rot 0 0 -29
+  stalk_l rot 13 0 0
+  stalk_r rot 13 0 0
+  leg_l1 rot 0 0 -12 pos 0 -5 0 scale 0.5
+  leg_l2 rot 0 0 -12 pos 0 -5 0 scale 0.5
+  leg_l3 rot 0 0 -12 pos 0 -5 0 scale 0.5
+  leg_r1 rot 0 0 12 pos 0 -5 0 scale 0.5
+  leg_r2 rot 0 0 12 pos 0 -5 0 scale 0.5
+  leg_r3 rot 0 0 12 pos 0 -5 0 scale 0.5

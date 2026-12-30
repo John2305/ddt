@@ -1,4 +1,7 @@
 mod boosts;
+pub mod catalog;
+mod expedition;
+pub use expedition::{Curse, Expedition, ExpeditionPool, Light};
 mod boxes;
 mod shell_tiles;
 pub use shell_tiles::*;
@@ -56,6 +59,11 @@ pub enum Action {
         id: String,
     },
     Plane {
+        facing: Facing,
+        angle: i32,
+        power: i32,
+    },
+    Flare {
         facing: Facing,
         angle: i32,
         power: i32,
@@ -146,14 +154,15 @@ impl Unit {
         self.statuses.get(key).copied().unwrap_or_default()
     }
     pub fn angle_limits(&self, r: &Rules) -> [i32; 2] {
+        let min_angle = r.angle[0].max(self.status("lob") as i32).min(r.angle[1]);
         let last = self.status("last_angle");
         let lock = self.status("angle_lock");
         if last == 0 || lock == 0 {
-            return r.angle;
+            return [min_angle, r.angle[1]];
         }
         [
-            r.angle[0].max((last - 1 - lock) as i32),
-            r.angle[1].min((last - 1 + lock) as i32),
+            min_angle.max((last - 1 - lock) as i32),
+            r.angle[1].min((last - 1 + lock) as i32).max(min_angle),
         ]
     }
     pub fn feet(&self) -> Point {
@@ -201,6 +210,11 @@ impl Unit {
         (r.items[key] + self.bonus(r, &format!("{key}_cost"))).max(r.min_item_cost)
     }
     pub fn wind(&self, r: &Rules, value: f64) -> f64 {
+        let value = if self.status("reverse") > 0 {
+            -value
+        } else {
+            value
+        };
         value
             * self
                 .boosts

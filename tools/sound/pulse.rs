@@ -2,7 +2,7 @@
 //! reverse in the mirror room. All oscillators stop below Nyquist.
 use crate::{Collection, synth::*};
 use std::f32::consts::TAU;
-const HALL: [[i32; 8]; 8] = [
+pub(super) const HALL: [[i32; 8]; 8] = [
     [69, 72, 0, 76, 75, 0, 72, 0],
     [0, 71, 0, 67, 0, 0, 64, 67],
     [69, 0, 72, 0, 77, 76, 0, 72],
@@ -12,7 +12,7 @@ const HALL: [[i32; 8]; 8] = [
     [72, 0, 71, 72, 0, 76, 74, 0],
     [71, 0, 68, 0, 0, 64, 68, 71],
 ];
-const CROSS: [[i32; 8]; 8] = [
+pub(super) const CROSS: [[i32; 8]; 8] = [
     [65, 69, 0, 72, 0, 76, 77, 0],
     [76, 0, 72, 0, 71, 0, 67, 0],
     [65, 69, 72, 0, 74, 71, 0, 69],
@@ -22,7 +22,7 @@ const CROSS: [[i32; 8]; 8] = [
     [71, 74, 0, 72, 0, 69, 0, 65],
     [68, 0, 0, 64, 0, 0, 0, 0],
 ];
-const CHORDS: [[i32; 4]; 8] = [
+pub(super) const CHORDS: [[i32; 4]; 8] = [
     [45, 57, 60, 64],
     [43, 55, 59, 64],
     [41, 57, 60, 65],

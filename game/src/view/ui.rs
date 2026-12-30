@@ -3,6 +3,7 @@ use super::*;
 mod duel;
 mod results;
 mod settings;
+mod trip;
 pub(super) use results::result;
 const CREAM: Ink = 0xffedcd;
 const TEAL: Ink = 0x92e5d9;
@@ -73,6 +74,8 @@ pub(super) fn menu(c: &mut Canvas, m: &Menu, clock: f32) {
     match m.page {
         Page::Title => title(c, m, clock),
         Page::Atlas => atlas(c, m),
+        Page::Expedition => trip::depart(c, m, clock),
+        Page::Curses => trip::curses(c, m),
         Page::Seats => seats(c, m),
         Page::Settings => settings::page(c, m),
         Page::Keys => settings::bindings(c, m),
@@ -110,28 +113,28 @@ fn title(c: &mut Canvas, m: &Menu, clock: f32) {
     for dx in [x + 44, x + w - 50] {
         c.panel("coin", dx - 6, y + 10, 16, 16);
     }
-    c.panel("slate", x + 8, 217, w - 16, 404);
+    c.panel("slate", x + 8, 208, w - 16, 414);
     for (i, text) in front::TITLE.iter().enumerate() {
-        let y = 241 + 60 * i as i32;
+        let y = 227 + 53 * i as i32;
         let active = m.row == i;
         let pad = if active { 25 } else { 37 };
         let width = w - 2 * pad;
-        c.zone(x + 22, y - 2, w - 44, 57, Hit::Row(i, 0));
+        c.zone(x + 22, y - 2, w - 44, 51, Hit::Row(i, 0));
         if active {
-            c.round(x + pad - 4, y - 3, width + 8, 59, 14, 0x142024);
-            c.panel("sun", x + pad, y, width, 53);
+            c.round(x + pad - 4, y - 3, width + 8, 53, 14, 0x142024);
+            c.panel("sun", x + pad, y, width, 47);
             let p = 3. + (clock * 5.).cos() * 3.;
             for side in [-1, 1] {
                 let px = x + w / 2 + side * (width / 2 - 28 - p as i32);
-                c.panel("coin", px - 8, y + 18, 16, 16);
-                c.round(px - 4, y + 22, 8, 8, 4, 0x8e4626);
+                c.panel("coin", px - 8, y + 15, 16, 16);
+                c.round(px - 4, y + 19, 8, 8, 4, 0x8e4626);
             }
-        } else if i < 5 && m.row != i + 1 {
-            c.fill(x + 58, y + 56, w - 116, 1, 0x3b5251);
+        } else if i + 1 < front::TITLE.len() && m.row != i + 1 {
+            c.fill(x + 58, y + 50, w - 116, 1, 0x3b5251);
         }
         c.centered(
             x + w / 2,
-            y + 10,
+            y + 7,
             width - 73,
             23,
             if active { DARK } else { CREAM },
@@ -277,6 +280,8 @@ fn atlas(c: &mut Canvas, m: &Menu) {
 fn seats(c: &mut Canvas, m: &Menu) {
     let id = if m.duel {
         c.word("duel")
+    } else if m.trip.enabled {
+        c.word(&format!("xp_theme_{}", m.trip.theme()))
     } else {
         format!(
             "{} · {}",

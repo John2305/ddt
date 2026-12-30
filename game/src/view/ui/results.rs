@@ -54,6 +54,10 @@ pub(super) fn archive(c: &mut Canvas, m: &Menu) {
 
 pub(crate) fn result(c: &mut Canvas, m: &Menu, g: &Game, h: &Hud, report: &Report) {
     let Some(outcome) = g.result else { return };
+    if g.data.expedition.is_some() {
+        trip::summary(c, m, g, h, report);
+        return;
+    }
     let series = h.series.scored(outcome);
     let between = g.duel && !series.finished();
     let title = if !g.duel {

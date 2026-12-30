@@ -9,9 +9,16 @@ PLAYERS = {"post":52,"tide":-52,"star":-52}
 MOVES = set("idle walk aim charge shoot item hurt fall land fly ghost frozen caged cheer down".split())
 BOSSES = set("captain old_tree elder younger drake medusa mirror glob clock heart crown roller".split())
 BOSSES.add("eclipse")
+BOSSES.add("fog_whale")
+BOSSES.update(rank+"_"+suit for rank in ("jack","queen","king")
+              for suit in ("spade","heart","diamond","club"))
+BOSSES.update(("joker_color","joker_plain"))
 SMALL = set(("crawler pitcher spark mudling slinger beetle bat snake hob mimic nymph leprechaun "
              "orc flytrap glob_mid glob_small chanter warden fruit_down fruit_up flag_false door").split())
 SMALL.update("exp_bat exp_snake exp_t exp_d exp_z".split())
+SMALL.update("suit_spade suit_heart suit_diamond suit_club club_leaf".split())
+SMALL.update(("trench_builder","trench_worm","iron_hog"))
+SMALL.update("tide_pan balloon_ray brass_crab bell_shell baton whistler harbor_lamp ink_puff".split())
 
 
 def check_feet(model, walk):

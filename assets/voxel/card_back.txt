@@ -1,0 +1,82 @@
+# Card centre, 18 by 28 by 2. Roll 90 degrees for a bridge. Face +Z.
+model card_back
+
+part body
+joint 0 0 0
+pivot 9 14 1
+size 18 28 2
+layer 0-1
+vvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvv
+layer 2
+vveeeeemmmmeeeeevv
+vveeeeemmmmeeeeevv
+layer 3
+vveeeePPPPPPeeeevv
+vveeeePPPPPPeeeevv
+layer 4
+vveeeePPLLPPeeeevv
+vveeeePPLLPPeeeevv
+layer 5
+vveeePPPLLPPPeeevv
+vveeePPPLLPPPeeevv
+layer 6
+vveeePPLLLLPPeeevv
+vveeePPLLLLPPeeevv
+layer 7
+vveePPPLeeLPPPeevv
+vveePPPLeeLPPPeevv
+layer 8
+vvePPPLeeeeLPPPevv
+vvePPPLeeeeLPPPevv
+layer 9
+vvePPLLeeeeLLPPevv
+vvePPLLeeeeLLPPevv
+layer 10
+vvmPPLeeeeeeLPPmvv
+vvmPPLeeeeeeLPPmvv
+layer 11
+vvmPLLeeLLeeLLPmvv
+vvmPLLeeLLeeLLPmvv
+layer 12
+vvmPLeeLLLLeeLPmvv
+vvmPLeeLLLLeeLPmvv
+layer 13-14
+vvmLeeLLLLLLeeLmvv
+vvmLeeLLLLLLeeLmvv
+layer 15
+vvmPLeeLLLLeeLPmvv
+vvmPLeeLLLLeeLPmvv
+layer 16
+vvmPLLeeLLeeLLPmvv
+vvmPLLeeLLeeLLPmvv
+layer 17
+vvmPPLeeeeeeLPPmvv
+vvmPPLeeeeeeLPPmvv
+layer 18
+vvePPLLeeeeLLPPevv
+vvePPLLeeeeLLPPevv
+layer 19
+vvePPPLeeeeLPPPevv
+vvePPPLeeeeLPPPevv
+layer 20
+vveePPPLeeLPPPeevv
+vveePPPLeeLPPPeevv
+layer 21
+vveeePPLLLLPPeeevv
+vveeePPLLLLPPeeevv
+layer 22
+vveeePPPLLPPPeeevv
+vveeePPPLLPPPeeevv
+layer 23
+vveeeePPLLPPeeeevv
+vveeeePPLLPPeeeevv
+layer 24
+vveeeePPPPPPeeeevv
+vveeeePPPPPPeeeevv
+layer 25
+vveeeeemmmmeeeeevv
+vveeeeemmmmeeeeevv
+layer 26-27
+vvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvv

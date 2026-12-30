@@ -1,0 +1,552 @@
+clip idle
+length 120
+loop
+key 0 smooth
+  mantle pos 0 0 0 rot 0 0 0
+  stock rot 0 0 9.02
+  fluke rot 0 0 12.89
+  paddle_l rot 0 0 11
+  paddle_r rot 0 0 8.37
+  spout scale 1 1 1
+  drop_l pos -1 -2.52 0 scale 1.05
+  drop_r pos 1 2.52 0 scale 1.05
+  eye_l scale 1
+  eye_r scale 1
+  root scale 2.27
+key 15 smooth
+  mantle pos 0 0.29 0 rot 1.41 0 2.12
+  stock rot 0 0 -1.19
+  fluke rot 5.66 0 10.3
+  paddle_l rot 2.83 3.54 7.78
+  paddle_r rot -5.66 4.24 12.95
+  spout scale 0.84 1.21 1
+  drop_l pos -0.71 -0.64 0 scale 1.18
+  drop_r pos 0.71 2.93 0 scale 0.81
+key 30 smooth
+  mantle pos 0 1 0 rot 2 0 3
+  stock rot 0 0 -10.71
+  fluke rot 8 0 1.67
+  paddle_l rot 4 5 0
+  paddle_r rot -8 6 9.94
+  spout scale 0.78 1.3 1
+  drop_l pos -0 1.62 0 scale 1.14
+  drop_r pos 0 1.62 0 scale 0.62
+key 45 smooth
+  mantle pos 0 1.71 0 rot 1.41 0 2.12
+  stock rot 0 0 -13.95
+  fluke rot 5.66 0 -7.93
+  paddle_l rot 2.83 3.54 -7.78
+  paddle_r rot -5.66 4.24 1.11
+  spout scale 0.84 1.21 1
+  drop_l pos 0.71 2.93 0 scale 0.95
+  drop_r pos -0.71 -0.64 0 scale 0.58
+key 60 smooth
+  mantle pos 0 2 0 rot 0 0 0
+  stock rot 0 0 -9.02
+  fluke rot 0 0 -12.89
+  paddle_l rot 0 0 -11
+  paddle_r rot -0 0 -8.37
+  spout scale 1 1 1
+  drop_l pos 1 2.52 0 scale 0.71
+  drop_r pos -1 -2.52 0 scale 0.71
+key 62 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 66 smooth
+  eye_l scale 1 0.13 1
+  eye_r scale 1 0.13 1
+key 70 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 75 smooth
+  mantle pos 0 1.71 0 rot -1.41 0 -2.12
+  stock rot 0 0 1.19
+  fluke rot -5.66 0 -10.3
+  paddle_l rot -2.83 -3.54 -7.78
+  paddle_r rot 5.66 -4.24 -12.95
+  spout scale 1.16 0.79 1
+  drop_l pos 0.71 0.64 0 scale 0.58
+  drop_r pos -0.71 -2.93 0 scale 0.95
+key 90 smooth
+  mantle pos 0 1 0 rot -2 0 -3
+  stock rot 0 0 10.71
+  fluke rot -8 0 -1.67
+  paddle_l rot -4 -5 -0
+  paddle_r rot 8 -6 -9.94
+  spout scale 1.22 0.7 1
+  drop_l pos 0 -1.62 0 scale 0.62
+  drop_r pos -0 -1.62 0 scale 1.14
+key 105 smooth
+  mantle pos 0 0.29 0 rot -1.41 0 -2.12
+  stock rot 0 0 13.95
+  fluke rot -5.66 0 7.93
+  paddle_l rot -2.83 -3.54 7.78
+  paddle_r rot 5.66 -4.24 -1.11
+  spout scale 1.16 0.79 1
+  drop_l pos -0.71 -2.93 0 scale 0.81
+  drop_r pos 0.71 0.64 0 scale 1.18
+key 120 smooth
+  mantle pos 0 0 0 rot -0 0 -0
+  stock rot 0 0 9.02
+  fluke rot -0 0 12.89
+  paddle_l rot -0 -0 11
+  paddle_r rot 0 -0 8.37
+  spout scale 1 1 1
+  drop_l pos -1 -2.52 0 scale 1.05
+  drop_r pos 1 2.52 0 scale 1.05
+  eye_l scale 1
+  eye_r scale 1
+  root scale 2.27
+
+clip walk
+length 56
+loop
+key 0 smooth
+  mantle pos 0 0 0 rot 0 0 0
+  stock rot 0 0 12.9
+  fluke rot 0 0 18.44
+  paddle_l rot 0 0 15.73
+  paddle_r rot 0 0 11.98
+  spout scale 1 1 1
+  drop_l pos -1 -2.52 0 scale 1.05
+  drop_r pos 1 2.52 0 scale 1.05
+  eye_l scale 1
+  eye_r scale 1
+  root scale 2.27
+key 7 smooth
+  mantle pos 0 0.42 0 rot 1.41 0 3.03
+  stock rot 0 0 -1.71
+  fluke rot 5.66 0 14.73
+  paddle_l rot 2.83 3.54 11.12
+  paddle_r rot -5.66 4.24 18.52
+  spout scale 0.84 1.3 1
+  drop_l pos -0.71 -0.64 0 scale 1.18
+  drop_r pos 0.71 2.93 0 scale 0.81
+key 14 smooth
+  mantle pos 0 1.43 0 rot 2 0 4.29
+  stock rot 0 0 -15.31
+  fluke rot 8 0 2.4
+  paddle_l rot 4 5 0
+  paddle_r rot -8 6 14.22
+  spout scale 0.78 1.43 1
+  drop_l pos -0 1.62 0 scale 1.14
+  drop_r pos 0 1.62 0 scale 0.62
+key 21 smooth
+  mantle pos 0 2.44 0 rot 1.41 0 3.03
+  stock rot 0 0 -19.95
+  fluke rot 5.66 0 -11.34
+  paddle_l rot 2.83 3.54 -11.12
+  paddle_r rot -5.66 4.24 1.59
+  spout scale 0.84 1.3 1
+  drop_l pos 0.71 2.93 0 scale 0.95
+  drop_r pos -0.71 -0.64 0 scale 0.58
+key 28 smooth
+  mantle pos 0 2.86 0 rot 0 0 0
+  stock rot 0 0 -12.9
+  fluke rot 0 0 -18.44
+  paddle_l rot 0 0 -15.73
+  paddle_r rot -0 0 -11.98
+  spout scale 1 1 1
+  drop_l pos 1 2.52 0 scale 0.71
+  drop_r pos -1 -2.52 0 scale 0.71
+key 30 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 34 smooth
+  eye_l scale 1 0.13 1
+  eye_r scale 1 0.13 1
+key 35 smooth
+  mantle pos 0 2.44 0 rot -1.41 0 -3.03
+  stock rot 0 0 1.71
+  fluke rot -5.66 0 -14.73
+  paddle_l rot -2.83 -3.54 -11.12
+  paddle_r rot 5.66 -4.24 -18.52
+  spout scale 1.16 0.7 1
+  drop_l pos 0.71 0.64 0 scale 0.58
+  drop_r pos -0.71 -2.93 0 scale 0.95
+key 38 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 42 smooth
+  mantle pos 0 1.43 0 rot -2 0 -4.29
+  stock rot 0 0 15.31
+  fluke rot -8 0 -2.4
+  paddle_l rot -4 -5 -0
+  paddle_r rot 8 -6 -14.22
+  spout scale 1.22 0.57 1
+  drop_l pos 0 -1.62 0 scale 0.62
+  drop_r pos -0 -1.62 0 scale 1.14
+key 49 smooth
+  mantle pos 0 0.42 0 rot -1.41 0 -3.03
+  stock rot 0 0 19.95
+  fluke rot -5.66 0 11.34
+  paddle_l rot -2.83 -3.54 11.12
+  paddle_r rot 5.66 -4.24 -1.59
+  spout scale 1.16 0.7 1
+  drop_l pos -0.71 -2.93 0 scale 0.81
+  drop_r pos 0.71 0.64 0 scale 1.18
+key 56 smooth
+  mantle pos 0 0 0 rot -0 0 -0
+  stock rot 0 0 12.9
+  fluke rot -0 0 18.44
+  paddle_l rot -0 -0 15.73
+  paddle_r rot 0 -0 11.98
+  spout scale 1 1 1
+  drop_l pos -1 -2.52 0 scale 1.05
+  drop_r pos 1 2.52 0 scale 1.05
+  eye_l scale 1
+  eye_r scale 1
+  root scale 2.27
+
+clip rage
+length 72
+loop
+key 0 smooth
+  mantle pos 0 0 0 rot 0 0 0
+  stock rot 0 0 11.36
+  fluke rot 0 0 16.24
+  paddle_l rot 0 0 13.86
+  paddle_r rot 0 0 10.55
+  spout scale 1 1 1
+  drop_l pos -1 -2.52 0 scale 1.05
+  drop_r pos 1 2.52 0 scale 1.05
+  eye_l scale 1
+  eye_r scale 1
+  brow_l scale 1
+  brow_r scale 1
+  jaw rot 0 0 0
+  root scale 2.27
+key 9 smooth
+  mantle pos 0 0.37 0 rot 1.41 0 2.67
+  stock rot 0 0 -1.5
+  fluke rot 5.66 0 12.98
+  paddle_l rot 2.83 3.54 9.8
+  paddle_r rot -5.66 4.24 16.32
+  spout scale 0.84 1.27 1
+  drop_l pos -0.71 -0.64 0 scale 1.18
+  drop_r pos 0.71 2.93 0 scale 0.81
+key 18 smooth
+  mantle pos 0 1.26 0 rot 2 0 3.78
+  stock rot 0 0 -13.49
+  fluke rot 8 0 2.11
+  paddle_l rot 4 5 0
+  paddle_r rot -8 6 12.53
+  spout scale 0.78 1.38 1
+  drop_l pos -0 1.62 0 scale 1.14
+  drop_r pos 0 1.62 0 scale 0.62
+key 27 smooth
+  mantle pos 0 2.15 0 rot 1.41 0 2.67
+  stock rot 0 0 -17.58
+  fluke rot 5.66 0 -9.99
+  paddle_l rot 2.83 3.54 -9.8
+  paddle_r rot -5.66 4.24 1.4
+  spout scale 0.84 1.27 1
+  drop_l pos 0.71 2.93 0 scale 0.95
+  drop_r pos -0.71 -0.64 0 scale 0.58
+key 36 smooth
+  mantle pos 0 2.52 0 rot 0 0 0
+  stock rot 0 0 -11.36
+  fluke rot 0 0 -16.24
+  paddle_l rot 0 0 -13.86
+  paddle_r rot -0 0 -10.55
+  spout scale 1 1 1
+  drop_l pos 1 2.52 0 scale 0.71
+  drop_r pos -1 -2.52 0 scale 0.71
+  jaw rot 0 0 -9
+key 38 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 42 smooth
+  eye_l scale 1 0.13 1
+  eye_r scale 1 0.13 1
+key 45 smooth
+  mantle pos 0 2.15 0 rot -1.41 0 -2.67
+  stock rot 0 0 1.5
+  fluke rot -5.66 0 -12.98
+  paddle_l rot -2.83 -3.54 -9.8
+  paddle_r rot 5.66 -4.24 -16.32
+  spout scale 1.16 0.73 1
+  drop_l pos 0.71 0.64 0 scale 0.58
+  drop_r pos -0.71 -2.93 0 scale 0.95
+key 46 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 54 smooth
+  mantle pos 0 1.26 0 rot -2 0 -3.78
+  stock rot 0 0 13.49
+  fluke rot -8 0 -2.11
+  paddle_l rot -4 -5 -0
+  paddle_r rot 8 -6 -12.53
+  spout scale 1.22 0.62 1
+  drop_l pos 0 -1.62 0 scale 0.62
+  drop_r pos -0 -1.62 0 scale 1.14
+key 63 smooth
+  mantle pos 0 0.37 0 rot -1.41 0 -2.67
+  stock rot 0 0 17.58
+  fluke rot -5.66 0 9.99
+  paddle_l rot -2.83 -3.54 9.8
+  paddle_r rot 5.66 -4.24 -1.4
+  spout scale 1.16 0.73 1
+  drop_l pos -0.71 -2.93 0 scale 0.81
+  drop_r pos 0.71 0.64 0 scale 1.18
+key 72 smooth
+  mantle pos 0 0 0 rot -0 0 -0
+  stock rot 0 0 11.36
+  fluke rot -0 0 16.24
+  paddle_l rot -0 -0 13.86
+  paddle_r rot 0 -0 10.55
+  spout scale 1 1 1
+  drop_l pos -1 -2.52 0 scale 1.05
+  drop_r pos 1 2.52 0 scale 1.05
+  eye_l scale 1
+  eye_r scale 1
+  brow_l scale 1
+  brow_r scale 1
+  jaw rot 0 0 0
+  root scale 2.27
+
+clip spawn
+length 70
+key 0 smooth
+  mantle pos 0 -7 0 rot 0 0 19 scale 0.1
+  stock rot 0 0 -30
+  fluke rot 0 0 0
+  spout scale 1
+  root scale 2.27
+key 23 out
+  mantle pos 0 10 0 rot 0 0 8 scale 1.07
+  fluke rot 0 0 21
+key 38 in
+  mantle pos 0 0 0 rot 0 0 -7 scale 1.06 0.88 1
+  stock rot 0 0 20
+key 52 smooth
+  mantle pos 0 3 0
+  stock rot 0 0 -16
+  spout scale 1 1.95 1
+key 70 smooth
+  mantle pos 0 0 0 rot 0 0 0 scale 1
+  stock rot 0 0 0
+  fluke rot 0 0 0
+  spout scale 1
+  root scale 2.27
+
+clip hurt
+length 26
+key 0 smooth
+  mantle pos 0 0 0 rot 0 0 0 scale 1
+  stock rot 0 0 0
+  spout scale 1
+  fluke rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 2.27
+key 2 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 6 out
+  mantle pos -2 1 0 rot 3 -4 4 scale 0.86 1.04 1
+  stock rot 0 0 15
+  spout scale 0.18
+key 6 smooth
+  eye_l scale 1 0.13 1
+  eye_r scale 1 0.13 1
+key 10 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 14 smooth
+  mantle pos 1 1 0 rot 0 0 -2 scale 1.06 0.91 1
+  fluke rot 0 0 -18
+key 26 smooth
+  mantle pos 0 0 0 rot 0 0 0 scale 1
+  stock rot 0 0 0
+  spout scale 1
+  fluke rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 2.27
+
+clip mist_breath
+length 79
+event release 36
+key 0 smooth
+  mantle pos 0 0 0 rot 0 0 0 scale 1
+  jaw rot 0 0 0
+  paddle_r rot 0 0 0
+  paddle_l rot 0 0 0
+  stock rot 0 0 0
+  spout scale 1
+  fluke rot 0 0 0
+  fog_0 pos 0 0 0 rot 0 0 0 scale 0
+  fog_1 pos 0 0 0 rot 0 0 0 scale 0
+  fog_2 pos 0 0 0 rot 0 0 0 scale 0
+  fog_3 pos 0 0 0 rot 0 0 0 scale 0
+  root scale 2.27
+key 18 smooth
+  mantle pos -3 4 0 rot 0 0 7 scale 0.91 1.1 1.05
+  jaw rot 0 0 -12
+  paddle_r rot 0 -10 34
+  paddle_l rot 0 10 34
+  stock rot 0 0 16
+key 29 smooth
+  mantle pos -4 6 0 rot 0 0 12 scale 0.92 1.15 1.12
+  jaw rot 0 0 -19
+  spout scale 0.35
+  fluke rot 12 -19 22
+key 32 linear
+  fog_0 pos 0 0 -2 rot 0 0 0 scale 0
+key 36 linear
+  fog_1 pos 0 0 -1 rot 0 0 0 scale 0
+key 36 out
+  mantle pos 1 4 0 rot 0 0 3 scale 1.09 0.93 0.99
+  jaw rot 0 0 -18
+  paddle_r rot 0 10 -19
+  paddle_l rot 0 -10 -19
+key 37 linear
+  fog_0 pos 6 0 -2 rot 0 0 20 scale 0.97
+key 40 linear
+  fog_2 pos 0 0 0 rot 0 0 0 scale 0
+key 41 linear
+  fog_1 pos 6 0 -1 rot 0 0 20 scale 0.97
+key 44 linear
+  fog_3 pos 0 0 1 rot 0 0 0 scale 0
+key 45 linear
+  fog_2 pos 6 0 0 rot 0 0 20 scale 0.97
+key 46 linear
+  fog_0 pos 14 2 -2 rot 0 0 56 scale 1.39
+key 49 linear
+  fog_3 pos 6 0 1 rot 0 0 20 scale 0.97
+key 50 linear
+  fog_1 pos 14 -2 -1 rot 0 0 56 scale 1.39
+key 51 smooth
+  mantle pos 0 3 0
+  jaw rot 0 0 -12
+  stock rot 0 0 -7
+key 54 linear
+  fog_2 pos 14 2 0 rot 0 0 56 scale 1.39
+key 56 linear
+  fog_0 pos 23 5 -2 rot 0 0 96 scale 0
+key 58 linear
+  fog_3 pos 14 -2 1 rot 0 0 56 scale 1.39
+key 60 linear
+  fog_1 pos 23 1 -1 rot 0 0 96 scale 0
+key 62 smooth
+  jaw rot 0 0 0
+key 64 linear
+  fog_2 pos 23 5 0 rot 0 0 96 scale 0
+key 68 linear
+  fog_3 pos 23 1 1 rot 0 0 96 scale 0
+key 79 smooth
+  mantle pos 0 0 0 rot 0 0 0 scale 1
+  jaw rot 0 0 0
+  paddle_r rot 0 0 0
+  paddle_l rot 0 0 0
+  stock rot 0 0 0
+  spout scale 1
+  fluke rot 0 0 0
+  fog_0 pos 0 0 0 rot 0 0 0 scale 0
+  fog_1 pos 0 0 0 rot 0 0 0 scale 0
+  fog_2 pos 0 0 0 rot 0 0 0 scale 0
+  fog_3 pos 0 0 0 rot 0 0 0 scale 0
+  root scale 2.27
+
+clip tail_wave
+length 84
+event release 39
+key 0 smooth
+  mantle pos 0 0 0 rot 0 0 0
+  stock rot 0 0 0
+  fluke rot 0 0 0
+  paddle_r rot 0 0 0
+  wake_0 pos 0 0 0 scale 0
+  wake_1 pos 0 0 0 scale 0
+  wake_2 pos 0 0 0 scale 0
+  root scale 2.27
+key 15 smooth
+  mantle pos 3 4 0 rot 0 0 -6
+  stock rot 0 0 -34
+  fluke rot 0 0 -15
+  paddle_r rot 0 0 35
+key 29 smooth
+  mantle pos 4 5 0 rot 0 -9 -11
+  stock rot 0 0 -53
+  fluke rot 0 0 -27
+key 39 in
+  mantle pos 1 4 0 rot 0 0 7
+  stock rot 0 0 59
+  fluke rot 0 0 6
+  paddle_r rot 0 0 -27
+key 39 linear
+  wake_0 pos -26 0 18 scale 0
+key 43 linear
+  wake_1 pos -26 0 18 scale 0
+key 44 linear
+  wake_0 pos -17 1.76 18 scale 0.88
+key 47 linear
+  wake_2 pos -26 0 18 scale 0
+key 48 linear
+  wake_1 pos -17 1.76 18 scale 0.88
+key 52 linear
+  wake_2 pos -17 1.76 18 scale 0.88
+key 52 smooth
+  mantle pos 0 4 0 rot 0 0 5
+  stock rot 0 0 -12
+  fluke rot 0 0 21
+key 57 linear
+  wake_0 pos 16 2.72 18 scale 1.36
+key 61 linear
+  wake_1 pos 16 2.72 18 scale 1.36
+key 63 linear
+  wake_0 pos 29 2.42 18 scale 1.21
+key 63 smooth
+  mantle pos 0 1 0
+  stock rot 0 0 15
+  fluke rot 0 0 -16
+key 65 linear
+  wake_2 pos 16 2.72 18 scale 1.36
+key 67 linear
+  wake_1 pos 29 2.42 18 scale 1.21
+key 71 linear
+  wake_0 pos 49 0 18 scale 0
+  wake_2 pos 29 2.42 18 scale 1.21
+key 75 linear
+  wake_1 pos 49 0 18 scale 0
+key 79 linear
+  wake_2 pos 49 0 18 scale 0
+key 84 smooth
+  mantle pos 0 0 0 rot 0 0 0
+  stock rot 0 0 0
+  fluke rot 0 0 0
+  paddle_r rot 0 0 0
+  wake_0 pos 0 0 0 scale 0
+  wake_1 pos 0 0 0 scale 0
+  wake_2 pos 0 0 0 scale 0
+  root scale 2.27
+
+clip down
+length 62
+key 0 smooth
+  mantle rot 0 0 0 pos 0 0 0 scale 1
+  eye_l scale 1
+  eye_r scale 1
+  stock rot 0 0 0
+  spout scale 1
+  drop_l scale 1
+  drop_r scale 1
+  root scale 2.27
+key 6 smooth
+  mantle rot 0 0 9
+  eye_l scale 1 0.15 1
+  eye_r scale 1 0.15 1
+key 18 smooth
+  mantle rot 0 0 -8 pos 0 2 0
+  stock rot 0 0 -21
+  spout scale 0
+  drop_l scale 0
+  drop_r scale 0
+key 33 smooth
+  mantle rot 0 0 3 pos 0 -6 0 scale 1.04 0.64 1
+  stock rot 0 0 22
+key 45 smooth
+  mantle pos 0 -1 0
+key 62 smooth
+  mantle rot 0 0 0 pos 0 -14 0 scale 0.05

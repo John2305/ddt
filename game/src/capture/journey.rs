@@ -266,6 +266,7 @@ pub(super) fn archive(path: &str) -> Result<Script, String> {
     let mut key = |t: f64, k| script.push((t, k, t + 0.059));
     key(0.64, ArrowDown);
     key(0.84, ArrowDown);
+    key(1.0, ArrowDown);
     key(1.12, Enter);
     for i in 0..index {
         key(1.67 + 0.13 * i as f64, ArrowDown);

@@ -1,0 +1,162 @@
+# Append entries to preserve draft order. Distance values are hundredths of a unit.
+
+[[cards]]
+id = "suits_double_deal"
+rarity = "uncommon"
+title = "两张一起发"
+description = "连发少耗 10 体力，每颗命中多打 10 点。"
+school = "volley"
+effects = { double_cost = -10, hit = 10 }
+
+[[cards]]
+id = "suits_fan_cut"
+rarity = "common"
+title = "展扇切牌"
+description = "三叉少耗 12 体力，撞墙裂出的碎片各打 35 点。"
+school = "volley"
+effects = { fork_cost = -12, split = 35 }
+
+[[cards]]
+id = "suits_ace_high"
+rarity = "common"
+title = "专打大点"
+description = "单发炮伤加 45%，连发多耗 5 体力。"
+school = "blast"
+effects = { single_pct = 45, double_cost = 5 }
+
+[[cards]]
+id = "suits_diamond_roof"
+rarity = "uncommon"
+title = "菱窗落锤"
+description = "仰角低于 50° 不能开炮。爆炸半径加 0.45 距，增伤少耗 12 体力。"
+school = "blast"
+effects = { lob = 50, blast = 45, damage_cost = -12 }
+
+[[cards]]
+id = "suits_paper_armor"
+rarity = "common"
+title = "夹层牌甲"
+description = "每关开场得 160 盾，替队友扛 12% 伤害。"
+school = "guard"
+effects = { shield = 160, guard_pct = 12 }
+
+[[cards]]
+id = "suits_court_reply"
+rarity = "common"
+title = "王座回敬"
+description = "把受伤的 25% 存进下一炮，撞墙时碎片各打 35 点。"
+school = "guard"
+effects = { return_pct = 25, split = 35 }
+
+[[cards]]
+id = "suits_bottom_draw"
+rarity = "uncommon"
+title = "抽底牌"
+description = "炮弹钻土 0.45 距再炸，怪掉进沟里再挨 95 点。"
+school = "dig"
+effects = { drill = 45, fall_hit = 95 }
+
+[[cards]]
+id = "suits_stack_topple"
+rarity = "rare"
+title = "推倒纸塔"
+description = "命中后外推 0.9 距，撞墙时碎片各打 45 点。"
+school = "dig"
+effects = { push = 90, split = 45 }
+
+[[cards]]
+id = "suits_ice_table"
+rarity = "uncommon"
+title = "冰面牌桌"
+description = "冰弹冻结半径加 0.75 距，炮弹触地多弹 1 次。"
+school = "frost"
+effects = { ice_radius = 75, bounce = 1 }
+
+[[cards]]
+id = "suits_still_dealer"
+rarity = "common"
+title = "封手"
+description = "冰弹少耗 10 体力，单发炮伤加 20%。"
+school = "frost"
+effects = { ice_cost = -10, single_pct = 20 }
+
+[[cards]]
+id = "suits_glide"
+rarity = "uncommon"
+title = "飞牌"
+description = "每关多飞 1 次，炮弹触地多弹 1 次。"
+school = "flight"
+effects = { planes = 1, bounce = 1 }
+
+[[cards]]
+id = "suits_paperweight"
+rarity = "common"
+title = "压纸坠"
+description = "纸飞机落地炸 130 点。炮弹挖坑半径加 0.2 距。"
+school = "flight"
+effects = { landing = 130, crater = 20 }
+
+[[cards]]
+id = "suits_heart_pair"
+rarity = "common"
+title = "两颗红心"
+description = "治疗弹多回 85 血，连发少耗 8 体力。"
+school = "heal"
+effects = { heal = 85, double_cost = -8 }
+
+[[cards]]
+id = "suits_velvet"
+rarity = "common"
+title = "绒面袖口"
+description = "治疗时给目标 95 盾，增伤少耗 8 体力。"
+school = "heal"
+effects = { ward = 95, damage_cost = -8 }
+
+[[relics]]
+id = "suits_blank"
+title = "空白牌"
+description = "每战首手多 1 张百搭牌。每颗命中多打 5 点。"
+effects = { wild_card = 1, hit = 5 }
+
+[[relics]]
+id = "suits_sleeve"
+title = "袖牌"
+description = "每战开场多发 1 张牌，另得 75 盾。"
+effects = { sleeve = 1, shield = 75 }
+
+[[relics]]
+id = "suits_red_pen"
+title = "改花红笔"
+description = "每战可改 1 张手牌的花色。增伤少耗 5 体力。"
+effects = { paint = 1, damage_cost = -5 }
+
+[[relics]]
+id = "suits_peek"
+title = "偷看镜"
+description = "随时看见下一张要发出的牌。每回合多 5 体力。"
+effects = { peek = 1, stamina = 5 }
+
+[[relics]]
+id = "suits_cut"
+title = "切牌刀"
+description = "撞墙时碎片各打 60 点，坑半径加 0.15 距。"
+effects = { split = 60, crater = 15 }
+
+[[relics]]
+id = "suits_chip"
+title = "瓷筹码"
+description = "单发炮伤加 30%，每颗命中多打 10 点。"
+effects = { single_pct = 30, hit = 10 }
+
+[[relics]]
+id = "suits_felt"
+title = "绿呢垫"
+description = "每关开场得 125 盾，怪掉进沟里再挨 95 点。"
+effects = { shield = 125, fall_hit = 95 }
+
+[[relics]]
+id = "suits_shoe"
+risky = true
+title = "发牌靴"
+description = "连发少耗 12 体力，每次三叉多出一对弹，炮伤减 8%。"
+effects = { double_cost = -12, fork_extra = 1, damage_pct = -8 }

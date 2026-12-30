@@ -1,0 +1,31 @@
+model kiln_ember
+
+part body
+joint 0 0 0
+pivot 2 3 2
+size 4 7 4
+layer 0
+....
+.YY.
+.XX.
+.X..
+layer 1-2
+.YY.
+YXYY
+XXXY
+XXX.
+layer 3
+.YY.
+.YYY
+.XXY
+.XY.
+layer 4
+....
+.YYY
+.YYY
+....
+layer 5-6
+....
+..YY
+..YY
+....

@@ -82,8 +82,21 @@ heal = 0x77e296
 
 [depth]
 # Fraction of the destructible thickness, from the original surface downward.
-threshold = [0.00,0.22,0.45,0.68,0.87]
+threshold = [0.00,0.25,0.50,0.75,0.875]
 soil = [0x955b43,0x694553,0x47435c,0x283654,0x162a46]
 seam = [0xc19059,0x975d51,0x685774,0x375777,0x27606e]
 embedded = ["rock","exp_shale","exp_fossil","exp_vein","exp_quartz"]
-glow = [0.0,0.0,0.0,0.1,0.34]
+glow = [0.0,0.0,0.0,0.14,0.34]
+
+[trench]
+materials = ["soil","stone","bone","ore"]
+band = [0,1,2,3,3]
+bed = "rock"
+bed_colour = 0x253042
+bed_edge = 0x617185
+finds = ["buried_chest","buried_nest","buried_shard"]
+halo = [0xffcb52,0xa0ecb0,0x76d2ff]
+reveal = 1.5
+tracks = ["track_small","track_medium","track_large"]
+blocked = 0x9ffaae
+clear = 0x626b7d

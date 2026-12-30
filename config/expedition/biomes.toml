@@ -1,0 +1,31 @@
+# These rules belong to the selected battle, including on a mixed route.
+[growth]
+# Bind once per enemy activation. The delay is a fraction of its own turn.
+bind_radius = 0.85
+bind_delay = 0.55
+# Grow one bridge every two team rounds, or immediately near a healing shot.
+bridge_every = 2
+bridge_span = 3.25
+bridge_depth = 0.10
+heal_reach = 2.0
+
+[gravity]
+# Alternating light and heavy rooms. Ice spreads further in light rooms.
+scale = [0.75, 1.25]
+frost_radius = [1.75, 1.10]
+shatter_damage = [100, 180]
+frost_rounds = 2
+
+[clock]
+# Each player keeps a personal clock. Spare stamina charges the next bell.
+period = 3
+reserve = 25
+per_charge = 16
+empty_cost = 26
+
+[rebirth]
+# The whole party shares this many retries in one battle.
+seeds = 2
+health = 0.40
+stamina = 15
+speed = 8

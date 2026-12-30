@@ -1,0 +1,23 @@
+# Two masks beside each other at 60 Hz. Alternate the lead channel.
+0 suits_boss 0.28 0 599 1 1 0 41
+11 joker_color_call 0.63 -0.58
+47 joker_plain_call 0.64 0.59
+115 card_deal 0.44 -0.46
+137 card_deal 0.42 0.42 0 0.91
+156 boss_rule 0.52 0
+212 joker_color_call 0.54 -0.58
+212 joker_plain_call 0.48 0.58
+274 joker_color_hit 0.64 -0.58
+274 joker_plain_hit 0.50 0.58
+300 joker_color_joker_rule_prep 0.72 -0.55
+331 joker_color_joker_rule_cast 0.87 -0.55
+363 joker_plain_joker_juggle_prep 0.76 0.57
+391 joker_plain_joker_juggle_cast 0.84 0.55
+431 joker_color_joker_wild_prep 0.65 -0.51
+458 joker_color_joker_wild_cast 0.84 -0.51
+508 joker_plain_joker_swap_prep 0.68 0.62
+532 joker_plain_joker_swap_cast 0.73 0.73 0 1 1 -0.67
+532 joker_color_joker_swap_cast 0.48 -0.73 0 1 1 0.67
+557 joker_color_joker_last_prep 0.64 -0.32
+583 joker_color_joker_last_cast 0.88 0
+613 joker_color_down 0.85 0

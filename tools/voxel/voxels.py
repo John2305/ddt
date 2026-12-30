@@ -91,6 +91,7 @@ def save_model(model, palette, path):
 def load_model(name, palette, folder=ASSETS):
     path = name if name.endswith(".txt") else os.path.join(folder, name + ".txt")
     model, part, rows, span = Model(""), None, None, None
+    number = 0
 
     def fail(number, why):
         raise ValueError("%s:%d: %s" % (os.path.basename(path), number, why))
@@ -109,8 +110,14 @@ def load_model(name, palette, folder=ASSETS):
         if word[0] == "model":
             model.name = word[1]
         elif word[0] == "part":
+            if word[1] in model.parts:
+                fail(number, "duplicate part name")
+            if part is not None and part.grid is None:
+                fail(number, "missing part size")
             part, rows = Part(word[1], None, (0, 0, 0)), None
             model.parts[part.name] = part
+        elif part is None:
+            fail(number, "expected a part")
         elif word[0] == "parent":
             part.parent = word[1]
         elif word[0] == "hidden":
@@ -118,12 +125,32 @@ def load_model(name, palette, folder=ASSETS):
         elif word[0] in ("joint", "pivot"):
             setattr(part, word[0], tuple(map(float, word[1:4])))
         elif word[0] == "size":
-            part.grid = np.zeros(tuple(map(int, word[1:4])), np.uint8)
+            dims = tuple(map(int, word[1:]))
+            if part.grid is not None or len(dims)!=3 or min(dims)<=0:
+                fail(number, "expected one size with three positive dimensions")
+            part.grid = np.zeros(dims, np.uint8)
         elif word[0] == "layer":
+            if part.grid is None or len(word)!=2 or not re.fullmatch(r"[0-9]+(?:-[0-9]+)?",word[1]):
+                fail(number, "expected a layer index or range after size")
             ends = [int(v) for v in word[1].split("-")]
+            if not 0<=ends[0]<=ends[-1]<part.grid.shape[1]:
+                fail(number, "layer range outside the part")
             span, rows = (ends[0], ends[-1]), 0
         else:
             fail(number, "unknown word '%s'" % word[0])
+    if not model.name or part is None or part.grid is None:
+        fail(number, "incomplete model")
+    if rows is not None and rows<part.grid.shape[2]:
+        fail(number, "incomplete layer at end of file")
+    known = set()
+    for item in model.parts:
+        path_names = set()
+        while item and item not in known:
+            if item not in model.parts or item in path_names:
+                fail(number, "missing or cyclic parent at "+item)
+            path_names.add(item)
+            item = model.parts[item].parent
+        known.update(path_names)
     return model
 
 

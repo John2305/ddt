@@ -1,0 +1,55 @@
+clip idle
+length 90
+loop
+key 0 smooth
+  root scale 1
+key 90 smooth
+  root scale 1
+
+clip down
+length 35
+event release 6
+key 0 smooth
+  left pos 0 0 0 rot 0 0 0 scale 1
+  right pos 0 0 0 rot 0 0 0 scale 1
+  chip_0 pos 0 0 0 rot 0 0 0 scale 0
+  chip_1 pos 0 0 0 rot 0 0 0 scale 0
+  chip_2 pos 0 0 0 rot 0 0 0 scale 0
+  root scale 1
+key 3 linear
+  left pos 0 -0.47 0 rot 3 2 -4 scale 1
+  right pos 0 -0.35 1 rot -4 -5 4.6 scale 1
+key 4 linear
+  chip_0 pos 0 0 0 rot 60 0 -68 scale 0
+  chip_1 pos 0 0 0 rot 60 0 0 scale 0
+  chip_2 pos 0 0 0 rot 60 0 68 scale 0
+key 6 linear
+  left pos 0 1.7 0 rot 3 2 19 scale 0.99
+  right pos 0 1.26 1 rot -4 -5 -21.85 scale 0.99
+  chip_0 pos -1.45 4.08 0.45 rot 90 0 -102 scale 0.95
+  chip_1 pos 0 3.09 0.45 rot 90 0 0 scale 0.95
+  chip_2 pos 1.45 2.1 0.45 rot 90 0 102 scale 0.95
+key 10 linear
+  left pos 1.04 2.41 0 rot 3 2 42 scale 0.94
+  right pos -1.04 1.78 1 rot -4 -5 -48.3 scale 0.94
+key 12 linear
+  chip_0 pos -5.82 10.78 1.82 rot 180 0 -204 scale 1
+  chip_1 pos 0 8 1.82 rot 180 0 0 scale 1
+  chip_2 pos 5.82 5.22 1.82 rot 180 0 204 scale 1
+key 16 linear
+  left pos 4 -0.32 0 rot 3 2 61 scale 0.86
+  right pos -4 -0.24 1 rot -4 -5 -70.15 scale 0.86
+key 20 linear
+  chip_0 pos -11.64 6.74 3.64 rot 300 0 -340 scale 0.57
+  chip_1 pos 0 4.36 3.64 rot 300 0 0 scale 0.57
+  chip_2 pos 11.64 1.98 3.64 rot 300 0 340 scale 0.57
+key 25 linear
+  left pos 7 -10 0 rot 3 2 128 scale 0.54
+  right pos -7 -7.4 1 rot -4 -5 -147.2 scale 0.54
+key 26 linear
+  chip_0 pos -16 -6 5 rot 390 0 -442 scale 0
+  chip_1 pos 0 -6 5 rot 390 0 0 scale 0
+  chip_2 pos 16 -6 5 rot 390 0 442 scale 0
+key 35 linear
+  left pos 10 -24 0 rot 3 2 166 scale 0
+  right pos -10 -17.76 1 rot -4 -5 -190.9 scale 0

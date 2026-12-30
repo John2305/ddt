@@ -75,3 +75,32 @@ of [letters](letters.toml). Keep its lower quarter free for the caption.
 The example [lighting study](../../tools/voxel/vault.py) draws gold
 direction marks on light paths, a soft circle around the carrier and
 threat rings under the party. In darkness show only permitted cues.
+
+[The table](suits.toml) uses four layers behind the green felt.
+Match the brass pendant to the warm light above mid-table. Show the
+matching card_palace behind each court. The [cover](covers/suits.png)
+keeps the lower quarter dark. The [route](covers/suits_route.png)
+is an empty 1600 by 960 cloth. Draw live paths at the lane_x and
+road_y coordinates, then the four palaces and the two jokers. Use
+a check and faded face for cleared nodes. For depleted lanes break
+the path, leave empty sockets and point to the last exit.
+
+The 192 by 288 [cards](cards/) use spade, heart, diamond or club,
+an underscore and a lowercase rank (a, 2 through 10, j, q, k).
+Use joker_color, joker_plain and back separately. Keep unrevealed
+cards face down. See the [layout study](../../tools/voxel/tabletop.py).
+
+The trench table in [expedition.toml](expedition.toml) maps the five
+decorative bands to four equal strata. The last two form one ore layer.
+Use bed_colour and bed_edge only on actual solid foundations. A deep
+room may have no such foundation. The inspection plate exposes the
+three finds together. In play show only their faint halo within the
+reveal range until the simulation uncovers them. Light the corresponding
+tracks with a small barricade if a walker of that size would stop.
+
+[Harbor](harbor.toml) layers a crescent, distant islands, a headland
+with lighthouse, boats and a quay. Use the waterline behind the
+headland and a moving reflection beneath the crescent. In the last
+fight dim the inlet outside active lights, preserving the silhouettes.
+Draw the full lit interval on the ground and mark the players in it.
+See the [cover](covers/harbor.png) and [lighting study](../../tools/voxel/quay.py).

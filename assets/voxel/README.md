@@ -229,3 +229,80 @@ toss 26 and smash 28 respectively.
   tick 6. Repeat vault_rail at 80-cube intervals along x. The bottom
   centre of exit_stair is its anchor. Open lights the steps at tick 30
   and stays lit on frame 50.
+
+### The card table
+
+All four suits face +Z. Keep the rank and suit upright when the target
+changes sides. Override visibility after sampling the action.
+
+* On suit_spade, suit_heart, suit_diamond and suit_club, show pip_1
+  through pip_N and hide the rest. On aces hide all ten and show
+  pip_ace at unit scale. Enlarge the actor by 1.5. A lost card_pip
+  lands at drop 14 and can continue with roll.
+* Spade releases thrust, burrow and fill at 20, 24 and 26. Move
+  underground on ticks 24 through 30. Heart uses mend 26 and toss 21,
+  diamond dash 20 and glint 13. Club swings on 16, 26 and 36. Split
+  into club_leaf actors on down 18. Their spin releases at 18.
+* Prefix the suit with jack_, queen_ or king_ for the twelve court
+  cards. Guard 23, lunge 22, deal 32, fan 26/29/32, order 33 and
+  strike 29 are the handoff ticks. Hide the dealt cards individually
+  when switching to live projectiles. Trigger court_flip at 23 and
+  keep the card part at roll 180 after tick 46 until turned again.
+* joker_color and joker_plain share geometry and tracks. Crossfade
+  their materials after lighting. Preserve the last red nose and the
+  danger marks in colour. Reveal the rule on joker_rule 31 and release
+  juggling balls at 28, 36 and 44. Swap positions on joker_swap 24.
+  On joker_wild 27, substitute a court card during the hidden interval
+  through tick 56 and resume at 57.
+* joker_last 26 leaves only the nose, settling at 55. The independent
+  red_nose sits 40.6 cubes above the foot anchor at scale 1.965.
+  At down 15 restore the room colour and scatter the pack.
+* The 18 by 28 by 2 card_face and card_back are centre-anchored.
+  Use roll 90 for the deck above two inclined braces. Remove the
+  three pieces separately when a support breaks. card_token and
+  card_confetti are also centred. Suspend card_lamp from its top.
+  The four palaces and other furniture stand on their base.
+
+### At the trench
+
+The three specialists face +Z, moving toward +X. On trench_stone,
+release trench_pebble for the builder, worm and hedgehog on ticks 33,
+29 and 34 respectively. Use the launch points in [capture](../../tools/voxel/capture.py).
+
+* trench_builder has a 32 tick stride of 22.08 cubes. Hide board_1
+  through board_3 as spent. Hide the next at tick 14 of bridge_board.
+  At 44, place the separate bridge_board over the gap. Its top centre
+  is 35.88 cubes ahead in the sample. Scale its 40 cube span to the
+  actual banks. Use down 6 for the break.
+* trench_worm advances 10.16 cubes per 32 ticks. At worm_mound 32
+  spawn the separate worm_mound prop at the destination. Depart on
+  worm_emerge 18 or eject the worm on worm_break 12. Break the mound
+  on down 6 as the worm exits.
+* iron_hog advances 14 cubes per 32 ticks. Sample hog_plate at
+  0/10/20/30/40 for zero to four hits. Apply just plate_1 through
+  plate_4 and lock_1 through lock_4 over the current pose. Clear on
+  the next action. During hog_roll use its own tracks and move the
+  root 87.96 cubes per turn from ticks 20 to 56.
+* buried_chest, buried_nest and buried_shard are foot-centred. Their
+  status portraits are rendered from these same three pieces.
+
+### Harbor
+
+Native right for directed moves. Mirror the assembled rig for left.
+All launch times below are local ticks. Use each attack's release tag
+to align with its simulation event.
+
+* tide_pan has four weight sockets. Use ballast at the current count
+  clamped to 0..4 for weight_1 to weight_4 only. Display the full
+  number alongside. Use light as the base loop on the lighter side.
+  The load response lands one weight on tick 15.
+* balloon_ray inflates the sac and blows bubble_arc at 32. brass_crab
+  opens both jets for clamp_spray at 28.
+* bell_shell carries peg, peg_l and peg_r. Replace just these tracks
+  from pitch at ticks 1, 2 or 3. The pearl hits the bell on ring 19.
+  baton conducts downbeat at 31. whistler whistles at 28.
+* harbor_lamp is stationary. Use idle for dark, lit for illuminated,
+  ignite and fade at 14 to switch. Use the real play radius for the pool.
+* fog_whale opens the lower jaw for mist_breath at 36, swings the tail
+  down at tail_wave 39 and grows gold brows in rage. ink_puff squirts
+  ink_splash at 23.

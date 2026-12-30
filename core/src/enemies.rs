@@ -94,7 +94,27 @@ impl Game {
         let initial = m.initial_hp.map_or(hp, |n| {
             ((n as f64 * hp as f64 / m.hp as f64).round() as i32).clamp(1, hp)
         });
-        let x = x.clamp(m.width / 2., self.ground.span() - m.width / 2.);
+        let mut x = x.clamp(m.width / 2., self.ground.span() - m.width / 2.);
+        if self.data.expedition.is_some()
+            && !self.initializing
+            && m.hover == 0.
+            && self.ground.surface(x, self.ground.top(), m.width).is_none()
+        {
+            for n in 1..=self.ground.width {
+                let dx = n as f64 * self.r().cell;
+                if let Some(free) = [x - dx, x + dx].into_iter().find(|v| {
+                    *v >= m.width * 0.5
+                        && *v <= self.ground.span() - m.width * 0.5
+                        && self
+                            .ground
+                            .surface(*v, self.ground.top(), m.width)
+                            .is_some()
+                }) {
+                    x = free;
+                    break;
+                }
+            }
+        }
         let y = self
             .ground
             .surface(x, self.ground.top(), m.width)
@@ -137,6 +157,7 @@ impl Game {
             ..Default::default()
         });
         let j = self.units.len() - 1;
+        self.expedition_spawn(j);
         if kind == "spike" {
             self.units[j].statuses.insert("hidden".into(), 1);
         }
@@ -152,6 +173,10 @@ impl Game {
             json!({"unit":kind,"hp":initial,"role":self.units[j].role,"hidden":!self.units[j].visible()}),
         );
         if !self.initializing {
+            if self.data.expedition.is_some() && self.units[j].hover == 0. && y == 0. {
+                self.down(j);
+                return;
+            }
             self.trigger(j, Phase::Spawn)
         }
     }
@@ -165,9 +190,15 @@ impl Game {
             .min_by(|&a, &b| d(a).total_cmp(&d(b)))
             .unwrap_or(0)
     }
-    fn plan(&self, i: usize) -> (Move, bool) {
+    pub(crate) fn plan(&self, i: usize) -> (Move, bool) {
         let u = &self.units[i];
         let moves = &self.data.monsters[&u.kind].moves;
+        if u.kind == "eclipse" && self.data.expedition.is_some() {
+            return (
+                moves[(u.status("phase") - 1).clamp(0, 2) as usize].clone(),
+                false,
+            );
+        }
         let mut cycle = vec![];
         for m in moves {
             if !m.conditional() {
@@ -207,7 +238,13 @@ impl Game {
             m = moves.iter().find(|a| a.id == m.fallback).unwrap().clone()
         }
         if m.effect == "fatigue" && !u.interrupted {
-            m.id = if u.charging { "release" } else { "rest" }.into()
+            m.id = if u.charging { "release" } else { "rest" }.into();
+            if u.charging
+                && let Some(charge) = moves.iter().find(|m| m.effect == "charge")
+            {
+                // Start resolves the stored attack before this fatigue slot.
+                m.damage = charge.damage;
+            }
         }
         (m, true)
     }
@@ -259,6 +296,13 @@ impl Game {
                                 .unwrap_or(0.),
                         ]]
                     }
+                    // A pulse follows the entire living party. Only the next
+                    // barrage is tied to a single fixed lane.
+                    "heart" if next.id == "heartbeat" => self
+                        .living()
+                        .iter()
+                        .map(|&j| self.units[j].feet())
+                        .collect(),
                     "charge" | "quake" => self
                         .living()
                         .iter()
@@ -297,6 +341,10 @@ impl Game {
                 }
             }
         }
+        if self.data.expedition.is_some() {
+            self.expedition_intents();
+            self.trench_intents();
+        }
     }
     pub(crate) fn defense(&mut self, i: usize, point: Point) -> f64 {
         let u = &self.units[i];
@@ -315,6 +363,9 @@ impl Game {
     }
     pub(crate) fn monster_turn(&mut self) {
         let i = self.current;
+        if self.expedition_trench_turn(i) {
+            return;
+        }
         let spec = self.data.monsters[&self.actor().kind].clone();
         let (action, cycle) = self.plan(i);
         self.emit(

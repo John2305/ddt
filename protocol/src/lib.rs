@@ -1,4 +1,6 @@
+mod checkpoint;
 mod child;
+pub use checkpoint::Checkpoint;
 use child::Process;
 pub use child::{Bot, discover, discover_with_errors};
 use ddt_core::*;
@@ -26,6 +28,10 @@ pub enum Input {
         friendly_ice: Option<bool>,
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         hard: bool,
+        #[serde(default, skip_serializing_if = "String::is_empty")]
+        theme: String,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        curses: Vec<String>,
     },
     Choose {
         index: usize,
@@ -75,13 +81,26 @@ impl Tape {
                 duel_map,
                 friendly_ice,
                 hard,
+                theme,
+                curses,
             }) => {
                 if (*duel && (*seats != 2 || *stage != 0 || *hard))
                     || (!*duel && (!(1..=3).contains(seats) || !duel_map.is_empty()))
                 {
                     return Err("incompatible mode, seats or stage".into());
                 }
-                let mut data = Data::load_difficulty(dungeon, *hard)?;
+                let mut data = if dungeon == "expedition" {
+                    if *duel || *stage != 0 || *hard {
+                        return Err("invalid expedition settings".into());
+                    }
+                    let theme = if theme.is_empty() { "letters" } else { theme };
+                    Data::expedition(self.seed, theme, curses)?
+                } else {
+                    if !theme.is_empty() || !curses.is_empty() {
+                        return Err("unexpected expedition settings".into());
+                    }
+                    Data::load_difficulty(dungeon, *hard)?
+                };
                 if !duel_map.is_empty() {
                     data.select_duel(duel_map, self.seed)?;
                 }
@@ -115,6 +134,98 @@ impl Tape {
         Ok(game)
     }
 }
+fn exposed_monsters(g: &Game, living_only: bool) -> Vec<&Unit> {
+    g.units
+        .iter()
+        .enumerate()
+        .skip(g.seats)
+        .filter(|(i, u)| (!living_only || u.alive()) && g.exposed(*i))
+        .map(|(_, u)| u)
+        .collect()
+}
+
+fn public_kinds(g: &Game, monsters: &[&Unit]) -> Value {
+    let dark = g.dark();
+    let mut kinds = serde_json::Map::new();
+    let mut pending: Vec<_> = monsters.iter().map(|u| u.kind.as_str()).collect();
+    if !dark {
+        pending.extend(g.map().waves.iter().map(|wave| wave.kind.as_str()));
+    }
+    while let Some(kind) = pending.pop() {
+        if kinds.contains_key(kind) {
+            continue;
+        }
+        let Some(spec) = g.data.monsters.get(kind) else {
+            continue;
+        };
+        if dark {
+            // A visible summoner must not reveal the species waiting in the dark.
+            let mut visible = spec.clone();
+            let known = |m: &Move| m.kind.is_empty() || monsters.iter().any(|u| u.kind == m.kind);
+            visible.moves.retain(known);
+            visible.traits.retain(known);
+            kinds.insert(kind.to_owned(), json!(visible));
+        } else {
+            kinds.insert(kind.to_owned(), json!(spec));
+            pending.extend(
+                spec.moves
+                    .iter()
+                    .chain(&spec.traits)
+                    .filter(|m| !m.kind.is_empty())
+                    .map(|m| m.kind.as_str()),
+            );
+        }
+    }
+    Value::Object(kinds)
+}
+
+fn can_target(g: &Game, target: &Value) -> bool {
+    g.units
+        .iter()
+        .enumerate()
+        .any(|(i, u)| u.id == *target && (!g.dark() || g.exposed(i)))
+}
+
+fn public_signal(g: &Game, signal: &Value) -> bool {
+    !g.dark() || signal["kind"] != "attack" || can_target(g, &signal["target"])
+}
+
+// Dark rooms expose outcomes, never the concealed attacker's location,
+// move, projectile, spawn definition or death cause. Recheck on delivery:
+// a flare can expire while an event is waiting for another seat.
+fn dark_event(g: &Game, e: &Value) -> Option<Value> {
+    if !matches!(
+        e["kind"].as_str(),
+        Some(
+            "damage"
+                | "heal"
+                | "down"
+                | "survive"
+                | "revive"
+                | "freeze"
+                | "thaw"
+                | "turn"
+                | "level_up"
+        )
+    ) || !can_target(g, &e["target"])
+    {
+        return None;
+    }
+    let mut event = json!({
+        "kind":e["kind"],"tick":e["tick"],"turn_id":e["turn_id"],"action_id":e["action_id"],
+        "id":e["target"],"target":e["target"],"at":e["at"],"source":null
+    });
+    if can_target(g, &e["source"]) {
+        event["source"] = e["source"].clone();
+    }
+    for key in ["hp", "hp_max", "value", "blocked", "warned"] {
+        if e[key].is_number() || e[key].is_boolean() {
+            event[key] = e[key].clone();
+        }
+    }
+    Some(event)
+}
+
 fn apply(g: &mut Game, input: &Input) -> Result<(), String> {
     let i = g.current;
     let turn = g.turn;
@@ -140,7 +251,7 @@ fn apply(g: &mut Game, input: &Input) -> Result<(), String> {
                 };
                 match v["kind"].as_str() {
                     Some("help" | "box" | "wait") => (),
-                    Some("attack") if g.units.iter().any(|a| a.id == v["target"]) => (),
+                    Some("attack") if can_target(g, &v["target"]) => (),
                     _ => return Err("signal".into()),
                 }
                 v["seat"] = json!(i);
@@ -182,6 +293,8 @@ struct Seat {
 pub struct Session {
     pub game: Game,
     pub tape: Tape,
+    // Automatic activations since the last recorded input.
+    auto_steps: usize,
     seats: Vec<Seat>,
     label: String,
     think: u64,
@@ -202,6 +315,12 @@ impl Session {
         batch: bool,
         _label: String,
     ) -> Result<Self, String> {
+        let run = game.data.expedition.as_deref();
+        if (run.is_some() && (game.duel || game.data.hard))
+            || (run.is_none() && dungeon == "expedition")
+        {
+            return Err("invalid expedition settings".into());
+        }
         fs::create_dir_all("logs").map_err(|e| e.to_string())?;
         let think = if batch {
             game.r().batch_ms
@@ -211,7 +330,7 @@ impl Session {
         let start = Input::Start {
             duel: game.duel,
             seats: game.seats,
-            dungeon: dungeon.into(),
+            dungeon: if run.is_some() { "expedition" } else { dungeon }.into(),
             stage: 0,
             duel_map: if game.duel {
                 game.map().name.clone()
@@ -220,6 +339,8 @@ impl Session {
             },
             friendly_ice: Some(game.r().friendly_ice),
             hard: game.data.hard,
+            theme: run.map(|e| e.theme.clone()).unwrap_or_default(),
+            curses: run.map(|e| e.curses.clone()).unwrap_or_default(),
         };
         let seats = bots
             .into_iter()
@@ -237,6 +358,7 @@ impl Session {
                 seed,
                 actions: vec![start],
             },
+            auto_steps: 0,
             // Caller labels can contain replay seeds. Logs use an unrelated ID.
             label: format!("match-{:016x}", RandomState::new().hash_one(())),
             think,
@@ -252,31 +374,15 @@ impl Session {
     }
     fn stage_message(&self) -> Value {
         let g = &self.game;
-        let mut kinds = std::collections::BTreeMap::new();
-        let mut pending: Vec<_> = g.units[g.seats..]
-            .iter()
-            .filter(|u| u.visible())
-            .map(|u| u.kind.as_str())
-            .collect();
-        pending.extend(g.map().waves.iter().map(|wave| wave.kind.as_str()));
-        while let Some(kind) = pending.pop() {
-            if kinds.contains_key(kind) {
-                continue;
-            }
-            if let Some(monster) = g.data.monsters.get(kind) {
-                kinds.insert(kind, monster);
-                pending.extend(
-                    monster
-                        .moves
-                        .iter()
-                        .chain(&monster.traits)
-                        .filter(|m| !m.kind.is_empty())
-                        .map(|m| m.kind.as_str()),
-                );
-            }
+        let monsters = exposed_monsters(g, false);
+        let kinds = public_kinds(g, &monsters);
+        let mut message = json!({"type":"stage","hard":g.data.hard,"index":g.stage,"name":g.map().name,"title":g.map().title,"hint":g.map().hint,"surface":g.map().surface,"progress":g.progress(),"terrain":g.ground.encode(),
+            "boxes":g.boxes,"monsters":monsters,"kinds":kinds,"clear":g.map().clear,"fail":g.map().fail});
+        if g.data.expedition.is_some() {
+            message["expedition"] = g.expedition_view();
+            message["rules"] = json!(g.r());
         }
-        json!({"type":"stage","hard":g.data.hard,"index":g.stage,"name":g.map().name,"title":g.map().title,"hint":g.map().hint,"surface":g.map().surface,"progress":g.progress(),"terrain":g.ground.encode(),
-            "boxes":g.boxes,"monsters":g.units[g.seats..].iter().filter(|u|u.visible()).collect::<Vec<_>>(),"kinds":kinds,"clear":g.map().clear,"fail":g.map().fail})
+        message
     }
     fn keyboard_seats(&self) -> Vec<usize> {
         self.seats
@@ -287,7 +393,14 @@ impl Session {
     }
     fn hello(&self, i: usize) -> Value {
         let g = &self.game;
-        json!({"type":"hello","protocol":1,"game":"ddt","seat":i,"mode":if g.duel{"duel"}else{"dungeon"},
+        let mode = if g.duel {
+            "duel"
+        } else if g.data.expedition.is_some() {
+            "expedition"
+        } else {
+            "dungeon"
+        };
+        json!({"type":"hello","protocol":1,"game":"ddt","seat":i,"mode":mode,
             "hard":g.data.hard,"keyboard_seats":self.keyboard_seats(),"timing":{"turn_think_ms":self.think},"rules":g.r()})
     }
     fn start(&mut self, i: usize) {
@@ -354,7 +467,7 @@ impl Session {
         let mut v = json!({"type":"signal","kind":kind,"seat":seat,"turn_id":self.game.turn});
         match kind {
             "help" | "wait" | "box" => (),
-            "attack" if self.game.units.iter().any(|a| a.id == signal["target"]) => {
+            "attack" if can_target(&self.game, &signal["target"]) => {
                 v["target"] = signal["target"].clone()
             }
             _ => return Err("signal".into()),
@@ -377,18 +490,33 @@ impl Session {
         let g = &self.game;
         let i = g.current;
         if g.selecting() {
-            return json!({"type":"choose","options":g.options.iter().map(|id|json!({"id":id})).collect::<Vec<_>>(),
+            let mut message = json!({"type":"choose","options":g.options.iter().map(|id|json!({"id":id})).collect::<Vec<_>>(),
                 "team":g.chosen.iter().enumerate().map(|(seat,id)|json!({"seat":seat,"chosen":id})).collect::<Vec<_>>(),"error":self.error});
+            if g.data.expedition.is_some() {
+                message["expedition"] = g.expedition_view();
+            }
+            return message;
         }
-        let events = std::mem::take(&mut self.seats[i].pending);
-        json!({"type":"turn","turn_id":g.turn,"step":g.step,"time_left_ms":time_left_ms.min(self.remaining_ms()),"you":i,
+        let monsters = exposed_monsters(g, true);
+        let mut events = std::mem::take(&mut self.seats[i].pending);
+        if g.dark() {
+            events = events
+                .iter()
+                .filter_map(|event| dark_event(g, event))
+                .collect();
+        }
+        let mut message = json!({"type":"turn","turn_id":g.turn,"step":g.step,"time_left_ms":time_left_ms.min(self.remaining_ms()),"you":i,
             "keyboard_seats":self.keyboard_seats(),
             "wind":g.wind,"wind_prev":g.wind_prev,"wind_next":g.wind_next(),"order":g.order(),"actors":g.units[..g.seats],
-            "monsters":g.units[g.seats..].iter().filter(|u|u.alive() && u.visible()).collect::<Vec<_>>(),
+            "monsters":monsters,
             "terrain":g.ground.encode(),"boxes":g.boxes,"last_shot":g.actor().last.first().cloned().unwrap_or_default(),
-            "last_paths":g.actor().last,"ghost_left":g.ghost_left,"signals":g.signals.values().collect::<Vec<_>>(),
+            "last_paths":g.actor().last,"ghost_left":g.ghost_left,"signals":g.signals.values().filter(|v|public_signal(g,v)).collect::<Vec<_>>(),
             "notes":g.notes.iter().map(|(seat,text)|json!({"seat":seat,"text":text})).collect::<Vec<_>>(),
-            "events":events,"progress":g.progress(),"error":self.error})
+            "events":events,"progress":g.progress(),"error":self.error});
+        if g.dark() {
+            message["visible_kinds"] = public_kinds(g, &monsters);
+        }
+        message
     }
     fn stage_outcome(&self, stage: usize, seat: usize) -> Value {
         let g = &self.game;
@@ -421,7 +549,13 @@ impl Session {
                                     )
                                 )
                         })
-                        .cloned(),
+                        .filter_map(|e| {
+                            if g.dark() {
+                                dark_event(g, e)
+                            } else {
+                                Some(e.clone())
+                            }
+                        }),
                 );
             }
         }
@@ -444,7 +578,22 @@ impl Session {
                 self.stage()
             }
         }
-        if choosing || self.game.turn != turn || changed {
+        if !changed
+            && !ended
+            && choosing
+            && !self.game.selecting()
+            && self.game.data.expedition.is_some()
+        {
+            // The opening draft resolves before the first real initiative roll.
+            self.stage()
+        }
+        // Consecutive expedition decisions can all belong to seat 0 and
+        // share one turn number. Each gets a fresh clock and retry budget.
+        let choice_boundary = choosing || self.game.selecting();
+        if choice_boundary {
+            self.game.elapsed = 0.;
+        }
+        if choice_boundary || self.game.turn != turn || changed {
             self.error = None;
             self.errors = 0;
             self.remaining = Duration::from_millis(self.think);
@@ -459,12 +608,14 @@ impl Session {
             signal: Some(_), ..
         } = &input
             && let Some(v) = self.game.signals.get(&i)
+            && public_signal(&self.game, v)
         {
             let mut msg = v.clone();
             msg["type"] = json!("signal");
             self.broadcast(msg)
         }
         self.tape.actions.push(input);
+        self.auto_steps = 0;
         self.error = None;
         self.after(stage, turn, choosing);
         Ok(())
@@ -491,6 +642,7 @@ impl Session {
         if g.automatic() {
             let (stage, turn) = (g.stage, g.turn);
             self.game.auto();
+            self.auto_steps += 1;
             self.after(stage, turn, false);
             return Ok(true);
         }
@@ -580,6 +732,8 @@ impl Session {
     }
 }
 #[cfg(test)]
+mod expedition;
+#[cfg(test)]
 mod protocol_tests;
 #[cfg(test)]
 mod timeline;
@@ -607,6 +761,8 @@ fn tape_preserves_stage_selection_and_accepts_legacy_starts() {
 fn keyboard_slots_and_wave_kinds_are_visible() {
     let game = Game::new(Data::load("jungle").unwrap(), true, 2, 1);
     let mut s = Session::open(game, 1, "jungle", vec![None, None], false, String::new()).unwrap();
+    assert_eq!(s.hello(0)["mode"], "duel");
+    assert!(s.stage_message().get("expedition").is_none());
     let bot: Bot = serde_json::from_value(json!({
         "name":"Fixture","command":"unused","author":"test","version":"1"
     }))
@@ -620,6 +776,7 @@ fn keyboard_slots_and_wave_kinds_are_visible() {
     assert_eq!(s.message(1000)["keyboard_seats"], json!([]));
 
     s.game = Game::new(Data::load("jungle").unwrap(), false, 2, 1);
+    assert_eq!(s.hello(0)["mode"], "dungeon");
     s.game.data.dungeon.stages[0].waves.push(Wave {
         kind: "old_tree".into(),
         x: vec![18.],
@@ -628,6 +785,8 @@ fn keyboard_slots_and_wave_kinds_are_visible() {
         repeats: [1; 3],
     });
     let stage = s.stage_message();
+    assert!(stage.get("expedition").is_none());
+    assert!(s.message(1000).get("expedition").is_none());
     assert!(stage["kinds"]["old_tree"].is_object());
     assert!(stage["kinds"]["spark"].is_object());
     assert!(stage["kinds"].get("captain").is_none());

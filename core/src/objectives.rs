@@ -77,8 +77,12 @@ impl Game {
     pub fn progress(&self) -> Value {
         let (done, total) = self.objective();
         let s = self.map();
-        json!({"hard":self.data.hard,"goal":if self.duel{"duel"}else{&s.clear},"done":done,"total":total,
-        "fail":s.fail,"lost":self.goal(&s.fail),"limit":s.limit,"round":self.round,"counts":self.goals,"plane_power":self.plane_power_limit(),"plane_locked":self.plane_locked(),"pits":self.pit_markers()})
+        let mut v = json!({"hard":self.data.hard,"goal":if self.duel{"duel"}else{&s.clear},"done":done,"total":total,
+        "fail":s.fail,"lost":self.goal(&s.fail),"limit":s.limit,"round":self.round,"counts":self.goals,"plane_power":self.plane_power_limit(),"plane_locked":self.plane_locked(),"pits":self.pit_markers()});
+        if self.data.expedition.is_some() {
+            v["expedition"] = self.expedition_view();
+        }
+        v
     }
     pub(crate) fn failed(&self) -> bool {
         let s = self.map();

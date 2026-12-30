@@ -17,10 +17,46 @@ impl Ground {
     }
 }
 impl Game {
+    // When a blast leaves a sheer soil face, the next horizontal step
+    // can climb it. Never cross a rock wall, roof, or another opponent.
+    fn expedition_foothold(&self, x: f64) -> Option<f64> {
+        let u = self.actor();
+        let g = &self.ground;
+        self.data.expedition.as_ref()?;
+        if self.current >= self.seats {
+            return self.ditch_foothold(x);
+        }
+        let top = g.surface(x, g.top(), u.width)?;
+        let edge = x + (x - u.x).signum() * (u.width / 2. - 1e-7);
+        let col = (edge / g.cell) as usize;
+        if top <= u.y
+            || col >= g.width
+            || !g
+                .rows(u.y, top - 1e-7)
+                .all(|y| g.tiles[y * g.width + col] == 1)
+            || !g.free(u.at(x, top))
+        {
+            return None;
+        }
+        let path = Rect(u.rect().0, u.at(u.x, top).1);
+        if !g.free(path)
+            || self
+                .units
+                .iter()
+                .any(|b| b.alive() && b.team != u.team && !b.passable && b.rect().overlaps(path))
+        {
+            return None;
+        }
+        Some(top)
+    }
+
     pub fn push(&mut self, i: usize, dx: f64) {
         let mut left = dx.abs();
-        let held = self.units[i].stubborn_used;
-        while left > 1e-8 && self.units[i].alive() && self.units[i].stubborn_used == held {
+        let held = (self.units[i].stubborn_used, self.units[i].status("rebirth"));
+        while left > 1e-8
+            && self.units[i].alive()
+            && (self.units[i].stubborn_used, self.units[i].status("rebirth")) == held
+        {
             let old = self.units[i].feet();
             let step = left.min(self.r().cell);
             let x = old[0] + dx.signum() * step;
@@ -30,6 +66,9 @@ impl Game {
             self.units[i].x = x;
             self.route("push", i, old, DT);
             self.settle_one(i);
+            if self.units[i].status("rebirth") != held.1 {
+                break;
+            }
             self.touch_mimic(i);
             if i < self.seats && self.retries() && self.units[i].alive() {
                 self.pass(i, self.units[i].feet());
@@ -83,6 +122,7 @@ impl Game {
             let Some(y) = (0..=limit)
                 .map(|n| a.y + self.r().cell * n as f64)
                 .find(|&y| self.ground.free(a.at(x, y)))
+                .or_else(|| self.expedition_foothold(x))
             else {
                 break;
             };
@@ -97,9 +137,17 @@ impl Game {
             {
                 break;
             }
-            let old = a.feet();
+            let mut old = a.feet();
             let cost = a.walk_cost(self.r(), step);
-            let held = a.stubborn_used;
+            let held = (a.stubborn_used, a.status("rebirth"));
+            if y > old[1] + limit as f64 * self.r().cell + 1e-7 {
+                let climb = ((y - old[1]) / self.r().walk).min(1.);
+                self.units[i].y = y;
+                self.route("walk", i, old, climb);
+                self.elapsed += climb;
+                old[1] = y;
+                self.motion.walk.push(old);
+            }
             let u = &mut self.units[i];
             u.x = x;
             u.y = y;
@@ -110,12 +158,15 @@ impl Game {
             left -= step;
             self.route("walk", i, old, step / self.r().walk);
             self.settle_one(i);
+            if self.actor().status("rebirth") != held.1 {
+                break;
+            }
             if self.units[i].alive() {
                 self.pass(i, self.units[i].feet())
             }
             self.motion.walk.push(self.units[i].feet());
             if !self.actor().alive()
-                || self.actor().stubborn_used != held
+                || (self.actor().stubborn_used, self.actor().status("rebirth")) != held
                 || self.actor().status("trapped") > 0
                 || self.reached_door()
             {
@@ -123,7 +174,7 @@ impl Game {
             }
             if i < self.seats {
                 self.touch();
-                if !self.actor().alive() {
+                if !self.actor().alive() || self.actor().status("rebirth") != held.1 {
                     break;
                 }
             }
@@ -147,6 +198,9 @@ impl Game {
                 *v = 0.;
                 continue;
             }
+            // Recover the full distance from the pre-step speed, before
+            // the last step is clamped to the landing surface.
+            let drop = old[1] - y + *v * *v / (2. * self.r().gravity);
             let dy = (*v + 0.5 * self.r().gravity * DT) * DT;
             *v += self.r().gravity * DT;
             self.units[i].y = (old[1] - dy).max(y);
@@ -163,6 +217,8 @@ impl Game {
                     if !self.units[i].alive() {
                         self.kill_bonus(self.current, i);
                     }
+                } else if self.data.expedition.is_some() {
+                    self.trench_landing(i, drop);
                 }
             } else {
                 moved = true;
@@ -189,6 +245,8 @@ impl Game {
         }
         if floor.is_none() {
             self.down(i)
+        } else if self.data.expedition.is_some() {
+            self.trench_landing(i, old[1] - y)
         }
     }
     pub(crate) fn settle(&mut self) {
@@ -247,6 +305,11 @@ impl Game {
             if self.actor().alive() {
                 self.touch();
                 self.landing_burst(i);
+                self.expedition_burst(
+                    self.units[i].feet(),
+                    self.expedition_effect("landing"),
+                    "landing",
+                );
             }
         }
     }

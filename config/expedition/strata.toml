@@ -1,0 +1,16 @@
+# Radii and depths are in world units. The same radius multiplier applies
+# to the second layer below the surface and to a boss's earthen pedestal.
+hard_radius = 0.70
+glint_range = 1.50
+ore_radius = 1.80
+ore_rounds = 3
+nest_size = 2
+fragments_per_relic = 2
+
+# Each row holds a horizontal interval (fraction of map width) and a depth
+# below the local surface. Mirror the pattern and shuffle the finds per room.
+sites = [
+  [0.16, 0.24, 1.10],
+  [0.31, 0.38, 2.00],
+  [0.64, 0.72, 3.25],
+]

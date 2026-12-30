@@ -3,7 +3,8 @@
 # DDT
 
 A turn-based artillery game: angle, power, wind, and a ground that every shell digs away. Clear dungeons full of odd
-monsters with one to three seats, each held by a person or a computer player, or fight one against one.
+monsters with one to three seats, each held by a person or a computer player, set out on an expedition that is different
+every time, or fight one against one.
 
 ![Three against the old tree](docs/images/play.jpg)
 
@@ -11,7 +12,9 @@ What makes it its own game:
 
 - **Every stage has one trick.** The captain is only hard in front. The old tree can be interrupted while it glows.
   Medusa announces when she opens her eyes, so turn your back in time. What a monster does next stands above its head.
-- **Nothing is carried over.** No equipment, no levels. Before each stage everybody picks one of three boosts, a box with
+- **The expedition.** Twelve stops on a map with forks, cards and relics that stack, and a shell that repeats and forks until
+  eighty-one of them are in the air. More below.
+- **Nothing is carried over.** No equipment, no levels that stay. Before each stage everybody picks one of three boosts, a box with
   supplies drops in now and then, and the next run starts from nothing.
 - **The paper plane.** Every third turn, three times a stage, you fly to another place and still have your shot.
 - **You learn to aim.** Only the first piece of the path is shown. The trace of your last shot stays, and the power bar
@@ -19,7 +22,7 @@ What makes it its own game:
 - **Computer players are separate programs.** They get what a person can see and answer over a small text protocol. Write
   one in any language.
 
-There are five dungeons with eighteen stages, each of them normal or hard, and five arenas for one against one. Every
+There are the expedition, five dungeons with eighteen stages, each of them normal or hard, and five arenas for one against one. Every
 fight is recorded and can be watched again. The game speaks English, Chinese and Japanese and starts in the language of
 your Windows. DDT is a working title.
 
@@ -36,9 +39,34 @@ your Windows. DDT is a working title.
 | ![Two islands](docs/images/islands.jpg) | ![A round hill](docs/images/mound.jpg) |
 | One against one on two floating islands | And over a hill you may dig through |
 
+## The expedition
+
+![Eighty-one shells on their way to the cage](docs/images/expedition.jpg)
+
+Choose Expedition on the title, a place to go, and the team. The map shows the next three rows: fights, elites, camps,
+encounters, a boss halfway and one at the end. The whole team gains experience together, and every level offers three cards.
+They belong to schools: volleys, blasts, digging, guarding, frost, flying and healing, four of the seven on each run, and the third
+card of a school brings a big one along. Relics from elites and bosses change what a shell does. Everything stacks, and it is
+meant to get out of hand. With the run it is all gone, and the next one starts from nothing.
+
+The Letter Vault leads down into the dark. A flare lights the way it flies, potions and scrolls only tell what they do when
+you use them, and at the bottom waits a cage that runs away from whoever does not shine on it. Break it, take the amulet, and
+then get out again. The jungle, the temple, the tower and the orchard have rules of their own, Hot Pot mixes them all.
+
+If that is too easy, choose hazards before you leave, as many as you like out of twenty-four. A run can be saved and
+continued later. Computer players take it on as well: three of the example ones get through the Letter Vault about three times
+in ten.
+
+| | |
+|---|---|
+| ![The map](docs/images/route.jpg) | ![An unknown potion](docs/images/potion.jpg) |
+| The way through the Letter Vault, almost at the end | An unknown potion: drink it, or throw it |
+| ![The way out](docs/images/escape.jpg) | ![Three cards](docs/images/choice.jpg) |
+| Out again with the amulet, before the rest catches up | One of three before the first fight, one of them nobody knows yet |
+
 ## Running it (Windows)
 
-Download `DDT-v0.2.0-windows.zip` from the [Releases page](../../releases), unzip it and double-click `ddt-game.exe`. On
+Download `DDT-v0.3.0-windows.zip` from the [Releases page](../../releases), unzip it and double-click `ddt-game.exe`. On
 the title choose Adventures, take a dungeon, then Pick a Team and Start. The first seat is you, the other two are computer
 players. The very first stage may take up to ten seconds to begin, while Windows looks at the new files.
 
@@ -61,6 +89,9 @@ target/release/ddt-game.exe
 | F | Take the paper plane with the next launch |
 | Z X C V | Call to the team: help, attack this, I take the box, wait |
 | P | Skip what is happening, or end the turn |
+| L | Expedition, in the dark: a flare, once a turn and free |
+| I | Expedition: hold to see the cards, the relics and the map |
+| Shift | Expedition: hold for three times the speed |
 | Tab | Hold for a ruler and everybody's health |
 | Esc | Pause |
 

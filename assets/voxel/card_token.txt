@@ -1,0 +1,82 @@
+# Inset centre. Face +Z.
+model card_token
+
+part body
+joint 0 0 0
+pivot 8 8 2
+size 16 16 4
+layer 0
+......zzzz......
+......zzzz......
+......zLLz......
+......zLLz......
+layer 1
+....zzzzzzzz....
+....zzzzzzzz....
+....LLLLLLLL....
+....LLLLLLLL....
+layer 2
+..zzzzzzzzzzzz..
+..zzzzzzzzzzzz..
+..zLLLLLLLLLLz..
+..zLLLLLLLLLLz..
+layer 3
+..zzzzzzzzzzzz..
+..zzzzzzzzzzzz..
+..LLLzzzzzzLLL..
+..LLLzzzzzzLLL..
+layer 4
+.zzzzzz..zzzzzz.
+.zzzzzz..zzzzzz.
+.LLLzzz..zzzLLL.
+.LLLzzz..zzzLLL.
+layer 5
+.zzzzzz..zzzzzz.
+.zzzzzz..zzzzzz.
+.LLzzzz..zzzzLL.
+.LLzzzz..zzzzLL.
+layer 6
+zzzzzz....zzzzzz
+zzzzzz....zzzzzz
+zLLzzz....zzzLLz
+zLLzzz....zzzLLz
+layer 7-8
+zzzzz......zzzzz
+zzzzz......zzzzz
+LLLzz......zzLLL
+LLLzz......zzLLL
+layer 9
+zzzzzz....zzzzzz
+zzzzzz....zzzzzz
+zLLzzz....zzzLLz
+zLLzzz....zzzLLz
+layer 10
+.zzzzzz..zzzzzz.
+.zzzzzz..zzzzzz.
+.LLzzzz..zzzzLL.
+.LLzzzz..zzzzLL.
+layer 11
+.zzzzzz..zzzzzz.
+.zzzzzz..zzzzzz.
+.LLLzzz..zzzLLL.
+.LLLzzz..zzzLLL.
+layer 12
+..zzzzzzzzzzzz..
+..zzzzzzzzzzzz..
+..LLLzzzzzzLLL..
+..LLLzzzzzzLLL..
+layer 13
+..zzzzzzzzzzzz..
+..zzzzzzzzzzzz..
+..zLLLLLLLLLLz..
+..zLLLLLLLLLLz..
+layer 14
+....zzzzzzzz....
+....zzzzzzzz....
+....LLLLLLLL....
+....LLLLLLLL....
+layer 15
+......zzzz......
+......zzzz......
+......zLLz......
+......zLLz......

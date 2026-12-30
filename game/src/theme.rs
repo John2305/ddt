@@ -1,6 +1,19 @@
 //! Atmosphere palettes and local model finish.
 use bevy::prelude::*;
 
+/// Keep attachments in the run's school order, even after several drafts.
+pub fn schools(g: &ddt_core::Game) -> Vec<&str> {
+    let Some(e) = g.data.expedition.as_deref() else {
+        return Vec::new();
+    };
+    e.schools
+        .iter()
+        .filter(|s| e.school_counts.get(*s).copied().unwrap_or(0) > 0)
+        .map(String::as_str)
+        .take(4)
+        .collect()
+}
+
 #[derive(Clone, Copy, PartialEq, Eq, Default, Debug)]
 pub enum WorldStyle {
     #[default]
@@ -33,6 +46,9 @@ pub struct Light {
     pub below: Vec3,
     pub clouds: f32,
     pub wind: f32,
+    pub night: f32,
+    pub bleach: f32,
+    pub transfer: f32,
 }
 impl WorldStyle {
     pub fn of(name: &str) -> Self {
@@ -110,6 +126,9 @@ impl WorldStyle {
             below: Vec3::new(0.39, 0.29, 0.38),
             clouds: 0.14,
             wind: wind * 0.025,
+            night: 0.,
+            bleach: 0.,
+            transfer: 0.,
         }
     }
 }
@@ -136,6 +155,44 @@ pub struct Theme {
     pub mote: String,
     pub density: f32,
     pub fog: u32,
+    pub deep_room: bool,
+    pub strata: Strata,
+}
+
+#[derive(Clone, Copy)]
+pub struct Strata {
+    pub soil: [u32; 4],
+    pub seam: [u32; 4],
+}
+impl Default for Strata {
+    fn default() -> Self {
+        Self {
+            soil: [0x955b43, 0x694553, 0x47435c, 0x283654],
+            seam: [0xc19059, 0x975d51, 0x685774, 0x375777],
+        }
+    }
+}
+impl Strata {
+    fn load() -> Self {
+        let mut palette = Self::default();
+        let path = crate::voxel::assets().join("themes/expedition.toml");
+        if let Some(data) = std::fs::read_to_string(path)
+            .ok()
+            .and_then(|s| s.parse::<toml::Table>().ok())
+            && let Some(depth) = data.get("depth")
+        {
+            for (key, row) in [("soil", &mut palette.soil), ("seam", &mut palette.seam)] {
+                if let Some(colors) = depth.get(key).and_then(|v| v.as_array()) {
+                    for (dst, src) in row.iter_mut().zip(colors) {
+                        if let Some(c) = src.as_integer() {
+                            *dst = c as u32;
+                        }
+                    }
+                }
+            }
+        }
+        palette
+    }
 }
 fn real(n: &toml::Value) -> Option<f32> {
     n.as_float()
@@ -275,6 +332,55 @@ impl Theme {
             fog: air("fog")
                 .and_then(|v| v.as_integer())
                 .unwrap_or(p.hills as i64) as u32,
+            deep_room: false,
+            strata: default(),
+        }
+    }
+    pub fn expedition(&mut self, g: &ddt_core::Game) {
+        self.deep_room = g.map().params.get("deep") == Some(&1.);
+        if self.deep_room {
+            self.strata = Strata::load();
+        }
+        if self.world == "suits" {
+            self.grass.clear();
+            self.buried.clear();
+            let royal = g.units.iter().find_map(|u| u.kind.strip_prefix("king_"));
+            for layer in &mut self.layers {
+                for (name, p) in &mut layer.items {
+                    if name == "card_lamp" {
+                        p.y -= 1.62;
+                    }
+                    if let Some(suit) = royal
+                        && name == "card_house"
+                        && (p.x - 12.).abs() < 3.
+                    {
+                        *name = format!("card_palace_{suit}");
+                        p.z = 3.58;
+                    }
+                }
+            }
+        }
+        if self.world == "letters" {
+            let escape = g.map().name == "escape";
+            let wide = g.ground.span() as f32 / 24.;
+            for layer in &mut self.layers {
+                layer.items.retain_mut(|(name, p)| {
+                    // The escape has its own lit stair. Keep the alcoves
+                    // dark there, and spread the piers across the wider vault.
+                    if name == "stairs_gt" || escape && name == "torch" {
+                        return false;
+                    }
+                    if layer.z > -20. && wide > 1. {
+                        p.x *= wide;
+                    }
+                    true
+                });
+            }
+            if escape {
+                self.density = 0.;
+                self.palette.zenith = 0x090d21;
+                self.palette.horizon = 0x202a47;
+            }
         }
     }
     // Open the view beyond the tree's rows of marked lanes. The final

@@ -1,0 +1,161 @@
+# Append entries to preserve draft order. Distance values are hundredths of a unit.
+
+[[cards]]
+id = "letters_potion_firefly"
+rarity = "common"
+title = "萤粉露"
+description = "照明弹光带半径加 0.35 距，每颗命中多打 8 点。"
+school = "volley"
+effects = { flare_radius = 35, hit = 8 }
+
+[[cards]]
+id = "letters_potion_tar"
+rarity = "common"
+title = "墨沥"
+description = "苦药。喝下后每回合少 12 体力。"
+school = "flight"
+effects = { stamina = -12 }
+
+[[cards]]
+id = "letters_potion_night"
+rarity = "common"
+title = "夜眼水"
+description = "身边视野加 1 距，单发炮伤加 18%。"
+school = "blast"
+effects = { sight = 100, single_pct = 18 }
+
+[[cards]]
+id = "letters_potion_shell"
+rarity = "common"
+title = "硬皮浆"
+description = "每关开场得 100 盾，把受伤的 20% 存进下一炮。"
+school = "guard"
+effects = { shield = 100, return_pct = 20 }
+
+[[cards]]
+id = "letters_potion_sand"
+rarity = "common"
+title = "落砂剂"
+description = "坑半径加 0.25 距，怪每陷深 1 距多挨 24 点。"
+school = "dig"
+effects = { crater = 25, depth = 24 }
+
+[[cards]]
+id = "letters_potion_numb"
+rarity = "common"
+title = "麻舌汁"
+description = "苦药。喝下后炮伤减 15%。"
+school = "frost"
+effects = { damage_pct = -15 }
+
+[[cards]]
+id = "letters_potion_milk"
+rarity = "common"
+title = "月乳"
+description = "治疗弹多回 80 血，身边视野加 0.6 距。"
+school = "heal"
+effects = { heal = 80, sight = 60 }
+
+[[cards]]
+id = "letters_scroll_moth"
+rarity = "uncommon"
+title = "飞蛾卷"
+description = "三叉少耗 10 体力，除牢笼战外，照明弹多亮 1 轮。"
+school = "volley"
+effects = { fork_cost = -10, flare_turns = 1 }
+
+[[cards]]
+id = "letters_scroll_bell"
+rarity = "uncommon"
+title = "鸣钟卷"
+description = "撞墙裂出的碎片每片打 55 点，爆炸半径加 0.2 距。"
+school = "blast"
+effects = { split = 55, blast = 20 }
+
+[[cards]]
+id = "letters_scroll_jailer"
+rarity = "common"
+title = "守门卷"
+description = "替队友扛 20% 伤害，照明弹光带半径加 0.4 距。"
+school = "guard"
+effects = { guard_pct = 20, flare_radius = 40 }
+
+[[cards]]
+id = "letters_scroll_stair"
+rarity = "uncommon"
+title = "断阶卷"
+description = "向外推怪 0.7 距，怪掉进沟里再挨 80 点。"
+school = "dig"
+effects = { push = 70, fall_hit = 80 }
+
+[[cards]]
+id = "letters_scroll_frost"
+rarity = "common"
+title = "寒灯卷"
+description = "冰弹冻结半径加 0.6 距，照明弹光带半径加 0.3 距。"
+school = "frost"
+effects = { ice_radius = 60, flare_radius = 30 }
+
+[[cards]]
+id = "letters_scroll_owl"
+rarity = "uncommon"
+title = "夜枭卷"
+description = "每关多飞 1 次，身边视野加 0.9 距。"
+school = "flight"
+effects = { planes = 1, sight = 90 }
+
+[[cards]]
+id = "letters_scroll_salves"
+rarity = "rare"
+title = "裹伤卷"
+description = "治疗时给目标 90 盾，除牢笼战外，照明弹多亮 1 轮。"
+school = "heal"
+effects = { ward = 90, flare_turns = 1 }
+
+[[relics]]
+id = "letters_moth"
+title = "灯蛾"
+description = "照明弹光带半径加 0.55 距。"
+effects = { flare_radius = 55 }
+
+[[relics]]
+id = "letters_wick"
+title = "长明芯"
+description = "除牢笼战外，照明弹多亮 2 轮。"
+effects = { flare_turns = 2 }
+
+[[relics]]
+id = "letters_prism"
+title = "三棱镜"
+description = "照明弹光带半径加 0.25 距，三叉少耗 10 体力。"
+effects = { flare_radius = 25, fork_cost = -10 }
+
+[[relics]]
+id = "letters_buckle"
+title = "笼门扣"
+description = "把受伤的 25% 存进下一炮，单发炮伤加 20%。"
+effects = { return_pct = 25, single_pct = 20 }
+
+[[relics]]
+id = "letters_gutter"
+title = "滴蜡盘"
+description = "身边视野加 0.5 距，每关开场得 110 盾。"
+effects = { sight = 50, shield = 110 }
+
+[[relics]]
+id = "letters_crease"
+title = "旧书签"
+description = "连发少耗 6 体力，每颗命中多叠 1 印，满 15 印引爆。"
+effects = { mark = 1, double_cost = -6 }
+
+[[relics]]
+id = "letters_glass"
+title = "猫眼珠"
+description = "身边视野加 1.25 距。"
+effects = { sight = 125 }
+
+[[relics]]
+id = "letters_map"
+title = "折角图"
+description = "每关多飞 1 次，除牢笼战外，照明弹多亮 1 轮。"
+effects = { planes = 1, flare_turns = 1 }

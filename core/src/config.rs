@@ -221,6 +221,7 @@ pub struct Dungeon {
 #[derive(Clone, Debug)]
 pub struct Data {
     pub hard: bool,
+    pub expedition: Option<Box<crate::Expedition>>,
     pub r: Rules,
     pub monsters: BTreeMap<String, Monster>,
     pub dungeon: Dungeon,
@@ -240,6 +241,12 @@ pub(crate) fn folder() -> &'static Path {
         here
     }
 }
+
+/// One file of the expedition settings.
+pub(crate) fn expedition(name: &str) -> std::path::PathBuf {
+    folder().join("expedition").join(name)
+}
+
 fn parse<T: serde::de::DeserializeOwned>(path: &Path, text: &str) -> Result<T, String> {
     toml::from_str(text).map_err(|e| {
         let message = e.message();
@@ -258,7 +265,7 @@ fn parse<T: serde::de::DeserializeOwned>(path: &Path, text: &str) -> Result<T, S
         format!("{}: {e}", path.display())
     })
 }
-fn read<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T, String> {
+pub(crate) fn read<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T, String> {
     let text = fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
     parse(path, &text)
 }
@@ -278,8 +285,14 @@ impl Move {
     }
 }
 impl Data {
+    pub(crate) fn check_stage(&self, map: &Stage) -> Result<(), String> {
+        validation::stage(self, map, false)
+    }
     pub fn isolate(&mut self, n: usize) -> Result<(), String> {
         if n > 0 {
+            if self.expedition.is_some() {
+                return Err("cannot isolate one room of an expedition".into());
+            }
             let s = self
                 .dungeon
                 .stages
@@ -346,6 +359,7 @@ impl Data {
         let dungeon = root.join("dungeons").join(format!("{name}.toml"));
         let data = Self {
             hard: false,
+            expedition: None,
             r,
             monsters,
             dungeon: read(&dungeon)?,

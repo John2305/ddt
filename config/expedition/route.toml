@@ -1,0 +1,198 @@
+# Each theme names a source stage for its floor material, two boss pools
+# and a group of autonomous monsters. Mixed draws from all of the themes.
+width = 24
+headroom = 9
+# Destructible layers from the bottom up, below the local topsoil.
+layers = ["ore", "bone", "stone"]
+bedrock = 1.0
+pedestal_percent = 17
+# 0 = none, 1 is reserved for flying monsters, 2 = bridge, 3 = fill, 4 = dig.
+trench = [0, 0, 0, 2, 3, 4]
+
+# Repeated entries are weights. The arrival room has no modifier.
+modifiers = ["", "", "", "", "calm", "light", "grace", "crates"]
+players = [12, 10.5, 13.5]
+opening_x = [5.5, 18.5, 3.2, 20.8, 7.7, 16.3, 4.35, 19.65]
+# One row per round starting with round two. Alternate the entry points.
+wave_x = [[1.85, 22.15, 8.85], [6.6, 17.4, 15.15], [8.85, 15.15, 1.85], [2.4, 21.6, 6.6], [7.2, 16.8, 14.9]]
+
+# Counts and per_wave are ordered solo, duo, trio. A smaller party takes
+# just the first counts entries of line. One pool per reinforcement round.
+# Both lines and waves draw each individual independently from its pool.
+battle = [
+  { counts=[2,3,4], line=["scout","scout","runner","scout"], per_wave=[1,1,2], waves=["scout"] },
+  { counts=[2,3,4], line=["scout","runner","shot","scout"], per_wave=[1,1,2], waves=["scout","runner"] },
+  { counts=[2,4,5], line=["scout","runner","shot","aid","scout"], per_wave=[1,2,2], waves=["pack","runner"] },
+  { counts=[3,4,5], line=["guard","scout","shot","aid","runner"], per_wave=[1,2,2], waves=["runner","pack","runner"] },
+  { counts=[3,5,6], line=["guard","runner","shot","aid","scout","runner"], per_wave=[1,2,2], waves=["pack","runner","pack","runner"] },
+  { counts=[4,5,6], line=["guard","scout","shot","aid","runner","guard"], per_wave=[1,2,3], waves=["runner","pack","shot","runner"] },
+]
+elite = [
+  { counts=[3,4,5], line=["guard","runner","shot","scout","scout"], per_wave=[1,2,2], waves=["scout","pack"] },
+  { counts=[3,5,6], line=["guard","runner","aid","shot","scout","runner"], per_wave=[1,2,2], waves=["runner","pack","runner"] },
+  { counts=[4,5,6], line=["champion","scout","aid","shot","guard","runner"], per_wave=[1,2,3], waves=["pack","runner","pack","runner"] },
+  { counts=[4,6,7], line=["champion","guard","shot","aid","scout","runner","shot"], per_wave=[2,2,3], waves=["runner","pack","volley","pack"] },
+  { counts=[5,6,8], line=["champion","guard","shot","aid","runner","scout","guard","runner"], per_wave=[2,2,3], waves=["runner","pack","volley","pack","runner"] },
+]
+
+# A variant has the exact base stats and moves of an autonomous combatant,
+# plus the model of a local creature. This leaves escorts and traps intact
+# in their original dungeons. No changes to the original monster entries.
+[variants]
+letter_slinger = { base="pitcher", skin="leprechaun", title="投石手 L" }
+letter_fuse = { base="spark", skin="nymph", title="爆破手 N" }
+jungle_guard = { base="hob", skin="captain", title="甲虫卫士" }
+jungle_knight = { base="orc", skin="old_tree", title="树根勇士" }
+temple_beetle = { base="crawler", skin="beetle", title="巡石虫" }
+temple_mud = { base="spark", skin="mudling", title="爆泥娃" }
+temple_slinger = { base="pitcher", skin="slinger", title="守庙弹弓手" }
+temple_guard = { base="hob", skin="younger", title="石杵卫士" }
+temple_knight = { base="orc", skin="elder", title="巨岩卫士" }
+tower_drop = { base="crawler", skin="glob_small", title="小胶滴" }
+tower_slinger = { base="pitcher", skin="glob_mid", title="吐石胶" }
+tower_guard = { base="hob", skin="warden", title="巡塔卫士" }
+orchard_bud = { base="crawler", skin="fruit_up", title="地果芽" }
+orchard_fuse = { base="spark", skin="fruit_down", title="爆裂果" }
+orchard_slinger = { base="pitcher", skin="crown", title="投核树" }
+orchard_guard = { base="hob", skin="roller", title="铁皮果" }
+orchard_knight = { base="orc", skin="roller", title="重锤果" }
+
+[themes.letters]
+rule = "darkness"
+source = "ambush"
+middle = ["medusa"]
+last = ["mirror"]
+[themes.letters.pools]
+scout = ["snake"]
+runner = ["snake", "bat"]
+shot = ["letter_slinger"]
+aid = ["bat", "letter_slinger"]
+pack = ["snake", "bat", "letter_fuse", "letter_slinger"]
+guard = ["hob", "orc"]
+champion = ["orc", "hob"]
+volley = ["letter_slinger", "bat", "letter_fuse"]
+
+[themes.jungle]
+rule = "growth"
+source = "swarm"
+middle = ["shell"]
+last = ["grove"]
+[themes.jungle.pools]
+scout = ["crawler"]
+runner = ["crawler", "spark"]
+shot = ["pitcher"]
+aid = ["pitcher", "spark"]
+pack = ["crawler", "spark", "pitcher"]
+guard = ["jungle_guard"]
+champion = ["jungle_knight", "jungle_guard"]
+volley = ["pitcher", "spark"]
+
+[themes.temple]
+rule = "gravity"
+source = "brothers"
+middle = ["brothers"]
+last = ["drake"]
+[themes.temple.pools]
+scout = ["temple_beetle"]
+runner = ["temple_beetle", "temple_mud"]
+shot = ["temple_slinger"]
+aid = ["temple_slinger", "temple_mud"]
+pack = ["temple_beetle", "temple_mud", "temple_slinger"]
+guard = ["temple_guard"]
+champion = ["temple_knight", "temple_guard"]
+volley = ["temple_slinger", "temple_mud"]
+
+[themes.tower]
+rule = "clock"
+source = "choir"
+middle = ["clock"]
+last = ["heart"]
+[themes.tower.pools]
+scout = ["tower_drop"]
+runner = ["tower_drop", "tower_slinger"]
+shot = ["tower_slinger"]
+aid = ["chanter"]
+pack = ["tower_drop", "tower_slinger"]
+guard = ["tower_guard"]
+champion = ["glob_small", "tower_guard"]
+volley = ["tower_slinger", "tower_drop"]
+
+[themes.orchard]
+rule = "rebirth"
+source = "crown"
+middle = ["roller"]
+last = ["crown"]
+[themes.orchard.pools]
+scout = ["orchard_bud"]
+runner = ["orchard_bud", "orchard_fuse"]
+shot = ["orchard_slinger"]
+aid = ["orchard_slinger", "orchard_fuse"]
+pack = ["orchard_bud", "orchard_fuse", "orchard_slinger"]
+guard = ["orchard_guard"]
+champion = ["orchard_knight", "orchard_guard"]
+volley = ["orchard_slinger", "orchard_fuse"]
+
+[[arenas]]
+name = "ridge"
+ground = 3
+title = "中央高地"
+hint = "站在坡顶能看清两侧。先解决爬上坡的敌人，留意从坡脚赶来的援军。"
+shapes = [
+  {kind="hill", x=7, y=3, width=10, height=1.2},
+  {kind="noise", x=1, width=22, height=0.10, wavelength=1.6, mirror=true},
+]
+
+[[arenas]]
+name = "terraces"
+ground = 3
+title = "双阶"
+hint = "两端的石阶挖不动。敌人下台阶时会靠拢，朝它们的落脚处开炮。"
+blocks = [[0,3,3,0.6,2], [21,3,3,0.6,2]]
+shapes = [
+  {kind="steps", x=3, y=3, width=4, height=0.6, count=4, tile=2, reverse=true},
+  {kind="steps", x=17, y=3, width=4, height=0.6, count=4, tile=2},
+]
+
+[[arenas]]
+name = "arches"
+ground = 12
+deep = true
+title = "拱背巷"
+hint = "越过拱顶打后排，或用 45° 连发开沟。厚土底有石层，亮点下埋着东西。"
+shapes = [
+  {kind="hill", x=4.5, y=12, width=5, height=1.25},
+  {kind="hill", x=14.5, y=12, width=5, height=1.25},
+]
+
+[[arenas]]
+name = "gallery"
+ground = 3
+title = "偏廊"
+hint = "右边的高台可以打碎。把敌人留在斜坡上，再从高处往下打。"
+shapes = [
+  {kind="slope", x=13, y=3, width=6, height=1.5},
+  {kind="rect", x=19, y=3, width=4.3, height=1.5},
+]
+
+[[arenas]]
+name = "furrows"
+ground = 3
+title = "果垄"
+hint = "弹坑能削平果垄。让敌人挤到垄间，再朝中间开炮。"
+shapes = [
+  {kind="hill", x=1, y=3, width=4, height=0.65},
+  {kind="hill", x=6, y=3, width=4, height=0.75},
+  {kind="hill", x=14, y=3, width=4, height=0.75},
+  {kind="hill", x=19, y=3, width=4, height=0.65},
+]
+
+[[arenas]]
+name = "hollow"
+ground = 12
+deep = true
+title = "矿脉深处"
+hint = "45° 连发挖得深。65° 三叉会散成三个坑，戴束口环让弹坑连成沟。"
+shapes = [
+  {kind="pit", x=6.7, y=12, width=3.5, height=0.5},
+  {kind="pit", x=13.8, y=12, width=3.5, height=0.5},
+]

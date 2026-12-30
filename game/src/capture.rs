@@ -1,6 +1,7 @@
 //! Deterministic, silent display fixture. No window or audio plugin.
 mod journey;
 mod survey;
+mod trail;
 mod walkthrough;
 use crate::{
     Client, State,
@@ -34,7 +35,10 @@ type Script = Vec<(f64, KeyCode, f64)>;
 #[derive(Resource)]
 struct Film {
     journey: journey::Journey,
+    album: Option<trail::Album>,
     mouse: bool,
+    aim_at: Option<f64>,
+    omitted: u32,
     skip_after: Option<f64>,
     survey: Option<survey::Survey>,
     field: Option<bool>,
@@ -131,6 +135,7 @@ pub(super) fn scene(name: &str, dir: &str, stage: usize) -> Result<(Client, Scri
                         (0.8, ArrowDown),
                         (1.0, ArrowDown),
                         (1.2, ArrowDown),
+                        (1.34, ArrowDown),
                         (1.5, Enter),
                         (2.1, ArrowUp),
                         (2.3, ArrowUp),
@@ -169,6 +174,7 @@ pub(super) fn scene(name: &str, dir: &str, stage: usize) -> Result<(Client, Scri
                         (0.6, ArrowDown),
                         (0.8, ArrowDown),
                         (1., ArrowDown),
+                        (1.09, ArrowDown),
                         (1.18, Enter),
                         (1.95, ArrowLeft),
                         (2.23, ArrowDown),
@@ -847,11 +853,24 @@ fn press(
     state: Res<State>,
     mut film: ResMut<Film>,
     mut step: ResMut<TimeUpdateStrategy>,
+    mut mixer: ResMut<crate::view::sound::Mixer>,
     mut keys: MessageWriter<KeyboardInput>,
     mut cameras: Query<&mut Camera>,
 ) {
     if film.shown < WARM {
         return;
+    }
+    if film.shown == WARM && film.omitted > 0 {
+        // No input is discarded. Run the same controller and mixer at the
+        // recorded frame rate, then leave five seconds for the camera to settle.
+        let keys = ButtonInput::default();
+        let mut c = state.0.lock().unwrap();
+        let dt = Duration::from_secs_f64(1. / film.rate).as_secs_f64();
+        for _ in 0..film.omitted {
+            c.drive(&keys, Vec2::ZERO, 0., dt)
+                .expect("Replay seek failed");
+            let _ = mixer.render_step(&c, dt);
+        }
     }
     // Nothing is drawn on the way to the first picture.
     let near = film.clock + 3. / film.rate >= film.from;
@@ -865,6 +884,20 @@ fn press(
     *step = TimeUpdateStrategy::ManualDuration(Duration::from_secs_f64(dt));
     film.clock += dt;
     let now = film.clock;
+    if let Some(album) = &film.album
+        && (film.shown - WARM) % trail::STRIDE == 0
+        && film.ordered < film.frames
+    {
+        let mut c = state.0.lock().unwrap();
+        let held = album
+            .seek(&mut c, film.ordered as usize)
+            .expect("Replay still");
+        let end = now + (trail::STRIDE - 1) as f64 * dt;
+        if let Some(key) = held {
+            film.script
+                .extend([(now, key, true), (end + dt * 0.5, key, false)]);
+        }
+    }
     if let Some(mut survey) = film.survey.take() {
         let mut client = state.0.lock().unwrap();
         if let Some(key) = survey
@@ -883,7 +916,7 @@ fn press(
     }
     if film.mouse {
         const CLICKS: &[(f64, f32, f32)] = &[
-            (0.72, 224., 442.),
+            (0.72, 224., 460.),
             (1.33, 423., 201.),
             (1.78, 421., 277.),
             (2.16, 435., 352.),
@@ -911,6 +944,9 @@ fn press(
             let down = now - t < dt;
             client.pointer.set(Some(Vec2::new(x, y)), down, down);
         }
+    }
+    if let Some(start) = film.aim_at {
+        trail::mouse_aim(&mut state.0.lock().unwrap(), now - start, dt);
     }
     if let Some(plane) = film.field
         && let Some(next) = walkthrough::play(&state.0.lock().unwrap(), now, plane)
@@ -980,7 +1016,7 @@ fn capture(
     let running = film.shown > WARM && film.clock >= film.from;
     if running {
         film.passed += 1;
-        let (frame, seconds) = (film.passed, film.clock);
+        let (frame, seconds) = (film.passed, film.clock + film.omitted as f64 / film.rate);
         if film
             .journey
             .observe(&state.0.lock().unwrap(), frame, seconds)
@@ -1083,10 +1119,43 @@ pub fn run(args: &[String]) -> Result<(), String> {
     let name = args.first().expect("Name a scene").clone();
 
     let number = |name: &str| option(name).map(|v| v.parse::<f64>().expect("A number"));
-    let (mut session, mut script, from) = if name == "replay" || name == "result" {
+    let album = if name == "album" {
+        if args
+            .iter()
+            .any(|s| matches!(s.as_str(), "--raw" | "--save" | "--bench"))
+        {
+            return Err("The album only exports stills".into());
+        }
+        Some(trail::Album::new(option("--replay"), option("--shots"))?)
+    } else {
+        None
+    };
+    let (mut session, mut script, from) = if album.is_some() {
+        (Client::new(&ddt_core::Rules::default()), Vec::new(), 0.)
+    } else if name == "expedition" {
+        let mut client = Client::load_front();
+        let seed = option("--seed")
+            .unwrap_or_else(|| "810013".into())
+            .parse()
+            .map_err(|_| "Invalid seed")?;
+        let script = trail::departure(
+            &mut client,
+            option("--theme").as_deref().unwrap_or("letters"),
+            seed,
+            args.iter().any(|x| x == "--bots"),
+            args.iter().any(|x| x == "--save"),
+        )?;
+        (client, script, 0.)
+    } else if matches!(name.as_str(), "replay" | "result" | "timings" | "cadence") {
         let mut client = Client::new(&ddt_core::Rules::default());
         let file = option("--replay").ok_or("Specify --replay and a tape file")?;
         client.replay(&file, number("--speed").unwrap_or(1.).clamp(1., 4.) as u32)?;
+        if name == "cadence" {
+            return trail::cadence(&mut client);
+        }
+        if name == "timings" {
+            return trail::inspect(&mut client);
+        }
         if name == "result" {
             use KeyCode::*;
             // Replay the original actions and automatic turns through the live
@@ -1099,7 +1168,16 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 if client.show.is_some() {
                     keys.press(KeyP)
                 }
-                client.tick(&keys, false, Vec2::ZERO, 0., 6.)?;
+                let dt = if client
+                    .mode
+                    .as_ref()
+                    .is_some_and(|m| m.game().result.is_some())
+                {
+                    0.
+                } else {
+                    6.
+                };
+                client.tick(&keys, false, Vec2::ZERO, 0., dt)?;
             }
             if client.menu.page != crate::Page::Result {
                 return Err("Missing result".into());
@@ -1112,13 +1190,26 @@ pub fn run(args: &[String]) -> Result<(), String> {
             }
             (
                 client,
-                vec![(1.44, ArrowLeft, 1.53), (1.95, Enter, 2.02)],
+                if args.iter().any(|s| s == "--still") {
+                    vec![]
+                } else {
+                    vec![(1.44, ArrowLeft, 1.53), (1.95, Enter, 2.02)]
+                },
                 0.,
             )
         } else {
             let stage = number("--stage").unwrap_or(1.) as usize;
             let turn = number("--turn").unwrap_or(0.) as u64;
-            if stage > 1 || turn > 0 {
+            let (cue, prompt) = (option("--cue"), option("--prompt"));
+            if cue.is_some() || prompt.is_some() || option("--stop").is_some() {
+                trail::seek(
+                    &mut client,
+                    cue.as_deref(),
+                    prompt.as_deref(),
+                    number("--stop").unwrap_or(1.) as usize,
+                    number("--nth").unwrap_or(1.) as usize,
+                )?;
+            } else if stage > 1 || turn > 0 {
                 journey::seek(&mut client, stage, turn)?;
             }
             (client, vec![], 0.)
@@ -1227,6 +1318,19 @@ pub fn run(args: &[String]) -> Result<(), String> {
             script.push((t + 0.046, key, t + 0.089));
         }
     }
+    if let Some(page) = number("--journal") {
+        script.push((0., session.menu.prefs.keys.0[18], 30.));
+        for i in 0..(page as usize).saturating_sub(1).min(50) {
+            let t = 0.15 + 0.15 * i as f64;
+            script.push((t, session.menu.prefs.keys.0[1], t + 0.052));
+        }
+    }
+    if args.iter().any(|s| s == "--ruler") {
+        script.push((0., session.menu.prefs.keys.0[7], 30.));
+    }
+    if let Some(t) = number("--hurry-at") {
+        script.push((t, session.menu.prefs.keys.0[19], t + 30.));
+    }
     if let Some(t) = number("--skip-at") {
         script.push((t, KeyCode::KeyP, t + 0.046));
     }
@@ -1254,11 +1358,35 @@ pub fn run(args: &[String]) -> Result<(), String> {
         None
     };
     let opening = matches!(name.as_str(), "opening" | "field" | "remap_all");
-    let film = Film {
+    let jump = option("--jump-frames")
+        .map(|n| n.parse::<u32>())
+        .transpose()
+        .map_err(|_| "Expected a frame number")?
+        .unwrap_or(0);
+    let rate = number("--rate").unwrap_or(30.);
+    if jump > 0
+        && (name != "replay"
+            || !script.is_empty()
+            || option("--at").is_some()
+            || option("--skip-after").is_some()
+            || jump >= 1_000_000
+            || !(1.0..=240.).contains(&rate))
+    {
+        return Err("--jump-frames requires a plain replay and valid frame rate".into());
+    }
+    let omitted = jump.saturating_sub((5. * rate) as u32);
+    let mut film = Film {
+        omitted,
+        album,
         journey: journey::Journey {
             stop: args.iter().any(|v| v == "--until-result"),
             trace,
             ..default()
+        },
+        aim_at: if name == "expedition" && args.iter().any(|a| a == "--mouse-aim") {
+            Some(script.iter().map(|v| v.2).fold(0., f64::max) + 0.40)
+        } else {
+            None
         },
         mouse: name == "mouse",
         skip_after: number("--skip-after"),
@@ -1268,9 +1396,13 @@ pub fn run(args: &[String]) -> Result<(), String> {
             .into_iter()
             .flat_map(|(a, k, b)| [(a, k, true), (b, k, false)])
             .collect(),
-        from: number("--at").unwrap_or(from),
+        from: if jump == 0 {
+            number("--at").unwrap_or(from)
+        } else {
+            ((jump - omitted) as f64 + 0.5) / rate
+        },
         frames: number("--frames").unwrap_or(1.) as u32,
-        rate: number("--rate").unwrap_or(30.),
+        rate,
         every: number("--every").unwrap_or(1.).max(1.) as u32,
         raw: if args.iter().any(|a| a == "--raw") {
             Some(
@@ -1295,6 +1427,12 @@ pub fn run(args: &[String]) -> Result<(), String> {
         times: vec![],
         bench: number("--bench").unwrap_or_default() as usize,
     };
+    if let Some(book) = film.album.as_ref() {
+        film.frames = book.len() as u32;
+        film.from = (trail::STRIDE as f64 - 0.5) / 60.;
+        film.rate = 60.;
+        film.every = trail::STRIDE;
+    }
     let settings = WgpuSettings {
         // Match the desktop renderer on a card. Software uses WARP.
         backends: if on_card() && !args.iter().any(|a| a == "--dx12") {

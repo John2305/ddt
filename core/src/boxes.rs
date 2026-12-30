@@ -63,6 +63,10 @@ impl Game {
             );
             return;
         };
+        self.expedition_bite(i);
+        if !self.units[i].alive() {
+            return;
+        }
         let value = self.r().boxes[&item.kind];
         let u = &mut self.units[i];
         match item.kind.as_str() {

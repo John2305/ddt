@@ -1,3 +1,5 @@
+mod breakout;
+mod expedition;
 mod letters;
 mod orchard;
 mod sample;
@@ -56,14 +58,23 @@ fn main() {
                 rules = serde_json::from_value(msg["rules"].clone()).unwrap();
                 println!("{}", json!({"type":"ready","name":"Basic","version":"0.1"}))
             }
-            Some("choose") => println!("{}", json!({"type":"choose","index":0})),
+            Some("stage") if msg["rules"].is_object() => {
+                if let Ok(next) = serde_json::from_value(msg["rules"].clone()) {
+                    rules = next;
+                }
+            }
+            Some("choose") => {
+                let index = expedition::choose_message(&msg);
+                println!("{}", json!({"type":"choose","index":index}))
+            }
             Some("turn") => {
                 let mut turn: Turn = serde_json::from_value(msg.clone()).unwrap();
                 turn.ignore = ignore.clone();
-                let action = aim_error(decide(&turn, &rules), &turn, &rules);
+                let step = turn.step;
+                let action = bot_action(turn, &rules);
                 println!(
                     "{}",
-                    json!({"type":"do","turn_id":msg["turn_id"],"step":turn.step,"action":action})
+                    json!({"type":"do","turn_id":msg["turn_id"],"step":step,"action":action})
                 )
             }
             Some("match_end") => break,
@@ -90,7 +101,22 @@ fn aim_error(mut action: Action, t: &Turn, r: &Rules) -> Action {
     action
 }
 
+fn bot_action(mut t: Turn, r: &Rules) -> Action {
+    // A flare does not use the opening move in the dungeon policies.
+    if t.progress["expedition"]["flared"] == true {
+        t.step = t.step.saturating_sub(1);
+    }
+    aim_error(decide(&t, r), &t, r)
+}
+
 fn decide(t: &Turn, r: &Rules) -> Action {
+    if t.error.is_none() && t.actors[t.you].alive() && t.progress["expedition"].is_object() {
+        return expedition::decide(t, r, &t.progress["expedition"]);
+    }
+    decide_base(t, r)
+}
+
+fn decide_base(t: &Turn, r: &Rules) -> Action {
     let me = &t.actors[t.you];
     if t.error.is_some() {
         return Action::Skip;
@@ -275,6 +301,13 @@ fn decide(t: &Turn, r: &Rules) -> Action {
     let mut best = None;
     let mut closest_gap = f64::INFINITY;
     let mut arcs = candidates(r, me, t.wind, aim);
+    if me.status("lob") > 0 {
+        // Score the trajectory we can actually fire, including narrow angle locks.
+        let [lo, hi] = me.angle_limits(r);
+        for (_, angle, _) in &mut arcs {
+            *angle = (*angle).clamp(lo, hi);
+        }
+    }
     // In a duel, vary the arc when a low shot really can reach the body.
     // Wind and turn are public, and both seats use the same selection rule.
     if t.progress["goal"] == "duel"

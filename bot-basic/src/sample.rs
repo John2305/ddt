@@ -12,10 +12,13 @@ pub(super) fn snapshot(g: &Game, ignore: &str) -> Turn {
         wind: g.wind,
         order: g.order(),
         actors: g.units[..g.seats].to_vec(),
-        monsters: g.units[g.seats..]
+        monsters: g
+            .units
             .iter()
-            .filter(|a| a.alive() && a.visible())
-            .cloned()
+            .enumerate()
+            .skip(g.seats)
+            .filter(|(i, a)| a.alive() && g.exposed(*i))
+            .map(|(_, a)| a.clone())
             .collect(),
         boxes: g.boxes.clone(),
         // Skip the protocol encoding round trip for in-process trials.
@@ -25,23 +28,120 @@ pub(super) fn snapshot(g: &Game, ignore: &str) -> Turn {
     }
 }
 pub(super) fn run(args: &[String]) {
-    let _ = trial(args);
+    if let Err(e) = trial(args) {
+        eprintln!("{e}");
+        std::process::exit(1);
+    }
 }
 
-fn trial(args: &[String]) -> Vec<(usize, usize)> {
+struct SampleOptions<'a> {
+    hard: bool,
+    theme: Option<&'a str>,
+    curses: Vec<String>,
+    specs: Vec<&'a str>,
+    variant: Option<&'a str>,
+}
+
+fn sample_options<'a>(name: &str, args: &'a [String]) -> Result<SampleOptions<'a>, String> {
+    let mut hard = false;
+    let mut theme = None;
+    let mut variant = None;
+    let mut curses = Vec::new();
+    let mut specs = Vec::new();
+    let mut args = args.iter();
+    while let Some(arg) = args.next() {
+        match arg.as_str() {
+            "--hard" if name == "expedition" => return Err("use --curses for expeditions".into()),
+            "--hard" => hard = true,
+            "--theme" | "--curses" | "--boss-rule" if name != "expedition" => {
+                return Err(format!("{arg} requires expedition"));
+            }
+            "--boss-rule" if variant.is_some() => return Err("duplicate --boss-rule".into()),
+            "--boss-rule" => {
+                variant = Some(
+                    args.next()
+                        .filter(|v| !v.starts_with("--"))
+                        .ok_or("missing --boss-rule")?
+                        .as_str(),
+                );
+            }
+            "--theme" if theme.is_some() => return Err("duplicate --theme".into()),
+            "--curses" if !curses.is_empty() => return Err("duplicate --curses".into()),
+            "--theme" | "--curses" => {
+                let value = args
+                    .next()
+                    .map(String::as_str)
+                    .filter(|s| !s.is_empty() && !s.starts_with("--"))
+                    .ok_or_else(|| format!("missing value for {arg}"))?;
+                if arg == "--theme" {
+                    theme = Some(value);
+                } else {
+                    for id in value.split(',').map(str::trim) {
+                        if id.is_empty() || curses.iter().any(|c| c == id) {
+                            return Err(format!("invalid or duplicate curse: {id}"));
+                        }
+                        curses.push(id.to_owned());
+                    }
+                }
+            }
+            key if key.starts_with("--") => return Err(format!("unknown sample option: {key}")),
+            spec => specs.push(spec),
+        }
+    }
+    if specs.is_empty() {
+        return Err("missing sample seat count".into());
+    }
+    if name == "expedition" {
+        theme.get_or_insert("letters");
+    }
+    Ok(SampleOptions {
+        hard,
+        theme,
+        curses,
+        specs,
+        variant,
+    })
+}
+
+fn trial(args: &[String]) -> Result<Vec<(usize, usize)>, String> {
     let mut outcomes = Vec::new();
-    let name = &args[0];
-    let count = args[1].parse::<usize>().unwrap();
-    let start = args[2].parse::<usize>().unwrap();
-    let hard = args[3..].iter().any(|v| v == "--hard");
-    let data = Data::load_difficulty(name, hard).unwrap();
-    for spec in args[3..].iter().filter(|s| s.as_str() != "--hard") {
+    let [name, count, seed, rest @ ..] = args else {
+        return Err(
+            "usage: --sample NAME COUNT SEED SEATS... [--hard | --theme ID --curses ID,...]".into(),
+        );
+    };
+    let count = count.parse::<usize>().map_err(|_| "invalid sample size")?;
+    let start = seed.parse::<u64>().map_err(|_| "invalid seed")?;
+    let options = sample_options(name, rest)?;
+    let expedition = options
+        .theme
+        .map(|theme| {
+            ExpeditionPool::load(theme, &options.curses)?
+                .with_boss_rule(options.variant.unwrap_or("auto"))
+        })
+        .transpose()?;
+    let data = match &expedition {
+        Some(pool) => pool.draw(start)?,
+        None => Data::load_difficulty(name, options.hard)?,
+    };
+    for spec in options.specs {
         let mut it = spec.split(':');
-        let seats = it.next().unwrap().parse().unwrap();
-        let n = it.next().unwrap_or("0").parse().unwrap();
+        let seats = it
+            .next()
+            .and_then(|s| s.parse::<usize>().ok())
+            .filter(|n| (1..=3).contains(n))
+            .ok_or_else(|| format!("invalid seat count: {spec}"))?;
+        let n = it
+            .next()
+            .unwrap_or("0")
+            .parse()
+            .map_err(|_| "invalid stage")?;
         let ignore = it.next().unwrap_or("");
+        if expedition.is_some() && n != 0 {
+            return Err(format!("expedition requires a full run: {spec}"));
+        }
         let mut d = data.clone();
-        d.isolate(n).unwrap();
+        d.isolate(n)?;
         let mut won = 0;
         let mut maximum = 0;
         let mut stats = BTreeMap::<String, usize>::new();
@@ -50,23 +150,35 @@ fn trial(args: &[String]) -> Vec<(usize, usize)> {
             let mut workers = vec![];
             for job in 0..jobs {
                 let d = &d;
+                let expedition = expedition.as_ref();
                 workers.push(scope.spawn(move || {
                     let mut rows = vec![];
-                    for seed in (start + job..start + count).step_by(jobs) {
-                        let mut g = Game::new(d.clone(), false, seats, seed as u64);
+                    for offset in (job..count).step_by(jobs) {
+                        let seed = start.wrapping_add(offset as u64);
+                        let selected = match expedition {
+                            Some(pool) if offset != 0 => pool.draw(seed)?,
+                            _ => d.clone(),
+                        };
+                        let mut g = Game::new(selected, false, seats, seed);
                         g.record_events = false;
                         while g.result.is_none() && g.round <= 60 && g.turn < 1500 && g.step < 50 {
                             if g.selecting() {
-                                // The offer is uniformly shuffled before picking slot zero.
-                                g.choose(0).unwrap();
+                                let index = if g.data.expedition.is_some() {
+                                    crate::expedition::expedition_choice(
+                                        &g.options,
+                                        &g.expedition_view(),
+                                    )
+                                } else {
+                                    0
+                                };
+                                g.choose(index)?;
                                 continue;
                             }
                             if g.automatic() {
                                 g.auto();
                                 continue;
                             }
-                            let t = snapshot(&g, ignore);
-                            let a = aim_error(decide(&t, g.r()), &t, g.r());
+                            let a = bot_action(snapshot(&g, ignore), g.r());
                             if let Err(e) = g.act(&a) {
                                 *g.counts.entry(format!("bad_{e}")).or_default() += 1;
                                 g.act(&Action::Skip).unwrap();
@@ -82,12 +194,13 @@ fn trial(args: &[String]) -> Vec<(usize, usize)> {
                             );
                             g.counts.insert("stalled".into(), 1);
                         }
-                        if g.counts
-                            .iter()
-                            .filter(|(k, _)| k.starts_with("rounds_"))
-                            .map(|(_, n)| n)
-                            .sum::<usize>()
-                            > 60
+                        if expedition.is_none()
+                            && g.counts
+                                .iter()
+                                .filter(|(k, _)| k.starts_with("rounds_"))
+                                .map(|(_, n)| n)
+                                .sum::<usize>()
+                                > 60
                         {
                             eprintln!(
                                 "long game: seed={seed} rounds={:?}",
@@ -101,11 +214,11 @@ fn trial(args: &[String]) -> Vec<(usize, usize)> {
                         g.counts.extend(picks);
                         rows.push((g.result == Some(0), g.counts));
                     }
-                    rows
+                    Ok::<_, String>(rows)
                 }));
             }
             for worker in workers {
-                for (win, row) in worker.join().unwrap() {
+                for (win, row) in worker.join().map_err(|_| "sample worker stopped")?? {
                     if win {
                         won += 1
                     }
@@ -120,24 +233,51 @@ fn trial(args: &[String]) -> Vec<(usize, usize)> {
                     }
                 }
             }
-        });
+            Ok::<_, String>(())
+        })?;
         let mut rates = vec![];
         for i in 1..=d.dungeon.stages.len() {
             if let Some(n) = stats.get(&format!("played_{i}")) {
                 rates.push(format!(
                     "{n}@{:.2}",
-                    stats[&format!("rounds_{i}")] as f64 / *n as f64
+                    stats.get(&format!("rounds_{i}")).copied().unwrap_or(0) as f64 / *n as f64
                 ))
             }
         }
         stats.retain(|k, _| !k.starts_with("rounds_") && !k.starts_with("played_"));
         outcomes.push((won, maximum));
+        let setting = options
+            .theme
+            .map(|theme| format!(" theme={theme} curses={}", json!(options.curses)))
+            .unwrap_or_default();
+        let setting = options
+            .variant
+            .map_or(setting.clone(), |id| format!("{setting} boss_rule={id}"));
         println!(
-            "{name} {spec} {won}/{count} {rates:?} max={maximum} {}",
+            "{name} {spec} {won}/{count} {rates:?} max={maximum}{setting} {}",
             json!(stats)
         );
     }
-    outcomes
+    Ok(outcomes)
+}
+
+#[test]
+fn expedition_settings_are_not_seat_specs() {
+    let args = ["3", "--theme", "letters", "--curses", "storm,blind", "2"].map(String::from);
+    let options = sample_options("expedition", &args).unwrap();
+    assert_eq!(options.theme, Some("letters"));
+    assert_eq!(options.curses, ["storm", "blind"]);
+    assert_eq!(options.specs, ["3", "2"]);
+    assert!(sample_options("jungle", &args).is_err());
+    let args = ["3", "--hard"].map(String::from);
+    assert!(sample_options("jungle", &args).unwrap().hard);
+    assert!(sample_options("expedition", &args).is_err());
+    let defaults = sample_options("expedition", &args[..1]).unwrap();
+    assert_eq!(defaults.theme, Some("letters"));
+    assert!(defaults.curses.is_empty());
+    let args = ["3", "--curses", "storm,storm"].map(String::from);
+    assert!(sample_options("expedition", &args).is_err());
+    assert!(sample_options("expedition", &args[..2]).is_err());
 }
 
 /// In-process estimate for distinct seeds. The paired runner repeats a seed
@@ -234,8 +374,35 @@ fn duel_opener_is_a_stamina_trade_and_uses_the_selected_ground() {
 #[ignore = "full local balance sample"]
 fn jungle_balance() {
     let args = ["jungle", "200", "10001", "3", "1", "2"].map(String::from);
-    let records = trial(&args);
+    let records = trial(&args).unwrap();
     assert!((120..=160).contains(&records[0].0));
     assert!(records[0].1 <= 60);
     assert!(records[1..].iter().all(|(wins, _)| *wins >= 50));
+}
+
+#[test]
+#[ignore = "paired full expeditions with all boss rules"]
+fn expedition_rule_balance() {
+    let mut scores = vec![];
+    for variant in [
+        "none", "tether", "fury", "brood", "rime", "duet", "reprisal", "plates", "fuse",
+    ] {
+        let args = [
+            "expedition",
+            "100",
+            "940001",
+            "3",
+            "--theme",
+            "letters",
+            "--boss-rule",
+            variant,
+        ]
+        .map(String::from);
+        let wins = trial(&args).unwrap()[0].0;
+        scores.push((variant, wins));
+    }
+    println!("paired wins: {scores:?}");
+    for (rule, wins) in &scores {
+        assert!(wins.abs_diff(scores[0].1) <= 15, "{rule}: {wins}");
+    }
 }

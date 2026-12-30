@@ -9,6 +9,13 @@ pub fn draw(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>) {
     if h.paused || h.ruler || g.selecting() || g.result.is_some() || g.duel {
         return;
     }
+    if h.journal {
+        return;
+    }
+    if g.data.expedition.is_some() {
+        super::journey::notice(c, g, h, play);
+        return;
+    }
     if let Some(p) = play {
         if p.latest("clear", "").is_some() {
             return;

@@ -1,0 +1,49 @@
+clip idle
+length 80
+loop
+key 0 smooth
+  body rot 0 0 0
+  root scale 0.21
+key 28 smooth
+  body rot 0 11 0
+key 54 smooth
+  body rot 0 -9 0
+key 80 smooth
+  body rot 0 0 0
+  root scale 0.21
+
+clip drop
+length 30
+event release 14
+key 0 smooth
+  body rot 0 0 208
+  root pos 0 9 0 scale 0.21
+key 4 out
+  root pos 0 10 0
+key 14 in
+  body rot 0 0 90
+  root pos 0 0 0
+key 19 out
+  body rot 0 17 53
+  root pos 0 2.4 0
+key 24 in
+  body rot 0 0 0
+  root pos 0 0 0
+key 27 out
+  root pos 0 0.45 0
+key 30 smooth
+  body rot 0 0 0
+  root pos 0 0 0 scale 0.21
+
+clip roll
+length 24
+loop
+stride 13.19
+key 0 linear
+  body rot 0 0 0
+key 0 smooth
+  root scale 0.21
+key 24 linear
+  body rot 0 0 -360
+key 24 smooth
+  root scale 0.21

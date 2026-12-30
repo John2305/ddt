@@ -1,0 +1,161 @@
+# Append entries to preserve draft order. Distance values are hundredths of a unit.
+
+[[cards]]
+id = "jungle_burr"
+rarity = "uncommon"
+title = "苍耳串"
+description = "三叉少耗 12 体力，每颗命中多叠 1 印，满 15 印引爆。"
+school = "volley"
+effects = { fork_cost = -12, mark = 1 }
+
+[[cards]]
+id = "jungle_runner"
+rarity = "rare"
+title = "走茎"
+description = "每次连发多打一轮，爆炸前向中心拉怪 0.25 距，炮伤减 12%。"
+school = "volley"
+effects = { double_extra = 1, pull = 25, damage_pct = -12 }
+
+[[cards]]
+id = "jungle_twine"
+rarity = "common"
+title = "合欢结"
+description = "爆炸前向中心拉怪 0.6 距，单发炮伤加 22%。"
+school = "blast"
+effects = { pull = 60, single_pct = 22 }
+
+[[cards]]
+id = "jungle_burst_pod"
+rarity = "common"
+title = "炸荚果"
+description = "怪倒下时炸周围 100 点，爆炸半径加 0.15 距。"
+school = "blast"
+effects = { death = 100, blast = 15 }
+
+[[cards]]
+id = "jungle_bark"
+rarity = "common"
+title = "树皮背心"
+description = "替队友扛 18% 伤害，每关多飞 1 次。"
+school = "guard"
+effects = { guard_pct = 18, planes = 1 }
+
+[[cards]]
+id = "jungle_resin"
+rarity = "uncommon"
+title = "琥珀网"
+description = "把受伤的 25% 存进下一炮，爆炸前向中心拉怪 0.4 距。"
+school = "guard"
+effects = { return_pct = 25, pull = 40 }
+
+[[cards]]
+id = "jungle_root_cutter"
+rarity = "common"
+title = "断根锄"
+description = "坑半径加 0.3 距，治疗弹少耗 12 体力。"
+school = "dig"
+effects = { crater = 30, heal_cost = -12 }
+
+[[cards]]
+id = "jungle_pit_vine"
+rarity = "common"
+title = "垂根"
+description = "怪每陷深 1 距多挨 36 点，爆炸前向中心拉怪 0.45 距。"
+school = "dig"
+effects = { depth = 36, pull = 45 }
+
+[[cards]]
+id = "jungle_cold_dew"
+rarity = "common"
+title = "冷露"
+description = "冰弹和治疗弹各少耗 12 体力。"
+school = "frost"
+effects = { ice_cost = -12, heal_cost = -12 }
+
+[[cards]]
+id = "jungle_rind"
+rarity = "uncommon"
+title = "冻藤鞭"
+description = "击中冻住的怪多打 110 点，命中后外推 0.65 距。"
+school = "frost"
+effects = { shatter = 110, push = 65 }
+
+[[cards]]
+id = "jungle_canopy"
+rarity = "common"
+title = "借风叶"
+description = "每关多飞 1 次，三叉少耗 12 体力。"
+school = "flight"
+effects = { planes = 1, fork_cost = -12 }
+
+[[cards]]
+id = "jungle_seed_wing"
+rarity = "common"
+title = "翅果"
+description = "落地炸 120 点，连发少耗 10 体力。"
+school = "flight"
+effects = { landing = 120, double_cost = -10 }
+
+[[cards]]
+id = "jungle_bridge_seed"
+rarity = "uncommon"
+title = "桥头种"
+description = "治疗弹少耗 20 体力，三叉少耗 5 体力。"
+school = "heal"
+effects = { heal_cost = -20, fork_cost = -5 }
+
+[[cards]]
+id = "jungle_sap_bucket"
+rarity = "common"
+title = "树汁桶"
+description = "治疗弹多回 90 血，爆炸半径加 0.25 距。"
+school = "heal"
+effects = { heal = 90, blast = 25 }
+
+[[relics]]
+id = "jungle_liana"
+title = "绳藤圈"
+description = "爆炸前向中心拉怪 0.55 距，三叉少耗 8 体力。"
+effects = { pull = 55, fork_cost = -8 }
+
+[[relics]]
+id = "jungle_bamboo"
+title = "空竹筒"
+description = "每次连发多打一轮，治疗弹少耗 5 体力。"
+effects = { double_extra = 1, heal_cost = -5 }
+
+[[relics]]
+id = "jungle_moss"
+title = "软苔垫"
+description = "每关开场得 120 盾，落地炸 90 点。"
+effects = { shield = 120, landing = 90 }
+
+[[relics]]
+id = "jungle_beehive"
+title = "空蜂巢"
+description = "每颗命中多打 10 点，怪倒下时炸周围 75 点。"
+effects = { hit = 10, death = 75 }
+
+[[relics]]
+id = "jungle_seedling"
+title = "双叶芽"
+description = "治疗弹少耗 10 体力，治疗时给目标 70 盾。"
+effects = { heal_cost = -10, ward = 70 }
+
+[[relics]]
+id = "jungle_claw"
+title = "藤钩爪"
+description = "命中后外推 0.8 距，怪每陷深 1 距多挨 25 点。"
+effects = { push = 80, depth = 25 }
+
+[[relics]]
+id = "jungle_palm"
+title = "蒲扇叶"
+description = "每关多飞 1 次，爆炸半径加 0.25 距。"
+effects = { planes = 1, blast = 25 }
+
+[[relics]]
+id = "jungle_acorn"
+title = "橡实盔"
+description = "生命上限加 12%，把受伤的 16% 存进下一炮。"
+effects = { hp_pct = 12, return_pct = 16 }

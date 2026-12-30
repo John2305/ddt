@@ -1,0 +1,62 @@
+# Positions are centres at the bottom edge of the cage.
+anchors = [[2.5, 7.0], [6.8, 5.0], [25.2, 5.0], [29.5, 7.0]]
+track = [[4.0, 11.0], [10.0, 11.0], [16.0, 11.0], [22.0, 11.0], [28.0, 11.0]]
+release = ["snake", "bat", "letter_d", "letter_t", "letter_fuse"]
+trap_hp = 560
+flare_life = 3
+glyphs = [
+  {base="bat", kind="bat", model="exp_bat", title="翼蝠 B"},
+  {base="snake", kind="snake", model="exp_snake", title="钩蛇 S"},
+  {base="hob", kind="letter_t", model="exp_t", title="横臂 T"},
+  {base="letter_slinger", kind="letter_d", model="exp_d", title="焰腹 D", attack=["吐火", "从弯起的肚皮喷出一团火球。"]},
+  {base="orc", kind="letter_z", model="exp_z", title="蹒跚者 Z"},
+]
+chase_limit = 6
+door_range = 0.8
+
+[monster]
+title = "护符牢笼 Ω"
+hp = 6000
+width = 3.2
+height = 2.2
+speed = 103
+model = "eclipse"
+hover = 0.01
+weak = [1,1,1]
+boss = true
+traits = []
+moves = [
+  {id="cage_drop", effect="eclipse", title="落锁",description="红圈落下关住一人，从笼里开炮有双倍伤害。",damage=265,radius=1.4},
+  {id="cage_swing", effect="eclipse", title="荡链",description="铁链扫过红圈，离开影子或用纸飞机脱身。",damage=335,radius=1.6},
+  {id="cage_open", effect="eclipse", title="牢门大开",description="牢门会放出字母，集中开火打断牢笼。",damage=290,radius=1.4},
+]
+
+[prison]
+name="lockhouse"
+title="吊桥尽头"
+hint="听铁链，用照明弹把牢笼钉在光里。被罩住后从里面开炮，伤害翻倍。"
+surface="letters"
+size=[32,16]
+ground=3
+players=[16,14.5,17.5]
+blocks=[[0,0,32,1,2],[0,3,9,2,2],[0,5,4.5,2,2],[23,3,9,2,2],[27.5,5,4.5,2,2]]
+spawns=[{kind="eclipse",id="boss",x=6.8}]
+clear="boss"
+fail="party_down"
+params={solo_damage=0.56,duo_damage=0.8,trio_damage=1.0}
+
+[escape]
+name="escape"
+title="天亮之前"
+hint="护送发光的队友走到右侧楼梯，纸飞机也能带着护身符飞。"
+surface="letters"
+size=[24,13]
+players=[5,3.8,2.6]
+ground=3
+blocks=[[0,0,24,1.5,2],[18,3,6,0.15,2],[19,3.15,5,0.15,2],[20,3.30,4,0.15,2],[21,3.45,3,0.15,2]]
+spawns=[{kind="snake",x=1.0},{kind="bat",x=13.5}]
+waves=[{kind="bat",x=[2.5],start=2,every=2,repeats=[2,3,4]}]
+clear="reach"
+required=1
+fail="party_down"
+params={plane_max=35,solo_damage=0.6,duo_damage=0.8,trio_damage=1.0}

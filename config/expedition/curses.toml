@@ -1,0 +1,119 @@
+[dim]
+title = "慢引信"
+description = "地牢里每人发过照明弹后，要隔一次行动才能再发。"
+points = 1
+
+[hefty]
+title = "铁皮"
+description = "怪物生命增加三成。"
+points = 2
+
+[storm]
+title = "乱流"
+description = "每次换手都重新掷风，无风的房间也起风。"
+points = 1
+
+[wither]
+title = "禁疗"
+description = "战斗中不能回血，这趟不抽治疗派。过关恢复和休息仍有效。"
+points = 3
+
+[twins]
+title = "双卫"
+description = "精英房的第一只精英多一个分身。"
+points = 2
+
+[blind]
+title = "盲途"
+description = "选路时看不到前方站点的种类和规则。"
+points = 1
+
+[endure]
+title = "多一幕"
+description = "所有首领多一个阶段。"
+points = 3
+
+[teeth]
+title = "咬人箱"
+description = "碰到补给箱先受 90 伤害，再拿物品。"
+points = 1
+
+[swift]
+title = "快步"
+description = "怪物行动速度提高 8%。"
+points = 1
+
+[frail]
+title = "薄翼"
+description = "每场少一架纸飞机。"
+points = 1
+
+[strain]
+title = "气短"
+description = "每回合体力减少 20 点。"
+points = 2
+
+[fury]
+title = "烈火"
+description = "怪物基础伤害增加一成。"
+points = 1
+
+[scar]
+title = "旧伤"
+description = "倒下后下一战以四分之一血量复活。"
+points = 1
+
+[plated]
+title = "披甲"
+description = "每只怪都能挡掉第一次伤害，再重的一炮也只会打碎甲片。"
+points = 2
+
+[closing]
+title = "倒计时"
+description = "第 22 轮结束仍未过关，全队各掉 40 血。之后每轮再加 40。"
+points = 1
+
+[heavy]
+title = "重铅"
+description = "炮弹初速度降低一成。"
+points = 1
+
+[misfire]
+title = "空响"
+description = "整炮没打中一只怪，射手掉 80 血。冰弹也算，治疗弹和纸飞机除外。"
+points = 2
+
+[narrow]
+title = "窄门"
+description = "升级和遗物的三选一改成二选一。"
+points = 2
+
+[toll]
+title = "过路费"
+description = "打完中途首领，交出一件已有的遗物。"
+points = 2
+
+[volatile]
+title = "火药心"
+description = "怪死后原地爆炸，周围 1.8 距内的人和怪都受伤。连环爆炸也算。"
+points = 2
+
+[nameless]
+title = "无字"
+description = "怪物头上不显示任何文字，地面的危险预告保留。"
+points = 1
+
+[shadow]
+title = "影戏"
+description = "远处的怪物只剩影子，队员靠近才现形。"
+points = 2
+
+[bleed]
+title = "渗血"
+description = "每人行动结束时掉 12 血，最多掉到剩 1 血。"
+points = 1
+
+[calamity]
+title = "天灾"
+description = "每轮结束，主题天灾袭击预告区。人受 70 基础伤害，怪受 210。把怪推到圈里！"
+points = 1

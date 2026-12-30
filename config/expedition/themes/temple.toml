@@ -1,0 +1,161 @@
+# Append entries to preserve draft order. Distance values are hundredths of a unit.
+
+[[cards]]
+id = "temple_flurry"
+rarity = "common"
+title = "飞雪签"
+description = "三叉和冰弹各少耗 12 体力。"
+school = "volley"
+effects = { fork_cost = -12, ice_cost = -12 }
+
+[[cards]]
+id = "temple_beads"
+rarity = "uncommon"
+title = "碎玉串"
+description = "每颗命中多打 10 点，击中冻住的怪多打 70 点。"
+school = "volley"
+effects = { hit = 10, shatter = 70 }
+
+[[cards]]
+id = "temple_arch"
+rarity = "rare"
+title = "拱门月"
+description = "开炮仰角至少 45°，爆炸半径加 0.55 距，单发炮伤加 35%。"
+school = "blast"
+effects = { lob = 45, blast = 55, single_pct = 35 }
+
+[[cards]]
+id = "temple_stone_bell"
+rarity = "uncommon"
+title = "石钟回响"
+description = "炮弹触地多弹 1 次，爆炸前向中心拉怪 0.55 距。"
+school = "blast"
+effects = { bounce = 1, pull = 55 }
+
+[[cards]]
+id = "temple_watch"
+rarity = "common"
+title = "守阶人"
+description = "替队友扛 20% 伤害，冰弹少耗 12 体力。"
+school = "guard"
+effects = { guard_pct = 20, ice_cost = -12 }
+
+[[cards]]
+id = "temple_frozen_gong"
+rarity = "common"
+title = "霜纹铜锣"
+description = "把受伤的 24% 存进下一炮，击中冻住的怪多打 80 点。"
+school = "guard"
+effects = { return_pct = 24, shatter = 80 }
+
+[[cards]]
+id = "temple_plumb"
+rarity = "common"
+title = "探井锤"
+description = "炮弹钻土 0.3 距再炸，怪每陷深 1 距多挨 40 点。"
+school = "dig"
+effects = { drill = 30, depth = 40 }
+
+[[cards]]
+id = "temple_stair_slide"
+rarity = "common"
+title = "滑石阶"
+description = "命中后外推 0.8 距，冰弹冻结半径加 0.45 距。"
+school = "dig"
+effects = { push = 80, ice_radius = 45 }
+
+[[cards]]
+id = "temple_basin"
+rarity = "uncommon"
+title = "凝冰泉"
+description = "冰弹少耗 10 体力，冻结半径加 0.65 距。"
+school = "frost"
+effects = { ice_cost = -10, ice_radius = 65 }
+
+[[cards]]
+id = "temple_ice_wedge"
+rarity = "common"
+title = "破冰楔"
+description = "单发炮伤加 25%，击中冻住的怪多打 135 点。"
+school = "frost"
+effects = { single_pct = 25, shatter = 135 }
+
+[[cards]]
+id = "temple_plume"
+rarity = "common"
+title = "羽秤"
+description = "每关多飞 1 次，冰弹冻结半径加 0.5 距。"
+school = "flight"
+effects = { planes = 1, ice_radius = 50 }
+
+[[cards]]
+id = "temple_stone_kite"
+rarity = "uncommon"
+title = "石鸢"
+description = "落地炸 145 点，炮弹钻土 0.3 距再炸。"
+school = "flight"
+effects = { landing = 145, drill = 30 }
+
+[[cards]]
+id = "temple_spring_water"
+rarity = "common"
+title = "雪井水"
+description = "治疗弹多回 75 血，冰弹少耗 13 体力。"
+school = "heal"
+effects = { heal = 75, ice_cost = -13 }
+
+[[cards]]
+id = "temple_jade_disk"
+rarity = "uncommon"
+title = "护心璧"
+description = "治疗时给目标 105 盾，冰弹冻结半径加 0.4 距。"
+school = "heal"
+effects = { ward = 105, ice_radius = 40 }
+
+[[relics]]
+id = "temple_cymbal"
+title = "双面钹"
+description = "每次三叉多出一对弹，冰弹少耗 5 体力。"
+effects = { fork_extra = 1, ice_cost = -5 }
+
+[[relics]]
+id = "temple_bell"
+title = "石铃"
+description = "击中冻住的怪多打 120 点，爆炸半径加 0.2 距。"
+effects = { shatter = 120, blast = 20 }
+
+[[relics]]
+id = "temple_tassel"
+title = "朱流苏"
+description = "连发少耗 12 体力，冰弹冻结半径加 0.35 距。"
+effects = { double_cost = -12, ice_radius = 35 }
+
+[[relics]]
+id = "temple_mirror"
+title = "冰纹镜"
+description = "撞墙时碎片每片打 45 点，击中冻住的怪多打 65 点。"
+effects = { split = 45, shatter = 65 }
+
+[[relics]]
+id = "temple_weight"
+title = "秤金石"
+description = "单发炮伤加 30%，怪每陷深 1 距多挨 30 点。"
+effects = { single_pct = 30, depth = 30 }
+
+[[relics]]
+id = "temple_hairpin"
+title = "玉簪"
+description = "冰弹和增伤各少耗 10 体力。"
+effects = { ice_cost = -10, damage_cost = -10 }
+
+[[relics]]
+id = "temple_frieze"
+title = "檐纹砖"
+description = "每关开场得 135 盾，冰弹冻结半径加 0.35 距。"
+effects = { shield = 135, ice_radius = 35 }
+
+[[relics]]
+id = "temple_clapper"
+title = "木鱼槌"
+description = "炮弹触地多弹 1 次，每颗命中多打 10 点。"
+effects = { bounce = 1, hit = 10 }

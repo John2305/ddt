@@ -1,0 +1,748 @@
+clip idle
+length 120
+loop
+key 0 smooth
+  eye_l scale 1
+  eye_r scale 1
+  body pos 0 0 0
+  head rot 0 0 0
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+  tail rot 0 0 0
+  trunk rot 0 0 0
+  curl rot 0 0 0
+  nozzle rot 0 0 0
+  root scale 1.76
+key 15 smooth
+  body pos 0 0.63 0
+  head rot -3 4 -2
+  ear_l rot -6 -13 6
+  ear_r rot -5 12 -6
+  tail rot -8 0 -24
+key 21 smooth
+  trunk rot 4 -6 8
+  curl rot -4 0 6
+  nozzle rot -8 -5 0
+key 41 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 44 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 46 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+  body pos 0 -0.63 0
+  head rot 3 -4 2
+  ear_l rot 6 13 -6
+  ear_r rot 5 -12 6
+  tail rot -8 0 24
+key 49 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 52 smooth
+  trunk rot -4 6 -8
+  curl rot 4 0 -6
+  nozzle rot 8 5 0
+key 75 smooth
+  body pos 0 0.63 0
+  head rot -3 4 -2
+  ear_l rot -6 -13 6
+  ear_r rot -5 12 -6
+  tail rot -8 0 -24
+key 81 smooth
+  trunk rot 4 -6 8
+  curl rot -4 0 6
+  nozzle rot -8 -5 0
+key 102 smooth
+  body pos 0 -0.63 0
+  head rot 3 -4 2
+  ear_l rot 6 13 -6
+  ear_r rot 5 -12 6
+  tail rot -8 0 24
+key 108 smooth
+  trunk rot -4 6 -8
+  curl rot 4 0 -6
+  nozzle rot 8 5 0
+key 120 smooth
+  eye_l scale 1
+  eye_r scale 1
+  body pos 0 0 0
+  head rot 0 0 0
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+  tail rot 0 0 0
+  trunk rot 0 0 0
+  curl rot 0 0 0
+  nozzle rot 0 0 0
+  root scale 1.76
+
+clip walk
+length 52
+loop
+stride 24.64
+key 0 linear
+  front_l pos 3.5 0 0
+  rear_l pos -3.5 0 0
+  front_r pos -3.5 0 0
+  rear_r pos 3.5 0 0
+key 0 smooth
+  body pos 0 -0.45 0 rot 0 -3 0
+  head rot 3 0 0
+  tail rot 0 0 26
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+  curl rot 0 0 0
+  trunk rot 0 0 0
+  nozzle rot 0 0 0
+  root scale 1.76
+key 1 linear
+  rear_l pos -3.47 0.39 0
+  front_r pos -3.47 0.39 0
+key 2 linear
+  rear_l pos -3.4 0.78 0
+  front_r pos -3.4 0.78 0
+key 3 linear
+  rear_l pos -3.27 1.15 0
+  front_r pos -3.27 1.15 0
+key 4 linear
+  rear_l pos -3.1 1.51 0
+  front_r pos -3.1 1.51 0
+key 5 linear
+  rear_l pos -2.88 1.85 0
+  front_r pos -2.88 1.85 0
+key 6 linear
+  rear_l pos -2.62 2.16 0
+  front_r pos -2.62 2.16 0
+key 7 linear
+  rear_l pos -2.32 2.43 0
+  front_r pos -2.32 2.43 0
+key 8 linear
+  rear_l pos -1.99 2.67 0
+  front_r pos -1.99 2.67 0
+key 8 smooth
+  ear_l rot 0 14 -3
+  ear_r rot 0 14 3
+  curl rot 4 0 9
+key 9 linear
+  rear_l pos -1.63 2.88 0
+  front_r pos -1.63 2.88 0
+key 10 linear
+  rear_l pos -1.24 3.04 0
+  front_r pos -1.24 3.04 0
+key 11 linear
+  rear_l pos -0.84 3.16 0
+  front_r pos -0.84 3.16 0
+key 12 linear
+  rear_l pos -0.42 3.23 0
+  front_r pos -0.42 3.23 0
+key 13 linear
+  rear_l pos 0 3.25 0
+  front_r pos 0 3.25 0
+key 13 smooth
+  body pos 0.85 0.8 0 rot 2 1.5 3
+  head rot -6 5 2
+  trunk rot -5 -7 9
+  nozzle rot -6 3 0
+key 14 linear
+  rear_l pos 0.42 3.23 0
+  front_r pos 0.42 3.23 0
+key 15 linear
+  rear_l pos 0.84 3.16 0
+  front_r pos 0.84 3.16 0
+key 16 linear
+  rear_l pos 1.24 3.04 0
+  front_r pos 1.24 3.04 0
+key 17 linear
+  rear_l pos 1.63 2.88 0
+  front_r pos 1.63 2.88 0
+key 18 linear
+  rear_l pos 1.99 2.67 0
+  front_r pos 1.99 2.67 0
+key 19 linear
+  rear_l pos 2.32 2.43 0
+  front_r pos 2.32 2.43 0
+key 20 linear
+  rear_l pos 2.62 2.16 0
+  front_r pos 2.62 2.16 0
+key 21 linear
+  rear_l pos 2.88 1.85 0
+  front_r pos 2.88 1.85 0
+key 21 smooth
+  ear_l rot -4 -11 4
+  ear_r rot -4 -11 -4
+key 22 linear
+  rear_l pos 3.1 1.51 0
+  front_r pos 3.1 1.51 0
+key 23 linear
+  rear_l pos 3.27 1.15 0
+  front_r pos 3.27 1.15 0
+key 24 linear
+  rear_l pos 3.4 0.78 0
+  front_r pos 3.4 0.78 0
+key 25 linear
+  rear_l pos 3.47 0.39 0
+  front_r pos 3.47 0.39 0
+key 26 linear
+  front_l pos -3.5 0 0
+  rear_l pos 3.5 0 0
+  front_r pos 3.5 0 0
+  rear_r pos -3.5 0 0
+key 26 smooth
+  body pos 0 -0.45 0 rot 0 3 0
+  head rot 3 0 0
+  tail rot 0 0 -26
+key 27 linear
+  front_l pos -3.47 0.39 0
+  rear_r pos -3.47 0.39 0
+key 28 linear
+  front_l pos -3.4 0.78 0
+  rear_r pos -3.4 0.78 0
+key 29 linear
+  front_l pos -3.27 1.15 0
+  rear_r pos -3.27 1.15 0
+key 30 linear
+  front_l pos -3.1 1.51 0
+  rear_r pos -3.1 1.51 0
+key 31 linear
+  front_l pos -2.88 1.85 0
+  rear_r pos -2.88 1.85 0
+key 32 linear
+  front_l pos -2.62 2.16 0
+  rear_r pos -2.62 2.16 0
+key 33 linear
+  front_l pos -2.32 2.43 0
+  rear_r pos -2.32 2.43 0
+key 34 linear
+  front_l pos -1.99 2.67 0
+  rear_r pos -1.99 2.67 0
+key 34 smooth
+  ear_l rot 0 -14 3
+  ear_r rot 0 -14 -3
+  curl rot -4 0 -9
+key 35 linear
+  front_l pos -1.63 2.88 0
+  rear_r pos -1.63 2.88 0
+key 36 linear
+  front_l pos -1.24 3.04 0
+  rear_r pos -1.24 3.04 0
+key 37 linear
+  front_l pos -0.84 3.16 0
+  rear_r pos -0.84 3.16 0
+key 38 linear
+  front_l pos -0.42 3.23 0
+  rear_r pos -0.42 3.23 0
+key 39 linear
+  front_l pos 0 3.25 0
+  rear_r pos 0 3.25 0
+key 39 smooth
+  body pos -0.85 0.8 0 rot 2 -1.5 -3
+  head rot -6 -5 -2
+  trunk rot -5 7 -9
+  nozzle rot -6 -3 0
+key 40 linear
+  front_l pos 0.42 3.23 0
+  rear_r pos 0.42 3.23 0
+key 41 linear
+  front_l pos 0.84 3.16 0
+  rear_r pos 0.84 3.16 0
+key 42 linear
+  front_l pos 1.24 3.04 0
+  rear_r pos 1.24 3.04 0
+key 43 linear
+  front_l pos 1.63 2.88 0
+  rear_r pos 1.63 2.88 0
+key 44 linear
+  front_l pos 1.99 2.67 0
+  rear_r pos 1.99 2.67 0
+key 45 linear
+  front_l pos 2.32 2.43 0
+  rear_r pos 2.32 2.43 0
+key 46 linear
+  front_l pos 2.62 2.16 0
+  rear_r pos 2.62 2.16 0
+key 47 linear
+  front_l pos 2.88 1.85 0
+  rear_r pos 2.88 1.85 0
+key 47 smooth
+  ear_l rot -4 11 -4
+  ear_r rot -4 11 4
+key 48 linear
+  front_l pos 3.1 1.51 0
+  rear_r pos 3.1 1.51 0
+key 49 linear
+  front_l pos 3.27 1.15 0
+  rear_r pos 3.27 1.15 0
+key 50 linear
+  front_l pos 3.4 0.78 0
+  rear_r pos 3.4 0.78 0
+key 51 linear
+  front_l pos 3.47 0.39 0
+  rear_r pos 3.47 0.39 0
+key 52 linear
+  front_l pos 3.5 0 0
+  rear_l pos -3.5 0 0
+  front_r pos -3.5 0 0
+  rear_r pos 3.5 0 0
+key 52 smooth
+  body pos 0 -0.45 0 rot 0 -3 0
+  head rot 3 0 0
+  tail rot 0 0 26
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+  curl rot 0 0 0
+  trunk rot 0 0 0
+  nozzle rot 0 0 0
+  root scale 1.76
+
+clip spawn
+length 66
+key 0 smooth
+  body pos 0 -5 0 scale 1 0.9 1
+  head rot 9 0 0
+  trunk rot -13 0 0
+  curl rot -11 0 18
+  ear_l rot 5 31 26
+  ear_r rot 5 -31 -26
+  eye_l scale 1 0.14 1
+  eye_r scale 1 0.14 1
+  front_l pos 0 -4.56 0 scale 1.05 0.62 1.05
+  front_r pos 0 -4.56 0 scale 1.05 0.62 1.05
+  rear_l pos 0 -4.56 0 scale 1.05 0.62 1.05
+  rear_r pos 0 -4.56 0 scale 1.05 0.62 1.05
+  nozzle rot 0 0 0
+  root scale 1.76
+key 13 smooth
+  body pos 0 -3 0 scale 1
+  head rot -5 10 4
+  eye_l scale 1
+  eye_r scale 1
+  front_l pos 0 -3.24 0 scale 1.05 0.73 1.05
+  front_r pos 0 -3.24 0 scale 1.05 0.73 1.05
+  rear_l pos 0 -3.24 0 scale 1.05 0.73 1.05
+  rear_r pos 0 -3.24 0 scale 1.05 0.73 1.05
+key 27 out
+  body pos 0 1.8 0
+  head rot -11 0 0
+  trunk rot -16 -4 22
+  curl rot -4 0 13
+  ear_l rot -4 -18 -7
+  ear_r rot -4 18 7
+  front_l pos 0 0 0 scale 1.05 1 1.05
+  front_r pos 0 0 0 scale 1.05 1 1.05
+  rear_l pos 0 0 0 scale 1.05 1 1.05
+  rear_r pos 0 0 0 scale 1.05 1 1.05
+key 36 in
+  body pos 0 -0.87 0
+  head rot 6 -7 -5
+  ear_l rot 6 13 11
+  ear_r rot 6 -13 -11
+key 45 smooth
+  trunk rot 4 -3 -9
+  curl rot 3 0 -5
+  nozzle rot 16 0 0
+key 50 smooth
+  body pos 0 0.67 0
+  head rot -5 -2 0
+key 66 smooth
+  body pos 0 0 0 scale 1
+  head rot 0 0 0
+  trunk rot 0 0 0
+  curl rot 0 0 0
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  front_l pos 0 0 0 scale 1
+  front_r pos 0 0 0 scale 1
+  rear_l pos 0 0 0 scale 1
+  rear_r pos 0 0 0 scale 1
+  nozzle rot 0 0 0
+  root scale 1.76
+
+clip clay_ball
+length 66
+event release 33
+key 0 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+  trunk rot 0 0 0
+  curl rot 0 0 0
+  nozzle rot 0 0 0
+  clay scale 0 pos 0 0 0
+  tail rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.76
+key 11 smooth
+  body pos 0 -0.9 -1.2
+  head rot 6 -9 -4
+  ear_l rot 7 23 12
+  ear_r rot 7 -23 -12
+  trunk rot 3 8 -13
+  curl rot -6 0 -3
+  nozzle rot -3 0 0
+key 12 smooth
+  clay scale 0
+key 22 smooth
+  body pos 0 -1.23 -2.15
+  head rot 3 -15 -5
+  trunk rot -4 12 -17
+  curl rot -13 5 5
+  clay scale 1 pos 0 0 1.75
+key 27 in
+  head rot 0 -8 0
+  trunk rot -5 11 -7
+  curl rot -8 0 4
+key 33 out
+  body pos 0 0.81 1.27
+  head rot -5 5 4
+  ear_l rot 1 -24 -9
+  ear_r rot 1 24 9
+  trunk rot -14 3 23
+  curl rot -16 0 19
+  nozzle rot 3 -1 -9
+  clay scale 1 pos 0 0 4
+  tail rot 21 0 -32
+key 34 step
+  clay scale 0
+key 38 smooth
+  head rot -8 3 5
+  trunk rot -15 0 29
+  curl rot -21 -7 23
+key 41 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 44 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 45 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 47 smooth
+  body pos 0 -0.94 0
+  head rot 7 0 -2
+  ear_l rot 7 8 11
+  ear_r rot 7 -8 -11
+  trunk rot 4 -7 -9
+  curl rot -6 0 -2
+key 48 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 55 smooth
+  head rot -2 0 0
+  trunk rot -4 0 5
+key 66 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+  trunk rot 0 0 0
+  curl rot 0 0 0
+  nozzle rot 0 0 0
+  clay scale 0 pos 0 0 0
+  tail rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.76
+
+clip potter_stamp
+length 78
+event release 40
+key 0 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+  front_l pos 0 0 0 rot 0 0 0
+  front_r pos 0 0 0 rot 0 0 0
+  trunk rot 0 0 0
+  curl rot 0 0 0
+  tail rot 0 0 0
+  dust_l scale 0 pos 0 0 0
+  dust_r scale 0 pos 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.76
+key 10 smooth
+  body pos 0 -1.9 -1.5
+  head rot 5 0 0
+  ear_l rot 2 11 10
+  ear_r rot 2 -11 -10
+key 16 smooth
+  front_l pos 0 1 0
+  front_r pos 0 1 0
+key 24 smooth
+  body pos 0 2 -1.7 rot -15 0 -3
+  head rot -6 0 -1
+  ear_l rot 16 -8 9
+  ear_r rot 16 8 -9
+  front_l pos 0 8.7 0 rot -26 0 -5
+  front_r pos 0 7.8 0 rot -22 0 5
+  trunk rot 5 0 12
+  curl rot -5 0 18
+key 33 smooth
+  body pos 0 3.6 -2.4 rot -18 0 0
+  head rot 5 0 0
+  front_l pos 0 11 -1 rot -33 0 -4
+  front_r pos 0 11 -1 rot -33 0 4
+  tail rot -34 0 0
+key 38 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 40 in
+  body pos 0 -1.77 1.3 rot 4 0 0
+  head rot 6 0 0
+  ear_l rot -8 -24 -10
+  ear_r rot -8 24 10
+  front_l pos 0 0 0
+  front_r pos 0 0 0
+  trunk rot -12 0 16
+  dust_l scale 0
+  dust_r scale 0
+key 40 smooth
+  front_l rot 0 0 0
+  front_r rot 0 0 0
+key 41 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 44 out
+  body pos 0 -2 1.6 rot 4 0 0
+  head rot 8 0 3
+  dust_l scale 1
+  dust_r scale 1
+key 44 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 47 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 50 smooth
+  body pos 0 1.2 0 rot -2 0 -1
+  head rot -5 0 0
+  dust_l scale 0 pos -5 0.75 1.6
+  dust_r scale 0 pos 5 0.75 1.6
+key 58 smooth
+  ear_l rot 12 23 13
+  ear_r rot 12 -23 -13
+  trunk rot 6 0 -12
+  curl rot 4 0 2
+key 67 smooth
+  body pos 0 -0.47 0
+  head rot 3 0 0
+key 78 smooth
+  body pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+  front_l pos 0 0 0 rot 0 0 0
+  front_r pos 0 0 0 rot 0 0 0
+  trunk rot 0 0 0
+  curl rot 0 0 0
+  tail rot 0 0 0
+  dust_l scale 0 pos 0 0 0
+  dust_r scale 0 pos 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.76
+
+clip rage
+length 81
+key 0 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+  trunk rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  curl rot 0 0 0
+  nozzle rot 0 0 0
+  tail rot 0 0 0
+  root scale 1.76
+key 14 smooth
+  body pos 0 -1.8 0
+  head rot 7 0 4
+  ear_l rot 2 35 12
+  ear_r rot 2 -35 -12
+  trunk rot 5 0 -16
+  eye_l scale 1 0.14 1
+  eye_r scale 1 0.14 1
+key 23 out
+  body pos 0 1.8 0
+  head rot -12 -4 2
+  trunk rot -26 0 32
+  eye_l scale 1.18
+  eye_r scale 1.18
+  curl rot -18 0 9
+  nozzle rot -21 0 0
+key 24 smooth
+  head rot -9 7 3
+  ear_l rot -14 -29 -13
+  ear_r rot -14 29 13
+  tail rot -25 0 30
+key 26 smooth
+  trunk rot -14 5 36
+  curl rot -16 6 9
+key 33 smooth
+  head rot -9 -7 -3
+  ear_l rot 14 29 13
+  ear_r rot 14 -29 -13
+  tail rot -25 0 -30
+key 35 smooth
+  trunk rot -14 -5 22
+  curl rot -16 -6 -9
+key 42 smooth
+  head rot -9 7 3
+  ear_l rot -14 -29 -13
+  ear_r rot -14 29 13
+  tail rot -25 0 30
+key 44 smooth
+  trunk rot -14 5 36
+  curl rot -16 6 9
+key 51 smooth
+  head rot -9 -7 -3
+  ear_l rot 14 29 13
+  ear_r rot 14 -29 -13
+  tail rot -25 0 -30
+key 53 smooth
+  trunk rot -14 -5 22
+  curl rot -16 -6 -9
+key 60 smooth
+  head rot -9 7 3
+  ear_l rot -14 -29 -13
+  ear_r rot -14 29 13
+  tail rot -25 0 30
+key 62 smooth
+  trunk rot -14 5 36
+  curl rot -16 6 9
+key 67 smooth
+  body pos 0 -1.3 0
+  head rot 4 0 0
+  trunk rot 6 -2 -9
+key 81 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+  trunk rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  curl rot 0 0 0
+  nozzle rot 0 0 0
+  tail rot 0 0 0
+  root scale 1.76
+
+clip hurt
+length 29
+key 0 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+  trunk rot 0 0 0
+  curl rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.76
+key 1 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 4 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 5 out
+  body pos 0 -1.92 -1
+  head rot -9 -13 8
+  ear_l rot 4 -21 -16
+  ear_r rot 4 21 16
+  trunk rot -15 -12 -12
+  curl rot -8 -6 -8
+key 7 smooth
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 10 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 15 smooth
+  body pos 0 0.78 0.42
+  head rot 4 4 -4
+  ear_l rot 0 10 9
+  ear_r rot 0 -10 -9
+key 29 smooth
+  body pos 0 0 0
+  head rot 0 0 0
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+  trunk rot 0 0 0
+  curl rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.76
+
+clip down
+length 79
+key 0 smooth
+  body pos 0 0 0 scale 1
+  head rot 0 0 0
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+  trunk rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  front_l pos 0 0 0 scale 1
+  front_r pos 0 0 0 scale 1
+  rear_l pos 0 0 0 scale 1
+  rear_r pos 0 0 0 scale 1
+  curl rot 0 0 0
+  nozzle rot 0 0 0
+  tail rot 0 0 0
+  root scale 1.76
+key 12 smooth
+  body pos 0 -1.8 0
+  head rot 4 11 -6
+  ear_l rot -12 0 0
+  ear_r rot -7 0 0
+key 23 smooth
+  body pos 0 0.32 0
+  head rot -4 -8 3
+  trunk rot -9 4 4
+key 32 in
+  body pos 0 -4 0
+  head rot 5 0 -5
+  ear_l rot 0 0 25
+  ear_r rot 0 0 -25
+  trunk rot -11 0 5
+  eye_l scale 1 0.14 1
+  eye_r scale 1 0.14 1
+  front_l pos 0 -4.68 0 scale 1.05 0.61 1.05
+  front_r pos 0 -4.68 0 scale 1.05 0.61 1.05
+  rear_l pos 0 -4.68 0 scale 1.05 0.61 1.05
+  rear_r pos 0 -4.68 0 scale 1.05 0.61 1.05
+key 44 smooth
+  body pos 0 -3.1 0 scale 1
+  head rot -4 7 4
+  front_l pos 0 -3.24 0 scale 1.05 0.73 1.05
+  front_r pos 0 -3.24 0 scale 1.05 0.73 1.05
+  rear_l pos 0 -3.24 0 scale 1.05 0.73 1.05
+  rear_r pos 0 -3.24 0 scale 1.05 0.73 1.05
+  curl rot -1 0 4
+key 62 smooth
+  body pos 0 -6 0 scale 1 0.79 1
+  head rot 4 0 4
+  ear_l rot 13 15 27
+  ear_r rot 13 -15 -27
+  trunk rot -9 -3 5
+  front_l pos 0 -5.76 0 scale 1.05 0.52 1.05
+  front_r pos 0 -5.76 0 scale 1.05 0.52 1.05
+  rear_l pos 0 -5.76 0 scale 1.05 0.52 1.05
+  rear_r pos 0 -5.76 0 scale 1.05 0.52 1.05
+  curl rot 3 0 -4
+  nozzle rot 21 0 0
+  tail rot -11 0 26
+key 79 smooth
+  body pos 0 -6.3 0
+  head rot 4 0 5
+  nozzle rot 24 0 0

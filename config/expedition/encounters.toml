@@ -1,0 +1,203 @@
+[[encounters]]
+id = "crooked_teeth"
+title = "错齿弹匣"
+description = "弹匣卡住了。锉刀只能磨平一排齿。"
+
+[[encounters.options]]
+id = "file_long"
+title = "磨纵齿"
+description = "连发少耗 15 体力，三叉多耗 5 体力。"
+effects = { double_cost = -15, fork_cost = 5 }
+
+[[encounters.options]]
+id = "file_cross"
+title = "磨横齿"
+description = "三叉少耗 15 体力，连发多耗 5 体力。"
+effects = { fork_cost = -15, double_cost = 5 }
+
+[[encounters]]
+id = "reversible_fan"
+title = "倒灌风箱"
+description = "拆开风箱，皮囊上有两圈缝线，正反都装得上。"
+
+[[encounters.options]]
+id = "fan_in"
+title = "吸进来"
+description = "爆炸前向中心拉怪 1.2 距，炮伤减 10%。"
+effects = { pull = 120, damage_pct = -10 }
+
+[[encounters.options]]
+id = "fan_out"
+title = "吹出去"
+description = "爆炸半径加 0.25 距，命中后外推 0.6 距。"
+effects = { blast = 25, push = 60 }
+
+[[encounters]]
+id = "borrowed_armor"
+title = "借来的铁甲"
+description = "护心板里面缝着一根蓄力簧，走一步就响一声。"
+
+[[encounters.options]]
+id = "full_plate"
+title = "穿整套"
+description = "每关开场得 300 盾，每回合少 10 体力。"
+effects = { shield = 300, stamina = -10 }
+
+[[encounters.options]]
+id = "take_spring"
+title = "只拆弹簧"
+description = "把受伤的 45% 存进下一炮，生命上限减 10%。"
+effects = { return_pct = 45, hp_pct = -10 }
+
+[[encounters]]
+id = "quarry"
+title = "悬崖采石场"
+description = "矿车在岔道前停住了，车上还有两把好工具。"
+
+[[encounters.options]]
+id = "pick_drill"
+title = "取钻头"
+description = "炮弹钻土 0.5 距再炸，坑半径加 0.15 距。"
+effects = { drill = 50, crater = 15 }
+
+[[encounters.options]]
+id = "pick_lever"
+title = "取撬棍"
+description = "命中后外推 0.6 距，怪掉进沟里再挨 100 点。"
+effects = { push = 60, fall_hit = 100 }
+
+[[encounters]]
+id = "ice_molds"
+title = "碎冰铺"
+description = "柜上搁了两个模子，剩下的冰刚够灌满一个。"
+
+[[encounters.options]]
+id = "fine_ice"
+title = "做冰珠"
+description = "冰弹少耗 15 体力，每颗命中多打 6 点。"
+effects = { ice_cost = -15, hit = 6 }
+
+[[encounters.options]]
+id = "block_ice"
+title = "浇冰砖"
+description = "冰弹冻结半径加 1.2 距，冰弹多耗 5 体力。"
+effects = { ice_radius = 120, ice_cost = 5 }
+
+[[encounters]]
+id = "repair_stand"
+title = "纸翼修补摊"
+description = "摊主从抽屉里抽出最后一张牛皮纸。"
+
+[[encounters.options]]
+id = "fold_wings"
+title = "折副翼"
+description = "每关多飞 1 次，飞机冷却减 1 回合。"
+effects = { planes = 1, interval = -1 }
+
+[[encounters.options]]
+id = "wrap_ballast"
+title = "包配重"
+description = "每回合少 8 体力，落地炸 200 点，坑半径加 0.2 距。"
+effects = { stamina = -8, landing = 200, crater = 20 }
+
+[[encounters]]
+id = "medicine_chest"
+title = "双层药箱"
+description = "木匣上的锁扣会转，掀开一层就扣死另一层。"
+
+[[encounters.options]]
+id = "upper_drawer"
+title = "拿绷带"
+description = "治疗弹少耗 15 体力，多给 80 盾，每次少回 50 血。"
+effects = { heal_cost = -15, ward = 80, heal = -50 }
+
+[[encounters.options]]
+id = "lower_drawer"
+title = "拿夹板"
+description = "治疗时给目标 160 盾，治疗弹多耗 5 体力。"
+effects = { ward = 160, heal_cost = 5 }
+
+[[encounters]]
+id = "barrel_stock"
+title = "长柄短柄"
+description = "木匠提着锯子，等你在炮柄上画一道线。"
+
+[[encounters.options]]
+id = "long_stock"
+title = "接长"
+description = "开炮仰角至少 45°，单发炮伤加 55%。"
+effects = { lob = 45, single_pct = 55 }
+
+[[encounters.options]]
+id = "short_stock"
+title = "锯短"
+description = "每回合多 20 体力，炮伤减 10%。"
+effects = { stamina = 20, damage_pct = -10 }
+
+[[encounters]]
+id = "red_scale"
+title = "红线秤"
+description = "秤杆往下一沉，秤砣滑到了红线上。"
+
+[[encounters.options]]
+id = "pay_breath"
+title = "押体力"
+description = "每回合少 15 体力，炮伤加 35%。"
+effects = { stamina = -15, damage_pct = 35 }
+
+[[encounters.options]]
+id = "pay_health"
+title = "押血量"
+description = "生命上限减 15%，每回合多 25 体力。"
+effects = { hp_pct = -15, stamina = 25 }
+
+[[encounters]]
+id = "rest_stop"
+title = "半截桥"
+description = "桥只搭到河中央。另一半的木料还堆在岸上。"
+
+[[encounters.options]]
+id = "build_rail"
+title = "做护栏"
+description = "替队友扛 15% 伤害，生命上限加 15%。"
+effects = { guard_pct = 15, hp_pct = 15 }
+
+[[encounters.options]]
+id = "build_ramp"
+title = "搭跳板"
+description = "炮弹触地多弹 1 次，飞机落地炸 80 点。"
+effects = { bounce = 1, landing = 80 }
+
+[[encounters]]
+id = "roof_crack"
+title = "瓦缝里的炮仗"
+description = "屋顶上卡着两串炮仗，一长一短。"
+
+[[encounters.options]]
+id = "long_string"
+title = "扯长串"
+description = "怪倒下时炸开，打周围的怪 100 点。"
+effects = { death = 100 }
+
+[[encounters.options]]
+id = "short_string"
+title = "点短串"
+description = "撞墙裂出的碎片每片打 40 点，爆炸半径加 0.2 距。"
+effects = { split = 40, blast = 20 }
+
+[[encounters]]
+id = "inkpad"
+title = "漏墨印台"
+description = "邮差晾了一排深浅不一的墨印，等你挑个样子。"
+
+[[encounters.options]]
+id = "fine_stamp"
+title = "刻细纹"
+description = "每颗命中多打 10 点，多叠 1 印，满 15 印引爆。炮伤减 10%。"
+effects = { mark = 1, hit = 10, damage_pct = -10 }
+
+[[encounters.options]]
+id = "bold_stamp"
+title = "刻粗纹"
+description = "单发炮伤加 35%，增伤少耗 10 体力。"
+effects = { single_pct = 35, damage_cost = -10 }

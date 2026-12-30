@@ -1,0 +1,295 @@
+clip idle
+length 120
+loop
+key 0 smooth
+  mantle pos 0 0 0 rot 0 0 0
+  sac rot 0 0 0 scale 1
+  tail rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.24
+key 11 smooth
+  wing_l rot 3.24 0 12
+  wing_r rot 3.24 0 -12
+  fin_l rot -3 0 0
+  fin_r rot -3 0 0
+key 23 smooth
+  mantle pos 0 1.7 0 rot -4 0 -1.92
+  sac rot 4 0 3.6 scale 1.04 0.96 1.04
+  tail rot -5.6 -12 3
+key 43 smooth
+  wing_l rot -4.86 0 -18
+  wing_r rot -4.86 0 18
+  fin_l rot 5 0 0
+  fin_r rot 5 0 0
+key 54 smooth
+  mantle pos 0 -0.7 0 rot 4 0 1.92
+  sac rot -4 0 -3.6 scale 0.96 1.04 0.96
+  tail rot 5.6 12 -3
+key 67 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 70 smooth
+  wing_l rot 2.43 0 9
+  wing_r rot 2.43 0 -9
+  fin_l rot -6 0 0
+  fin_r rot -6 0 0
+  eye_l scale 1 0.08 1
+  eye_r scale 1 0.08 1
+key 74 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 78 smooth
+  mantle pos 0 1.06 0 rot -2 0 -0.96
+  sac rot 2 0 1.8 scale 1.02 0.98 1.02
+  tail rot -2.8 -6 1.5
+key 94 smooth
+  wing_l rot -3.24 0 -12
+  wing_r rot -3.24 0 12
+  fin_l rot 4 0 0
+  fin_r rot 4 0 0
+key 107 smooth
+  mantle pos 0 -0.43 0 rot 1 0 0.48
+  sac rot -1 0 -0.9 scale 0.99 1.01 0.99
+  tail rot 1.4 3 -0.75
+key 120 smooth
+  mantle pos 0 0 0 rot 0 0 0
+  sac rot 0 0 0 scale 1
+  tail rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.24
+
+clip walk
+length 44
+loop
+stride 47.12
+key 0 smooth
+  mantle pos 0 0 0 rot 0 0 0
+  sac rot 0 0 0
+  tail rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  root scale 1.24
+key 9 smooth
+  mantle pos 0 1.7 0 rot -2.8 7 -3.5
+  sac rot 3.5 0 -3.5
+  tail rot -4.9 17.5 0
+  wing_l rot 5.76 0 18
+  wing_r rot 5.76 0 -18
+  fin_l rot -7.56 0 0
+  fin_r rot -7.56 0 0
+key 25 smooth
+  mantle pos 0 -0.64 0 rot 4 10 5
+  sac rot -5 0 5
+  tail rot 7 25 0
+  wing_l rot -7.68 0 -24
+  wing_r rot -7.68 0 24
+  fin_l rot 10.08 0 0
+  fin_r rot 10.08 0 0
+key 36 smooth
+  mantle pos 0 -0.18 0 rot -1.6 4 -2
+  sac rot 2 0 -2
+  tail rot -2.8 10 0
+  wing_l rot -3.2 0 -10
+  wing_r rot -3.2 0 10
+  fin_l rot 4.2 0 0
+  fin_r rot 4.2 0 0
+key 44 smooth
+  mantle pos 0 0 0 rot 0 0 0
+  sac rot 0 0 0
+  tail rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  root scale 1.24
+
+clip bubble_arc
+length 64
+event release 32
+key 0 smooth
+  mantle pos 0 0 0 rot 0 0 0
+  sac scale 1
+  mouth scale 1
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  bubble pos 0 0 0 scale 0
+  tail rot 0 0 0
+  root scale 1.24
+key 13 smooth
+  mantle pos 0 1.1 0 rot -3 -4 0
+  sac scale 1.1
+key 16 smooth
+  wing_l rot 0 0 -11
+  wing_r rot 0 0 11
+  fin_l rot 3 0 0
+  fin_r rot 3 0 0
+key 18 linear
+  bubble pos 0 0 0 scale 0
+key 23 smooth
+  mantle pos 0 -0.77 0 rot 8 -9 -4
+  sac scale 1.19
+  mouth scale 0.48 1.98 1
+  wing_l rot 0 0 -28
+  wing_r rot 0 0 28
+  fin_l rot 8 0 0
+  fin_r rot 8 0 0
+  tail rot -6 -25 0
+key 26 linear
+  bubble pos 0 0 3 scale 0.55
+key 32 linear
+  bubble pos 0 1 6 scale 1.16
+key 32 out
+  mantle pos 0 0.95 0 rot -13 14 4
+  sac scale 0.86 0.53 0.89
+  mouth scale 0.6 2.86 1
+key 32 smooth
+  wing_l rot 0 0 14
+  wing_r rot 0 0 -14
+  fin_l rot -21 0 0
+  fin_r rot -21 0 0
+key 38 smooth
+  tail rot 15 17 0
+key 39 linear
+  bubble pos 7 7 7 scale 1.27
+key 40 smooth
+  mantle pos 0 1.2 0 rot -3 7 -1
+  sac scale 0.79
+  mouth scale 0.76 1.4 1
+key 46 linear
+  bubble pos 15 11 7 scale 0.78
+key 47 smooth
+  wing_l rot 0 0 -11
+  wing_r rot 0 0 11
+  fin_l rot -6 0 0
+  fin_r rot -6 0 0
+key 51 linear
+  bubble pos 20 14 7 scale 0
+key 52 smooth
+  mantle pos 0 -0.35 0 rot 3 0 1
+  sac scale 1.06
+key 64 smooth
+  mantle pos 0 0 0 rot 0 0 0
+  sac scale 1
+  mouth scale 1
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  bubble pos 0 0 0 scale 0
+  tail rot 0 0 0
+  root scale 1.24
+
+clip hurt
+length 26
+key 0 smooth
+  mantle pos 0 0 0 rot 0 0 0
+  sac scale 1
+  eye_l scale 1
+  eye_r scale 1
+  tail rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  root scale 1.24
+key 5 out
+  mantle pos -1 1 -1 rot -9 -15 8
+  sac scale 0.83 1.08 0.82
+  eye_l scale 1 0.12 1
+  eye_r scale 1 0.12 1
+key 7 smooth
+  wing_l rot 0 0 21
+  wing_r rot 0 0 -21
+  fin_l rot 12 0 0
+  fin_r rot 12 0 0
+key 14 smooth
+  mantle rot 5 5 -4
+  sac scale 1.08 0.94 1
+  tail rot 15 23 0
+key 15 smooth
+  wing_l rot 0 0 -12
+  wing_r rot 0 0 12
+  fin_l rot -3 0 0
+  fin_r rot -3 0 0
+key 16 smooth
+  eye_l scale 1
+  eye_r scale 1
+key 26 smooth
+  mantle pos 0 0 0 rot 0 0 0
+  sac scale 1
+  eye_l scale 1
+  eye_r scale 1
+  tail rot 0 0 0
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  root scale 1.24
+
+clip down
+length 55
+key 0 smooth
+  mantle pos 0 0 0 rot 0 0 0 scale 1
+  sac scale 1 rot 0 0 0
+  tail rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  wing_l rot 0 0 0
+  wing_r rot 0 0 0
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+  root scale 1.24
+key 10 smooth
+  mantle pos 0 1.49 0 rot -9 0 -3
+  sac scale 1.1
+key 12 smooth
+  wing_l rot 0 0 11
+  wing_r rot 0 0 -11
+  fin_l rot -8 0 0
+  fin_r rot -8 0 0
+key 21 smooth
+  sac scale 0.8 0.26 0.8 rot 0 0 -22
+  tail rot 15 21 0
+  eye_l scale 1 0.13 1
+  eye_r scale 1 0.13 1
+key 25 smooth
+  wing_l rot 0 0 -32
+  wing_r rot 0 0 32
+  fin_l rot 9 0 0
+  fin_r rot 9 0 0
+key 32 in
+  mantle pos 0 -6.1 0 rot 8 16 1 scale 1 0.64 1
+  sac scale 0.16
+key 34 smooth
+  wing_l rot 0 0 3
+  wing_r rot 0 0 -3
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+key 38 out
+  mantle pos 0 -5.3 0 rot -2 4 -2 scale 1 0.82 1
+key 43 smooth
+  wing_l rot 0 0 -12
+  wing_r rot 0 0 12
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0
+key 55 smooth
+  mantle pos 0 -9.2 0 rot 0 0 0 scale 0.87 0.2 0.7
+  sac scale 0.05
+  wing_l rot 0 0 6
+  wing_r rot 0 0 -6
+  fin_l rot 0 0 0
+  fin_r rot 0 0 0

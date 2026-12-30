@@ -105,3 +105,75 @@ fn catalogs_fit_the_real_menus_cards_encounters_and_ruler() {
         errors.into_iter().collect::<Vec<_>>().join("\n")
     );
 }
+
+#[test]
+fn expedition_departure_risk_table_drafts_inventory_and_result_fit_in_all_languages() {
+    let _ = crate::tests::duel();
+    let mut client = Client::load_front();
+    let (c, m) = (&mut client.canvas, &mut client.menu);
+    let mut errors = BTreeSet::new();
+    m.trip.prepare().unwrap();
+    m.trip.digits = u64::MAX.to_string();
+    for lang in Language::ALL {
+        m.prefs.language = lang;
+        c.change_language(lang);
+        for i in 0..=m.trip.curses.len() {
+            m.open(Page::Curses, i);
+            if let Some((key, _)) = m.trip.curses.get(i) {
+                m.trip.chosen.insert(key.clone());
+            }
+            c.menu(m, 0.);
+            inspect(c, "risk table", &mut errors);
+        }
+        m.trip.chosen.clear();
+        for i in 0..m.trip.themes.len() {
+            m.trip.index = i;
+            let theme = m.trip.theme().to_owned();
+            m.open(Page::Expedition, 1);
+            c.menu(m, 0.);
+            inspect(c, &theme, &mut errors);
+            m.open(Page::Seats, 7);
+            c.menu(m, 0.);
+            inspect(c, "team", &mut errors);
+            let mut g = Game::new(m.trip.draw(17230).unwrap(), false, 3, 17230);
+            let mut h = Hud::new(g.r(), 0);
+            h.seed = u64::MAX;
+            crate::expedition::invalidate();
+            for _ in 0..12 {
+                h.reset(&g);
+                if !g.selecting() {
+                    break;
+                }
+                for j in 0..g.options.len() {
+                    h.card = j;
+                    c.battle(&g, &h, None, 1. / 60., 0.);
+                    inspect(c, &format!("{theme} draft {j}"), &mut errors);
+                }
+                g.choose(0).unwrap();
+                crate::expedition::invalidate();
+            }
+            for ruler in [false, true] {
+                h.ruler = ruler;
+                c.battle(&g, &h, None, 1. / 60., 0.);
+                tactics::draw(c, &g, &h, None);
+                inspect(c, &format!("{theme} battle"), &mut errors);
+            }
+            h.ruler = false;
+            h.journal = true;
+            for page in 0..super::journal_pages(&g) {
+                h.journal_page = page;
+                c.battle(&g, &h, None, 1. / 60., 0.);
+                inspect(c, &format!("{theme} journal {page}"), &mut errors);
+            }
+            h.journal = false;
+            g.result = Some(1);
+            c.result(m, &g, &h, &Report::default());
+            inspect(c, &format!("{theme} results"), &mut errors);
+        }
+    }
+    assert!(
+        errors.is_empty(),
+        "{}",
+        errors.into_iter().collect::<Vec<_>>().join("\n")
+    );
+}

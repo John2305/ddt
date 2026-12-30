@@ -1,0 +1,79 @@
+# Hand-off projectile. Rotate about its centre.
+model trench_pebble
+
+part body
+joint 0 0 0
+pivot 5 4 4
+size 10 8 8
+layer 0
+..........
+...8888...
+..888889..
+..888889..
+..888889..
+..888889..
+...8888...
+..........
+layer 1
+...8888...
+.T8888899.
+.T8888899.
+.T8888899.
+.T8888899.
+.T8888899.
+.T8888899.
+...8888...
+layer 2
+..TT8889..
+.TTT88899.
+TTTT888999
+TTTT888999
+TTTT888999
+TTTT888999
+.TTT88899.
+..TT8889..
+layer 3
+..TTTT89..
+.TTTTT899.
+TTTTTT8999
+TTTTTT8999
+TTTTTT8999
+TTTTTT8999
+.TTTTT899.
+..TTTT8S..
+layer 4
+..TTTTTT..
+.TTTTTTT8.
+TTTTTTTT88
+TTTTTTTT88
+TTTTTTTT88
+TTTTTTTT88
+.TTTTTTT8.
+..TTTSSS..
+layer 5
+..TTTTTT..
+.TTTTTTTT.
+TTTTTTTTTT
+TTTTTTTTTT
+TTTTTTTTTT
+TTTTTTTTTT
+.WWWTTTTT.
+..WWSSSS..
+layer 6
+...TTTT...
+.TTTTTTTT.
+.TTTTTTTT.
+.TTTTTTTT.
+.TTTTTTTT.
+.TTTTTTTT.
+.WWWTTTTT.
+...WSSS...
+layer 7
+..........
+...TTTT...
+..TTTTTT..
+..TTTTTT..
+..TTTTTT..
+..TTTTTT..
+...WTTT...
+..........

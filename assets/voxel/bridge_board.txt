@@ -1,0 +1,207 @@
+# Top centre at origin. Forty cubes between ends. Stretch along X to meet the banks.
+model bridge_board
+
+part left
+joint -17 -2 0
+pivot 3 4 5
+size 21 6 10
+layer 0
+xxxeeeexxxxxxxxxxxxF.
+xxxeeeexxxxxxxxxxxxF.
+xxxeeeexxxxxxxxxxxxF.
+xxxeeeexxxxxxxxxxxxF.
+xxxeeeexxxxxxxxxxxxF.
+xxxeeeexxxxxxxxxxxxF.
+xxxeeeexxxxxxxxxxxxF.
+xxxeeeexxxxxxxxxxxxF.
+xxxeeeexxxxxxxxxxxxF.
+xxxeeeexxxxxxxxxxxxF.
+layer 1
+GHHeeeeHHHHHHHHHHHHF.
+GHHeeeeHHHHHHHHHHHHF.
+GHHeeeeHHHHHHHHHHHHF.
+GHHeeeeHHHHHHHHHHHHF.
+GHHeeeeHHHHHHHHHHHHF.
+GHHeeeeHHHHHHHHHHHHF.
+GHHeeeeHHHHHHHHHHHHF.
+GHHeeeeHHHHHHHHHHHHF.
+GHHeeeeHHHHHHHHHHHHF.
+GHHeeeeHHHHHHHHHHHHF.
+layer 2
+GHHe00eHHHHHHHHHHHF..
+GHHeeeeHHHHHHHHHHHF..
+GHHeeeeHHHHHHHHHHHF..
+GHHeeeeHHHHHHHHHHHF..
+GHHeeeeHHHHHHHHHHHF..
+GHHeeeeHHHHHHHHHHHF..
+GHHeeeeHHHHHHHHHHHF..
+GHHeeeeHHHHHHHHHHHF..
+GHHeeeeHHHHHHHHHHHF..
+GHHe00eHHHHHHHHHHHF..
+layer 3
+GHHe00eHFFFFFFFFFHHHF
+GHHeeeeHFFFFFFFFFHHHF
+GHHeeeeHFFFFFFFFFHHHF
+GHHeeeeHFFFFFFFFFHHHF
+GHHeeeeHFFFFFFFFFHHHF
+GHHeeeeHFFFFFFFFFHHHF
+GHHeeeeHFFFFFFFFFHHHF
+GHHeeeeHFFFFFFFFFHHHF
+GHHeeeeHFFFFFFFFFHHHF
+GHHe00eHFFFFFFFFFHHHF
+layer 4
+GHHeeeeHHHHHHHHHHHHHF
+GHHeeeeHHHHHHHHHHHHHF
+GHHeeeeHHHHHHHHHHHHHF
+GHHeeeeHHHHHHHHHHHHHF
+GHHeeeeHHHHHHHHHHHHHF
+GHHeeeeHHHHHHHHHHHHHF
+GHHeeeeHHHHHHHHHHHHHF
+GHHeeeeHHHHHHHHHHHHHF
+GHHeeeeHHHHHHHHHHHHHF
+GHHeeeeHHHHHHHHHHHHHF
+layer 5
+GGGiiiiGGGGGGGGGGGG..
+GGGiiiiGGGGGGGGGGGG..
+GGGiiiiGGGGGGGGGGGG..
+GGGiiiiGGGGGGGGGGGG..
+GGGi00iGGGGGGGGGGGG..
+GGGi00iGGGGGGGGGGFF..
+GGGiiiiGGGGGGGGGGFF..
+GGGiiiiGGGGGGGGGGGG..
+GGGiiiiGGGGGGGGGGGG..
+GGGiiiiGGGGGGGGGGGG..
+
+part right
+joint 17 -2 0
+pivot 18 4 5
+size 21 6 10
+layer 0
+.Fxxxxxxxxxxxxeeeexxx
+.Fxxxxxxxxxxxxeeeexxx
+.Fxxxxxxxxxxxxeeeexxx
+.Fxxxxxxxxxxxxeeeexxx
+.Fxxxxxxxxxxxxeeeexxx
+.Fxxxxxxxxxxxxeeeexxx
+.Fxxxxxxxxxxxxeeeexxx
+.Fxxxxxxxxxxxxeeeexxx
+.Fxxxxxxxxxxxxeeeexxx
+.Fxxxxxxxxxxxxeeeexxx
+layer 1
+.FHHHHHHHHHHHHeeeeHHG
+.FHHHHHHHHHHHHeeeeHHG
+.FHHHHHHHHHHHHeeeeHHG
+.FHHHHHHHHHHHHeeeeHHG
+.FHHHHHHHHHHHHeeeeHHG
+.FHHHHHHHHHHHHeeeeHHG
+.FHHHHHHHHHHHHeeeeHHG
+.FHHHHHHHHHHHHeeeeHHG
+.FHHHHHHHHHHHHeeeeHHG
+.FHHHHHHHHHHHHeeeeHHG
+layer 2
+FHxxxxxxxHHHHHe00eHHG
+FHxxxxxxxHHHHHeeeeHHG
+FHxxxxxxxHHHHHeeeeHHG
+FHxxxxxxxHHHHHeeeeHHG
+FHxxxxxxxHHHHHeeeeHHG
+FHxxxxxxxHHHHHeeeeHHG
+FHxxxxxxxHHHHHeeeeHHG
+FHxxxxxxxHHHHHeeeeHHG
+FHxxxxxxxHHHHHeeeeHHG
+FHxxxxxxxHHHHHe00eHHG
+layer 3
+..FHHHHHHHHHHHe00eHHG
+..FHHHHHHHHHHHeeeeHHG
+..FHHHHHHHHHHHeeeeHHG
+..FHHHHHHHHHHHeeeeHHG
+..FHHHHHHHHHHHeeeeHHG
+..FHHHHHHHHHHHeeeeHHG
+..FHHHHHHHHHHHeeeeHHG
+..FHHHHHHHHHHHeeeeHHG
+..FHHHHHHHHHHHeeeeHHG
+..FHHHHHHHHHHHe00eHHG
+layer 4
+..FHHHHHHHHHHHeeeeHHG
+..FHHHHHHHHHHHeeeeHHG
+..FHHHHHHHHHHHeeeeHHG
+..FHHHHHHHHHHHeeeeHHG
+..FHHHHHHHHHHHeeeeHHG
+..FHHHHHHHHHHHeeeeHHG
+..FHHHHHHHHHHHeeeeHHG
+..FHHHHHHHHHHHeeeeHHG
+..FHHHHHHHHHHHeeeeHHG
+..FHHHHHHHHHHHeeeeHHG
+layer 5
+GGGGGGGGGGGGGGiiiiGGG
+GGGGGGGGGGGGGGiiiiGGG
+GGGGGGGGGGGGGGiiiiGGG
+GGGGGGGGGGGGGGiiiiGGG
+GGGGGGGGGGGGGGi00iGGG
+FFFFFFFFFFGGGGi00iGGG
+FFFFFFFFFFGGGGiiiiGGG
+GGGGGGGGGGGGGGiiiiGGG
+GGGGGGGGGGGGGGiiiiGGG
+GGGGGGGGGGGGGGiiiiGGG
+
+part chip_0
+hidden
+joint 0 -2 1
+pivot 4 3 1
+size 7 5 2
+layer 0
+......H
+......H
+layer 1
+....HHH
+....HHH
+layer 2
+..HHHH.
+..HHHH.
+layer 3
+GGGG...
+GGGG...
+layer 4
+GGG....
+GGG....
+
+part chip_1
+hidden
+joint 0 -2 1
+pivot 4 3 1
+size 7 5 2
+layer 0
+......H
+......H
+layer 1
+....HHH
+....HHH
+layer 2
+..HHHH.
+..HHHH.
+layer 3
+GGGG...
+GGGG...
+layer 4
+GGG....
+GGG....
+
+part chip_2
+hidden
+joint 0 -2 1
+pivot 4 3 1
+size 7 5 2
+layer 0
+......H
+......H
+layer 1
+....HHH
+....HHH
+layer 2
+..HHHH.
+..HHHH.
+layer 3
+GGGG...
+GGGG...
+layer 4
+GGG....
+GGG....

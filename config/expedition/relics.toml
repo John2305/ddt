@@ -1,0 +1,211 @@
+[[relics]]
+id = "coil"
+title = "铜簧"
+description = "炮弹触地多弹 1 次。"
+effects = { bounce = 1 }
+
+[[relics]]
+id = "shard_hammer"
+title = "开片锤"
+description = "撞墙时裂出碎片，每片打 55 点。"
+effects = { split = 55 }
+
+[[relics]]
+id = "bellows"
+title = "风箱"
+description = "爆炸半径加 0.45 距。"
+effects = { blast = 45 }
+
+[[relics]]
+id = "winch"
+title = "绞盘"
+description = "爆炸前向中心拉怪 0.8 距。"
+effects = { pull = 80 }
+
+[[relics]]
+id = "chisel"
+title = "凿齿"
+description = "炮弹钻土 0.45 距再炸。"
+effects = { drill = 45 }
+
+[[relics]]
+id = "tongs"
+title = "淬火钳"
+description = "击中冻住的怪多打 160 点。"
+effects = { shatter = 160 }
+
+[[relics]]
+id = "anvil"
+title = "砧铁"
+description = "把受伤的 35% 存进下一炮。"
+effects = { return_pct = 35 }
+
+[[relics]]
+id = "ladle"
+title = "漆勺"
+description = "治疗时给目标 100 盾。"
+effects = { ward = 100 }
+
+[[relics]]
+id = "tin_drum"
+title = "铁皮鼓"
+description = "每颗命中多叠 1 印，满 15 印引爆。"
+effects = { mark = 1 }
+
+[[relics]]
+id = "peg"
+title = "跳棋子"
+description = "命中后向外推怪 0.75 距。"
+effects = { push = 75 }
+
+[[relics]]
+id = "spool"
+title = "绕线轴"
+description = "每次连发多打一轮。"
+effects = { double_extra = 1 }
+
+[[relics]]
+id = "fan"
+title = "花纸扇"
+description = "每次三叉多出一对弹。"
+effects = { fork_extra = 1 }
+
+[[relics]]
+id = "clock_duck"
+title = "发条鸭"
+description = "连发少耗 15 体力。"
+effects = { double_cost = -15 }
+
+[[relics]]
+id = "marbles"
+title = "弹珠袋"
+description = "每颗命中多打 18 点。"
+effects = { hit = 18 }
+
+[[relics]]
+id = "kite"
+title = "小风筝"
+description = "每关多飞 2 次。"
+effects = { planes = 2 }
+
+[[relics]]
+id = "snow_globe"
+title = "雪花球"
+description = "冰弹冻结半径加 1 距。"
+effects = { ice_radius = 100 }
+
+[[relics]]
+id = "wind_stamp"
+title = "逆风戳"
+description = "炮弹逆风飞，单发炮伤加 20%。"
+effects = { reverse = 1, single_pct = 20 }
+
+[[relics]]
+id = "express"
+title = "急件签"
+description = "飞机冷却减 1 回合。"
+effects = { interval = -1 }
+
+[[relics]]
+id = "satchel"
+title = "邮袋扣"
+description = "每关开场得 180 盾。"
+effects = { shield = 180 }
+
+[[relics]]
+id = "return_stamp"
+title = "退信章"
+description = "替队友扛 20% 伤害，把受伤的 15% 存进下一炮。"
+effects = { guard_pct = 20, return_pct = 15 }
+
+[[relics]]
+id = "receipt"
+title = "回执联"
+description = "治疗弹多回 120 血。"
+effects = { heal = 120 }
+
+[[relics]]
+id = "gum"
+title = "双面胶"
+description = "爆炸前向中心拉怪 0.35 距，每颗命中多打 8 点。"
+effects = { pull = 35, hit = 8 }
+
+[[relics]]
+id = "envelope"
+title = "旧信封"
+description = "每回合多 15 体力。"
+effects = { stamina = 15 }
+
+[[relics]]
+id = "album"
+title = "集邮册"
+description = "三叉少耗 12 体力，冰弹少耗 8 体力。"
+effects = { fork_cost = -12, ice_cost = -8 }
+
+[[relics]]
+id = "creek_stone"
+title = "溪石"
+description = "怪掉进沟里再挨 150 点。"
+effects = { fall_hit = 150 }
+
+[[relics]]
+id = "ravine_spring"
+title = "谷底泉"
+description = "怪每陷深 1 距，命中多打 50 点。"
+effects = { depth = 50 }
+
+[[relics]]
+id = "torrent"
+title = "山洪"
+description = "怪脚下的沟每宽 1 距，命中多打 35 点。"
+effects = { trench = 35 }
+
+[[relics]]
+id = "river_lamp"
+title = "河灯"
+description = "坑半径加 0.3 距。"
+effects = { crater = 30 }
+
+[[relics]]
+id = "frost_branch"
+title = "霜枝"
+description = "冰弹少耗 15 体力。"
+effects = { ice_cost = -15 }
+
+[[relics]]
+id = "warmer"
+title = "暖手炉"
+description = "治疗弹少耗 15 体力。"
+effects = { heal_cost = -15 }
+
+[[relics]]
+id = "firecrackers"
+title = "爆竹串"
+description = "怪倒下时炸开，打周围的怪 120 点。"
+effects = { death = 120 }
+
+[[relics]]
+id = "sky_lantern"
+title = "天灯"
+description = "飞机落地炸 180 点。"
+effects = { landing = 180 }
+
+[[relics]]
+id = "gather_ring"
+title = "束口环"
+description = "三叉相邻两颗的夹角从 6° 收到 3°，方便把坑挖成沟。"
+effects = { fork_angle = -3 }
+
+[[relics]]
+id = "cracked_drum"
+risky = true
+title = "裂面鼓"
+description = "每次连发多打一轮，三叉少耗 12 体力，炮伤减 15%。"
+effects = { double_extra = 1, fork_cost = -12, damage_pct = -15 }
+
+[[relics]]
+id = "ballast"
+risky = true
+title = "压舱石"
+description = "单发炮伤加 75%，爆炸前向中心拉怪 0.9 距，每回合少 15 体力。"
+effects = { single_pct = 75, pull = 90, stamina = -15 }

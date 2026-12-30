@@ -372,6 +372,41 @@ impl Lens {
                 }
             }
         }
+        if g.data.expedition.is_some() {
+            let group = play.is_some_and(|p| p.cues.iter().any(|e| e.kind() == "wave_start"));
+            let hidden = !crate::expedition::visible(g, g.current);
+            if (group || hidden)
+                && play.is_none_or(|p| p.motion.paths.is_empty() || !p.before.actor().human())
+            {
+                let mut min = Vec2::splat(f32::INFINITY);
+                let mut max = Vec2::splat(f32::NEG_INFINITY);
+                for (i, u) in g.units.iter().enumerate().filter(|(_, u)| u.alive()) {
+                    if i >= g.seats && (!group || !crate::expedition::visible(g, i)) {
+                        continue;
+                    }
+                    let p = xy(u.feet());
+                    min = min.min(p);
+                    max = max.max(p + Vec2::Y * u.height as f32);
+                }
+                if min.is_finite() && max.is_finite() {
+                    goal = (min + max) * 0.5 + Vec2::Y * 0.22;
+                    width = width
+                        .max(max.x - min.x + 3.7)
+                        .max((max.y - min.y + 1.7) * self.aspect * 1.5);
+                    follow = 10.;
+                }
+            }
+            if g.map().name == "lockhouse" && play.is_none() && h.free <= 0. {
+                let whole = (g.ground.span() as f32 + 1.2) / h.zoom as f32;
+                width = whole.max(width);
+                goal = Vec2::new(g.ground.span() as f32 * 0.5, g.map().ground as f32 + 3.8)
+                    + (goal - Vec2::new(g.ground.span() as f32 * 0.5, g.map().ground as f32 + 3.8))
+                        * (h.zoom as f32 - 1.).clamp(0., 1.);
+            }
+            if h.fast {
+                follow *= 2.;
+            }
+        }
         let half = (width * 0.46).min(g.ground.span() as f32 * 0.5);
         goal.x = goal.x.clamp(half, g.ground.span() as f32 - half);
         goal += xy(h.pan);

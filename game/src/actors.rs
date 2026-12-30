@@ -1,4 +1,5 @@
 //! Keep motion linked to the world's displacement and each clip's contact time.
+mod expedition;
 mod orchard;
 mod temple;
 mod tower;
@@ -38,6 +39,9 @@ pub fn motion_id<'a>(kind: &str, skill: &'a str) -> &'a str {
         ("drake", "breathe") => "fire",
         ("drake", "pant") => "rest",
         ("bat", "flutter") | ("snake", "fang") | ("mimic", "chomp") | ("flytrap", "snap") => "bite",
+        ("letter_t", _) => "club",
+        ("letter_d", _) => "toss",
+        ("letter_z", _) => "smash",
         ("hob", "club") => "smash",
         ("nymph" | "leprechaun", "pilfer" | "sap") => "steal",
         ("nymph" | "leprechaun", "flee") => "escape",
@@ -73,6 +77,11 @@ pub struct Attack {
 impl Playback {
     pub fn sync_clips(&mut self, kit: &Kit) {
         if self.clock > 0. || self.attack.is_some() || self.before.actor().human() {
+            return;
+        }
+        if self.before.data.expedition.is_some() {
+            // A wave can have several actors, each with its own release key.
+            // Its time budget is shared, so no individual clip may extend it.
             return;
         }
         let Some(plan) = self.cues.iter().find(|c| c.kind() == "move") else {
@@ -243,6 +252,7 @@ impl Playback {
 }
 #[derive(Default)]
 struct Actor {
+    model: String,
     last: Option<Vec2>,
     stride: f32,
     step: f32,
@@ -314,11 +324,18 @@ impl Actor {
         self.items = u.items.len();
     }
     fn sample(&mut self, props: &Props, name: &str, clip: &str, t: f32, dt: f32) -> Pose {
+        // A wild card can change skeleton while keeping the same unit ID.
+        if self.model != name {
+            self.model = name.to_owned();
+            self.clip.clear();
+            self.pose = Pose::default();
+            self.blending = 0.;
+        }
         let mut pose = sample(props, name, clip, t);
         if self.clip != clip {
             self.blending = if self.clip.is_empty()
-                || matches!(clip, "fly" | "shoot" | "ghost" | "down")
-                || self.clip == "ghost"
+                || matches!(clip, "fly" | "shoot" | "ghost" | "down" | "court_flip")
+                || matches!(self.clip.as_str(), "ghost" | "court_flip")
                 || name == "roller" && matches!(clip, "walk" | "stuck")
             {
                 0.
@@ -529,11 +546,17 @@ impl Actors {
         }
         let delta = dt * play.map_or(1., |s| s.rate as f32);
         for (i, u) in g.units.iter().enumerate() {
-            if !u.visible() {
+            if !crate::expedition::visible(g, i) {
                 continue;
             }
             let name = if u.human() {
                 h.members[i]
+            } else if g.data.expedition.is_some()
+                && let Some(specialist) = expedition::specialist(props, u)
+            {
+                specialist
+            } else if g.data.expedition.is_some() && u.kind.starts_with("joker_") {
+                expedition::joker_model(g, u)
             } else {
                 &g.data.monsters[&u.kind].model
             };
@@ -595,7 +618,12 @@ impl Actors {
             if menu {
                 p.x = if i == 0 { 8.55 } else { 15.45 };
             }
-            let mut place = turn(name, facing);
+            let mut place = if matches!(name, "trench_builder" | "trench_worm" | "iron_hog") {
+                // The trench rigs face the camera and advance toward +X.
+                Transform::from_scale(Vec3::new(facing.sign() as f32, 1., 1.))
+            } else {
+                turn(name, facing)
+            };
             if let Some((was, k)) = play.and_then(|s| s.swivel(u)) {
                 let yaw = was.sign() as f32 * (1. - 2. * k);
                 if k < 0.5 {
@@ -610,7 +638,12 @@ impl Actors {
                 || route.is_some_and(|c| matches!(c.kind(), "walk" | "float"))
                 || play.is_some_and(|s| s.latest("walk", &u.id).is_some_and(|v| v < 0.045));
             actor.measure(p, u, delta, walking);
-            let (clip, t) = if g.retries()
+            let (clip, t) = if g.data.expedition.is_some()
+                && u.alive()
+                && let Some(take) = expedition::action(props, u, name, play, clock)
+            {
+                take
+            } else if g.retries()
                 && let Some(take) = orchard::take(g, u, play, clock)
             {
                 take
@@ -626,6 +659,14 @@ impl Actors {
                 clip_at(
                     actor, props, u, name, active, h, play, clock, g.result, g.duel,
                 )
+            };
+            let t = if !u.alive() && name.starts_with("joker_") && clip == "down" {
+                // The last shot and the deck burst share release frame 15.
+                t + 15.
+            } else if clip == "walk" && name.starts_with("exp_") && facing.sign() < 0. {
+                -t
+            } else {
+                t
             };
             let mut pose = actor.sample(props, name, clip, t, delta);
             if g.retries() {
@@ -705,7 +746,21 @@ impl Actors {
             if g.map().name == "roller" {
                 orchard::separate(g, u, &mut place);
             }
-            if u.status("stone") > 0 && u.alive() {
+            if g.data.expedition.is_some() {
+                expedition::equip(
+                    props, cast, g, u, name, &mut pose, &mut place, facing, play, clock,
+                );
+            }
+            if g.data.expedition.is_some()
+                && u.status("tunnel") > 0
+                && (name != "trench_worm" || u.status("mound") > 0)
+            {
+                // At the entry frame the separate mound takes the worm's
+                // place. Older art packs draw the segmented body in effects.
+                if u.alive() && u.status("mound") == 0 {
+                    glow.blob(place.translation.truncate(), u.width as f32 * 0.52, 0.71);
+                }
+            } else if u.status("stone") > 0 && u.alive() {
                 cast.draw(props, &format!("stone/{}", u.id), name, place, &pose, true);
                 glow.blob(place.translation.truncate(), u.width as f32 * 0.58, 0.9);
             } else if clip == "ghost" {

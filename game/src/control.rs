@@ -10,9 +10,39 @@ pub(crate) fn axis(k: &ButtonInput<KeyCode>, neg: KeyCode, pos: KeyCode, tap: bo
     let check = |v| if tap { k.just_pressed(v) } else { k.pressed(v) };
     check(pos) as i32 - check(neg) as i32
 }
+impl Hud {
+    pub(crate) fn after_animation(&mut self, show: &Playback, game: &Game) {
+        if show.before.stage != game.stage {
+            self.last = [0; 3];
+            self.older = [0; 3];
+        }
+        if show.before.turn == game.turn && show.before.stage == game.stage {
+            self.facing = game.actor().facing;
+            if show.motion.plane
+                && show.cues.iter().any(|e| e.kind() == "touchdown")
+                && game.actor().alive()
+            {
+                self.landed = 2.2;
+            }
+        } else {
+            self.reset(game);
+        }
+        self.charge = None;
+        self.plane = false;
+        self.flare = false;
+    }
+}
+
 impl Client {
     pub fn home(&mut self) {
+        self.pointer.grip = None;
         self.menu.open(Page::Title, 0);
+        self.menu.trip.enabled = false;
+        self.menu.trip.active_save = None;
+        self.h.journal = false;
+        self.h.fast = false;
+        self.h.tribute = 0.;
+        expedition::invalidate();
         self.report = Report::default();
         self.canvas.lens.initialized = false;
         self.mode = None;
@@ -22,6 +52,8 @@ impl Client {
         self.h.toast = None;
     }
     pub(super) fn start(&mut self, game: Game, seed: u64) -> Result<(), String> {
+        self.h.seed = seed;
+        expedition::invalidate();
         let m = &self.menu;
         for (i, &slot) in m.seats[..game.seats].iter().enumerate() {
             self.h.controllers[i] = if slot == 0 {
@@ -100,6 +132,20 @@ impl Client {
             self.show = None;
             return Ok(());
         }
+        // The simulation can finish while its last shot is still visible.
+        // Skipping that shot must always pass through the normal recording path.
+        if self.show.is_some()
+            && (k.just_pressed(Escape) || k.just_pressed(F5))
+            && self
+                .mode
+                .as_ref()
+                .is_some_and(|m| m.game().result.is_some())
+        {
+            self.show = None;
+            self.h.paused = false;
+            self.finish_match()?;
+            return Ok(());
+        }
         if self.show.is_none()
             && self
                 .mode
@@ -121,8 +167,36 @@ impl Client {
             }
             return self.menu_input(k);
         };
+        let journey = mode.game().data.expedition.is_some();
+        self.h.fast = journey && k.pressed(ShiftLeft);
+        let journal = journey && k.pressed(KeyI) && !self.h.paused && !k.just_pressed(Escape);
+        if journal {
+            if !self.h.journal {
+                self.h.journal_page = 0;
+                self.h.charge = None;
+            }
+            self.h.journal = true;
+            self.h.journal_page = cycle(
+                self.h.journal_page,
+                axis(k, ArrowLeft, ArrowRight, true),
+                view::journal_pages(
+                    self.show
+                        .as_ref()
+                        .map_or_else(|| mode.game(), |s| &s.before),
+                ),
+            );
+            if let Mode::Live(s) = mode {
+                s.pause(Duration::from_secs_f64(dt))
+            }
+            return Ok(());
+        }
+        self.h.journal = false;
         if let Mode::Live(s) = mode
             && s.game.result.is_none()
+            && !self.h.paused
+            && !k.just_pressed(Escape)
+            && !k.just_pressed(F5)
+            && !s.game.selecting()
         {
             let g = &s.game;
             let seat = if s.keyboard() {
@@ -152,7 +226,11 @@ impl Client {
                             .game
                             .units
                             .iter()
-                            .filter(|u| u.alive() && u.team != a.team)
+                            .enumerate()
+                            .filter(|(j, u)| {
+                                u.alive() && u.team != a.team && expedition::visible(&s.game, *j)
+                            })
+                            .map(|(_, u)| u)
                             .min_by_key(|u| {
                                 (
                                     (u.x - a.x) * face.sign() < 0.,
@@ -183,6 +261,12 @@ impl Client {
             }
             return Ok(());
         }
+        if journey && k.just_pressed(F5) && matches!(mode, Mode::Live(_)) {
+            if self.menu.local {
+                self.save_trip()?;
+            }
+            return Ok(());
+        }
         let mut restart = false;
         if self.h.paused && !k.just_pressed(F5) {
             if let Mode::Live(s) = mode {
@@ -192,6 +276,11 @@ impl Client {
             if k.just_pressed(Enter) {
                 match self.h.pause_row {
                     0 => self.h.paused = false,
+                    1 if journey && !self.h.replay => {
+                        self.save_trip()?;
+                        self.home();
+                        return Ok(());
+                    }
                     1 => restart = true,
                     _ => {
                         self.home();
@@ -206,21 +295,18 @@ impl Client {
         if restart || k.just_pressed(F5) {
             match mode {
                 Mode::Live(s) => {
-                    let mut game = self.original.clone().unwrap();
-                    if !restart {
-                        let mut data = Data::load_difficulty(self.menu.dungeon(), game.data.hard)?;
-                        if game.duel && !game.map().name.is_empty() {
-                            data.select_duel(&game.map().name, s.tape.seed)?;
-                        }
-                        data.r.friendly_ice = self.menu.prefs.friendly_ice;
-                        if !game.duel && game.stage >= data.dungeon.stages.len() {
-                            return Err("config/dungeons: missing stage".into());
-                        }
-                        game.reload(data);
-                    }
                     let seed = s.tape.seed;
                     let prefix = self.report.prefix.max(1).min(s.tape.actions.len());
                     let prior = s.tape.actions[..prefix].to_vec();
+                    let original = self.original.as_ref().ok_or("Missing stage snapshot")?;
+                    let game = if restart {
+                        original.clone()
+                    } else {
+                        let (game, report) =
+                            Report::rebuild(&s.tape, prefix, Some(original.stage))?;
+                        self.report = report;
+                        game
+                    };
                     let members = self.h.members;
                     let (series, speed) = (self.h.series, self.h.speed);
                     self.h = Hud::new(game.r(), self.menu.seconds());
@@ -249,6 +335,8 @@ impl Client {
                     self.h.speed = speed;
                     self.h.enter_duel(&game);
                     self.h.replay = true;
+                    self.h.seed = tape.seed;
+                    expedition::invalidate();
                     self.h.reset(game);
                     self.show = None;
                     return Ok(());
@@ -273,7 +361,9 @@ impl Client {
             return Ok(());
         }
         if let Some(show) = &mut self.show {
-            if k.just_pressed(Digit1) || k.just_pressed(Digit2) || k.just_pressed(Digit4) {
+            if !self.h.flare
+                && (k.just_pressed(Digit1) || k.just_pressed(Digit2) || k.just_pressed(Digit4))
+            {
                 show.rate = self.h.speed as f64;
             }
             let target = if self.report.playing() {
@@ -281,7 +371,7 @@ impl Client {
             } else {
                 mode.game()
             };
-            show.advance(dt, target);
+            show.advance(if self.h.fast { dt * 3. } else { dt }, target);
             if show.auto_draw > 0. {
                 let ratio = (1. + show.time / show.auto_draw).clamp(0., 1.);
                 self.h.charge = (show.time < 0.).then(|| {
@@ -295,19 +385,7 @@ impl Client {
                     self.show = None;
                     return Ok(());
                 }
-                if show.before.turn == mode.game().turn && show.before.stage == mode.game().stage {
-                    self.h.facing = mode.game().actor().facing;
-                    if show.motion.plane
-                        && show.cues.iter().any(|e| e.kind() == "touchdown")
-                        && mode.game().actor().alive()
-                    {
-                        self.h.landed = 2.2;
-                    }
-                } else {
-                    self.h.reset(mode.game())
-                }
-                self.h.charge = None;
-                self.h.plane = false;
+                self.h.after_animation(show, mode.game());
                 self.show = None;
             }
             return Ok(());
@@ -315,7 +393,7 @@ impl Client {
         let human = mode.human();
         let speed = if human { 1. } else { self.h.speed as f64 };
         if !human && self.delay > 0. {
-            self.delay -= dt * speed;
+            self.delay -= dt * speed * if self.h.fast { 3. } else { 1. };
             return Ok(());
         }
         let input = if human {
@@ -365,6 +443,9 @@ impl Client {
                 tape.next(game, index)?
             }
         }
+        if journey {
+            expedition::invalidate()
+        }
         let tape_len = match &*mode {
             Mode::Live(s) => s.tape.actions.len(),
             Mode::Replay { index, .. } => *index,
@@ -393,10 +474,17 @@ impl Client {
             self.h.last[before.current] = power;
             self.h.facing = facing;
         }
+        if let Some(Input::Do {
+            action: Action::Flare { angle, facing, .. },
+            ..
+        }) = submitted
+        {
+            self.h.angle = angle as f64;
+            self.h.facing = facing;
+            self.h.flare = true;
+        }
         if g.stage != before.stage {
             self.original = Some(g.clone());
-            self.h.last = [0; 3];
-            self.h.older = [0; 3]
         }
         let present = before.actor().status("stone") > 0
             || g.events
@@ -439,16 +527,35 @@ impl Client {
                         | "thaw"
                         | "release"
                         | "clear"
+                        | "wave_start"
+                        | "escape"
+                        | "cage_shift"
+                        | "cage_lock"
                         | "loss"
                 )
             });
         if !before.selecting() && present {
             self.h.plane = g.motion.plane;
+            self.h.flare = g.events.iter().any(|e| e["kind"] == "flare");
             self.show = Some(Playback::from_action(before, g, speed, !human));
-        } else if g.turn != before.turn || before.selecting() {
+        } else if g.turn != before.turn || before.selecting() || before.stage != g.stage {
+            if g.stage != before.stage {
+                self.h.last = [0; 3];
+                self.h.older = [0; 3];
+            }
             self.h.reset(g)
         }
-        self.delay = g.r().bot_pause * if g.selecting() { 2. } else { 1. };
+        self.delay = if journey {
+            if g.selecting() {
+                0.7
+            } else if g.automatic() {
+                0.
+            } else {
+                0.06
+            }
+        } else {
+            g.r().bot_pause * if g.selecting() { 2. } else { 1. }
+        };
         Ok(())
     }
     pub(super) fn input(h: &mut Hud, g: &Game, k: &ButtonInput<KeyCode>, dt: f64) -> Option<Input> {
@@ -467,6 +574,43 @@ impl Client {
         }
         let r = g.r();
         let a = g.actor();
+        if a.alive() && g.data.expedition.is_some() {
+            let snapshot = expedition::view(g);
+            let cards = &snapshot["hand"];
+            let n = cards["cards"].as_array().map_or(0, Vec::len);
+            if n > 0 {
+                let discard = cards["discard"].as_u64().is_some_and(|x| x > 0);
+                h.hand = h.hand.min(n - 1);
+                if discard || h.ruler {
+                    h.hand = cycle(h.hand, axis(k, ArrowLeft, ArrowRight, true), n);
+                }
+                let play = k.just_pressed(KeyH);
+                let cmd = if discard && (play || k.just_pressed(Enter)) {
+                    Some(("discard", h.hand))
+                } else if !discard && play && cards["play"].is_string() {
+                    Some(("play", 0))
+                } else if !discard
+                    && k.just_pressed(KeyG)
+                    && cards["paint_options"][h.hand].is_string()
+                {
+                    Some(("paint", h.hand))
+                } else {
+                    None
+                };
+                if let Some((command, index)) = cmd {
+                    h.charge = None;
+                    let action = serde_json::from_value(
+                        serde_json::json!({"kind":"hand","command":command,"index":index}),
+                    )
+                    .ok()?;
+                    return Some(Input::play(action));
+                }
+                if discard || h.ruler {
+                    h.charge = None;
+                    return None;
+                }
+            }
+        }
         if h.limit > 0 {
             h.time = (h.time - dt).max(0.);
             if h.time == 0. {
@@ -475,6 +619,10 @@ impl Client {
         }
         let horizontal = axis(k, ArrowLeft, ArrowRight, false);
         let vertical = axis(k, ArrowDown, ArrowUp, false);
+        if k.just_pressed(KeyL) && expedition::can_flare(g) {
+            h.flare = !h.flare;
+            h.plane = false;
+        }
         let mut keys = std::mem::take(&mut h.keys);
         let fire = a.alive() && keys.aim(h, k, r, dt);
         if h.plane
@@ -510,7 +658,13 @@ impl Client {
             let power = h.preview_power(g);
             let facing = h.facing;
             h.charge = None;
-            if std::mem::take(&mut h.plane) {
+            if std::mem::take(&mut h.flare) {
+                Action::Flare {
+                    facing,
+                    angle,
+                    power,
+                }
+            } else if std::mem::take(&mut h.plane) {
                 Action::Plane {
                     facing,
                     angle,

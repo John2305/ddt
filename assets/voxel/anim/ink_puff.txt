@@ -1,0 +1,186 @@
+clip idle
+length 84
+loop
+key 0 smooth
+  bubble pos 0 0 0 rot 0 0 0 scale 1 1 1
+  curl_l rot 0 0 0
+  curl_r rot 0 0 0
+  nozzle scale 1.16
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.48
+key 21 smooth
+  bubble pos 0 1.37 0 rot 0 6 -5 scale 0.96 1.09 1
+  curl_l rot 0 0 22
+  curl_r rot 0 0 -22
+  nozzle scale 1
+key 42 smooth
+  bubble pos 0 0 0 rot 0 0 -0 scale 1 1 1
+  curl_l rot 0 0 0
+  curl_r rot 0 0 -0
+  nozzle scale 0.84
+key 43 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 47 smooth
+  eye_l scale 1 0.13 1
+  eye_r scale 1 0.13 1
+key 51 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 63 smooth
+  bubble pos 0 -1.37 0 rot 0 -6 5 scale 1.04 0.91 1
+  curl_l rot 0 0 -22
+  curl_r rot 0 0 22
+  nozzle scale 1
+key 84 smooth
+  bubble pos 0 -0 0 rot 0 -0 0 scale 1 1 1
+  curl_l rot 0 0 -0
+  curl_r rot 0 0 0
+  nozzle scale 1.16
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.48
+
+clip walk
+length 40
+loop
+key 0 smooth
+  bubble pos 0 0 0 rot 0 0 0 scale 1 1 1
+  curl_l rot 0 0 0
+  curl_r rot 0 0 0
+  nozzle scale 1.16
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.48
+key 10 smooth
+  bubble pos 0 2 0 rot 0 8.76 -7.3 scale 0.94 1.13 1
+  curl_l rot 0 0 32.12
+  curl_r rot 0 0 -32.12
+  nozzle scale 1
+key 20 smooth
+  bubble pos 0 0 0 rot 0 0 -0 scale 1 1 1
+  curl_l rot 0 0 0
+  curl_r rot 0 0 -0
+  nozzle scale 0.84
+key 21 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 25 smooth
+  eye_l scale 1 0.13 1
+  eye_r scale 1 0.13 1
+key 29 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 30 smooth
+  bubble pos 0 -2 0 rot 0 -8.76 7.3 scale 1.06 0.87 1
+  curl_l rot 0 0 -32.12
+  curl_r rot 0 0 32.12
+  nozzle scale 1
+key 40 smooth
+  bubble pos 0 -0 0 rot 0 -0 0 scale 1 1 1
+  curl_l rot 0 0 -0
+  curl_r rot 0 0 0
+  nozzle scale 1.16
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.48
+
+clip ink_splash
+length 52
+event release 23
+key 0 smooth
+  bubble pos 0 0 0 rot 0 0 0 scale 1
+  curl_l rot 0 0 0
+  curl_r rot 0 0 0
+  nozzle scale 1
+  ink_0 scale 0 pos 0 0 0
+  ink_1 scale 0 pos 0 0 0
+  ink_2 scale 0 pos 0 0 0
+  root scale 1.48
+key 12 smooth
+  bubble pos -2 2 0 rot 0 19 2 scale 1.14 1.2 1.14
+  curl_l rot 0 0 -21
+  curl_r rot 0 0 21
+  nozzle scale 0.64
+key 19 smooth
+  bubble pos -2 2 0 rot 0 41 12 scale 1.13
+  nozzle scale 1.09
+key 21 smooth
+  ink_0 scale 0
+key 23 out
+  bubble pos 1 1 0 rot 0 55 0 scale 0.81 0.88 1
+  nozzle scale 1.29
+key 24 smooth
+  ink_1 scale 0
+key 25 smooth
+  ink_0 scale 0.91 pos 0 2.5 5.3
+key 27 smooth
+  ink_2 scale 0
+key 28 smooth
+  ink_1 scale 0.91 pos 0 2.5 5.3
+key 31 smooth
+  ink_2 scale 0.91 pos 0 2.5 5.3
+key 32 smooth
+  ink_0 scale 0.89 pos 8 5 8
+key 35 smooth
+  bubble pos -2 2 0 rot 0 27 8
+  nozzle scale 0.66
+  ink_1 scale 0.89 pos 8 8 8
+key 38 smooth
+  ink_2 scale 0.89 pos 8 11 8
+key 39 smooth
+  ink_0 scale 0 pos 16 2 10
+key 42 smooth
+  ink_1 scale 0 pos 16 4 10
+key 45 smooth
+  ink_2 scale 0 pos 16 6 10
+key 52 smooth
+  bubble pos 0 0 0 rot 0 0 0 scale 1
+  curl_l rot 0 0 0
+  curl_r rot 0 0 0
+  nozzle scale 1
+  ink_0 scale 0 pos 0 0 0
+  ink_1 scale 0 pos 0 0 0
+  ink_2 scale 0 pos 0 0 0
+  root scale 1.48
+
+clip hurt
+length 23
+key 0 smooth
+  bubble pos 0 0 0 rot 0 0 0 scale 1
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.48
+key 1 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 5 smooth
+  eye_l scale 1 0.13 1
+  eye_r scale 1 0.13 1
+key 6 out
+  bubble pos -3 0 0 rot 0 -18 14 scale 0.71 1.21 1
+key 9 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 14 smooth
+  bubble pos 1 1 0 rot 0 7 -6 scale 1.1 0.81 1
+key 23 smooth
+  bubble pos 0 0 0 rot 0 0 0 scale 1
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.48
+
+clip down
+length 38
+key 0 smooth
+  bubble pos 0 0 0 rot 0 0 0 scale 1
+  root scale 1.48
+key 10 smooth
+  bubble pos 0 1 0 rot 0 0 12 scale 1.17
+key 17 out
+  bubble pos 0 -10 0 rot 0 0 0 scale 1.29 0.26 1.2
+key 23 smooth
+  bubble pos 0 -4 0 rot 0 0 0 scale 0.7 0.56 0.7
+key 38 smooth
+  bubble pos 0 -13 0 rot 0 0 0 scale 0.05

@@ -88,20 +88,7 @@ impl Data {
                 MoveField::Count => a.count = t.value as usize,
             }
         }
-        let scale_hp = |n: i32| ((n as f64 * d.r.hard_hp).round() as i32).max(1);
-        for spec in d.monsters.values_mut().filter(|m| m.role == "monster") {
-            spec.hp = scale_hp(spec.hp);
-            spec.initial_hp = spec.initial_hp.map(scale_hp);
-            for a in spec.traits.iter_mut().chain(&mut spec.moves) {
-                a.damage *= d.r.hard_damage;
-                if a.effect == "escort"
-                    && let Some(v) = a.params.get_mut("bump")
-                    && let Some(amount) = v.as_f64()
-                {
-                    *v = serde_json::json!(amount * d.r.hard_damage);
-                }
-            }
-        }
+        d.scale_enemies(d.r.hard_hp, d.r.hard_damage);
         let root = crate::config::folder();
         validation::check(
             &d,
@@ -109,6 +96,23 @@ impl Data {
             &root.join("dungeons").join(format!("{name}.toml")),
         )?;
         Ok(d)
+    }
+
+    pub(crate) fn scale_enemies(&mut self, hp: f64, damage: f64) {
+        let scale_hp = |n: i32| ((n as f64 * hp).round() as i32).max(1);
+        for spec in self.monsters.values_mut().filter(|m| m.role == "monster") {
+            spec.hp = scale_hp(spec.hp);
+            spec.initial_hp = spec.initial_hp.map(scale_hp);
+            for a in spec.traits.iter_mut().chain(&mut spec.moves) {
+                a.damage *= damage;
+                if a.effect == "escort"
+                    && let Some(v) = a.params.get_mut("bump")
+                    && let Some(amount) = v.as_f64()
+                {
+                    *v = serde_json::json!(amount * damage);
+                }
+            }
+        }
     }
 }
 

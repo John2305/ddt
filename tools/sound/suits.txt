@@ -1,0 +1,32 @@
+# Table actions and hands. Listen for ten closely spaced pips.
+0 suits 0.27 0 1503 1 1 0 80
+15 card_deal 0.76 -0.52
+46 card_deal 0.76 0.47
+75 suit_spade_spade_thrust_prep 0.68 -0.72
+96 suit_spade_spade_thrust_cast 0.72 -0.22
+122 suit_diamond_hit 0.54 0.32
+125 card_pip 0.53 0.4 0 1
+128 card_pip 0.53 0.324 0 0.986
+131 card_pip 0.53 0.24800000000000003 0 0.972
+134 card_pip 0.53 0.17200000000000004 0 0.958
+137 card_pip 0.53 0.09600000000000003 0 0.944
+140 card_pip 0.53 0.4 0 0.9299999999999999
+143 card_pip 0.53 0.324 0 0.916
+146 card_pip 0.53 0.24800000000000003 0 0.902
+149 card_pip 0.53 0.17200000000000004 0 0.888
+152 card_pip 0.53 0.09600000000000003 0 0.874
+155 cardhouse 0.82 0.2
+234 card_keep 0.69 0.12
+270 card_discard 0.71 -0.46
+308 hand_pair 0.72 0
+399 hand_two_pair 0.72 0
+490 hand_three 0.72 0
+581 hand_straight 0.72 0
+672 hand_flush_spade 0.72 0
+763 hand_flush_heart 0.72 0
+854 hand_flush_diamond 0.72 0
+945 hand_flush_club 0.72 0
+1036 hand_full 0.72 0
+1127 hand_four 0.72 0
+1218 hand_straight_flush 0.72 0
+1309 boss_rule 0.73 0

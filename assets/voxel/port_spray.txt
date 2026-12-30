@@ -1,0 +1,36 @@
+model port_spray
+
+part body
+joint 0 0 0
+pivot 2 0 2
+size 4 6 4
+layer 0
+....
+.KK.
+.KK.
+....
+layer 1
+.KK.
+KKKK
+KKKK
+.KK.
+layer 2
+KKKK
+KKKK
+KKKK
+KKKK
+layer 3
+KKKK
+KKKK
+wwKK
+wwKK
+layer 4
+.KK.
+KKKK
+wwKK
+wwK.
+layer 5
+....
+.KK.
+.KK.
+....

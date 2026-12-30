@@ -1,0 +1,112 @@
+style = "smooth"
+world = "suits"
+sky = "lamplight"
+
+[palette]
+zenith = 0x101625
+horizon = 0x4c3441
+far = 0x26334b
+hills = 0x422b39
+foliage = 0x14232b
+grass = 0x1f6c58
+tips = 0x60b397
+root = 0x26534d
+clay = 0x6b4538
+deep = 0x342837
+rock = 0x383747
+fruit = 0xffc762
+
+[light]
+sun = [-0.26, 0.91, 0.31]
+warm = [1.19, 1.02, 0.71]
+sky = [0.58, 0.71, 0.99]
+below = [0.21, 0.48, 0.36]
+clouds = 0.0
+wind = 0.025
+
+[ground]
+surface = "cardhouse"
+grass = ["card_confetti","card_token"]
+embedded = ["card_chips","card_back","card_token"]
+strata = ["grass","root","clay","deep","rock"]
+
+[air]
+particle = "card_confetti"
+fog = 0x3c2031
+density = 0.31
+
+[table]
+glow = 0xffce69
+felt = 0x246653
+wood = 0x704832
+warning = 0xff363b
+lamp_drop = 0.88
+faces = "cards/"
+cover = "covers/suits.png"
+route = "covers/suits_route.png"
+lanes = ["spade","heart","diamond","club"]
+lane_x = [260,620,980,1340]
+palace_y = 235
+finish_y = 82
+road_y = [379,504,629,754,879]
+support = "card_face"
+underside = "card_back"
+pip = "card_pip"
+
+[table.rule_face]
+wind = "reverse_wind"
+gravity = "half_gravity"
+blast = "double_blast"
+exchange = "invert_heal"
+
+[[layers]]
+depth = -54.0
+scroll = 0.06
+models = ["card_skyline"]
+tone = "far"
+fog = 0.56
+layout = [
+  [0,1.2,1.21,4.39],
+  [0,7.2,1.24,3.56],
+  [0,13.5,1.25,4.5],
+  [0,20.2,1.21,5.25],
+]
+
+[[layers]]
+depth = -32.0
+scroll = 0.15
+models = ["card_window","card_cabinet"]
+tone = "hills"
+fog = 0.54
+layout = [
+  [0,3.25,2.5,5.89],
+  [1,7.55,0.79,3.95],
+  [1,16.45,0.79,3.95],
+  [0,20.75,2.49,5.89],
+]
+
+[[layers]]
+depth = -20.0
+scroll = 0.26
+models = ["card_lamp"]
+tone = "hills"
+fog = 0.17
+layout = [[0,12,9.76,2.11]]
+
+[[layers]]
+depth = -9.0
+scroll = 0.52
+models = ["card_house","card_chips","card_deck"]
+tone = "foliage"
+fog = 0.58
+layout = [
+  [2,0.93,0.35,1.65],
+  [1,2.26,0.28,1.32],
+  [0,5,0.47,2.73],
+  [1,7.53,0.21,1.63],
+  [2,9,0.27,0.94],
+  [0,13.25,0.46,1.66],
+  [1,16.54,0.23,2.16],
+  [2,19,0.37,1.42],
+  [0,22.7,0.52,2.97],
+]

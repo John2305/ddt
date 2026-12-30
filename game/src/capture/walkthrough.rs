@@ -9,7 +9,7 @@ fn tap(script: &mut Script, at: f64, key: KeyCode) {
 pub(super) fn keys() -> Script {
     let mut s = Vec::new();
     for (i, code) in [
-        ArrowDown, ArrowDown, ArrowDown, Enter, ArrowUp, ArrowUp, Enter,
+        ArrowDown, ArrowDown, ArrowDown, ArrowDown, Enter, ArrowUp, ArrowUp, Enter,
     ]
     .into_iter()
     .enumerate()
@@ -19,7 +19,7 @@ pub(super) fn keys() -> Script {
     let mut t = 2.95;
     for code in [
         KeyA, KeyD, KeyW, KeyS, KeyJ, KeyK, KeyL, KeyH, KeyU, KeyI, KeyO, KeyY, KeyG, KeyQ, KeyE,
-        KeyR, KeyT,
+        KeyR, KeyT, KeyB, KeyN, KeyM, KeyP, KeyF,
     ] {
         tap(&mut s, t, Enter);
         tap(&mut s, t + 0.36, code);

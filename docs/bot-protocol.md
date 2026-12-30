@@ -42,7 +42,9 @@ The JSON blocks below are individual wire lines from a completed solo jungle run
 
 ## Start and choose
 
-The host sends protocol 1 for game `ddt`. Read `seat`, `mode` (`duel` or `dungeon`), `hard`, `keyboard_seats`, `timing.turn_think_ms` and the active [rules](../config/rules.toml). A duel includes the resolved arena in `rules.duel`. Reply within `rules.ready_ms` (30 seconds by default) with a string name and version.
+The host sends protocol 1 for game `ddt`. Read `seat`, `mode` (`duel`, `dungeon` or `expedition`), `hard`, `keyboard_seats`, `timing.turn_think_ms` and the active [rules](../config/rules.toml). A duel includes the resolved arena in `rules.duel`. Reply within `rules.ready_ms` (30 seconds by default) with a string name and version.
+
+In `expedition`, use the regular cooperative turn and choice messages. See [expedition](expedition.md) for the fields shared by stage, turn and choice messages.
 
 <details>
 <summary>Host → bot · hello</summary>

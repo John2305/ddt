@@ -23,12 +23,17 @@ impl Interface {
         dt: f32,
         clock: f32,
     ) {
+        let trip = g.data.expedition.is_some();
+        if trip && h.journal && !h.paused {
+            super::expedition::journal(c, g, h, clock);
+            return;
+        }
         if let Some(t) = h.entry {
             self.track = Queue::default();
             self.offer = cards::Offer::default();
             super::duel::entry(c, g, h, t as f32);
             if h.paused {
-                pause(c, h);
+                pause(c, g, h);
             }
             return;
         }
@@ -56,15 +61,22 @@ impl Interface {
             c.text(1149 + w, 655, 16, LIGHT, &c.word("skip"));
             c.zone(1128, 620, 150, 94, Hit::Key(KeyCode::KeyP));
             if h.paused {
-                pause(c, h);
+                pause(c, g, h);
             }
             return;
         }
         if g.selecting() {
             self.track = Queue::default();
-            self.offer.draw(c, g, h, dt);
+            if trip {
+                super::expedition::offer(c, g, h, clock);
+            } else {
+                self.offer.draw(c, g, h, dt);
+            }
         } else {
             self.offer = cards::Offer::default();
+            if trip && !h.ruler {
+                journey::warnings(c, g, play, clock);
+            }
             status(c, g, h);
             c.layer = Layer::Queue;
             self.track.draw(c, g, h, dt);
@@ -82,11 +94,18 @@ impl Interface {
                 let zone = c.hot.len();
                 let marks = c.marks.len();
                 c.layer = Layer::Role;
-                deck(c, g, h, play, clock);
-                if matches!(
-                    g.map().name.as_str(),
-                    "ambush" | "thieves" | "medusa" | "mirror"
-                ) {
+                if trip {
+                    journey::belt(c, g, h, play);
+                }
+                if !trip || !journey::wave_panel(c, g, h, play) {
+                    deck(c, g, h, play, clock);
+                }
+                if !trip
+                    && matches!(
+                        g.map().name.as_str(),
+                        "ambush" | "thieves" | "medusa" | "mirror"
+                    )
+                {
                     for m in &mut c.marks[marks..] {
                         m.y -= 25;
                     }
@@ -97,9 +116,13 @@ impl Interface {
                     type_line(c, g, h);
                 }
             }
+            if trip && !h.paused && g.result.is_none() {
+                c.layer = Layer::Details;
+                super::hand::draw(c, g, h, clock);
+            }
         }
         if h.paused {
-            pause(c, h);
+            pause(c, g, h);
         } else if let Some(winner) = g.result {
             let text = if g.duel {
                 if winner == 2 {
@@ -141,6 +164,7 @@ pub(super) fn icon(g: &Game, h: &Hud, i: usize) -> String {
         return format!("portrait/{}", h.members[i]);
     }
     let id = match u.kind.as_str() {
+        "joker_color" | "joker_plain" => tags::form(u),
         "flag_false" if !super::tactics::orchard::known(g, u) => "flag",
         "totem_lock" => return "status/locked".into(),
         "totem_heavy" => return "status/heavy".into(),
@@ -173,6 +197,10 @@ fn status(c: &mut Canvas, g: &Game, h: &Hud) {
             c.center(x, 48, 18, TEAM[i], &h.series.wins[i].to_string());
         }
         c.center(202, 49, 16, GOLD, ":");
+        return;
+    }
+    if g.data.expedition.is_some() {
+        journey::top(c, g);
         return;
     }
     let obj = g.progress();
@@ -245,7 +273,8 @@ impl Queue {
                 }
                 let x = 411 + (p * 48.).round() as i32;
                 let up = if focused { 3 } else { 0 };
-                let tint = tint(g, i);
+                let exposed = crate::expedition::visible(g, i);
+                let tint = if exposed { tint(g, i) } else { 0x74859a };
                 c.round(
                     x - 22,
                     20 - up,
@@ -262,6 +291,10 @@ impl Queue {
                     20,
                     if focused { 0x754223 } else { 0x223339 },
                 );
+                if !exposed {
+                    c.icon(x - 19, 22 - up, 38, "route/hidden");
+                    continue;
+                }
                 if g.retries() && g.units[i].human() && !g.units[i].alive() {
                     c.icon(x - 22, 18 - up, 44, &format!("portrait/{}", h.members[i]));
                     if !self.places[..j].iter().any(|&(k, _)| k == i)
@@ -333,7 +366,7 @@ fn map(c: &mut Canvas, g: &Game, play: Option<&Playback>, clock: f32) {
         .chain(std::iter::once(g.current))
     {
         let u = &g.units[j];
-        if !u.visible() || !u.alive() && (!u.human() || g.retries()) {
+        if !crate::expedition::visible(g, j) || !u.alive() && (!u.human() || g.retries()) {
             continue;
         }
         let (px, py) = (x(u.x as f32), y(u.y as f32));
@@ -627,16 +660,65 @@ fn gauge(c: &mut Canvas, g: &Game, h: &Hud) {
         c.center(287, 675, 13, 0xc5dcbf, &c.word("angle"));
     }
 }
+fn directions(c: &mut Canvas, h: &Hud, x: i32, y: i32) {
+    for i in 0..4 {
+        let left = x + 40 * i as i32;
+        c.panel("key", left, y, 37, 31);
+        c.centered(left + 18, y + 4, 31, 16, 0x43251f, &h.bindings.key(i));
+        c.zone(left, y - 4, 40, 39, Hit::Hold(front::DEFAULTS[i]));
+    }
+}
+// Flares share the rail but must not replace the regular shot marker.
+fn rail_values(g: &Game, h: &Hud, play: Option<&Playback>) -> (i32, i32) {
+    let last = h.last[g.current];
+    if let Some(p) = play.filter(|p| !p.motion.paths.is_empty()) {
+        if let Some(power) = p
+            .cues
+            .iter()
+            .find(|e| e.kind() == "flare")
+            .and_then(|e| e.event["power"].as_i64())
+        {
+            return (power as i32, last);
+        }
+        return (
+            if p.time >= 0. { last } else { h.strength(g) },
+            h.older[g.current],
+        );
+    }
+    (h.strength(g), last)
+}
+#[test]
+fn a_flare_displays_its_launch_power_and_keeps_the_last_shot_marker() {
+    let _ = crate::tests::duel();
+    let mut g = Game::new(
+        ddt_core::Data::expedition(93, "letters", &[]).unwrap(),
+        false,
+        1,
+        93,
+    );
+    g.current = 0;
+    let mut h = Hud::new(g.r(), 0);
+    h.last[0] = 61;
+    h.older[0] = 28;
+    let mut after = g.clone();
+    after.motion.paths = vec![ddt_core::Path {
+        delay: 0,
+        points: vec![[1., 2.], [1.2, 2.3]],
+        impact: false,
+    }];
+    after.events = vec![
+        serde_json::json!({"kind":"flare","tick":0,"source":"p0","at":[1.,2.],"power":42,"points":after.motion.paths[0].points}),
+    ];
+    let shot = Playback::from_action(g.clone(), &after, 1., true);
+    assert_eq!(rail_values(&g, &h, Some(&shot)), (42, 61));
+    assert_eq!(rail_values(&g, &h, None), (0, 61));
+}
 fn power(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32) {
     let x = 370;
     let w = 332;
     let active = h.charge.is_some();
     let flying = play.is_some_and(|p| !p.motion.paths.is_empty() && p.time >= 0.);
-    let val = if flying {
-        h.last[g.current]
-    } else {
-        h.strength(g)
-    };
+    let (val, previous) = rail_values(g, h, play);
     let cap = h.ceiling(g);
     let heat = val as f32 / cap as f32;
     let tone = if heat < 0.53 {
@@ -644,12 +726,19 @@ fn power(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32)
     } else {
         blend(0xffda4a, 0xff5227, (heat - 0.53) * 2.12)
     };
-    c.text(
+    c.words_fit(
         x,
         594,
+        78,
         17,
-        CREAM,
-        &c.word(if h.plane { "plane" } else { "power" }),
+        if h.flare { GOLD } else { CREAM },
+        &c.word(if h.flare {
+            "xp_flare"
+        } else if h.plane {
+            "plane"
+        } else {
+            "power"
+        }),
     );
     c.text(
         x + 80,
@@ -661,11 +750,6 @@ fn power(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32)
     if cap != g.r().power[1] {
         c.text(x + 124, 594, 18, 0xffdb7a, &format!("/ {cap}"));
     }
-    let previous = if play.is_some_and(|p| !p.motion.paths.is_empty()) {
-        h.older[g.current]
-    } else {
-        h.last[g.current]
-    };
     if previous > 0 {
         let s = format!("{}  {}", c.word("previous_power"), previous);
         c.text(x + w - c.width(&s, 15), 596, 15, 0xffda8f, &s);
@@ -724,6 +808,10 @@ fn power(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32)
         }
     }
     let a = g.actor();
+    let manual = g.data.expedition.is_some() && !h.replay && !h.watching && play.is_none();
+    if manual {
+        c.zone(x, 620, w, 39, Hit::Hold(KeyCode::Space));
+    }
     if h.invalid > 0. {
         c.words_fit(x, 670, w, 16, 0xffcc7b, &rejection(c, g, h));
     } else if h.replay || h.watching || play.is_some() {
@@ -780,6 +868,43 @@ fn power(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32)
                 ),
             );
         }
+    } else if manual {
+        directions(c, h, x, 665);
+        c.round(
+            x + 163,
+            665,
+            112,
+            31,
+            8,
+            if active {
+                0xa44927
+            } else if h.plane {
+                0x1a5767
+            } else {
+                0x75451b
+            },
+        );
+        c.centered(
+            x + 219,
+            669,
+            104,
+            15,
+            CREAM,
+            &format!("{} {}", h.bindings.key(4), c.word("xp_charge_button")),
+        );
+        c.zone(x + 162, 661, 114, 40, Hit::Hold(KeyCode::Space));
+        c.round(x + 280, 665, 52, 31, 8, 0x38241f);
+        c.centered(
+            x + 306,
+            669,
+            48,
+            14,
+            LIGHT,
+            &format!("{} {}", h.bindings.key(6), c.word("skip")),
+        );
+        c.zone(x + 278, 661, 57, 40, Hit::Key(KeyCode::KeyP));
+    } else if h.flare {
+        c.words_fit(x, 669, w, 16, GOLD, &c.word("xp_flare_aim"));
     } else if h.plane {
         c.words_fit(
             x,
@@ -824,8 +949,20 @@ fn power(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32)
             );
         }
     }
-    let count = (1 + a.count("double")) * (1 + 2 * a.count("fork"));
-    if count > 1 && !h.plane {
+    let (per, rounds) = journey::salvo(g);
+    let count = per * rounds;
+    if count > 1 && !h.plane && !h.flare && g.data.expedition.is_some() {
+        c.centered(
+            x + 173,
+            594,
+            136,
+            16,
+            GOLD,
+            &c.word("xp_multipliers")
+                .replace("{0}", &per.to_string())
+                .replace("{1}", &rounds.to_string()),
+        );
+    } else if count > 1 && !h.plane && !h.flare {
         c.center(
             x + 180,
             594,
@@ -1157,7 +1294,16 @@ fn deck(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32) 
         };
         c.panel("slot", 232, 594, 932, 102);
         c.icon(248, 599, 88, &pic);
-        c.words_fit(355, 606, 787, 22, GOLD, &title);
+        let ghost = g.data.expedition.is_some()
+            && a.human()
+            && !a.alive()
+            && !h.watching
+            && !h.replay
+            && play.is_none();
+        c.words_fit(355, 606, if ghost { 595 } else { 787 }, 22, GOLD, &title);
+        if ghost {
+            directions(c, h, 972, 602);
+        }
         c.words_fit(355, 646, 787, 18, CREAM, &desc);
         c.key(1187, 610, &h.bindings.key(6));
         c.zone(1175, 600, 76, 82, Hit::Key(KeyCode::KeyP));
@@ -1165,7 +1311,8 @@ fn deck(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32) 
     }
 }
 
-fn pause(c: &mut Canvas, h: &Hud) {
+fn pause(c: &mut Canvas, g: &Game, h: &Hud) {
+    let trip = g.data.expedition.is_some() && !h.replay;
     c.layer = Layer::Overlay;
     c.hot.clear();
     c.dim(142);
@@ -1174,7 +1321,13 @@ fn pause(c: &mut Canvas, h: &Hud) {
     c.center(W / 2, 175, 26, CREAM, &c.word("paused"));
     for (i, key) in [
         "resume",
-        if h.replay { "rewind" } else { "restart" },
+        if h.replay {
+            "rewind"
+        } else if trip {
+            "xp_save_home"
+        } else {
+            "restart"
+        },
         "home",
     ]
     .iter()
@@ -1194,7 +1347,18 @@ fn pause(c: &mut Canvas, h: &Hud) {
             &c.word(key),
         );
     }
-    c.centered(W / 2, 482, 430, 16, SOFT, &c.word("pause_hint"));
+    c.centered(
+        W / 2,
+        482,
+        362,
+        16,
+        SOFT,
+        &c.word(if trip {
+            "xp_save_controls"
+        } else {
+            "pause_hint"
+        }),
+    );
 }
 
 #[cfg(test)]

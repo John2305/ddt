@@ -1,0 +1,358 @@
+clip idle
+length 105
+loop
+key 0 smooth
+  jar pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+  paw_l rot 0 0 0
+  ladle rot 0 0 0
+  paw_r rot 0 0 0
+  eyes scale 1
+  root scale 1.58
+key 7 smooth
+  paw_r rot 7 0 0
+key 24 smooth
+  paw_r rot 7 0 64
+key 25 smooth
+  jar pos 0 0.56 0 rot 0 -1.82 -1.28
+  head rot 2.73 4.55 2.73
+  ear_l rot 8.19 0 0
+  ear_r rot 1.82 0 -4.55
+  paw_l rot 0 0 5.46
+  ladle rot 0 8.19 4.65
+key 33 smooth
+  paw_r rot 7 0 39
+key 44 smooth
+  paw_r rot 7 0 71
+key 46 smooth
+  jar pos 0 -0.45 0 rot 0 1.46 1.03
+  head rot -2.19 -3.65 -2.19
+  ear_l rot -6.57 0 0
+  ear_r rot -1.46 0 3.65
+  paw_l rot 0 0 -4.38
+  ladle rot 0 -6.57 -3.73
+key 53 smooth
+  eyes scale 1 1 1
+key 57 smooth
+  eyes scale 1 0.12 1
+key 62 smooth
+  eyes scale 1 1 1
+key 66 smooth
+  paw_r rot 7 0 -5
+key 71 smooth
+  jar pos 0 0.46 0 rot 0 -1.52 -1.07
+  head rot 2.28 3.8 2.28
+  ear_l rot 6.84 0 0
+  ear_r rot 1.52 0 -3.8
+  paw_l rot 0 0 4.56
+  ladle rot 0 6.84 3.88
+key 87 smooth
+  jar pos 0 -0.54 0 rot 0 1.76 1.24
+  head rot -2.64 -4.4 -2.64
+  ear_l rot -7.92 0 0
+  ear_r rot -1.76 0 4.4
+  paw_l rot 0 0 -5.28
+  ladle rot 0 -7.92 -4.5
+key 105 smooth
+  jar pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+  paw_l rot 0 0 0
+  ladle rot 0 0 0
+  paw_r rot 0 0 0
+  eyes scale 1
+  root scale 1.58
+
+clip walk
+length 32
+loop
+stride 25.28
+key 0 linear
+  foot_l pos 4 0 0
+  foot_r pos -4 0 0
+key 0 smooth
+  jar pos 0 0 0 rot 0 5 -2
+  head rot 0 -4 2
+  paw_r rot 0 0 32
+  paw_l rot 0 0 -32
+  ladle rot 4 -6 8
+  root scale 1.58
+key 2 linear
+  foot_l pos 3 0 0
+  foot_r pos -3.7 1.09 0
+key 4 linear
+  foot_l pos 2 0 0
+  foot_r pos -2.83 2.02 0
+key 4 smooth
+  jar pos 0 0.57 0 rot 0 3.54 -2
+  head rot -1 -2.83 2
+  paw_r rot 0 0 24.09
+  paw_l rot 0 0 -24.09
+  ladle rot 2.83 -4.24 6.24
+key 6 linear
+  foot_l pos 1 0 0
+  foot_r pos -1.53 2.63 0
+key 8 linear
+  foot_l pos 0 0 0
+  foot_r pos -0 2.85 0
+key 8 smooth
+  jar pos 0 1.15 0 rot 0 0 -2
+  head rot -2 -0 2
+  paw_r rot 0 0 5
+  paw_l rot 0 0 -5
+  ladle rot 0 -0 2
+key 10 linear
+  foot_l pos -1 0 0
+  foot_r pos 1.53 2.63 0
+key 12 linear
+  foot_l pos -2 0 0
+  foot_r pos 2.83 2.02 0
+key 12 smooth
+  jar pos 0 0.58 0 rot 0 -3.54 -2
+  head rot -1 2.83 2
+  paw_r rot 0 0 -14.09
+  paw_l rot 0 0 14.09
+  ladle rot -2.83 4.24 -2.24
+key 14 linear
+  foot_l pos -3 0 0
+  foot_r pos 3.7 1.09 0
+key 16 linear
+  foot_l pos -4 0 0
+  foot_r pos 4 0 0
+key 16 smooth
+  jar pos 0 0 0 rot 0 -5 -2
+  head rot 0 4 2
+  paw_r rot 0 0 -22
+  paw_l rot 0 0 22
+  ladle rot -4 6 -4
+key 18 linear
+  foot_l pos -3.7 1.09 0
+  foot_r pos 3 0 0
+key 20 linear
+  foot_l pos -2.83 2.02 0
+  foot_r pos 2 0 0
+key 20 smooth
+  jar pos 0 0.57 0 rot 0 -3.54 -2
+  head rot -1 2.83 2
+  paw_r rot 0 0 -14.09
+  paw_l rot 0 0 14.09
+  ladle rot -2.83 4.24 -2.24
+key 22 linear
+  foot_l pos -1.53 2.63 0
+  foot_r pos 1 0 0
+key 24 linear
+  foot_l pos -0 2.85 0
+  foot_r pos 0 0 0
+key 24 smooth
+  jar pos 0 1.15 0 rot 0 -0 -2
+  head rot -2 0 2
+  paw_r rot 0 0 5
+  paw_l rot 0 0 -5
+  ladle rot -0 0 2
+key 26 linear
+  foot_l pos 1.53 2.63 0
+  foot_r pos -1 0 0
+key 28 linear
+  foot_l pos 2.83 2.02 0
+  foot_r pos -2 0 0
+key 28 smooth
+  jar pos 0 0.58 0 rot 0 3.54 -2
+  head rot -1 -2.83 2
+  paw_r rot 0 0 24.09
+  paw_l rot 0 0 -24.09
+  ladle rot 2.83 -4.24 6.24
+key 30 linear
+  foot_l pos 3.7 1.09 0
+  foot_r pos -3 0 0
+key 32 linear
+  foot_l pos 4 0 0
+  foot_r pos -4 0 0
+key 32 smooth
+  jar pos 0 0 0 rot 0 5 -2
+  head rot 0 -4 2
+  paw_r rot 0 0 32
+  paw_l rot 0 0 -32
+  ladle rot 4 -6 8
+  root scale 1.58
+
+clip oil_drop
+length 62
+event release 34
+key 0 smooth
+  jar rot 0 0 0 pos 0 0 0
+  head rot 0 0 0
+  ladle rot 0 0 0 pos 0 0 0
+  paw_l rot 0 0 0
+  oil scale 0 pos 0 0 0 rot 0 0 0
+  paw_r rot 0 0 0
+  eyes scale 1
+  root scale 1.58
+key 7 smooth
+  jar rot 0 -9 4
+  head rot 2 -13 0
+  ladle rot 7 0 17
+  paw_l rot 0 0 -41
+key 14 smooth
+  jar rot 0 -11 7 pos -0.5 -1.35 0
+  head rot 5 -16 -3
+  ladle rot 14 4 29
+  paw_l rot 0 0 -71
+  oil scale 0.46
+key 21 smooth
+  jar rot 0 -5 1
+  head rot -3 -9 2
+  ladle rot 2 0 11
+  oil scale 0.85
+  paw_r rot 0 0 66
+key 27 in
+  head rot -7 1 -5
+  ladle rot -11 0 -12 pos -1 3 0
+  jar pos 0 1.27 0
+  oil scale 0.98
+key 30 linear
+  ladle rot -21 0 -22 pos -1 4.11 0
+  oil scale 1.13 pos -2.44 2.7 0.34 rot 19 0 5
+key 34 linear
+  jar rot 0 4 -9 pos 0.57 1.71 0
+  head rot -11 7 2
+  ladle rot -28 0 -39 pos -1 3.81 0
+  paw_r rot 0 0 94
+  oil pos -6.6 4.1 0.84 rot 28 0 25
+key 34 step
+  oil scale 0
+key 36 smooth
+  eyes scale 1 1 1
+key 39 smooth
+  eyes scale 1 0.12 1
+key 41 out
+  jar rot 0 13 -13
+  ladle rot -23 -13 -44
+  paw_l rot 0 0 51
+  paw_r rot 0 0 42
+key 43 smooth
+  eyes scale 1 1 1
+key 51 smooth
+  jar rot 0 5 -6
+  ladle rot -4 0 8
+  paw_r rot 0 0 -11
+key 62 smooth
+  jar rot 0 0 0 pos 0 0 0
+  head rot 0 0 0
+  ladle rot 0 0 0 pos 0 0 0
+  paw_l rot 0 0 0
+  oil scale 0 pos 0 0 0 rot 0 0 0
+  paw_r rot 0 0 0
+  eyes scale 1
+  root scale 1.58
+
+clip hurt
+length 23
+key 0 smooth
+  jar pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+  eyes scale 1
+  paw_r rot 0 0 0
+  ladle rot 0 0 0
+  root scale 1.58
+key 4 out
+  jar pos -1 0.41 0 rot 0 -11 7
+  head rot -11 -11 7
+  ear_l rot -51 0 22
+  ear_r rot -45 0 -22
+  eyes scale 1 0.1 1
+  paw_r rot 0 0 48
+  ladle rot 14 0 13
+key 13 smooth
+  jar rot 0 7 -6
+  head rot 5 0 0
+  eyes scale 1 0.88 1
+  ladle rot -6 0 0
+key 23 smooth
+  jar pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+  eyes scale 1
+  paw_r rot 0 0 0
+  ladle rot 0 0 0
+  root scale 1.58
+
+clip down
+length 47
+key 0 smooth
+  root pos 0 0 0 rot 0 0 0 scale 1.58
+  head rot 0 0 0
+  paw_l rot 0 0 0
+  paw_r rot 0 0 0
+  eyes scale 1
+  ear_l rot 0 0 0
+  ear_r rot 0 0 0
+  ladle rot 0 0 0
+key 12 smooth
+  root pos 0 4.81 0 rot -8 0 -9
+  head rot -12 0 0
+  paw_l rot 0 0 -74
+  paw_r rot 0 0 73
+  eyes scale 1 0.1 1
+  ear_l rot -33 0 19
+  ear_r rot -39 0 -24
+  ladle rot -11 0 39
+key 23 in
+  root pos 0 0.71 0 rot -57 0 5 scale 1.52 1.26 1.58
+  head rot 5 0 0
+  ladle rot 0 0 51
+key 30 out
+  root pos 0 2.8 0 rot -38 0 2 scale 1.39 1.44 1.41
+key 47 smooth
+  root pos 0 0 0 rot -84 0 -6 scale 0.05
+
+clip wick
+length 52
+loop
+key 0 smooth
+  wick_spark pos 0.05 0.15 0 rot 0 0 -1.04 scale 1 1.01 1
+  wick_line scale 1
+  wick_notch scale 1.07
+  wick_ember pos 0 -1 0 rot 0 0 -11 scale 0.81
+  root scale 1.58
+key 9 smooth
+  wick_ember pos 0 1.54 0 rot 0 0 16.94 scale 0.92
+key 11 smooth
+  wick_spark pos 0.36 1.17 0 rot 0 0 -8 scale 1.08 1.11 1.08
+  wick_line scale 1
+  wick_notch scale 1.15
+key 15 smooth
+  wick_ember pos 0 3.49 0 rot 0 0 38.39 scale 0
+key 16 smooth
+  wick_ember pos 0 -2 0 rot 0 0 -22 scale 0
+key 19 smooth
+  wick_spark pos -0.15 -0.49 0 rot 0 0 3.36 scale 0.97 0.95 0.97
+  wick_line scale 1
+  wick_notch scale 1.02
+key 23 smooth
+  wick_ember pos 0 0 0 rot 0 0 0 scale 1
+key 30 smooth
+  wick_spark pos 0.26 0.83 0 rot 0 0 -5.68 scale 1.04 1.08 1.04
+  wick_line scale 1
+  wick_notch scale 1.13
+key 36 smooth
+  wick_ember pos 0 3.78 0 rot 0 0 41.58 scale 0
+key 38 smooth
+  wick_ember pos 0 -2 0 rot 0 0 -22 scale 0
+key 43 smooth
+  wick_spark pos -0.36 -1.17 0 rot 0 0 8 scale 0.96 0.89 0.96
+  wick_line scale 1
+  wick_notch scale 0.97
+key 46 smooth
+  wick_ember pos 0 -0.73 0 rot 0 0 -8.03 scale 0.82
+key 52 smooth
+  wick_spark pos 0.05 0.15 0 rot 0 0 -1.04 scale 1 1.01 1
+  wick_line scale 1
+  wick_notch scale 1.07
+  wick_ember pos 0 -1 0 rot 0 0 -11 scale 0.81
+  root scale 1.58

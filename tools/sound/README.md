@@ -176,3 +176,74 @@ listening example covering all three rooms.
 `ddt-sound dub tools/sound/rebound.txt output.wav 167` follows the turn
 at the brick wall. The double knock and a scatter of grit distinguish
 the rebound from two player hits and the drop into the pit.
+
+## Expedition
+
+`ddt-sound expedition` writes 64 effects and two stereo loops. For a route
+chart, play `expedition` at 96 BPM. A low horn answers the plucked melody
+in the middle two phrases. Upon taking the amulet switch from the dungeon
+to `escape`, a 144 BPM variation on its music. Fade to silence on reaching
+the stairs, before the final dedication. Use the existing dungeon tracks
+in regular rooms and for the cage fight.
+
+| Cue | Use |
+| --- | --- |
+| route_step, route_boss | Travel, approach to a boss |
+| route_level, route_relic, route_camp, route_event | Improvement, relic, rest and encounter |
+| route_wave, route_mark | Group turn, filled mark |
+| hit_{school}_{tier} | One accent for each distinct impact. Use volley, blast, guard, dig, frost, flight or heal. Tiers 1, 2 and 3 add weight at matched energy. Cap at 3. |
+| dark_step_a, dark_step_b | Alternate them. Pan left or right using the public direction. Keep hidden enemies anonymous. |
+| flare_launch, flare_glow | Follow the flare, then let the light linger briefly. |
+| blind_potion, blind_scroll | Drinking and reading. Use the same cues for good and bad items. |
+| cage_shift, cage_lock, cage_free | Chain at the new side, latch under the light and release |
+| amulet, exit_stair | Pickup and exit |
+
+For visible creatures the names follow the usual call, hit, down and
+move prep/cast pattern. Use `letter_t_club`, `letter_d_toss`,
+`letter_z_smash`, `eclipse_cage_drop`, `eclipse_cage_swing` and
+`eclipse_cage_open` for the new moves. Coalesce simultaneous sounds
+within 60 ms and reduce repeated accents during rapid volleys to about
+half the gain of the first one.
+
+These are listening examples, timed by hand at 60 Hz. They require the
+common and letters banks too.
+For a long loop, an optional ninth column sets a fade-out length in
+frames. The exit track fades over the last 55 frames before silence.
+
+```
+ddt-sound dub tools/sound/expedition.txt route.wav 1650
+ddt-sound dub tools/sound/lockhouse.txt encounters.wav 1290
+ddt-sound dub tools/sound/escape.txt escape-test.wav 1680
+```
+
+## The card table
+
+`ddt-sound suits` builds 161 short cues and three original stereo loops.
+Use `suits` for the garden (120 BPM), `suits_court` for the palace
+(135 BPM in three), and `suits_boss` for the jokers (144 BPM). Give the
+opening cue `cardhouse` a little room before fading the music in.
+
+* Play `card_deal` once for a deal. Spread `card_pip` accents over the
+  reveal, up to three at least 42 ms apart. Use `card_keep` or
+  `card_discard` for a change of mind. Settle on a single `hand_*`
+  chord for the completed hand, including the suit for a flush.
+* Use the monster identifier followed by `_call`, `_hit` or `_down`.
+  For moves use `<monster>_<move>_prep` and `<monster>_<move>_cast`.
+  Aces can reuse their suit's voice at 0.8 speed. Duck repeated impacts
+  so the next wind-up stays clear.
+* In the palace, use `court_flip` on the face change. The fan and the
+  king's two commands are each one cast cue. Play it at the first
+  release. Three juggled cards also share a single cue.
+  Use `boss_rule` before announcing a change to the rules.
+
+The following listening examples use 60 frames per second. They are
+hand-timed arrangements for reference. A pitch change on a one-shot
+now preserves the whole attack and tail. For an inventory without
+writing any samples, run `ddt-sound suits --dry-run`.
+
+```
+ddt-sound dub tools/sound/suits.txt table.wav 1532
+ddt-sound dub tools/sound/soldiers.txt garden.wav 314
+ddt-sound dub tools/sound/court.txt palace.wav 513
+ddt-sound dub tools/sound/jokers.txt masks.wav 670
+```

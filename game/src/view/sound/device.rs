@@ -4,7 +4,7 @@ use std::{
     collections::VecDeque,
     sync::mpsc::{SyncSender, sync_channel},
     thread,
-    time::Duration,
+    time::{Duration, Instant},
 };
 #[repr(C)]
 struct Format {
@@ -44,6 +44,8 @@ unsafe extern "system" {
     fn waveOutClose(device: usize) -> u32;
 }
 const SIZE: u32 = std::mem::size_of::<Header>() as u32;
+const QUEUED: usize = 5;
+const STILL_PLAYING: u32 = 33; // WAVERR_STILLPLAYING
 struct Packet {
     header: Box<std::cell::UnsafeCell<Header>>,
     _samples: Vec<i16>,
@@ -66,8 +68,53 @@ impl Packet {
         }
     }
 }
+
+fn submit(dev: usize, queue: &mut VecDeque<Packet>, pcm: Vec<i16>) -> bool {
+    let start = Instant::now();
+    while let Some(front) = queue.front() {
+        // SAFETY: the device and both allocations stay alive until unprepare.
+        let status = unsafe { waveOutUnprepareHeader(dev, front.header.get(), SIZE) };
+        match status {
+            0 => {
+                queue.pop_front();
+            }
+            STILL_PLAYING if queue.len() < QUEUED => break,
+            STILL_PLAYING if start.elapsed() < Duration::from_millis(500) => {
+                thread::sleep(Duration::from_millis(2));
+            }
+            _ => return false,
+        }
+    }
+    let packet = Packet::new(pcm);
+    let header = packet.header.get();
+    // SAFETY: neither allocation moves between prepare and unprepare, even
+    // if writing fails. The queue owns every successfully prepared header.
+    if unsafe { waveOutPrepareHeader(dev, header, SIZE) } != 0 {
+        return false;
+    }
+    let result = unsafe { waveOutWrite(dev, header, SIZE) };
+    queue.push_back(packet);
+    result == 0
+}
+
+fn close(dev: usize, queue: &mut VecDeque<Packet>) {
+    // SAFETY: reset stops this stream only. Do not free a buffer the driver
+    // may still own, even when unplugging a device caused the failure.
+    unsafe {
+        waveOutReset(dev);
+    }
+    for packet in queue.drain(..) {
+        if unsafe { waveOutUnprepareHeader(dev, packet.header.get(), SIZE) } != 0 {
+            std::mem::forget(packet);
+        }
+    }
+    unsafe {
+        waveOutClose(dev);
+    }
+}
+
 pub fn connect() -> Option<SyncSender<Vec<i16>>> {
-    let (tx, rx) = sync_channel::<Vec<i16>>(5);
+    let (tx, rx) = sync_channel::<Vec<i16>>(QUEUED);
     thread::Builder::new()
         .name("Stereo output".into())
         .spawn(move || {
@@ -81,54 +128,35 @@ pub fn connect() -> Option<SyncSender<Vec<i16>>> {
                 bits: 16,
                 extra: 0,
             };
-            let mut dev = 0usize;
-            // SAFETY: use WAVE_MAPPER with a PCM WAVEFORMATEX, no callback, and a
-            // valid pointer for the returned handle. No native callback into Rust.
-            if unsafe { waveOutOpen(&mut dev, u32::MAX, &fmt, 0, 0, 0) } != 0 {
-                return;
-            }
+            let mut device = None;
+            let mut retry = Instant::now();
             let mut queue = VecDeque::<Packet>::new();
             while let Ok(pcm) = rx.recv() {
-                if pcm.is_empty() {
+                // Consume stale blocks during an outage. Reconnection should
+                // start at the current frame, never play back the missed turn.
+                if pcm.is_empty() || Instant::now() < retry {
                     continue;
                 }
-                // Unprepare is the ownership fence. Keep the header and sample
-                // allocations pinned until the driver has finished this buffer.
-                while let Some(front) = queue.front_mut() {
-                    // SAFETY: dev is open and queued buffers remain allocated.
-                    if unsafe { waveOutUnprepareHeader(dev, front.header.get(), SIZE) } == 0 {
-                        queue.pop_front();
-                    } else if queue.len() < 5 {
-                        break;
-                    } else {
-                        thread::sleep(Duration::from_millis(1));
+                let dev = if let Some(dev) = device {
+                    dev
+                } else {
+                    let mut dev = 0usize;
+                    // SAFETY: WAVE_MAPPER with PCM WAVEFORMATEX and no callback.
+                    if unsafe { waveOutOpen(&mut dev, u32::MAX, &fmt, 0, 0, 0) } != 0 {
+                        retry = Instant::now() + Duration::from_secs(1);
+                        continue;
                     }
-                }
-                let packet = Packet::new(pcm);
-                let header = packet.header.get();
-                // SAFETY: both allocations are owned by the packet. Neither Vec
-                // nor Box reallocates between prepare and successful unprepare.
-                if unsafe { waveOutPrepareHeader(dev, header, SIZE) } != 0 {
-                    break;
-                }
-                let result = unsafe { waveOutWrite(dev, header, SIZE) };
-                queue.push_back(packet);
-                if result != 0 {
-                    break;
+                    device = Some(dev);
+                    dev
+                };
+                if !submit(dev, &mut queue, pcm) {
+                    close(dev, &mut queue);
+                    device = None;
+                    retry = Instant::now() + Duration::from_secs(1);
                 }
             }
-            // SAFETY: reset stops this stream only. The remaining packets are
-            // kept alive until unprepare, even on an error or early close.
-            unsafe {
-                waveOutReset(dev);
-            }
-            for packet in queue {
-                if unsafe { waveOutUnprepareHeader(dev, packet.header.get(), SIZE) } != 0 {
-                    std::mem::forget(packet);
-                }
-            }
-            unsafe {
-                waveOutClose(dev);
+            if let Some(dev) = device {
+                close(dev, &mut queue);
             }
         })
         .ok()?;

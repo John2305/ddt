@@ -1,0 +1,842 @@
+clip idle
+length 112
+loop
+key 0 smooth
+  coat pos 0 0 0
+  mask rot 0 0 0
+  arm_l rot 0 0 0
+  arm_r rot 0 0 4
+  cap_l rot 0 0 0
+  bell_l rot 0 0 16
+  cap_r rot 0 0 0
+  bell_r rot 0 0 -16
+  eye_l scale 1
+  root scale 1.31
+key 14 smooth
+  coat pos 0 0.53 0
+  mask rot 0 2.83 4.24
+  arm_l rot 0 0 -4.24
+  arm_r rot 0 0 -0.24
+  cap_l rot 0 2.83 -5
+  bell_l rot 0 0 0
+  cap_r rot 0 2.83 5
+  bell_r rot 0 0 -0
+key 28 smooth
+  coat pos 0 1.06 0
+  mask rot 0 4 6
+  arm_l rot 0 0 -6
+  arm_r rot 0 0 -2
+  cap_l rot 0 4 -0
+  bell_l rot 0 0 -16
+  cap_r rot 0 4 0
+  bell_r rot 0 0 16
+key 42 smooth
+  coat pos 0 0.53 0
+  mask rot 0 2.83 4.24
+  arm_l rot 0 0 -4.24
+  arm_r rot 0 0 -0.24
+  cap_l rot 0 2.83 5
+  bell_l rot 0 0 -0
+  cap_r rot 0 2.83 -5
+  bell_r rot 0 0 0
+key 52 smooth
+  eye_l scale 1 1 1
+key 56 smooth
+  coat pos 0 0 0
+  mask rot 0 0 0
+  arm_l rot 0 0 -0
+  arm_r rot 0 0 4
+  cap_l rot 0 0 0
+  bell_l rot 0 0 16
+  cap_r rot 0 0 -0
+  bell_r rot 0 0 -16
+  eye_l scale 1 0.14 1
+key 60 smooth
+  eye_l scale 1 1 1
+key 70 smooth
+  coat pos 0 0.53 0
+  mask rot 0 -2.83 -4.24
+  arm_l rot 0 0 4.24
+  arm_r rot 0 0 8.24
+  cap_l rot 0 -2.83 -5
+  bell_l rot 0 0 0
+  cap_r rot 0 -2.83 5
+  bell_r rot 0 0 -0
+key 84 smooth
+  coat pos 0 1.06 0
+  mask rot 0 -4 -6
+  arm_l rot 0 0 6
+  arm_r rot 0 0 10
+  cap_l rot 0 -4 -0
+  bell_l rot 0 0 -16
+  cap_r rot 0 -4 0
+  bell_r rot 0 0 16
+key 98 smooth
+  coat pos 0 0.53 0
+  mask rot 0 -2.83 -4.24
+  arm_l rot 0 0 4.24
+  arm_r rot 0 0 8.24
+  cap_l rot 0 -2.83 5
+  bell_l rot 0 0 -0
+  cap_r rot 0 -2.83 -5
+  bell_r rot 0 0 0
+key 112 smooth
+  coat pos 0 0 0
+  mask rot 0 -0 -0
+  arm_l rot 0 0 0
+  arm_r rot 0 0 4
+  cap_l rot 0 -0 0
+  bell_l rot 0 0 16
+  cap_r rot 0 -0 -0
+  bell_r rot 0 0 -16
+  eye_l scale 1
+  root scale 1.31
+
+clip walk
+length 44
+loop
+key 0 smooth
+  coat pos 0 8 0 rot 0 12 -6
+  mask rot 0 7 0
+  arm_l rot 0 0 14
+  arm_r rot 0 0 18
+  boot_l rot 0 0 -15
+  boot_r rot 0 0 15
+  cap_l rot 0 0 0
+  bell_l rot 0 0 16
+  cap_r rot 0 0 0
+  bell_r rot 0 0 -16
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.31
+key 5 smooth
+  coat pos 0 9.5 0 rot 0 14.83 -3.88
+  mask rot 1.41 7 4.95
+  arm_l rot 0 0 -4.38
+  arm_r rot 0 0 -0.38
+  boot_l rot 0 0 2.68
+  boot_r rot 0 0 -2.68
+  cap_l rot 0 2.83 -5
+  bell_l rot 0 0 0
+  cap_r rot 0 2.83 5
+  bell_r rot 0 0 -0
+key 11 smooth
+  coat pos 0 11 0 rot 0 16 -3
+  mask rot 2 7 7
+  arm_l rot 0 0 -12
+  arm_r rot 0 0 -8
+  boot_l rot 0 0 10
+  boot_r rot 0 0 -10
+  cap_l rot 0 4 -0
+  bell_l rot 0 0 -16
+  cap_r rot 0 4 0
+  bell_r rot 0 0 16
+key 16 smooth
+  coat pos 0 9.5 0 rot 0 14.83 -3.88
+  mask rot 1.41 7 4.95
+  arm_l rot 0 0 -4.38
+  arm_r rot 0 0 -0.38
+  boot_l rot 0 0 2.68
+  boot_r rot 0 0 -2.68
+  cap_l rot 0 2.83 5
+  bell_l rot 0 0 -0
+  cap_r rot 0 2.83 -5
+  bell_r rot 0 0 0
+key 18 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 22 smooth
+  coat pos 0 8 0 rot 0 12 -6
+  mask rot 0 7 0
+  arm_l rot 0 0 14
+  arm_r rot 0 0 18
+  boot_l rot 0 0 -15
+  boot_r rot 0 0 15
+  cap_l rot 0 0 0
+  bell_l rot 0 0 16
+  cap_r rot 0 0 -0
+  bell_r rot 0 0 -16
+  eye_l scale 1 0.14 1
+  eye_r scale 1 0.14 1
+key 26 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 27 smooth
+  coat pos 0 9.5 0 rot 0 9.17 -8.12
+  mask rot -1.41 7 -4.95
+  arm_l rot 0 0 32.38
+  arm_r rot 0 0 36.38
+  boot_l rot 0 0 -32.68
+  boot_r rot 0 0 32.68
+  cap_l rot 0 -2.83 -5
+  bell_l rot 0 0 0
+  cap_r rot 0 -2.83 5
+  bell_r rot 0 0 -0
+key 33 smooth
+  coat pos 0 11 0 rot 0 8 -9
+  mask rot -2 7 -7
+  arm_l rot 0 0 40
+  arm_r rot 0 0 44
+  boot_l rot 0 0 -40
+  boot_r rot 0 0 40
+  cap_l rot 0 -4 -0
+  bell_l rot 0 0 -16
+  cap_r rot 0 -4 0
+  bell_r rot 0 0 16
+key 38 smooth
+  coat pos 0 9.5 0 rot 0 9.17 -8.12
+  mask rot -1.41 7 -4.95
+  arm_l rot 0 0 32.38
+  arm_r rot 0 0 36.38
+  boot_l rot 0 0 -32.68
+  boot_r rot 0 0 32.68
+  cap_l rot 0 -2.83 5
+  bell_l rot 0 0 -0
+  cap_r rot 0 -2.83 -5
+  bell_r rot 0 0 0
+key 44 smooth
+  coat pos 0 8 0 rot 0 12 -6
+  mask rot -0 7 -0
+  arm_l rot 0 0 14
+  arm_r rot 0 0 18
+  boot_l rot 0 0 -15
+  boot_r rot 0 0 15
+  cap_l rot 0 -0 0
+  bell_l rot 0 0 16
+  cap_r rot 0 -0 -0
+  bell_r rot 0 0 -16
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.31
+
+clip rage
+length 56
+loop
+key 0 smooth
+  coat pos 0 1 0
+  mask rot -3 0 0
+  nose scale 1
+  arm_l rot 0 0 -113
+  arm_r rot 0 0 113
+  ray_l pos -18 32 16 rot 0 0 -54 scale 0.54
+  ray_r pos 18 32 16 rot 0 0 54 scale 0.54
+  cap_l rot 0 0 0
+  bell_l rot 0 0 16
+  cap_r rot 0 0 0
+  bell_r rot 0 0 -16
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.31
+key 7 smooth
+  coat pos 0 2.63 0
+  mask rot -3 3.54 8.49
+  nose scale 1.19
+  arm_l rot 0 0 -128.56
+  arm_r rot 0 0 97.44
+  ray_l pos -19.41 34.83 16 rot 0 0 -58.24 scale 0.69
+  ray_r pos 19.41 34.83 16 rot 0 0 58.24 scale 0.69
+  cap_l rot 0 2.83 -5
+  bell_l rot 0 0 0
+  cap_r rot 0 2.83 5
+  bell_r rot 0 0 -0
+key 14 smooth
+  coat pos 0 4.26 0
+  mask rot -3 5 12
+  nose scale 1.38
+  arm_l rot 0 0 -135
+  arm_r rot 0 0 91
+  ray_l pos -20 36 16 rot 0 0 -60 scale 0.84
+  ray_r pos 20 36 16 rot 0 0 60 scale 0.84
+  cap_l rot 0 4 -0
+  bell_l rot 0 0 -16
+  cap_r rot 0 4 0
+  bell_r rot 0 0 16
+key 21 smooth
+  coat pos 0 2.63 0
+  mask rot -3 3.54 8.49
+  nose scale 1.19
+  arm_l rot 0 0 -128.56
+  arm_r rot 0 0 97.44
+  ray_l pos -19.41 34.83 16 rot 0 0 -58.24 scale 0.69
+  ray_r pos 19.41 34.83 16 rot 0 0 58.24 scale 0.69
+  cap_l rot 0 2.83 5
+  bell_l rot 0 0 -0
+  cap_r rot 0 2.83 -5
+  bell_r rot 0 0 0
+key 24 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 28 smooth
+  coat pos 0 1 0
+  mask rot -3 0 0
+  nose scale 1
+  arm_l rot 0 0 -113
+  arm_r rot 0 0 113
+  ray_l pos -18 32 16 rot 0 0 -54 scale 0.54
+  ray_r pos 18 32 16 rot 0 0 54 scale 0.54
+  cap_l rot 0 0 0
+  bell_l rot 0 0 16
+  cap_r rot 0 0 -0
+  bell_r rot 0 0 -16
+  eye_l scale 1 0.14 1
+  eye_r scale 1 0.14 1
+key 32 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 35 smooth
+  coat pos 0 2.63 0
+  mask rot -3 -3.54 -8.49
+  nose scale 1.19
+  arm_l rot 0 0 -97.44
+  arm_r rot 0 0 128.56
+  ray_l pos -16.59 29.17 16 rot 0 0 -49.76 scale 0.69
+  ray_r pos 16.59 29.17 16 rot 0 0 49.76 scale 0.69
+  cap_l rot 0 -2.83 -5
+  bell_l rot 0 0 0
+  cap_r rot 0 -2.83 5
+  bell_r rot 0 0 -0
+key 42 smooth
+  coat pos 0 4.26 0
+  mask rot -3 -5 -12
+  nose scale 1.38
+  arm_l rot 0 0 -91
+  arm_r rot 0 0 135
+  ray_l pos -16 28 16 rot 0 0 -48 scale 0.84
+  ray_r pos 16 28 16 rot 0 0 48 scale 0.84
+  cap_l rot 0 -4 -0
+  bell_l rot 0 0 -16
+  cap_r rot 0 -4 0
+  bell_r rot 0 0 16
+key 49 smooth
+  coat pos 0 2.63 0
+  mask rot -3 -3.54 -8.49
+  nose scale 1.19
+  arm_l rot 0 0 -97.44
+  arm_r rot 0 0 128.56
+  ray_l pos -16.59 29.17 16 rot 0 0 -49.76 scale 0.69
+  ray_r pos 16.59 29.17 16 rot 0 0 49.76 scale 0.69
+  cap_l rot 0 -2.83 5
+  bell_l rot 0 0 -0
+  cap_r rot 0 -2.83 -5
+  bell_r rot 0 0 0
+key 56 smooth
+  coat pos 0 1 0
+  mask rot -3 -0 -0
+  nose scale 1
+  arm_l rot 0 0 -113
+  arm_r rot 0 0 113
+  ray_l pos -18 32 16 rot 0 0 -54 scale 0.54
+  ray_r pos 18 32 16 rot 0 0 54 scale 0.54
+  cap_l rot 0 -0 0
+  bell_l rot 0 0 16
+  cap_r rot 0 -0 -0
+  bell_r rot 0 0 -16
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.31
+
+clip spawn
+length 61
+key 0 smooth
+  coat pos 0 17 0 rot 0 -270 -102.6 scale 0
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  mask rot 0 0 0
+  cap_l rot 0 0 0
+  cap_r rot 0 0 0
+  eye_r scale 1
+  eye_l scale 1
+  root scale 1.31
+key 14 smooth
+  coat pos 0 27 0 rot 0 -150 -57 scale 0.64
+key 26 smooth
+  coat pos 0 19 0 rot 0 -25 -9.5 scale 1
+key 27 smooth
+  arm_l rot 0 0 -121
+  arm_r rot 0 0 121
+key 32 smooth
+  eye_r scale 1 1 1
+  eye_l scale 1 1 1
+key 34 smooth
+  coat pos 0 -3 0 rot 0 0 0 scale 1.17 0.79 1
+  mask rot 18 0 0
+  cap_l rot 0 0 16
+  cap_r rot 0 0 -16
+key 36 smooth
+  eye_r scale 1 0.14 1
+  eye_l scale 1 0.14 1
+key 40 smooth
+  eye_r scale 1 1 1
+  eye_l scale 1 1 1
+key 43 smooth
+  coat pos 0 6 0 rot 0 4 1.52 scale 1.06
+  arm_l rot 0 0 -58
+  arm_r rot 0 0 58
+key 52 smooth
+  coat pos 0 2 0 rot 0 0 0 scale 1
+key 61 smooth
+  coat pos 0 0 0 rot 0 0 0 scale 1
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  mask rot 0 0 0
+  cap_l rot 0 0 0
+  cap_r rot 0 0 0
+  eye_r scale 1
+  eye_l scale 1
+  root scale 1.31
+
+clip hurt
+length 25
+key 0 smooth
+  coat pos 0 0 0 rot 0 0 0
+  mask rot 0 0 0
+  nose scale 1
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.31
+key 2 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 5 out
+  coat pos 0 5 -3 rot -10 -8 3
+  mask rot -10 0 11
+  nose scale 1.29 0.8 0.63
+key 5 smooth
+  arm_l rot 0 0 -79
+  arm_r rot 0 0 80
+key 6 smooth
+  eye_l scale 1 0.14 1
+  eye_r scale 1 0.14 1
+key 10 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 12 smooth
+  mask rot 6 0 0
+  nose scale 0.86
+key 25 smooth
+  coat pos 0 0 0 rot 0 0 0
+  mask rot 0 0 0
+  nose scale 1
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.31
+
+clip joker_rule
+length 62
+event release 31
+key 0 smooth
+  coat pos 0 0 0
+  mask rot 0 0 0
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  law pos 0 0 0 rot 0 0 0 scale 0
+  ray_l pos 0 0 0 rot 0 0 0 scale 0
+  ray_r pos 0 0 0 rot 0 0 0 scale 0
+  eye_l scale 1
+  root scale 1.31
+key 3 smooth
+  law pos 10 16 14 rot 0 180 -15 scale 0
+key 9 smooth
+  arm_l rot 0 0 -26
+  arm_r rot 0 0 -37
+key 12 smooth
+  coat pos 0 2 0
+  mask rot 0 14 -11
+  law pos 15 21 14 rot 0 180 23 scale 0.79
+key 21 smooth
+  law pos 22 33 14 rot 0 180 -8 scale 1
+key 23 smooth
+  arm_l rot 0 0 -7
+  arm_r rot 0 0 80
+key 25 smooth
+  law pos 22 35 14 rot 0 90 0 scale 1
+key 27 smooth
+  ray_l pos 17 39 16 rot 0 0 -15 scale 0
+  ray_r pos 27 39 16 rot 0 0 15 scale 0
+key 31 smooth
+  arm_l rot 0 0 -58
+  arm_r rot 0 0 88
+  law pos 22 32 14 rot 0 0 0 scale 1.19
+key 32 smooth
+  mask rot 0 12 9
+  ray_l pos 12 40 16 rot 0 0 -30 scale 1
+  ray_r pos 32 40 16 rot 0 0 30 scale 1
+  eye_l scale 1 1 1
+key 36 smooth
+  eye_l scale 1 0.14 1
+key 37 smooth
+  law pos 22 33 14 rot 0 0 0 scale 1
+key 40 smooth
+  eye_l scale 1 1 1
+key 43 smooth
+  ray_l pos 6 42 16 rot 0 0 -48 scale 0
+  ray_r pos 38 42 16 rot 0 0 48 scale 0
+key 46 smooth
+  arm_l rot 0 0 -34
+  arm_r rot 0 0 82
+  law pos 22 33 14 rot 0 0 0 scale 1
+key 55 smooth
+  law pos 15 22 14 rot 0 0 -32 scale 0
+key 62 smooth
+  coat pos 0 0 0
+  mask rot 0 0 0
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  law pos 0 0 0 rot 0 0 0 scale 0
+  ray_l pos 0 0 0 rot 0 0 0 scale 0
+  ray_r pos 0 0 0 rot 0 0 0 scale 0
+  eye_l scale 1
+  root scale 1.31
+
+clip joker_juggle
+length 67
+event release 28
+key 0 smooth
+  ball_0 pos 0 0 0 rot 0 0 0 scale 0
+  ball_1 pos 0 0 0 rot 0 0 0 scale 0
+  ball_2 pos 0 0 0 rot 0 0 0 scale 0
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  coat pos 0 0 0
+  mask rot 0 0 0
+  root scale 1.31
+key 4 linear
+  ball_0 pos -20 25 17 rot 0 0 0 scale 0
+key 4 smooth
+  arm_l rot 0 0 -87
+  arm_r rot 0 0 43
+  coat pos 0 2.7 0
+  mask rot -11 12 -5
+key 6 linear
+  ball_0 pos -16.67 38.14 17 rot 0 0 30 scale 0.76
+key 8 linear
+  ball_0 pos -13.33 48.89 17 rot 0 0 60 scale 1
+key 8 smooth
+  arm_l rot 0 0 -65
+  arm_r rot 0 0 65
+  coat pos 0 2 0
+  mask rot -11 0 -0
+key 10 linear
+  ball_0 pos -10 57.25 17 rot 0 0 90 scale 1
+key 12 linear
+  ball_0 pos -6.67 63.22 17 rot 0 0 120 scale 1
+  ball_1 pos 20 25 17 rot 0 0 0 scale 0
+key 12 smooth
+  arm_l rot 0 0 -43
+  arm_r rot 0 0 87
+  coat pos 0 1.3 0
+  mask rot -11 -12 5
+key 14 linear
+  ball_0 pos -3.33 66.81 17 rot 0 0 150 scale 1
+  ball_1 pos 16.67 38.14 17 rot 0 0 -30 scale 0.76
+key 16 linear
+  ball_0 pos 0 68 17 rot 0 0 180 scale 1
+  ball_1 pos 13.33 48.89 17 rot 0 0 -60 scale 1
+key 16 smooth
+  arm_l rot 0 0 -65
+  arm_r rot 0 0 65
+  coat pos 0 2 0
+  mask rot -11 -0 0
+key 18 linear
+  ball_0 pos 3.33 66.81 17 rot 0 0 210 scale 1
+  ball_1 pos 10 57.25 17 rot 0 0 -90 scale 1
+key 20 linear
+  ball_0 pos 6.67 63.22 17 rot 0 0 240 scale 1
+  ball_1 pos 6.67 63.22 17 rot 0 0 -120 scale 1
+  ball_2 pos -20 25 17 rot 0 0 0 scale 0
+key 20 smooth
+  arm_l rot 0 0 -87
+  arm_r rot 0 0 43
+  coat pos 0 2.7 0
+  mask rot -11 12 -5
+key 22 linear
+  ball_0 pos 10 57.25 17 rot 0 0 270 scale 1
+  ball_1 pos 3.33 66.81 17 rot 0 0 -150 scale 1
+  ball_2 pos -16.67 38.14 17 rot 0 0 30 scale 0.76
+key 24 linear
+  ball_0 pos 13.33 48.89 17 rot 0 0 300 scale 1
+  ball_1 pos 0 68 17 rot 0 0 -180 scale 1
+  ball_2 pos -13.33 48.89 17 rot 0 0 60 scale 1
+key 24 smooth
+  arm_l rot 0 0 -65
+  arm_r rot 0 0 65
+  coat pos 0 2 0
+  mask rot -11 0 -0
+key 26 linear
+  ball_0 pos 16.67 38.14 17 rot 0 0 330 scale 1
+  ball_1 pos -3.33 66.81 17 rot 0 0 -210 scale 1
+  ball_2 pos -10 57.25 17 rot 0 0 90 scale 1
+key 28 linear
+  ball_0 pos 20 25 17 rot 0 0 360 scale 1
+  ball_1 pos -6.67 63.22 17 rot 0 0 -240 scale 1
+  ball_2 pos -6.67 63.22 17 rot 0 0 120 scale 1
+key 28 smooth
+  arm_l rot 0 0 -43
+  arm_r rot 0 0 87
+  coat pos 0 1.3 0
+  mask rot -11 -12 5
+key 29 step
+  ball_0 scale 0
+key 30 linear
+  ball_1 pos -10 57.25 17 rot 0 0 -270 scale 1
+  ball_2 pos -3.33 66.81 17 rot 0 0 150 scale 1
+key 32 linear
+  ball_1 pos -13.33 48.89 17 rot 0 0 -300 scale 1
+  ball_2 pos 0 68 17 rot 0 0 180 scale 1
+key 32 smooth
+  arm_l rot 0 0 -65
+  arm_r rot 0 0 65
+  coat pos 0 2 0
+  mask rot -11 -0 0
+key 34 linear
+  ball_1 pos -16.67 38.14 17 rot 0 0 -330 scale 1
+  ball_2 pos 3.33 66.81 17 rot 0 0 210 scale 1
+key 36 linear
+  ball_1 pos -20 25 17 rot 0 0 -360 scale 1
+  ball_2 pos 6.67 63.22 17 rot 0 0 240 scale 1
+key 36 smooth
+  arm_l rot 0 0 -87
+  arm_r rot 0 0 43
+  coat pos 0 2.7 0
+  mask rot -11 12 -5
+key 37 step
+  ball_1 scale 0
+key 38 linear
+  ball_2 pos 10 57.25 17 rot 0 0 270 scale 1
+key 40 linear
+  ball_2 pos 13.33 48.89 17 rot 0 0 300 scale 1
+key 40 smooth
+  arm_l rot 0 0 -65
+  arm_r rot 0 0 65
+  coat pos 0 2 0
+  mask rot -11 0 -0
+key 42 linear
+  ball_2 pos 16.67 38.14 17 rot 0 0 330 scale 1
+key 44 linear
+  ball_2 pos 20 25 17 rot 0 0 360 scale 1
+key 44 smooth
+  arm_l rot 0 0 -43
+  arm_r rot 0 0 87
+  coat pos 0 1.3 0
+  mask rot -11 -12 5
+key 45 step
+  ball_2 scale 0
+key 52 smooth
+  arm_l rot 0 0 -21
+  arm_r rot 0 0 43
+key 67 smooth
+  ball_0 pos 0 0 0 rot 0 0 0 scale 0
+  ball_1 pos 0 0 0 rot 0 0 0 scale 0
+  ball_2 pos 0 0 0 rot 0 0 0 scale 0
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  coat pos 0 0 0
+  mask rot 0 0 0
+  root scale 1.31
+
+clip joker_wild
+length 76
+event release 27
+key 0 smooth
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  coat pos 0 0 0 rot 0 0 0 scale 1
+  ray_l pos 0 0 0 rot 0 0 0 scale 0
+  ray_r pos 0 0 0 rot 0 0 0 scale 0
+  root scale 1.31
+key 9 smooth
+  arm_l rot 0 0 -93
+  arm_r rot 0 0 93
+  coat pos 0 4 0 rot 0 -9 -9 scale 1
+key 12 smooth
+  ray_l pos -18 30 16 rot 0 0 -54 scale 0
+  ray_r pos 18 30 16 rot 0 0 54 scale 0
+key 17 smooth
+  coat pos 0 10 0 rot 0 38 38 scale 0.82
+key 20 smooth
+  arm_l rot 0 0 39
+  arm_r rot 0 0 -39
+key 24 smooth
+  coat pos 0 12 0 rot 0 145 145 scale 0.25
+key 26 smooth
+  ray_l pos -4 30 16 rot 0 0 -12 scale 1.76
+  ray_r pos 4 30 16 rot 0 0 12 scale 1.76
+key 27 smooth
+  coat pos 0 13 0 rot 0 180 180 scale 0
+key 42 smooth
+  ray_l pos -20 30 16 rot 0 0 -60 scale 0.88
+  ray_r pos 20 30 16 rot 0 0 60 scale 0.88
+key 56 smooth
+  coat pos 0 13 0 rot 0 180 180 scale 0
+key 65 smooth
+  ray_l pos -25 30 16 rot 0 0 -75 scale 0
+  ray_r pos 25 30 16 rot 0 0 75 scale 0
+key 67 smooth
+  coat pos 0 9 0 rot 0 336 336 scale 1.07
+key 76 smooth
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  coat pos 0 0 0 rot 0 360 360 scale 1
+  ray_l pos 0 0 0 rot 0 0 0 scale 0
+  ray_r pos 0 0 0 rot 0 0 0 scale 0
+  root scale 1.31
+
+clip joker_swap
+length 48
+event release 24
+key 0 smooth
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  coat pos 0 0 0 rot 0 0 0 scale 1
+  root scale 1.31
+key 8 smooth
+  coat pos 0 3 0 rot 0 -15.3 2.72 scale 1.17 0.93 1.17
+key 12 smooth
+  arm_l rot 0 0 -124
+  arm_r rot 0 0 15
+key 16 smooth
+  coat pos 0 9 0 rot 0 42.3 -7.52 scale 0.53 1.2 0.53
+key 23 smooth
+  coat pos 0 13 0 rot 0 90 -16 scale 0 1.43 0
+key 25 smooth
+  coat pos 0 13 0 rot 0 90 -16 scale 0 1.43 0
+key 32 smooth
+  coat pos 0 9 0 rot 0 42.3 -7.52 scale 0.53 1.2 0.53
+key 37 smooth
+  arm_l rot 0 0 -15
+  arm_r rot 0 0 124
+key 40 smooth
+  coat pos 0 3 0 rot 0 -15.3 2.72 scale 1.17 0.93 1.17
+key 48 smooth
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  coat pos 0 0 0 rot 0 0 0 scale 1
+  root scale 1.31
+
+clip joker_last
+length 55
+event release 26
+key 0 smooth
+  coat pos 0 0 0 rot 0 0 0 scale 1
+  mask rot 0 0 0
+  nose scale 1
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  last pos 0 0 0 scale 0
+  root scale 1.31
+key 10 smooth
+  coat pos 0 4 0
+  mask rot -7 0 0
+  nose scale 1.23
+key 12 smooth
+  arm_l rot 0 0 -122
+  arm_r rot 0 0 122
+key 16 smooth
+  last pos 0 36 14 scale 0
+key 24 smooth
+  last pos 0 35 14 scale 0
+key 25 smooth
+  nose scale 1.36
+key 26 smooth
+  coat pos 0 2 0 rot 0 0 0 scale 1
+  last pos 0 34 14 scale 1.36
+key 26 step
+  nose scale 0
+key 33 smooth
+  last pos 0 38 14 scale 1.72
+key 39 smooth
+  coat pos 0 11 0 rot 0 168 18 scale 0
+key 43 smooth
+  last pos 0 29 14 scale 1.21
+key 51 smooth
+  last pos 0 31 14 scale 1.5
+key 55 smooth
+  coat pos 0 0 0 rot 0 0 0 scale 0
+  mask rot 0 0 0
+  nose scale 0
+  arm_l rot 0 0 0
+  arm_r rot 0 0 0
+  last pos 0 31 14 scale 1.5
+  root scale 1.31
+
+clip down
+length 56
+event release 15
+key 0 smooth
+  coat scale 0
+  last pos 0 31 14 scale 1.5
+  ray_l pos 0 0 0 rot 0 0 0 scale 0
+  ray_r pos 0 0 0 rot 0 0 0 scale 0
+  ball_0 pos 0 0 0 rot 0 0 0 scale 0
+  ball_1 pos 0 0 0 rot 0 0 0 scale 0
+  ball_2 pos 0 0 0 rot 0 0 0 scale 0
+  root scale 1.31
+key 8 smooth
+  coat scale 0
+  last pos 0 31 14 scale 1.13
+key 10 smooth
+  ray_l pos 0 30 16 rot 0 0 0 scale 0
+  ray_r pos 0 30 16 rot 0 0 0 scale 0
+key 14 linear
+  ball_0 pos 0 31 15 rot 0 0 0 scale 0
+  ball_1 pos 0 31 15 rot 0 0 0 scale 0
+  ball_2 pos 0 31 15 rot 0 0 0 scale 0
+key 14 smooth
+  coat scale 0
+  last pos 0 31 14 scale 2.5
+key 16 smooth
+  ray_l pos -8 30 16 rot 0 0 -24 scale 2.35
+  ray_r pos 8 30 16 rot 0 0 24 scale 2.35
+key 17 smooth
+  coat scale 0
+  last pos 0 31 14 scale 0
+key 18 linear
+  ball_0 pos -3.1 35.78 15 rot 0 0 36 scale 1
+  ball_1 pos 0 33.62 15 rot 0 0 36 scale 1
+  ball_2 pos 3.1 35.78 15 rot 0 0 36 scale 1
+key 22 linear
+  ball_0 pos -6.2 38.92 15 rot 0 0 72 scale 1
+  ball_1 pos 0 35.08 15 rot 0 0 72 scale 1
+  ball_2 pos 6.2 38.92 15 rot 0 0 72 scale 1
+key 26 linear
+  ball_0 pos -9.3 40.42 15 rot 0 0 108 scale 1
+  ball_1 pos 0 35.38 15 rot 0 0 108 scale 1
+  ball_2 pos 9.3 40.42 15 rot 0 0 108 scale 1
+key 30 linear
+  ball_0 pos -12.4 40.28 15 rot 0 0 144 scale 1
+  ball_1 pos 0 34.52 15 rot 0 0 144 scale 1
+  ball_2 pos 12.4 40.28 15 rot 0 0 144 scale 1
+key 34 linear
+  ball_0 pos -15.5 38.5 15 rot 0 0 180 scale 1
+  ball_1 pos 0 32.5 15 rot 0 0 180 scale 1
+  ball_2 pos 15.5 38.5 15 rot 0 0 180 scale 1
+key 35 smooth
+  ray_l pos -26 30 16 rot 0 0 -78 scale 0.87
+  ray_r pos 26 30 16 rot 0 0 78 scale 0.87
+key 38 linear
+  ball_0 pos -18.6 35.08 15 rot 0 0 216 scale 1
+  ball_1 pos 0 29.32 15 rot 0 0 216 scale 1
+  ball_2 pos 18.6 35.08 15 rot 0 0 216 scale 1
+key 42 linear
+  ball_0 pos -21.7 30.02 15 rot 0 0 252 scale 0.9
+  ball_1 pos 0 24.98 15 rot 0 0 252 scale 0.9
+  ball_2 pos 21.7 30.02 15 rot 0 0 252 scale 0.9
+key 46 linear
+  ball_0 pos -24.8 23.32 15 rot 0 0 288 scale 0.6
+  ball_1 pos 0 19.48 15 rot 0 0 288 scale 0.6
+  ball_2 pos 24.8 23.32 15 rot 0 0 288 scale 0.6
+key 49 smooth
+  ray_l pos -37 30 16 rot 0 0 -111 scale 0
+  ray_r pos 37 30 16 rot 0 0 111 scale 0
+key 50 linear
+  ball_0 pos -27.9 14.98 15 rot 0 0 324 scale 0.3
+  ball_1 pos 0 12.82 15 rot 0 0 324 scale 0.3
+  ball_2 pos 27.9 14.98 15 rot 0 0 324 scale 0.3
+key 54 linear
+  ball_0 pos -31 5 15 rot 0 0 360 scale 0
+  ball_1 pos 0 5 15 rot 0 0 360 scale 0
+  ball_2 pos 31 5 15 rot 0 0 360 scale 0

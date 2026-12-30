@@ -1,0 +1,279 @@
+clip idle
+length 122
+loop
+key 0 smooth
+  handle rot 0 0 0
+  head rot 0 0 0
+  wing rot 0 0 0
+  pinion rot 0 0 0
+  eyes scale 1
+  chin rot 0 0 0
+  root scale 1.67
+key 28 smooth
+  handle rot 0 4 2.43
+  head rot 2 4 -5.5
+  wing rot 4 0 -11
+  pinion rot -8 0 -7
+key 41 smooth
+  eyes scale 1 1 1
+key 45 smooth
+  eyes scale 1 0.12 1
+key 50 smooth
+  eyes scale 1 1 1
+key 51 smooth
+  handle rot 0 -3.08 -1.87
+  head rot -1.54 -3.08 4.24
+  wing rot -3.08 0 8.47
+  pinion rot 6.16 0 5.39
+key 73 smooth
+  chin rot 0 0 -2
+key 83 smooth
+  chin rot 0 0 -16
+key 89 smooth
+  handle rot 0 3.24 1.97
+  head rot 1.62 3.24 -4.46
+  wing rot 3.24 0 -8.91
+  pinion rot -6.48 0 -5.67
+key 97 smooth
+  chin rot 0 0 -1
+key 104 smooth
+  handle rot 0 -2.84 -1.73
+  head rot -1.42 -2.84 3.9
+  wing rot -2.84 0 7.81
+  pinion rot 5.68 0 4.97
+key 122 smooth
+  handle rot 0 0 0
+  head rot 0 0 0
+  wing rot 0 0 0
+  pinion rot 0 0 0
+  eyes scale 1
+  chin rot 0 0 0
+  root scale 1.67
+
+clip walk
+length 44
+loop
+stride 23.38
+key 0 smooth
+  lamp pos 0 0 0 rot 0 0 0
+  handle rot 0 0 0
+  head rot 0 0 0
+  wing rot 0 0 0
+  pinion rot 0 0 0
+  root scale 1.67
+key 10 smooth
+  lamp pos 0 1.99 0 rot 0 4.92 -3.28
+  handle rot 0 -5.74 4.92
+  head rot 4.1 5.74 6.56
+  wing rot -25.42 10.66 -28.7
+  pinion rot 19.68 -5.74 -31.98
+key 21 smooth
+  lamp pos 0 2.43 0 rot 0 6 -4
+  handle rot 0 -7 6
+  head rot 5 7 8
+  wing rot -31 13 -35
+  pinion rot 24 -7 -39
+key 33 smooth
+  lamp pos 0 1.12 0 rot 0 2.76 -1.84
+  handle rot 0 -3.22 2.76
+  head rot 2.3 3.22 3.68
+  wing rot -14.26 5.98 -16.1
+  pinion rot 11.04 -3.22 -17.94
+key 44 smooth
+  lamp pos 0 0 0 rot 0 0 0
+  handle rot 0 0 0
+  head rot 0 0 0
+  wing rot 0 0 0
+  pinion rot 0 0 0
+  root scale 1.67
+
+clip tile_beak
+length 65
+event release 37
+key 0 smooth
+  lamp rot 0 0 0 pos 0 0 0
+  head rot 0 0 0
+  chin rot 0 0 0
+  bill rot 0 0 0
+  handle rot 0 0 0
+  tile pos 0 0 0 rot 0 0 0 scale 0
+  wing rot 0 0 0
+  pinion rot 0 0 0
+  eyes scale 1
+  root scale 1.67
+key 7 smooth
+  lamp rot 0 2 -4
+  head rot -2 0 -17
+  chin rot 0 0 -17
+  bill rot 0 0 11
+key 15 smooth
+  head rot 1 -3 -11
+  chin rot 0 0 -25
+  bill rot 0 0 12
+  handle rot 5 0 -6
+  lamp pos 0 0.42 0
+  tile pos -0.61 -0.81 0.23 rot 0 0 12 scale 0.67
+key 20 smooth
+  head rot -1 -1 -13
+  chin rot 0 0 -17
+  bill rot 0 0 9
+  handle rot 0 0 2
+  tile pos -0.26 -0.03 0.42 rot 0 0 -4 scale 0.92
+key 28 smooth
+  lamp rot 0 -4 6 pos 0 0.84 0
+  head rot 0 0 -18
+  handle rot -5 0 8
+  tile pos 0 0 0.31 rot 0 0 -7 scale 1
+  wing rot 0 0 -41
+  pinion rot 0 0 -61
+key 32 in
+  head rot 0 0 1
+  chin rot 0 0 -18
+  bill rot 0 0 11
+  handle rot 0 0 -1
+  lamp pos 0 1.5 0
+key 37 linear
+  lamp rot 0 4 -5 pos 0 2.26 0
+  head rot 0 4 44
+  chin rot 0 0 -26
+  bill rot 0 0 18
+  handle rot 0 0 -6
+  tile pos 1.73 -0.74 0.86 rot 0 0 13
+  wing rot 9 5 19
+  pinion rot -14 0 12
+key 37 smooth
+  eyes scale 1 1 1
+key 37 step
+  tile scale 0
+key 40 smooth
+  eyes scale 1 0.12 1
+key 44 out
+  lamp rot 0 6 -7
+  head rot 0 0 33
+  handle rot -7 0 -1
+key 44 smooth
+  eyes scale 1 1 1
+key 52 smooth
+  head rot 0 0 -9
+  handle rot 0 0 3
+  wing rot 0 -1 -12
+key 65 smooth
+  lamp rot 0 0 0 pos 0 0 0
+  head rot 0 0 0
+  chin rot 0 0 0
+  bill rot 0 0 0
+  handle rot 0 0 0
+  tile pos 0 0 0 rot 0 0 0 scale 0
+  wing rot 0 0 0
+  pinion rot 0 0 0
+  eyes scale 1
+  root scale 1.67
+
+clip hurt
+length 26
+key 0 smooth
+  lamp pos 0 0 0 rot 0 0 0
+  handle rot 0 0 0
+  head rot 0 0 0
+  chin rot 0 0 0
+  eyes scale 1
+  wing rot 0 0 0
+  pinion rot 0 0 0
+  root scale 1.67
+key 5 out
+  lamp pos -0.98 1.46 0 rot 0 -12 12
+  handle rot -8 0 -5
+  head rot -3 -6 19
+  chin rot 0 0 -27
+  eyes scale 1 0.1 1
+  wing rot 3 -9 -47
+  pinion rot -5 -4 -27
+key 13 smooth
+  lamp rot 0 6 -5
+  head rot 0 0 -11
+  eyes scale 1
+key 18 smooth
+  handle rot -4 0 -5
+  wing rot 0 0 16
+key 26 smooth
+  lamp pos 0 0 0 rot 0 0 0
+  handle rot 0 0 0
+  head rot 0 0 0
+  chin rot 0 0 0
+  eyes scale 1
+  wing rot 0 0 0
+  pinion rot 0 0 0
+  root scale 1.67
+
+clip down
+length 54
+key 0 smooth
+  lamp rot 0 0 0
+  head rot 0 0 0
+  eyes scale 1
+  wing rot 0 0 0
+  pinion rot 0 0 0
+  root pos 0 0 0 rot 0 0 0 scale 1.67
+  handle rot 0 0 0
+key 12 smooth
+  lamp rot 0 -9 16
+  head rot -5 4 -17
+  eyes scale 1 0.12 1
+  wing rot 0 0 -44
+  pinion rot 0 0 -47
+key 22 in
+  head rot 0 0 -23
+  root pos 0 2 0 rot -33 0 -11
+  handle rot 15 0 -18
+key 32 in
+  root pos 0 0.2 0 rot -83 0 -4 scale 1.39 1.19 1.5
+key 39 out
+  root pos 0 1.91 0 rot -63 0 -3 scale 1.29 1.34 1.3
+key 54 smooth
+  root pos 0 0 0 rot -87 0 -2 scale 0.05
+
+clip wick
+length 52
+loop
+key 0 smooth
+  wick_spark pos 0.05 0.15 0 rot 0 0 -1.04 scale 1 1.01 1
+  wick_line scale 1
+  wick_notch scale 1.07
+  wick_ember pos 0 -1 0 rot 0 0 -11 scale 0.81
+  root scale 1.67
+key 9 smooth
+  wick_ember pos 0 1.54 0 rot 0 0 16.94 scale 0.92
+key 11 smooth
+  wick_spark pos 0.36 1.17 0 rot 0 0 -8 scale 1.08 1.11 1.08
+  wick_line scale 1
+  wick_notch scale 1.15
+key 15 smooth
+  wick_ember pos 0 3.49 0 rot 0 0 38.39 scale 0
+key 16 smooth
+  wick_ember pos 0 -2 0 rot 0 0 -22 scale 0
+key 19 smooth
+  wick_spark pos -0.15 -0.49 0 rot 0 0 3.36 scale 0.97 0.95 0.97
+  wick_line scale 1
+  wick_notch scale 1.02
+key 23 smooth
+  wick_ember pos 0 0 0 rot 0 0 0 scale 1
+key 30 smooth
+  wick_spark pos 0.26 0.83 0 rot 0 0 -5.68 scale 1.04 1.08 1.04
+  wick_line scale 1
+  wick_notch scale 1.13
+key 36 smooth
+  wick_ember pos 0 3.78 0 rot 0 0 41.58 scale 0
+key 38 smooth
+  wick_ember pos 0 -2 0 rot 0 0 -22 scale 0
+key 43 smooth
+  wick_spark pos -0.36 -1.17 0 rot 0 0 8 scale 0.96 0.89 0.96
+  wick_line scale 1
+  wick_notch scale 0.97
+key 46 smooth
+  wick_ember pos 0 -0.73 0 rot 0 0 -8.03 scale 0.82
+key 52 smooth
+  wick_spark pos 0.05 0.15 0 rot 0 0 -1.04 scale 1 1.01 1
+  wick_line scale 1
+  wick_notch scale 1.07
+  wick_ember pos 0 -1 0 rot 0 0 -11 scale 0.81
+  root scale 1.67

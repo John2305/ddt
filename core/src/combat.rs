@@ -58,10 +58,14 @@ struct Shell {
     delay: usize,
     done: bool,
     bounce: bool,
+    rebounds: i32,
 }
 impl Game {
     pub(crate) fn down(&mut self, i: usize) {
         if self.units[i].state != "alive" {
+            return;
+        }
+        if self.save_boss_fall(i) || self.orchard_retry(i) {
             return;
         }
         if self.hold_on(i) {
@@ -119,8 +123,12 @@ impl Game {
         }
         self.trigger(i, Phase::Death);
         self.notify(Phase::OtherDown(i), Some(i));
+        self.expedition_death(i);
     }
     pub(crate) fn heal(&mut self, i: usize, hp: i32) {
+        if i < self.seats && self.cursed("wither") {
+            return;
+        }
         let a = &mut self.units[i];
         if !a.alive() {
             return;
@@ -136,6 +144,9 @@ impl Game {
             self.stats[self.current].healing += n;
         }
         self.effect("heal", i, json!({"value":n,"hp":self.units[i].hp}));
+        if self.current < self.seats {
+            self.expedition_xp("heal", n);
+        }
         self.trigger(i, Phase::Healed);
     }
     // Keep the threat printed on a monster and the actual hit in sync.
@@ -147,6 +158,8 @@ impl Game {
                 .get(["solo_damage", "duo_damage", "trio_damage"][self.seats - 1])
                 .copied()
                 .unwrap_or(1.)
+            * self.expedition_pressure()
+            * self.boss_rule_power(source)
             * (1. + self.units[source].status("attack_pct") as f64 / 100.)
     }
     pub(crate) fn incoming_ally(&self, amount: f64) -> f64 {
@@ -165,6 +178,9 @@ impl Game {
         {
             return;
         }
+        if self.burden_block(i, amount, impact) {
+            return;
+        }
         let scale = if i >= self.seats {
             self.defense(i, impact)
         } else if self.units[i].status("stone") > 0 {
@@ -181,6 +197,7 @@ impl Game {
             amount
         };
         let scaled = amount * scale * self.pit_scale(i);
+        let scaled = self.boss_rule_hit(i, source, scaled);
         let prior = std::mem::replace(&mut self.pending_damage, scaled);
         self.trigger(
             i,
@@ -197,13 +214,11 @@ impl Game {
             && i < self.seats
         {
             let cap = self.map().params.get("copy_cap").copied().unwrap_or(400.);
-            let scale = if self.data.hard {
-                self.r().hard_damage
-            } else {
-                1.
-            };
+            let scale = self.enemy_shot_scale();
             n = n.min((cap * scale).round() as i32);
         }
+        n = self.guard_damage(i, source, n, impact);
+        n = self.cap_expedition_hit(i, n);
         let a = &mut self.units[i];
         let absorb = n.min(a.shield);
         a.shield -= absorb;
@@ -224,6 +239,7 @@ impl Game {
             i,
             json!({"value":n,"hp":self.units[i].hp,"blocked":absorb,"impact":impact,"warned":warned}),
         );
+        self.expedition_damage(i, source, n, absorb);
         self.trigger(i, Phase::Hit);
         if n + absorb > 0 {
             self.sticky_hit(source, i);
@@ -301,16 +317,31 @@ impl Game {
         line
     }
     pub(crate) fn fire(&mut self, angle: i32, power: i32, plane: bool) {
+        let mods = self.artillery(angle, plane);
+        let angle = mods.angle;
         let i = self.current;
         let r = self.r();
         let a = self.actor();
-        let volleys = if plane { 0 } else { a.count("double") };
-        let forks = if plane { 0 } else { a.count("fork") };
+        let volleys = if mods.active {
+            mods.volley
+        } else if plane {
+            0
+        } else {
+            a.count("double")
+        };
+        let forks = if mods.active {
+            mods.pair
+        } else if plane {
+            0
+        } else {
+            a.count("fork")
+        };
         let (bounce, drill) = if plane {
             (false, 0.)
         } else {
             a.shell_effects(r)
         };
+        let drill = drill + mods.drill;
         let mut shells = vec![];
         for k in 0..=volleys {
             for offset in -(forks as i32)..=forks as i32 {
@@ -326,32 +357,38 @@ impl Game {
                     delay: (r.double_delay * k as f64 / DT).round() as usize,
                     done: false,
                     bounce,
+                    rebounds: mods.ricochets,
                 });
             }
         }
-        let scale = if volleys > 0 { r.double_scale } else { 1. }
-            * if forks > 0 { r.fork_scale } else { 1. };
+        let scale = if mods.active {
+            mods.power
+        } else {
+            (if volleys > 0 { r.double_scale } else { 1. })
+                * if forks > 0 { r.fork_scale } else { 1. }
+        };
         let opener = !plane && a.count("heal") + a.count("ice") == 0 && a.value("fired") == 0;
-        let damage = r.damage
-            * if self.data.hard && a.role == "monster" {
-                r.hard_damage
-            } else {
-                1.
-            }
-            * if opener {
-                1. + a.bonus(r, "first_damage")
-            } else {
-                1.
-            }
-            * scale
-            * (1. + a.count("damage") as f64 * r.power_bonus)
-            * (1. + a.bonus(r, "damage"))
-            * (1. + a.bonus)
-            * (1. - a.status("slime") as f64 / 100.);
+        let damage = mods.extra_damage
+            + r.damage
+                * if a.role == "monster" {
+                    self.enemy_shot_scale()
+                } else {
+                    1.
+                }
+                * if opener {
+                    1. + a.bonus(r, "first_damage")
+                } else {
+                    1.
+                }
+                * scale
+                * (1. + a.count("damage") as f64 * r.power_bonus)
+                * (1. + a.bonus(r, "damage"))
+                * (1. + a.bonus)
+                * (1. - a.status("slime") as f64 / 100.);
         let size = r.crater * (1. + a.bonus(r, "crater"));
         let ice = a.count("ice") > 0;
         let heal = a.count("heal") > 0;
-        let guardian = a.bonus(r, "heal_shield") as i32;
+        let guardian = a.bonus(r, "heal_shield") as i32 + mods.ward;
         let amount = (r.heal * (1. + a.bonus(r, "healing"))).round() as i32;
         let ammo = if plane {
             "plane"
@@ -363,7 +400,7 @@ impl Game {
             "shell"
         };
         let facing = a.facing;
-        let held = a.stubborn_used;
+        let held = (a.stubborn_used, a.status("rebirth"));
         let spread = r.fork_angle;
         if opener {
             self.units[i].counters.insert("fired".into(), 1);
@@ -413,6 +450,22 @@ impl Game {
                     trace(&self.ground, &self.units, &self.boxes, i, p, q, self.r())
                 {
                     if matches!(hit, Hit::Tile) && !plane {
+                        if s.rebounds > 0 {
+                            s.rebounds -= 1;
+                            s.flight.p = p;
+                            if self
+                                .ground
+                                .hit(p, [dest[0], p[1]], self.r().radius)
+                                .is_some()
+                            {
+                                s.flight.v[0] *= -0.82;
+                            } else {
+                                s.flight.v[1] *= -0.82;
+                            }
+                            dest = p;
+                            self.emit("ricochet", Some(i), None, point, json!({"shot":k}));
+                            break;
+                        }
                         match shell_tile(
                             &mut s.flight,
                             &self.ground,
@@ -480,7 +533,10 @@ impl Game {
                     if self.actor().alive() && (!s.done || !self.retries()) {
                         self.pass(i, dest)
                     }
-                    if (!self.actor().alive() || self.actor().stubborn_used != held) && !s.done {
+                    if (!self.actor().alive()
+                        || (self.actor().stubborn_used, self.actor().status("rebirth")) != held)
+                        && !s.done
+                    {
                         s.done = true;
                         self.effect("land", i, json!({"out":false,"aborted":true}))
                     }
@@ -499,11 +555,20 @@ impl Game {
                     point,
                     json!({"shot":k,"ammo":ammo,"radius":self.r().blast}),
                 );
+                self.expedition_flash(point);
+                self.biome_impact(point, ammo);
                 if ice {
-                    if let Hit::Body(j) = hit {
+                    for j in 0..self.units.len() {
+                        if !self.units[j].alive()
+                            || !(matches!(hit,Hit::Body(target) if target==j)
+                                || (mods.ice > 0. && self.units[j].rect().gap(point) <= mods.ice))
+                        {
+                            continue;
+                        }
                         if !self.r().friendly_ice && self.units[j].team == self.units[i].team {
                             continue;
                         }
+                        self.burden_contact(j);
                         self.sticky_hit(i, j);
                         self.trigger(j, Phase::Ice(i));
                         if self.units[j].charging {
@@ -527,6 +592,12 @@ impl Game {
                 {
                     self.trigger(j, Phase::HealShot(i));
                 }
+                if mods.active && !heal {
+                    self.expedition_pull(point);
+                    if matches!(hit, Hit::Tile) {
+                        self.expedition_split(point);
+                    }
+                }
                 for j in 0..self.units.len() {
                     let u = &self.units[j];
                     let d = u.rect().gap(point);
@@ -544,6 +615,8 @@ impl Game {
                             self.heal(j, amount);
                             self.shield(j, guardian);
                         }
+                    } else if u.status("bound") > 0 && friend {
+                        self.break_binding(j, (damage * strength).round() as i64);
                     } else if u.cage > 0 && friend {
                         self.units[j].cage =
                             (self.units[j].cage - (damage * strength).round() as i32).max(0);
@@ -553,13 +626,20 @@ impl Game {
                             self.effect("release", j, json!({}))
                         }
                     } else if !friend || (r.friendly_fire && i < self.seats) {
-                        self.hurt(j, damage * strength, point)
+                        if mods.active {
+                            self.pellet(j, damage * strength, point);
+                        } else {
+                            self.hurt(j, damage * strength, point)
+                        }
                     }
                 }
             }
             if !ice && !heal && !impacts.is_empty() {
                 for (point, _, _) in impacts {
-                    self.dig(point, size)
+                    self.dig(point, size);
+                    if mods.active {
+                        self.plant_mine(point);
+                    }
                 }
                 falling = true;
             }
@@ -567,6 +647,7 @@ impl Game {
             tick += 1;
         }
         self.tick = end;
+        self.burden_shot(i, ammo);
         // Keep simultaneous launches before their first integration step.
         self.events.sort_by_key(|v| v["tick"].as_u64());
         for j in self.seats..self.units.len() {

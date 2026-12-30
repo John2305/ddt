@@ -78,18 +78,27 @@ impl Palette {
             let mut word = line.split_whitespace();
             let Some(sign) = word.next() else { continue };
             let (_, code) = (word.next(), word.next().ok_or("color missing")?);
+            if sign.len() != 1 || !sign.is_ascii() {
+                return Err(format!("invalid palette character: {sign}"));
+            }
             let i = sign.as_bytes()[0] as usize;
             let hex = u32::from_str_radix(code.trim_start_matches('#'), 16)
                 .map_err(|e| format!("{line}: {e}"))?;
             p.ink[i] = [(hex >> 16) as u8, (hex >> 8) as u8, hex as u8];
-            p.glow[i] = word.next().map_or(Ok(0.), str::parse).unwrap_or(0.);
+            p.glow[i] = word
+                .next()
+                .map_or(Ok(0.), str::parse)
+                .map_err(|_| "invalid glow")?;
+            if !p.glow[i].is_finite() {
+                return Err("invalid glow".into());
+            }
             p.known[i] = true;
         }
         Ok(p)
     }
     /// Color of a palette character, for everything drawn outside the models.
     pub fn ink(&self, sign: u8) -> [u8; 3] {
-        self.ink[sign as usize]
+        self.ink.get(sign as usize).copied().unwrap_or_default()
     }
 }
 
@@ -128,13 +137,16 @@ fn vector(words: &[&str]) -> Result<Vec3, String> {
         .map(|w| w.parse().map_err(|_| format!("{w} is not a number")))
         .collect::<Result<_, _>>()?;
     match v[..] {
-        [x, y, z] => Ok(Vec3::new(x, y, z)),
+        [x, y, z] if v.iter().all(|n| n.is_finite() && n.abs() <= 8192.) => Ok(Vec3::new(x, y, z)),
         _ => Err("three numbers wanted".into()),
     }
 }
 impl Model {
     pub fn parse(text: &str, palette: &Palette) -> Result<Self, String> {
         let mut m = Model::default();
+        // Bound model space before allocating grids, even for sparse files.
+        const MAX_CELLS: usize = 4 * 1024 * 1024;
+        let mut remaining = MAX_CELLS;
         // Floors that the coming rows belong to, and how many rows are read.
         let mut rows: Option<([i32; 2], i32)> = None;
         for (i, line) in text.lines().enumerate() {
@@ -170,6 +182,10 @@ impl Model {
                 continue;
             }
             if word[0] == "part" {
+                if name.is_empty() || m.parts.len() >= 256 || m.parts.iter().any(|p| p.name == name)
+                {
+                    return Err(fail("missing, duplicate or excessive part".into()));
+                }
                 rows = None;
                 m.parts.push(Part {
                     name: name.into(),
@@ -182,7 +198,11 @@ impl Model {
                 });
                 continue;
             }
-            let at = m.parts.iter().position(|p| p.name == name);
+            let at = m
+                .parts
+                .iter()
+                .take(m.parts.len().saturating_sub(1))
+                .position(|p| p.name == name);
             let p = m
                 .parts
                 .last_mut()
@@ -193,16 +213,31 @@ impl Model {
                 "joint" => p.joint = vector(&word[1..]).map_err(fail)?,
                 "pivot" => p.pivot = vector(&word[1..]).map_err(fail)?,
                 "size" => {
-                    p.size = vector(&word[1..]).map_err(fail)?.as_ivec3().to_array();
-                    p.cells = vec![0; p.size.iter().product::<i32>() as usize];
+                    let dims = vector(&word[1..]).map_err(fail)?.to_array();
+                    if !p.cells.is_empty()
+                        || dims
+                            .iter()
+                            .any(|n| n.fract() != 0. || !(1.0..=1024.).contains(n))
+                    {
+                        return Err(fail("invalid part dimensions".into()));
+                    }
+                    p.size = dims.map(|n| n as i32);
+                    let len = p.size.map(|d| d as usize).into_iter().product::<usize>();
+                    remaining = remaining
+                        .checked_sub(len)
+                        .ok_or_else(|| fail("model too large".into()))?;
+                    p.cells = vec![0; len];
                 }
                 "layer" => {
                     let mut ends = name.split('-').map(str::parse);
                     let Some(Ok(low)) = ends.next() else {
                         return Err(fail("which layer?".into()));
                     };
-                    let high = ends.next().unwrap_or(Ok(low)).unwrap_or(low);
-                    if high >= p.size[1] || low > high {
+                    let high = ends
+                        .next()
+                        .unwrap_or(Ok(low))
+                        .map_err(|_| fail("bad layer range".into()))?;
+                    if low < 0 || high >= p.size[1] || low > high || ends.next().is_some() {
                         return Err(fail(format!("no layer {name}")));
                     }
                     rows = Some(([low, high], 0));
@@ -210,10 +245,41 @@ impl Model {
                 other => return Err(fail(format!("unknown word {other}"))),
             }
         }
-        if m.parts.is_empty() {
-            return Err("empty model".into());
+        if m.parts.is_empty()
+            || m.parts.iter().all(|p| p.hidden)
+            || m.parts.iter().any(|p| p.cells.is_empty())
+        {
+            return Err("empty model or part".into());
+        }
+        if let (Some((_, rows)), Some(p)) = (rows, m.parts.last())
+            && rows != p.size[2]
+        {
+            return Err("incomplete final layer".into());
+        }
+        let (low, high) = m.bounds();
+        // A rotation plus rounding can expose an extra cell on either side.
+        let span = (high - low + IVec3::splat(2)).to_array();
+        if span
+            .iter()
+            .try_fold(1usize, |v, &n| v.checked_mul(n as usize))
+            .is_none_or(|n| n > MAX_CELLS * 4)
+        {
+            return Err("resting grid too large".into());
         }
         Ok(m)
+    }
+    fn bounds(&self) -> (IVec3, IVec3) {
+        let (mut low, mut high) = (IVec3::MAX, IVec3::MIN);
+        for (i, p) in self.parts.iter().enumerate().filter(|(_, p)| !p.hidden) {
+            let origin = (self.rest(i) - p.pivot + 0.01).round().as_ivec3();
+            low = low.min(origin);
+            high = high.max(origin + IVec3::from(p.size));
+        }
+        if low == IVec3::MAX {
+            (IVec3::ZERO, IVec3::ZERO)
+        } else {
+            (low, high)
+        }
     }
     /// The same model after some quarter turns to the left, seen from above.
     pub fn turned(&self, quarters: i32) -> Self {
@@ -271,11 +337,7 @@ impl Block {
     fn new(m: &Model, grounded: bool) -> Self {
         let origin = |i: usize| (m.rest(i) - m.parts[i].pivot + 0.01).round().as_ivec3();
         let shown = || (0..m.parts.len()).filter(|&i| !m.parts[i].hidden);
-        let (mut low, mut high) = (IVec3::MAX, IVec3::MIN);
-        for i in shown() {
-            low = low.min(origin(i));
-            high = high.max(origin(i) + IVec3::from(m.parts[i].size));
-        }
+        let (low, high) = m.bounds();
         let size = high - low;
         let mut b = Self {
             low,
@@ -540,5 +602,36 @@ impl Library {
         self.models
             .get(name)
             .unwrap_or_else(|| panic!("assets/voxel/{name}.txt is missing"))
+    }
+}
+
+#[cfg(test)]
+mod invalid_input {
+    use super::*;
+
+    #[test]
+    fn malformed_voxels_do_not_recurse_or_allocate_unbounded_grids() {
+        assert!(Palette::parse("字 ink #001122").is_err());
+        let palette = Palette::parse("a ink #001122").unwrap();
+        for broken in [
+            "part p\nparent p\nsize 1 1 1",
+            "part p\nsize -1 2 3",
+            "part p\nsize 1.5 1 1",
+            "part p\nsize 1024 1024 1024",
+            "part p\nsize 1 1 1\nlayer 0-a\na",
+            "part p\nsize 1 1 1\nlayer 0",
+            "part p\nsize 1 1 1\npart p\nsize 1 1 1",
+            "part p\nsize 1 1 1\npart q\nsize 1 1 1\njoint 6000 6000 6000",
+            "part p\nhidden\nsize 1 1 1",
+            "part p\npivot NaN 0 0\nsize 1 1 1",
+        ] {
+            assert!(Model::parse(broken, &palette).is_err(), "{broken}");
+        }
+        let model = Model::parse(
+            "part p\nsize 1 1 1\nlayer 0\na\npart q\nparent p\njoint 0 1 0\nsize 1 1 1",
+            &palette,
+        )
+        .unwrap();
+        assert_eq!(model.rest(1), Vec3::Y);
     }
 }

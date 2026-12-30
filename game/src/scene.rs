@@ -280,7 +280,9 @@ impl Cast {
                     name,
                     tr,
                     shadow,
-                    if id.starts_with("spirit/") {
+                    if name == "red_nose" {
+                        -5
+                    } else if id.starts_with("spirit/") {
                         -2
                     } else if id.starts_with("stone/") {
                         -3
@@ -330,6 +332,24 @@ pub fn sample(props: &Props, name: &str, clip: &str, t: f32) -> Pose {
         .unwrap_or_default()
 }
 pub fn turn(name: &str, facing: Facing) -> Transform {
+    if matches!(
+        name,
+        "exp_bat"
+            | "exp_snake"
+            | "exp_t"
+            | "exp_d"
+            | "exp_z"
+            | "eclipse"
+            | "club_leaf"
+            | "joker_color"
+            | "joker_plain"
+            | "red_nose"
+    ) || ["suit_", "jack_", "queen_", "king_"]
+        .iter()
+        .any(|prefix| name.starts_with(prefix))
+    {
+        return Transform::IDENTITY;
+    }
     match name {
         "cart" => {
             return Transform::from_rotation(Quat::from_rotation_y(std::f32::consts::FRAC_PI_2));
@@ -425,7 +445,11 @@ fn frame(
         .or_else(|| mode.as_ref().map(|m| m.game()));
     let staged = game.and_then(|g| h.entering(g));
     let game = staged.as_ref().or(game);
-    let dt = if h.paused { 0. } else { time.delta_secs() };
+    let dt = if h.paused || h.journal {
+        0.
+    } else {
+        time.delta_secs()
+    };
     set.clock += dt;
     let clock = set.clock;
     if let Some(sz) = cam.logical_viewport_size() {
@@ -433,8 +457,18 @@ fn frame(
     }
     if let Some(g) = game {
         title.hide(&mut props.commands);
-        let theme = if g.duel && !g.map().name.is_empty() {
-            &g.map().name
+        let run = g
+            .data
+            .expedition
+            .as_ref()
+            .map(|_| crate::expedition::view(g));
+        let theme = if let Some(view) = &run {
+            view["dungeon"]
+                .as_str()
+                .filter(|key| !key.is_empty())
+                .unwrap_or(&g.map().surface)
+        } else if g.duel && !g.map().name.is_empty() {
+            g.map().name.as_str()
         } else {
             menu.dungeon()
         };
@@ -456,6 +490,9 @@ fn frame(
             };
             set.sheet = Theme::open(sheet, style);
             set.sheet.arrange(&g.map().name);
+            if run.is_some() {
+                set.sheet.expedition(g);
+            }
             let smooth = set.sheet.smooth;
             set.land.invalidate();
             set.scenery.invalidate();
@@ -467,9 +504,12 @@ fn frame(
             }
         }
         let set = &mut *set;
-        let weather = set.sheet.weather(g.wind as f32);
+        let mut weather = set.sheet.weather(g.wind as f32);
+        if let Some(view) = &run {
+            crate::effects::expedition::light(&mut weather, &mut glow, g, view, show.as_ref());
+        }
         shade::light(&mut materials, &glow.material, &weather);
-        if style == WorldStyle::Tower {
+        if style == WorldStyle::Tower || run.is_some() {
             shade::light(&mut materials, &glow.shell, &weather);
         }
         c.lens.track(g, h, show.as_ref(), dt);
@@ -495,7 +535,7 @@ fn frame(
             clock,
             &mut props.commands,
         );
-        if style == WorldStyle::Letters {
+        if style == WorldStyle::Letters && g.map().name != "escape" {
             for (name, item) in set.sheet.layers.iter().flat_map(|layer| &layer.items) {
                 if name != "torch" {
                     continue;
@@ -503,7 +543,12 @@ fn frame(
                 let at = Vec2::new(item.x, g.map().ground as f32 + item.y + 0.79 * item.z);
                 let phase = clock * 8.1 + item.x;
                 let energy = 0.96 + 0.09 * phase.sin() + 0.05 * (phase * 2.12).sin();
-                glow.lamp(at, Vec2::ZERO, Vec3::new(1.84, 0.59, 0.13) * energy, 3.95);
+                glow.lamp(
+                    at,
+                    Vec2::ZERO,
+                    Vec3::new(1.84, 0.59, 0.13) * energy * (1. - weather.night * 0.86),
+                    3.95,
+                );
             }
         }
         set.land.draw(
@@ -556,7 +601,7 @@ fn frame(
                 c.result(menu, g, h, report);
             } else {
                 if h.entry.is_none() {
-                    if show.is_none() {
+                    if show.is_none() && !h.journal && !g.selecting() {
                         guide(c, g, h);
                     }
                     c.layer = crate::view::Layer::Names;
@@ -574,6 +619,7 @@ fn frame(
                 }
                 if let Some(t) = show
                     .as_ref()
+                    .filter(|_| g.data.expedition.is_none())
                     .and_then(crate::Playback::ascent)
                     .filter(|t| *t > 0.31)
                 {

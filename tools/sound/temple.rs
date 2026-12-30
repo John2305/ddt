@@ -401,10 +401,11 @@ fn action(s: &mut Sound, id: &str, m: &str, f: f32) {
                 );
             }
             s.tone(0.021, 1., 79., 141., 0.58, 0.67, 0.48);
-            s.data
+            // Taper the audible breath, not the unused tail of the buffer.
+            s.data[..samples(1.056)]
                 .iter_mut()
                 .rev()
-                .take(7800)
+                .take(3600)
                 .enumerate()
                 .for_each(|(i, x)| *x *= unit(i as f32 / 3600.));
         }

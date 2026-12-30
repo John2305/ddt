@@ -1,0 +1,43 @@
+# Stereo directions, illumination, unidentified loot and the final escape.
+0 letters 0.145 0 987 1 1 0 69
+18 dark_step_a 0.93 -0.83
+36 dark_step_b 0.89 -0.72
+54 dark_step_a 0.86 -0.62
+84 dark_step_b 0.94 0.84
+101 dark_step_a 0.86 0.73
+119 dark_step_b 0.83 0.61
+154 flare_launch 0.75 -0.46 37 0.89 1.12 0.45
+187 flare_glow 0.76 0.51
+260 blind_scroll 0.78 -0.09
+320 blind_potion 0.72 0.14
+384 eclipse_call 0.78 0.37
+440 cage_shift 0.83 -0.83
+475 eclipse_cage_drop_prep 0.79 -0.69
+515 eclipse_cage_drop_cast 0.82 -0.41
+562 dark_step_a 0.87 -0.72
+577 dark_step_b 0.85 -0.61
+596 cage_shift 0.84 0.82
+625 flare_launch 0.74 -0.38 32 0.84 1.08 0.39
+655 flare_glow 0.74 0.45
+664 cage_lock 0.78 0.67
+685 cage_free 0.72 -0.51
+724 eclipse_cage_open_prep 0.7 0.49
+763 eclipse_cage_open_cast 0.77 0.46
+817 hit_frost_2 0.83 0.42
+820 eclipse_hit 0.64 0.41
+862 hit_blast_3 0.85 0.43
+867 eclipse_down 0.84 0.42
+976 amulet 0.86 0.26
+1048 escape 0.25 0 556 1 1 0 55
+1089 dark_step_a 0.83 -0.67
+1104 dark_step_b 0.82 -0.57
+1141 dark_step_b 0.87 0.64
+1154 dark_step_a 0.89 0.57
+1202 flare_launch 0.68 -0.56 35 0.81 1.07 0.61
+1234 flare_glow 0.81 0.68
+1300 dark_step_a 0.9 -0.75
+1315 dark_step_b 0.86 -0.65
+1330 dark_step_a 0.82 -0.55
+1410 route_wave 0.67 -0.74
+1499 hit_guard_3 0.88 -0.15
+1554 exit_stair 0.89 0.33

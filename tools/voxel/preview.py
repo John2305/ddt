@@ -161,9 +161,12 @@ def sheet(names, path, captions=True):
     im.save(path)
 
 
-def reel(names, path):
+def reel(names, path, blind=False):
     """Write a silent RGB24 stream. Encode externally at the indicated 60 Hz."""
     w,h = 320,320
+    for n in names:
+        if not clips(n):
+            raise ValueError(f"{n} has no motion clips")
     hts = {n:height(n) for n in names}
     timeline = list(dict.fromkeys(k for n in names for k in clips(n)))
     frames = 0
@@ -182,8 +185,9 @@ def reel(names, path):
                     current = action if applicable else "idle"
                     tile = card(name,current,t,w-2,h-34,hts[name],ss=2,marks=True)
                     frame.paste(tile,(w*i,34))
-                    d.text((w*i+10,4),name,font=font(17),fill=INK)
-                    d.text((w*(i+1)-16,4),current,font=font(17),fill=GOLD if applicable else INK,anchor="ra")
+                    if not blind:
+                        d.text((w*i+10,4),name,font=font(17),fill=INK)
+                        d.text((w*(i+1)-16,4),current,font=font(17),fill=GOLD if applicable else INK,anchor="ra")
                 raw.write(frame.tobytes())
                 frames += 1
     print(f"rgb24 {w*len(names)}x{h} 60 fps, {frames} frames")
@@ -207,4 +211,4 @@ if __name__=="__main__":
     elif args.kind=="sheet":
         sheet(args.names,args.o,not args.blind)
     else:
-        reel(args.names,args.o)
+        reel(args.names,args.o,args.blind)

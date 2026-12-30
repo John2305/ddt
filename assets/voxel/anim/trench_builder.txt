@@ -1,0 +1,355 @@
+clip idle
+length 104
+loop
+key 0 smooth
+  coat pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  arm_far rot 0 0 0
+  arm_near rot 0 0 0
+  helmet pos 0 0 0
+  eyes scale 1
+  root scale 1.38
+key 19 smooth
+  coat pos 0 0.69 0 rot 0 2.7 -1.2
+  head rot -4 3 0
+  arm_far rot 8 0 6
+  arm_near rot -8 0 -5
+  helmet pos 0 0.23 0
+key 42 smooth
+  eyes scale 1 1 1
+key 45 smooth
+  eyes scale 1 0.12 1
+key 49 smooth
+  coat pos 0 -0.59 0 rot 0 -2.29 1.02
+  head rot 3.4 -2.55 0
+  arm_far rot -6.8 0 -5.1
+  arm_near rot 6.8 0 4.25
+  helmet pos 0 0 0
+key 50 smooth
+  eyes scale 1 1 1
+key 74 smooth
+  coat pos 0 0.54 0 rot 0 2.11 -0.94
+  head rot -3.12 2.34 0
+  arm_far rot 6.24 0 4.68
+  arm_near rot -6.24 0 -3.9
+  helmet pos 0 0.18 0
+key 90 smooth
+  coat pos 0 -0.39 0 rot 0 -1.51 0.67
+  head rot 2.24 -1.68 0
+  arm_far rot -4.48 0 -3.36
+  arm_near rot 4.48 0 2.8
+  helmet pos 0 0 0
+key 104 smooth
+  coat pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  arm_far rot 0 0 0
+  arm_near rot 0 0 0
+  helmet pos 0 0 0
+  eyes scale 1
+  root scale 1.38
+
+clip walk
+length 32
+loop
+stride 22.08
+key 0 linear
+  boot_near pos 4 0 0 rot 0 0 0
+  boot_far pos -4 0 0 rot 0 0 0
+key 0 smooth
+  coat pos 0 0 0 rot 0 6 -3.5
+  head rot -1 -3 3.5
+  arm_far rot 6 0 32
+  arm_near rot -6 0 -32
+  helmet pos 0 0 0
+  root scale 1.38
+key 2 linear
+  boot_near pos 3 0 0 rot 0 0 0
+  boot_far pos -3.7 1.15 0 rot 0 0 9.9
+key 4 linear
+  boot_near pos 2 0 0 rot 0 0 0
+  boot_far pos -2.83 2.12 0 rot 0 0 14
+key 4 smooth
+  coat pos 0 0.72 0 rot 0 4.24 -3.5
+  head rot 1.5 -2.12 3.5
+  arm_far rot 4.24 0 22.63
+  arm_near rot -4.24 0 -22.63
+  helmet pos 0 0.16 0
+key 6 linear
+  boot_near pos 1 0 0 rot 0 0 0
+  boot_far pos -1.53 2.77 0 rot 0 0 9.9
+key 8 linear
+  boot_near pos 0 0 0 rot 0 0 0
+  boot_far pos -0 3 0 rot 0 0 0
+key 8 smooth
+  coat pos 0 1.44 0 rot 0 0 -3.5
+  head rot 4 -0 3.5
+  arm_far rot 0 0 0
+  arm_near rot -0 0 -0
+  helmet pos 0 0.32 0
+key 10 linear
+  boot_near pos -1 0 0 rot 0 0 0
+  boot_far pos 1.53 2.77 0 rot 0 0 -9.9
+key 12 linear
+  boot_near pos -2 0 0 rot 0 0 0
+  boot_far pos 2.83 2.12 0 rot 0 0 -14
+key 12 smooth
+  coat pos 0 0.72 0 rot 0 -4.24 -3.5
+  head rot 1.5 2.12 3.5
+  arm_far rot -4.24 0 -22.63
+  arm_near rot 4.24 0 22.63
+  helmet pos 0 0.16 0
+key 14 linear
+  boot_near pos -3 0 0 rot 0 0 0
+  boot_far pos 3.7 1.15 0 rot 0 0 -9.9
+key 16 linear
+  boot_near pos -4 0 0 rot 0 0 0
+  boot_far pos 4 0 0 rot 0 0 0
+key 16 smooth
+  coat pos 0 0 0 rot 0 -6 -3.5
+  head rot -1 3 3.5
+  arm_far rot -6 0 -32
+  arm_near rot 6 0 32
+  helmet pos 0 0 0
+key 18 linear
+  boot_near pos -3.7 1.15 0 rot 0 0 9.9
+  boot_far pos 3 0 0 rot 0 0 0
+key 20 linear
+  boot_near pos -2.83 2.12 0 rot 0 0 14
+  boot_far pos 2 0 0 rot 0 0 0
+key 20 smooth
+  coat pos 0 0.72 0 rot 0 -4.24 -3.5
+  head rot 1.5 2.12 3.5
+  arm_far rot -4.24 0 -22.63
+  arm_near rot 4.24 0 22.63
+  helmet pos 0 0.16 0
+key 22 linear
+  boot_near pos -1.53 2.77 0 rot 0 0 9.9
+  boot_far pos 1 0 0 rot 0 0 0
+key 24 linear
+  boot_near pos -0 3 0 rot 0 0 0
+  boot_far pos 0 0 0 rot 0 0 0
+key 24 smooth
+  coat pos 0 1.44 0 rot 0 -0 -3.5
+  head rot 4 0 3.5
+  arm_far rot -0 0 -0
+  arm_near rot 0 0 0
+  helmet pos 0 0.32 0
+key 26 linear
+  boot_near pos 1.53 2.77 0 rot 0 0 -9.9
+  boot_far pos -1 0 0 rot 0 0 0
+key 28 linear
+  boot_near pos 2.83 2.12 0 rot 0 0 -14
+  boot_far pos -2 0 0 rot 0 0 0
+key 28 smooth
+  coat pos 0 0.72 0 rot 0 4.24 -3.5
+  head rot 1.5 -2.12 3.5
+  arm_far rot 4.24 0 22.63
+  arm_near rot -4.24 0 -22.63
+  helmet pos 0 0.16 0
+key 30 linear
+  boot_near pos 3.7 1.15 0 rot 0 0 -9.9
+  boot_far pos -3 0 0 rot 0 0 0
+key 32 linear
+  boot_near pos 4 0 0 rot 0 0 0
+  boot_far pos -4 0 0 rot 0 0 0
+key 32 smooth
+  coat pos 0 0 0 rot 0 6 -3.5
+  head rot -1 -3 3.5
+  arm_far rot 6 0 32
+  arm_near rot -6 0 -32
+  helmet pos 0 0 0
+  root scale 1.38
+
+clip hurt
+length 23
+key 0 smooth
+  coat pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  arm_near rot 0 0 0
+  arm_far rot 0 0 0
+  eyes scale 1
+  helmet pos 0 0 0 rot 0 0 0
+  root scale 1.38
+key 4 out
+  coat pos -2 1.35 0 rot 0 -22 16
+  head rot -12 0 7
+  arm_near rot 0 0 -46
+  arm_far rot 0 0 73
+  eyes scale 1 0.12 1
+  helmet pos 0 2.35 0
+key 13 smooth
+  coat rot 0 9 -6
+  eyes scale 1 0.72 1
+  helmet rot 0 0 -8
+key 23 smooth
+  coat pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  arm_near rot 0 0 0
+  arm_far rot 0 0 0
+  eyes scale 1
+  helmet pos 0 0 0 rot 0 0 0
+  root scale 1.38
+
+clip down
+length 49
+key 0 smooth
+  coat pos 0 0 0 rot 0 0 0
+  arm_near rot 0 0 0
+  arm_far rot 0 0 0
+  eyes scale 1
+  helmet pos 0 0 0 rot 0 0 0
+  root pos 0 0 0 rot 0 0 0 scale 1.38
+key 10 smooth
+  coat pos 0 3 0 rot 0 -13 15
+  arm_near rot 0 0 99
+  arm_far rot 0 0 127
+  eyes scale 1 0.11 1
+key 16 smooth
+  helmet pos 1 5 0 rot 0 0 21
+key 24 in
+  coat rot 0 0 4
+  helmet pos -5 7 0 rot 0 0 64
+  root pos 0 1.6 0 rot -49 0 27 scale 1.32 1.01 1.46
+key 33 out
+  root pos 0 3.18 0 rot -38 0 19 scale 1.27 1.1 1.27
+key 49 smooth
+  root pos 0 0 0 rot -81 0 28 scale 0.03
+
+clip bridge_board
+length 64
+event release 44
+key 0 smooth
+  coat rot 0 0 0 pos 0 0 0
+  head rot 0 0 0
+  arm_near rot 0 0 0 pos 0 0 0
+  arm_far rot 0 0 0 pos 0 0 0
+  helmet pos 0 0 0
+  plank pos 0 0 0 rot 0 0 0 scale 0
+  root scale 1.38
+key 7 smooth
+  coat rot 0 -8 3
+  head rot 4 -7 0
+  arm_near rot 0 0 -49
+key 10 linear
+  plank pos -10 19 -4 rot 0 0 90 scale 0
+key 14 linear
+  plank pos -10 20 -1 rot 0 0 89 scale 0.79
+key 14 smooth
+  coat rot 0 -16 8 pos 0 -0.74 0
+  head rot -6 -17 10
+  arm_near rot 0 0 -117 pos -0.31 0.57 2.2
+  arm_far rot 0 0 34
+key 19 linear
+  plank pos -7 25 6 rot 0 0 62 scale 0.83
+key 19 smooth
+  arm_near rot 0 0 -149 pos -1 2.8 3.1
+key 23 linear
+  plank pos 2 27 12 rot 0 0 44 scale 0.85
+key 23 smooth
+  head rot -11 3 -6
+  arm_near rot 0 0 -202 pos 2.3 3.4 6.3
+  coat pos 0 1.3 0
+  arm_far rot 0 0 152 pos 1.4 2.1 3
+key 30 linear
+  plank pos 13 24 12 rot 0 0 23 scale 0.89
+key 30 smooth
+  coat rot 0 14 -6
+  head rot -7 9 -7
+  arm_near rot 0 0 -244 pos 3 1.2 6.4
+  arm_far rot 0 0 139 pos 2.4 2.2 5
+key 36 linear
+  plank pos 19 18 8 rot 0 0 12 scale 0.96
+key 39 smooth
+  coat rot 0 16 -14
+  head rot 12 15 -9
+  arm_near rot 0 0 -312 pos 4 0 3
+  arm_far rot 0 0 76 pos 2 0 3
+key 40 linear
+  plank pos 23 11 3 rot 0 0 7 scale 1
+key 43 linear
+  plank pos 26 2 0 rot 0 0 1 scale 1.03
+key 44 in
+  coat rot 0 2 -18 pos 2 -1.85 0
+  head rot 15 13 0
+  arm_near rot 0 0 -322
+  arm_far rot 0 0 29
+  helmet pos 0 1.13 0
+key 44 linear
+  plank pos 26 0 0 rot 0 0 0
+key 44 step
+  plank scale 0
+key 52 smooth
+  coat rot 0 1 -6
+  head rot 2 10 0
+  arm_near rot 0 0 -367
+  arm_far rot 0 0 -12
+key 64 smooth
+  coat rot 0 0 0 pos 0 0 0
+  head rot 0 0 0
+  arm_near rot 0 0 -360 pos 0 0 0
+  arm_far rot 0 0 0 pos 0 0 0
+  helmet pos 0 0 0
+  plank pos 0 0 0 rot 0 0 0 scale 0
+  root scale 1.38
+
+clip trench_stone
+length 55
+event release 33
+key 0 smooth
+  coat pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  arm_near rot 0 0 0
+  arm_far rot 0 0 0 pos 0 0 0
+  helmet pos 0 0 0
+  stone pos 0 0 0 rot 0 0 0 scale 0
+  root scale 1.38
+key 4 linear
+  stone pos 10 1 4 rot 0 0 0 scale 0
+key 8 smooth
+  coat pos 0 -3.9 0 rot 0 7 -23
+  head rot 14 0 0
+  arm_near rot 0 0 37
+  arm_far rot 0 0 24
+key 9 linear
+  stone pos 12 3 4 rot 0 0 -4 scale 1
+key 15 linear
+  stone pos 15 14 5 rot 0 0 6 scale 1
+key 15 smooth
+  coat rot 0 -10 1
+  arm_far rot 0 0 93 pos 1 0 2.2
+key 24 linear
+  stone pos 9 24 9 rot 0 0 29 scale 1
+key 24 smooth
+  coat pos 0 0.8 0 rot 0 -11 8
+  head rot -9 11 4
+  arm_near rot 0 0 63
+  arm_far rot 0 0 173 pos 2 2.5 6.5
+key 28 linear
+  stone pos 11 25 10 rot 0 0 15 scale 1
+key 29 smooth
+  arm_far rot 0 0 162 pos 2.7 2.8 6
+key 32 linear
+  stone pos 20 21 9 rot 0 0 -21 scale 1
+key 33 in
+  coat pos 1.38 1.27 0 rot 0 15 -13
+  head rot 0 11 -6
+  arm_near rot 0 0 -49
+  arm_far rot 0 0 128 pos 2.8 1.88 3
+key 33 linear
+  stone pos 22 21 8 rot 0 0 -44
+key 33 step
+  stone scale 0
+key 38 out
+  coat rot 1 11 -19
+  arm_far rot 0 0 62
+  helmet pos 0 0.96 0
+key 44 smooth
+  arm_far rot 0 0 -21
+key 55 smooth
+  coat pos 0 0 0 rot 0 0 0
+  head rot 0 0 0
+  arm_near rot 0 0 0
+  arm_far rot 0 0 0 pos 0 0 0
+  helmet pos 0 0 0
+  stone pos 0 0 0 rot 0 0 0 scale 0
+  root scale 1.38

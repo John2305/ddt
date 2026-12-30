@@ -68,6 +68,10 @@ Normal is the default. `--difficulty hard` multiplies monster HP by 1.3 and dama
 | [tower](../config/dungeons/tower.toml) | 4 | The clock's gear radius grows to 0.9. |
 | [orchard](../config/dungeons/orchard.toml) | 3 | The roller travels up to 6.25 units. |
 
+### Expedition
+
+The seeded [expedition](expedition.md) has its own route, team upgrades and checkpoints. Fixed dungeons retain their usual rules.
+
 ### Upgrades
 
 Each seat chooses one of three distinct random upgrades at the start of each dungeon stage. Basic takes the first entry in the randomized offer. Picks persist for this run and cannot repeat on that seat, even if stolen. Separate seats may pick the same upgrade. Item costs have a floor of 15.

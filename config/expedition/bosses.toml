@@ -1,0 +1,57 @@
+# All boss rooms draw one entry. The order is part of seeded runs.
+# The scout is an ordinary enemy. Boss victories still use the original targets.
+escort_hp = 180
+stride = 0.75
+escorts = { letters = "snake", jungle = "crawler", temple = "temple_beetle", tower = "tower_drop", orchard = "orchard_bud" }
+shells = { letters = "letter_fuse", jungle = "spark", temple = "temple_mud", tower = "spark", orchard = "orchard_fuse" }
+shell_damage = 340
+plates = 12
+restore_after = 3
+
+[[rules]]
+id = "tether"
+title = "牵一发动全身"
+description = "打伤小怪，用它掉血的{pct}%再打最近的首领。首领的护甲仍然有效。"
+percent = 45
+
+[[rules]]
+id = "fury"
+title = "留个活口"
+description = "小怪一死光，首领的伤害就提高{pct}%。留一只，冻住它。"
+percent = 12
+
+[[rules]]
+id = "brood"
+title = "壳里有声"
+description = "首领每进入一个新血段，等这一轮炮火落完，就会蹦出一只小怪。"
+practice = "领头怪只剩半血时会叫来一只援兵，一炮打倒它就能阻止增援。"
+
+[[rules]]
+id = "rime"
+title = "霜脚印"
+description = "打伤首领会在脚下结霜。再打它前横移{stride}距，否则伤害降低{pct}%。被困时除外。"
+percent = 14
+
+[[rules]]
+id = "duet"
+title = "你高我低"
+description = "全队交替用高抛和低抛打伤首领，接上的那一炮多打{pct}%。超过45度算高抛。"
+percent = 16
+
+[[rules]]
+id = "reprisal"
+title = "以牙还牙"
+description = "被首领打掉血的人，下次打伤首领时整炮多打{pct}%。连续挨打只攒一次。"
+percent = 18
+
+[[rules]]
+id = "plates"
+title = "层层剥壳"
+description = "首领有{plates}格壳，每次受击少一格。有壳时减伤{pct}%，破壳后再行动{turns}次长回一半。"
+practice = "领头怪有两格薄壳，每次受击少一格，有壳时减伤{pct}%。"
+percent = 28
+
+[[rules]]
+id = "fuse"
+title = "哑火"
+description = "抢在引信兵自爆前打倒它，原地就会留下一颗炮弹，下轮自动射向首领。"

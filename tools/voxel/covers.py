@@ -247,9 +247,14 @@ def panel(path):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("names",nargs="*",choices=WORLDS+["title","panel","reel"])
+    p.add_argument("names",nargs="+",choices=WORLDS+["title","panel","reel"])
     p.add_argument("-o")
     a=p.parse_args()
+    exports=[n for n in a.names if n in ("panel","reel")]
+    if len(exports)>1:
+        p.error("export panel and reel with separate output paths")
+    if bool(exports)!=bool(a.o):
+        p.error("use -o only with panel or reel, one output at a time")
     covers([n for n in a.names if n in WORLDS])
     if "title" in a.names:
         title()

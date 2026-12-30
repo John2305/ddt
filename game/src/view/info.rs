@@ -3,6 +3,9 @@ use crate::actors::motion_id;
 use ddt_core::{Game, Unit};
 
 pub fn stage(c: &Canvas, g: &Game) -> String {
+    if g.data.expedition.is_some() {
+        return journey::stage(c, g);
+    }
     let title = if !g.map().title.is_empty() {
         c.localized(&format!("map_{}", g.map().name), &g.map().title)
     } else if g.duel {
@@ -166,6 +169,12 @@ pub fn description(c: &Canvas, g: &Game, u: &Unit, skill: &str, announced: i32) 
             return c.word("frozen_tip");
         }
         let mut fields = vec![];
+        if let Some(value) = u.counters.get("return").filter(|v| **v > 0) {
+            fields.push(format!("{} +{value}", c.word("xp_perk_return_stamp")));
+        }
+        if u.status("bound") > 0 {
+            fields.push(format!("{} {}", c.word("caged"), u.status("bound")));
+        }
         for k in tags::statuses(u) {
             fields.push(c.word(match k {
                 "tired" => "tired_state",
@@ -191,6 +200,31 @@ pub fn description(c: &Canvas, g: &Game, u: &Unit, skill: &str, announced: i32) 
     }
     if !u.alive() && matches!(u.kind.as_str(), "elder" | "younger") {
         return c.word("stop_revive");
+    }
+    if g.data.expedition.is_some() {
+        if skill.starts_with("trench_")
+            && let Some(text) = c.words.get(&format!("move_{skill}"))
+        {
+            if skill == "trench_stop" {
+                return c
+                    .word("xp_stones")
+                    .replace("{0}", &u.status("trench_wait").to_string());
+            }
+            return text.clone();
+        }
+        let kind = tags::form(u);
+        let ace = usize::from(kind.starts_with("suit_") && u.status("rank") == 1);
+        if let Some(note) = c.words.get(&format!("note_{kind}_{ace}"))
+            && (kind.starts_with("suit_")
+                || kind.starts_with("joker_")
+                || kind.starts_with("trench_")
+                || kind.starts_with("jack_")
+                || kind.starts_with("queen_")
+                || kind.starts_with("king_")
+                || matches!(kind, "club_leaf" | "winch" | "dazzle_bat" | "wisp"))
+        {
+            return note.clone();
+        }
     }
     let def = &g.data.monsters[&u.kind];
     if let Some(m) = def
@@ -234,7 +268,7 @@ pub fn ruler(c: &mut Canvas, g: &Game, h: &Hud) {
         .units
         .iter()
         .enumerate()
-        .filter(|(_, u)| u.visible())
+        .filter(|(i, _)| crate::expedition::visible(g, *i))
         .filter(|(_, u)| u.human() || u.alive() || matches!(u.kind.as_str(), "elder" | "younger"))
         .collect();
     let columns = if ids.len() > 10 { 2 } else { 1 };
@@ -295,7 +329,9 @@ pub fn ruler(c: &mut Canvas, g: &Game, h: &Hud) {
             &i.to_string(),
         );
     }
-    let hint = if g.map().hint.is_empty() {
+    let hint = if g.data.expedition.is_some() {
+        journey::hint(c, g, h)
+    } else if g.map().hint.is_empty() {
         c.word("guide_duel")
     } else {
         stage_hint(c, g)
@@ -304,7 +340,12 @@ pub fn ruler(c: &mut Canvas, g: &Game, h: &Hud) {
     let (first, second) = c.pair(&summary, W - 380, 16);
     let height = if second.is_empty() { 40 } else { 52 };
     c.round(14, 107, W - 28, height, 11, INK);
-    let who = tags::name(c, h, g, g.current);
+    let origin_id = if crate::expedition::visible(g, g.current) {
+        g.current
+    } else {
+        g.units[..g.seats].iter().position(Unit::alive).unwrap_or(0)
+    };
+    let who = tags::name(c, h, g, origin_id);
     c.round(21, 111, 290, 32, 9, 0x594124);
     c.words_fit(
         33,
@@ -320,6 +361,23 @@ pub fn ruler(c: &mut Canvas, g: &Game, h: &Hud) {
         c.words_fit(328, 109, W - 361, 16, LIGHT, first);
         c.words_fit(328, 131, W - 361, 16, LIGHT, second);
     }
+    if g.data.expedition.is_some() {
+        let v = crate::expedition::view(g);
+        if v["strata"]["deep"] == true && !v["hand"].is_object() && y > 250 {
+            c.round(14, 165, W - 28, 35, 9, INK);
+            c.words_fit(27, 172, 149, 15, GOLD, &c.word("xp_ruler_trench"));
+            for (j, size) in ["small", "mid", "large"].iter().enumerate() {
+                c.centered(
+                    350 + 355 * j as i32,
+                    172,
+                    343,
+                    15,
+                    LIGHT,
+                    &c.word(&format!("xp_trench_{size}")),
+                );
+            }
+        }
+    }
     c.panel("slate", 8, top, W - 16, H - top - 5);
     for (j, (i, u)) in ids.iter().enumerate() {
         let x = 16 + (j / count) as i32 * w;
@@ -327,7 +385,7 @@ pub fn ruler(c: &mut Canvas, g: &Game, h: &Hud) {
         let row = heights[j % count];
         let y = base + (row - 29) / 2;
         let sz = 15.min(row - 4).max(11);
-        let origin = *i == g.current;
+        let origin = *i == origin_id;
         if origin {
             c.round(x + 3, base, w - 6, row, 5, 0x594124);
             c.fill(x + 3, base + 2, 3, row - 4, GOLD);
@@ -340,7 +398,7 @@ pub fn ruler(c: &mut Canvas, g: &Game, h: &Hud) {
         c.words_fit(x + 40, y + 4, 111, sz, ink, &title);
         let hp = format!("{} / {}", u.hp.max(0), u.hp_max);
         c.words_fit(x + 163, y + 4, 81, sz, LIGHT, &hp);
-        let dx = u.x - g.actor().x;
+        let dx = u.x - g.units[origin_id].x;
         let dir = if dx < -0.05 {
             "←"
         } else if dx > 0.05 {

@@ -42,8 +42,8 @@ impl Weather {
         self.sun = l.sun.normalize().extend(0.);
         self.warm = l.warm.extend(0.);
         self.sky = l.sky.extend(0.);
-        self.ground = l.below.extend(0.);
-        self.air = Vec4::new(l.clouds, l.wind, 0., 0.);
+        self.ground = l.below.extend(l.transfer);
+        self.air = Vec4::new(l.clouds, l.wind, l.night, l.bleach);
     }
 }
 #[derive(Asset, TypePath, AsBindGroup, Clone, Debug)]
@@ -114,12 +114,15 @@ impl FullscreenMaterial for Finish {
 }
 
 /// Fire, glowing things and shade near the ground, collected anew each frame.
-#[derive(Resource)]
+#[derive(Resource, Default)]
 pub struct Glow {
     /// Middle on the ground, half of its extent, color, reach in cells.
     lamps: Vec<(Vec2, Vec2, Vec3, f32)>,
     /// Shade below something in the air: middle, radius, strength.
     blobs: Vec<(Vec2, f32, f32)>,
+    /// Clearings in the dark. They overlap by maximum, so a slow section
+    /// of a tracer cannot get brighter just because it has more samples.
+    sight: Vec<(Vec2, f32, f32)>,
     /// Cells with something solid in them, as x, z and height in tiles.
     solids: Vec<(Vec2, f32)>,
     image: Handle<Image>,
@@ -130,6 +133,7 @@ pub struct Glow {
     known: Vec<(Vec2, f32)>,
     previous_lamps: Vec<(Vec2, Vec2, Vec3, f32)>,
     previous_blobs: Vec<(Vec2, f32, f32)>,
+    previous_sight: Vec<(Vec2, f32, f32)>,
 }
 /// Corner of the map in the world, its size in cells and texels per cell.
 const CORNER: Vec2 = Vec2::new(-2., -2.);
@@ -144,6 +148,11 @@ impl Glow {
     }
     pub fn blob(&mut self, at: Vec2, radius: f32, strength: f32) {
         self.blobs.push((at, radius, strength))
+    }
+    pub fn reveal(&mut self, at: Vec2, radius: f32, strength: f32) {
+        if radius > 0. && strength > 0. {
+            self.sight.push((at, radius, strength.min(1.)));
+        }
     }
     pub fn solid(&mut self, at: Vec2, height: f32) {
         self.solids.push((at, height))
@@ -224,6 +233,21 @@ impl Glow {
                 }
             }
         }
+        // The green channel beside the contact shadows is a visibility
+        // mask in world space, independent of the camera and quality tier.
+        for &(at, radius, strength) in &self.sight {
+            let penumbra = (radius * 0.26).clamp(0.28, 0.85);
+            let reach = radius + penumbra;
+            let (xs, ys) = Self::span(at, Vec2::splat(reach));
+            for y in ys {
+                for x in xs.clone() {
+                    let d = Self::texel(x, y).distance(at);
+                    let f = ((reach - d) / (penumbra * 1.55)).clamp(0., 1.);
+                    let texel = &mut data[((y * 2 + 1) * WIDE + x) * 4 + 1];
+                    *texel = (*texel).max((255. * strength * f * f * (3. - 2. * f)) as u8);
+                }
+            }
+        }
         data
     }
 }
@@ -231,6 +255,7 @@ impl Glow {
 pub fn clear(mut glow: ResMut<Glow>) {
     glow.lamps.clear();
     glow.blobs.clear();
+    glow.sight.clear();
     glow.solids.clear();
 }
 /// Bring the map to the graphics card.
@@ -240,11 +265,16 @@ pub fn paint(
     mut materials: ResMut<Assets<Cubes>>,
 ) {
     let g = &mut *glow;
-    if g.known == g.solids && g.previous_lamps == g.lamps && g.previous_blobs == g.blobs {
+    if g.known == g.solids
+        && g.previous_lamps == g.lamps
+        && g.previous_blobs == g.blobs
+        && g.previous_sight == g.sight
+    {
         return;
     }
     g.previous_lamps.clone_from(&g.lamps);
     g.previous_blobs.clone_from(&g.blobs);
+    g.previous_sight.clone_from(&g.sight);
     let data = g.paint();
     if images.get(&g.image).and_then(|img| img.data.as_ref()) != Some(&data)
         && let Some(mut image) = images.get_mut(&g.image)
@@ -305,16 +335,49 @@ impl Plugin for ShadePlugin {
             .resource_mut::<Assets<Cubes>>()
             .add(material);
         app.insert_resource(Glow {
-            lamps: vec![],
-            blobs: vec![],
-            solids: vec![],
             image,
             material,
             shell,
             close: vec![0.; WIDE * DEEP],
-            known: vec![],
-            previous_lamps: vec![],
-            previous_blobs: vec![],
+            ..default()
         });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn overlapping_tracers_do_not_burn_out_the_mask_or_erase_the_shadow() {
+        let mut light = Glow::default();
+        let (x, y) = (WIDE / 2, DEEP / 2);
+        let center = Glow::texel(x, y);
+        let index = ((2 * y + 1) * WIDE + x) * 4;
+        light.blob(center, 0.3, 0.8);
+        light.reveal(center, 1.5, 0.66);
+        let once = light.paint();
+        assert_eq!(once[index], 204);
+        assert_eq!(once[index + 1], 168);
+        assert_eq!(once[index + 1 + 4 * 2 * FINE as usize], 0);
+        light.reveal(center, 1.5, 0.66);
+        assert_eq!(light.paint(), once);
+        light.reveal(center, 1.5, 1.);
+        assert_eq!(light.paint()[index + 1], 255);
+        light.sight.clear();
+        let dark = light.paint();
+        assert_eq!(dark[index], 204);
+        assert_eq!(dark[index + 1], 0);
+    }
+
+    #[test]
+    fn a_flare_crossing_the_arena_edges_cannot_wrap_onto_the_opposite_side() {
+        let mut light = Glow::default();
+        light.reveal(Vec2::new(-2., -2.), 1., 1.);
+        light.reveal(Vec2::new(200., 300.), 3., 1.);
+        let data = light.paint();
+        assert!(data[WIDE * 4 + 1] > 0);
+        assert_eq!(data[(WIDE * 2 - 1) * 4 + 1], 0);
+        assert_eq!(data[(WIDE * DEEP * 2 - 1) * 4 + 1], 0);
     }
 }

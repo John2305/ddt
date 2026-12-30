@@ -1,0 +1,25 @@
+# Four soldiers and a leaf at 60 Hz.
+0 suits 0.27 0 314 1 1 0 37
+4 suit_spade_call 0.51 -0.66
+24 suit_heart_call 0.48 0
+45 suit_diamond_call 0.51 0.63
+62 suit_club_call 0.55 -0.63
+83 club_leaf_call 0.58 0
+96 club_leaf_leaf_spin_prep 0.49 0
+112 suit_spade_spade_thrust_prep 0.44 -0.65
+114 club_leaf_leaf_spin_cast 0.54 0
+132 suit_spade_spade_thrust_cast 0.6 -0.66
+138 suit_heart_heart_mend_cast 0.57 0
+149 suit_diamond_diamond_dash_cast 0.53 0.67
+153 suit_club_club_swing_cast 0.37 -0.66
+177 suit_spade_spade_burrow_cast 0.43 -0.66
+181 suit_heart_heart_toss_cast 0.36 0
+182 suit_diamond_diamond_glint_cast 0.42 0.65
+192 suit_club_hit 0.43 -0.62
+202 suit_diamond_hit 0.42 0.66
+214 suit_club_down 0.42 -0.66
+224 suit_heart_down 0.51 0
+224 suit_diamond_down 0.39 0.69
+232 suit_spade_spade_fill_cast 0.53 -0.65
+253 suit_spade_hit 0.54 -0.66
+275 suit_spade_down 0.64 -0.62

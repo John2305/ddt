@@ -1,0 +1,48 @@
+model port_limpet
+
+part body
+joint 0 0 0
+pivot 8 0 2
+size 14 6 6
+layer 0
+..............
+.uuuu.........
+.uuuu....TTTT.
+.........TTTT.
+..............
+..............
+layer 1
+.uuuuu....TT..
+uuuuuuuuTTTTTT
+uuuuuuuuTTTTTT
+.uuuuu..TTTTTT
+........TTTTTT
+..........TT..
+layer 2
+.uuuuuuuuTTTT.
+uuuuuuuuTTTTTT
+uuuuuuuuTTTTTT
+.uuuuuuuTTTTTT
+........TTTTTT
+.........TTTT.
+layer 3
+......uuuTTTT.
+.uuuuuuuTTTTTT
+.uuuuuuuTTTTTT
+......uuTTTTTT
+........TTTTTT
+.........TTTT.
+layer 4
+..........TT..
+........TTTTTT
+........TTTTTT
+........TTTTTT
+........TTTTTT
+..........TT..
+layer 5
+..............
+..............
+.........TTTT.
+.........TTTT.
+..............
+..............

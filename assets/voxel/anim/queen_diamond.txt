@@ -1,0 +1,403 @@
+clip idle
+length 112
+loop
+key 0 smooth
+  root pos 0 0 0 rot 0 0 0 scale 1.06
+  head_top rot 0 0 0
+  head_base rot 0 0 0
+  crown_top rot 0 0 0
+  crown_base rot 0 0 0
+  hand_left pos 0 0 0
+  hand_right pos 0 0 0
+  badge rot 0 0 0
+  eyes_top scale 1
+  eyes_base scale 1
+key 28 smooth
+  root pos 0 0.87 0 rot 0 -3 0
+  head_top rot -1 -2 -2.6
+  head_base rot 0 1 1.8
+  crown_top rot 0 0 2.45
+  crown_base rot 0 0 -1.85
+  hand_left pos 0 -0.8 0
+  hand_right pos 0 0.8 0
+  badge rot 0 0 -6.84
+key 41 smooth
+  eyes_top scale 1 1 1
+key 44 smooth
+  eyes_top scale 1 0.13 1
+key 48 smooth
+  eyes_top scale 1 1 1
+key 56 smooth
+  root pos 0 0 0 rot 0 0 0
+  head_top rot 0 0 0
+  head_base rot 0 0 0
+  crown_top rot 0 0 0
+  crown_base rot 0 0 0
+  hand_left pos 0 0 0
+  hand_right pos 0 0 0
+  badge rot 0 0 0
+key 72 smooth
+  eyes_base scale 1 1 1
+key 75 smooth
+  eyes_base scale 1 0.13 1
+key 79 smooth
+  eyes_base scale 1 1 1
+key 84 smooth
+  root pos 0 0.87 0 rot 0 3 0
+  head_top rot 1 2 2.6
+  head_base rot 0 -1 -1.8
+  crown_top rot 0 0 -2.45
+  crown_base rot 0 0 1.85
+  hand_left pos 0 0.8 0
+  hand_right pos 0 -0.8 0
+  badge rot 0 0 6.84
+key 112 smooth
+  root pos 0 0 0 rot 0 0 0 scale 1.06
+  head_top rot 0 0 0
+  head_base rot 0 0 0
+  crown_top rot 0 0 0
+  crown_base rot 0 0 0
+  hand_left pos 0 0 0
+  hand_right pos 0 0 0
+  badge rot 0 0 0
+  eyes_top scale 1
+  eyes_base scale 1
+
+clip walk
+length 42
+loop
+stride 33.92
+key 0 smooth
+  root pos 0 0 0 rot 0 0 0 scale 1.06
+  head_top rot 0 0 0
+  head_base rot 0 0 0
+  crown_top rot 0 0 0
+  crown_base rot 0 0 0
+  hand_left pos 0 0 0
+  hand_right pos 0 0 0
+  badge rot 0 0 0
+key 10 smooth
+  root pos 0 2.85 0 rot 0 -6 0
+  head_top rot -2 -4 -5.2
+  head_base rot 0 2 3.6
+  crown_top rot 0 0 4.9
+  crown_base rot 0 0 -3.7
+  hand_left pos 0 -1.6 0
+  hand_right pos 0 1.6 0
+  badge rot 0 0 -13.68
+key 21 smooth
+  root pos 0 0 0 rot 0 0 0
+  head_top rot 0 0 0
+  head_base rot 0 0 0
+  crown_top rot 0 0 0
+  crown_base rot 0 0 0
+  hand_left pos 0 0 0
+  hand_right pos 0 0 0
+  badge rot 0 0 0
+key 32 smooth
+  root pos 0 2.85 0 rot 0 6 0
+  head_top rot 2 4 5.2
+  head_base rot 0 -2 -3.6
+  crown_top rot 0 0 -4.9
+  crown_base rot 0 0 3.7
+  hand_left pos 0 1.6 0
+  hand_right pos 0 -1.6 0
+  badge rot 0 0 13.68
+key 42 smooth
+  root pos 0 0 0 rot 0 0 0 scale 1.06
+  head_top rot 0 0 0
+  head_base rot 0 0 0
+  crown_top rot 0 0 0
+  crown_base rot 0 0 0
+  hand_left pos 0 0 0
+  hand_right pos 0 0 0
+  badge rot 0 0 0
+
+clip rage
+length 64
+loop
+key 0 smooth
+  root pos 0 0 0 rot 0 0 0 scale 1.06
+  head_top rot 0 0 0
+  head_base rot 0 0 0
+  crown_top rot 0 0 0
+  crown_base rot 0 0 0
+  hand_left pos 0 0 0
+  hand_right pos 0 0 0
+  badge rot 0 0 0
+  eyes_top scale 1
+  eyes_base scale 1
+  brows_top scale 1
+  brows_base scale 1
+  flash scale 1.04
+key 16 smooth
+  root pos 0 0.87 0 rot 0 -4.65 0
+  head_top rot -1.55 -3.1 -4.03
+  head_base rot 0 1.55 2.79
+  crown_top rot 0 0 3.8
+  crown_base rot 0 0 -2.87
+  hand_left pos 0 -1.24 0
+  hand_right pos 0 1.24 0
+  badge rot 0 0 -10.6
+  flash scale 1.25
+key 22 smooth
+  eyes_top scale 1 1 1
+key 25 smooth
+  eyes_top scale 1 0.13 1
+  flash scale 0.74
+key 29 smooth
+  eyes_top scale 1 1 1
+key 31 smooth
+  flash scale 1.27
+key 32 smooth
+  root pos 0 0 0 rot 0 0 0
+  head_top rot 0 0 0
+  head_base rot 0 0 0
+  crown_top rot 0 0 0
+  crown_base rot 0 0 0
+  hand_left pos 0 0 0
+  hand_right pos 0 0 0
+  badge rot 0 0 0
+key 40 smooth
+  eyes_base scale 1 1 1
+key 43 smooth
+  eyes_base scale 1 0.13 1
+key 44 smooth
+  flash scale 0.87
+key 47 smooth
+  eyes_base scale 1 1 1
+key 48 smooth
+  root pos 0 0.87 0 rot 0 4.65 0
+  head_top rot 1.55 3.1 4.03
+  head_base rot 0 -1.55 -2.79
+  crown_top rot 0 0 -3.8
+  crown_base rot 0 0 2.87
+  hand_left pos 0 1.24 0
+  hand_right pos 0 -1.24 0
+  badge rot 0 0 10.6
+key 64 smooth
+  root pos 0 0 0 rot 0 0 0 scale 1.06
+  head_top rot 0 0 0
+  head_base rot 0 0 0
+  crown_top rot 0 0 0
+  crown_base rot 0 0 0
+  hand_left pos 0 0 0
+  hand_right pos 0 0 0
+  badge rot 0 0 0
+  eyes_top scale 1
+  eyes_base scale 1
+  brows_top scale 1
+  brows_base scale 1
+  flash scale 1.04
+
+clip hurt
+length 24
+key 0 smooth
+  root pos 0 0 0 rot 0 0 0 scale 1.06
+  badge scale 1
+  head_top rot 0 0 0
+  head_base rot 0 0 0
+  eyes_top scale 1
+  eyes_base scale 1
+key 4 out
+  root pos 0 1 0 rot -2 -23 0 scale 0.98 1.12 1.06
+  badge scale 0.77
+  head_top rot -9 -11 5
+  head_base rot -9 11 5
+  eyes_top scale 1 0.13 1
+  eyes_base scale 1 0.13 1
+key 13 smooth
+  root rot 0 8 0
+  badge scale 1.06
+  eyes_top scale 1
+  eyes_base scale 1
+key 24 smooth
+  root pos 0 0 0 rot 0 0 0 scale 1.06
+  badge scale 1
+  head_top rot 0 0 0
+  head_base rot 0 0 0
+  eyes_top scale 1
+  eyes_base scale 1
+
+clip down
+length 48
+key 0 smooth
+  root pos 0 0 0 rot 0 0 0 scale 1.06
+  badge scale 1
+  eyes_top scale 1
+  eyes_base scale 1
+  head_top rot 0 0 0
+  head_base rot 0 0 0
+key 10 smooth
+  root pos 0 2.6 0 rot 0 -23 0
+  badge scale 0.82
+key 23 in
+  root pos 0 0.6 0 rot -64 0 0
+  eyes_top scale 1 0.14 1
+  eyes_base scale 1 0.14 1
+  head_top rot -10 0 8
+  head_base rot 11 0 -8
+key 30 out
+  root pos 0 1.7 0 rot -52 0 0
+key 39 smooth
+  root pos 0 0.6 0 rot -76 0 0 scale 0.83
+key 48 smooth
+  root pos 0 0 0 rot -85 0 0 scale 0.04
+
+clip spawn
+length 45
+key 0 smooth
+  root pos 0 5 0 rot 0 -143 0 scale 0.08
+  badge scale 1
+key 15 smooth
+  root pos 0 4.67 0 rot 0 -77 0 scale 0.83
+key 27 out
+  root pos 0 0.12 0 rot 0 9 0 scale 1.09
+  badge scale 1.11
+key 35 smooth
+  root rot 0 -5 0
+key 45 smooth
+  root pos 0 0 0 rot 0 0 0 scale 1.06
+  badge scale 1
+
+clip court_flip
+length 46
+event release 23
+key 0 smooth
+  card rot 0 0 0 scale 1
+  badge scale 1
+  flash scale 0
+  root scale 1.06
+key 6 smooth
+  card rot 0 0 -4 scale 0.96
+key 12 smooth
+  badge scale 1.11
+key 14 smooth
+  card rot 0 0 30 scale 0.85
+key 23 linear
+  card rot 0 0 90 scale 0.94
+key 23 smooth
+  badge scale 0.94
+  flash scale 1.14
+key 32 linear
+  card rot 0 0 150 scale 0.85
+key 36 smooth
+  flash scale 0
+key 40 smooth
+  card rot 0 0 184 scale 0.96
+key 46 smooth
+  card rot 0 0 180 scale 1
+  badge scale 1
+  flash scale 0
+  root scale 1.06
+
+clip queen_deal
+length 62
+event release 32
+key 0 smooth
+  badge rot 0 0 0 scale 1
+  hand_right pos 0 0 0
+  head_top rot 0 0 0
+  crown_top rot 0 0 0
+  deal_1 pos 0 0 0 rot 0 0 0 scale 0
+  root scale 1.06
+key 11 smooth
+  badge rot 0 0 -13 scale 0.87
+  hand_right pos 0 -2 0
+  head_top rot 4 -8 0
+  deal_1 pos 6 1 2 rot 0 0 -28 scale 0
+key 22 smooth
+  badge rot 3 0 7
+  hand_right pos 4 5 5
+key 23 smooth
+  deal_1 pos 13 5 2 rot 0 0 -17 scale 0.92
+key 32 smooth
+  hand_right pos 5 8 2
+  head_top rot -7 9 0
+  crown_top rot 0 0 -9
+  deal_1 pos 19 12 2 rot 0 0 5 scale 1.38
+key 43 smooth
+  deal_1 pos 24 17 2 rot 0 0 4 scale 1.29
+key 46 smooth
+  hand_right pos 2 4 1
+  head_top rot 0 2 0
+key 55 smooth
+  deal_1 pos 23 23 2 rot 0 0 -12 scale 0
+key 62 smooth
+  badge rot 0 0 0 scale 1
+  hand_right pos 0 0 0
+  head_top rot 0 0 0
+  crown_top rot 0 0 0
+  deal_1 pos 0 0 0 rot 0 0 0 scale 0
+  root scale 1.06
+
+clip queen_fan
+length 64
+event release 26
+key 0 smooth
+  hand_left pos 0 0 0
+  hand_right pos 0 0 0
+  badge scale 1 rot 0 0 0
+  head_top rot 0 0 0
+  deal_0 pos 0 0 0 rot 0 0 0 scale 0
+  deal_1 pos 0 0 0 rot 0 0 0 scale 0
+  deal_2 pos 0 0 0 rot 0 0 0 scale 0
+  root scale 1.06
+key 5 linear
+  deal_0 pos 2 0 0 rot 0 0 0 scale 0
+  deal_1 pos 2 0 2 rot 0 0 0 scale 0
+  deal_2 pos 2 0 4 rot 0 0 0 scale 0
+key 13 smooth
+  hand_left pos 4 -1.5 3
+  hand_right pos -3.5 2.4 2
+  badge scale 0.8
+key 16 linear
+  deal_0 pos 18 -14 0 rot 0 0 41 scale 0.92
+  deal_1 pos 18 0 2 rot 0 0 0 scale 0.92
+  deal_2 pos 18 14 4 rot 0 0 -41 scale 0.92
+key 21 smooth
+  head_top rot -5 -11 -3
+  badge rot 0 -21 11
+key 23 linear
+  deal_0 pos 19 -18 0 rot 0 0 35 scale 1.14
+  deal_1 pos 23 0 2 rot 0 0 0 scale 1.14
+  deal_2 pos 19 18 4 rot 0 0 -35 scale 1.14
+key 26 linear
+  deal_0 pos 27 -19 0 rot 0 0 22 scale 1.12
+key 27 out
+  hand_left pos 8 3 4
+  hand_right pos 4 -4 4
+  head_top rot 2 13 6
+  badge rot 0 14 -9
+key 29 linear
+  deal_1 pos 27 0 2 rot 0 0 0 scale 1.12
+key 32 linear
+  deal_2 pos 27 19 4 rot 0 0 -22 scale 1.12
+key 33 linear
+  deal_0 pos 34 -22 0 rot 0 0 -5 scale 0.96
+key 36 linear
+  deal_1 pos 34 0 2 rot 0 0 -25 scale 0.96
+key 39 linear
+  deal_0 pos 40 -25 0 rot 0 0 -29 scale 0.73
+  deal_2 pos 34 22 4 rot 0 0 -45 scale 0.96
+key 42 linear
+  deal_1 pos 40 0 2 rot 0 0 -54 scale 0.73
+key 44 linear
+  deal_0 pos 45 -27 0 rot 0 0 -38 scale 0
+key 44 smooth
+  badge scale 1.09
+key 45 linear
+  deal_2 pos 40 25 4 rot 0 0 -79 scale 0.73
+key 47 linear
+  deal_1 pos 45 0 2 rot 0 0 -74 scale 0
+key 50 linear
+  deal_2 pos 45 27 4 rot 0 0 -110 scale 0
+key 64 smooth
+  hand_left pos 0 0 0
+  hand_right pos 0 0 0
+  badge scale 1 rot 0 0 0
+  head_top rot 0 0 0
+  deal_0 pos 0 0 0 rot 0 0 0 scale 0
+  deal_1 pos 0 0 0 rot 0 0 0 scale 0
+  deal_2 pos 0 0 0 rot 0 0 0 scale 0
+  root scale 1.06

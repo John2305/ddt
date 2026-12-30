@@ -1,0 +1,23 @@
+# The lamps are lit. Each opponent makes one attack.
+17 letter_t_call 0.71 -0.56
+90 letter_t_club_prep 0.74 -0.55
+138 letter_t_club_cast 0.79 -0.34
+202 letter_t_hit 0.77 -0.33
+242 letter_t_down 0.74 -0.31
+316 letter_d_call 0.72 0.55
+400 letter_d_toss_prep 0.75 0.53
+454 letter_d_toss_cast 0.78 0.31
+505 letter_d_hit 0.73 0.49
+542 letter_d_down 0.79 0.52
+620 letter_z_call 0.78 -0.41
+697 letter_z_smash_prep 0.77 -0.38
+757 letter_z_smash_cast 0.81 -0.25
+831 letter_z_hit 0.71 -0.23
+867 letter_z_down 0.78 -0.26
+# The light fades and the cage swings from left to right.
+951 cage_shift 0.83 -0.82
+1005 eclipse_cage_swing_prep 0.82 -0.74
+1057 eclipse_cage_swing_cast 0.86 -0.71 62 0.95 1.08 0.73
+1132 cage_shift 0.84 0.81
+1172 flare_launch 0.61 -0.11 30 1 1 0.72
+1202 cage_lock 0.84 0.74

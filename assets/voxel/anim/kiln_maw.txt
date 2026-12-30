@@ -1,0 +1,1043 @@
+clip idle
+length 120
+loop
+key 0 smooth
+  vault pos 0 0 0 rot 0 0 0 scale 1
+  frame pos 0 0 0 rot 0 0 0 scale 1
+  vent_l rot 0 0 0
+  horn_l rot 0 0 0
+  eye_l pos 0 0 0 scale 1
+  brow_l rot 0 0 0
+  vent_r rot 0 0 0
+  horn_r rot 0 0 0
+  eye_r pos 0 0 0 scale 1
+  brow_r rot 0 0 0
+  root scale 1.74
+key 17 smooth
+  vault pos 0 0.43 0 rot 0 0.62 0.23 scale 0.99 1.02 1
+  frame pos 0 -0.28 0 rot 0 0 -0.15 scale 0.99 1.04 1
+  vent_l rot 3.3 1.2 -4.95
+  horn_l rot 0 0 2.2
+  eye_l pos 0.12 0 0
+  brow_l rot 0 0 -1.2
+  vent_r rot 3.3 1.2 4.95
+  horn_r rot 0 0 -2.2
+  eye_r pos 0.12 0 0
+  brow_r rot 0 0 1.2
+key 32 smooth
+  vault pos 0 0.79 0 rot 0 2.13 0.78 scale 0.98 1.04 1
+  frame pos 0 -0.5 0 rot 0 0 -0.51 scale 0.98 1.07 1
+  vent_l rot 6 4.1 -9
+  horn_l rot 0 0 4
+  eye_l pos 0.42 0 0
+  brow_l rot 0 0 -4.1
+  vent_r rot 6 4.1 9
+  horn_r rot 0 0 -4
+  eye_r pos 0.42 0 0
+  brow_r rot 0 0 4.1
+key 50 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 54 smooth
+  eye_l scale 1 0.15 1
+  eye_r scale 1 0.15 1
+key 55 smooth
+  vault pos 0 0 0 rot 0 -0.52 -0.19 scale 1 1 1
+  frame pos 0 0 0 rot 0 0 0.12 scale 1 1 1
+  vent_l rot 0 -1 0
+  horn_l rot 0 0 0
+  eye_l pos -0.1 0 0
+  brow_l rot 0 0 1
+  vent_r rot 0 -1 0
+  horn_r rot 0 0 0
+  eye_r pos -0.1 0 0
+  brow_r rot 0 0 -1
+key 59 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 78 smooth
+  vault pos 0 0.69 0 rot 0 -1.92 -0.7 scale 0.98 1.04 1
+  frame pos 0 -0.43 0 rot 0 0 0.46 scale 0.98 1.06 1
+  vent_l rot 5.22 -3.7 -7.83
+  horn_l rot 0 0 3.48
+  eye_l pos -0.38 0 0
+  brow_l rot 0 0 3.7
+  vent_r rot 5.22 -3.7 7.83
+  horn_r rot 0 0 -3.48
+  eye_r pos -0.38 0 0
+  brow_r rot 0 0 -3.7
+key 91 smooth
+  vault pos 0 0.26 0 rot 0 0 0 scale 0.99 1.01 1
+  frame pos 0 -0.17 0 rot 0 0 0 scale 0.99 1.02 1
+  vent_l rot 1.98 0 -2.97
+  horn_l rot 0 0 1.32
+  eye_l pos 0 0 0
+  brow_l rot 0 0 0
+  vent_r rot 1.98 0 2.97
+  horn_r rot 0 0 -1.32
+  eye_r pos 0 0 0
+  brow_r rot 0 0 0
+key 104 smooth
+  vault pos 0 0.45 0 rot 0 0.34 0.12 scale 0.99 1.03 1
+  frame pos 0 -0.28 0 rot 0 0 -0.08 scale 0.99 1.04 1
+  vent_l rot 3.42 0.65 -5.13
+  horn_l rot 0 0 2.28
+  eye_l pos 0.07 0 0
+  brow_l rot 0 0 -0.65
+  vent_r rot 3.42 0.65 5.13
+  horn_r rot 0 0 -2.28
+  eye_r pos 0.07 0 0
+  brow_r rot 0 0 0.65
+key 120 smooth
+  vault pos 0 0 0 rot 0 0 0 scale 1
+  frame pos 0 0 0 rot 0 0 0 scale 1
+  vent_l rot 0 0 0
+  horn_l rot 0 0 0
+  eye_l pos 0 0 0 scale 1
+  brow_l rot 0 0 0
+  vent_r rot 0 0 0
+  horn_r rot 0 0 0
+  eye_r pos 0 0 0 scale 1
+  brow_r rot 0 0 0
+  root scale 1.74
+
+clip walk
+length 60
+loop
+stride 34.8
+key 0 linear
+  toe_l pos 5 0 0
+  toe_r pos -5 0 0
+  rear_l pos -5 0 0
+  rear_r pos 5 0 0
+key 0 smooth
+  vault pos 0 0 0 rot 0 0 0
+  frame rot 0 0 0
+  horn_l rot 0 0 0
+  horn_r rot 0 0 0
+  vent_l rot 0 0 0
+  vent_r rot 0 0 0
+  root scale 1.74
+key 5 linear
+  toe_r pos -4.33 2.15 0
+  rear_l pos -4.33 2.15 0
+key 5 smooth
+  vault pos 0 0.97 0 rot 1.45 2.5 1.58
+  frame rot 0 0 -0.93
+  horn_l rot 0 0 2
+  horn_r rot 0 0 2.5
+  vent_l rot 0 0 -6
+  vent_r rot 0 0 -6
+key 10 linear
+  toe_r pos -2.5 3.73 0
+  rear_l pos -2.5 3.73 0
+key 10 smooth
+  vault pos 0 1.68 0 rot 2.51 4.33 2.74
+  frame rot 0 0 -1.61
+  horn_l rot 0 0 3.46
+  horn_r rot 0 0 4.33
+  vent_l rot 0 0 -10.39
+  vent_r rot 0 0 -10.39
+key 15 linear
+  toe_r pos -0 4.31 0
+  rear_l pos -0 4.31 0
+key 15 smooth
+  vault pos 0 1.94 0 rot 2.9 5 3.16
+  frame rot 0 0 -1.86
+  horn_l rot 0 0 4
+  horn_r rot 0 0 5
+  vent_l rot 0 0 -12
+  vent_r rot 0 0 -12
+key 20 linear
+  toe_r pos 2.5 3.73 0
+  rear_l pos 2.5 3.73 0
+key 20 smooth
+  vault pos 0 1.68 0 rot 2.51 4.33 2.74
+  frame rot 0 0 -1.61
+  horn_l rot 0 0 3.46
+  horn_r rot 0 0 4.33
+  vent_l rot 0 0 -10.39
+  vent_r rot 0 0 -10.39
+key 25 linear
+  toe_r pos 4.33 2.15 0
+  rear_l pos 4.33 2.15 0
+key 25 smooth
+  vault pos 0 0.97 0 rot 1.45 2.5 1.58
+  frame rot 0 0 -0.93
+  horn_l rot 0 0 2
+  horn_r rot 0 0 2.5
+  vent_l rot 0 0 -6
+  vent_r rot 0 0 -6
+key 30 linear
+  toe_l pos -5 0 0
+  toe_r pos 5 0 0
+  rear_l pos 5 0 0
+  rear_r pos -5 0 0
+key 30 smooth
+  vault pos 0 0 0 rot 0 0 0
+  frame rot 0 0 -0
+  horn_l rot 0 0 0
+  horn_r rot 0 0 0
+  vent_l rot 0 0 -0
+  vent_r rot 0 0 -0
+key 35 linear
+  toe_l pos -4.33 2.15 0
+  rear_r pos -4.33 2.15 0
+key 35 smooth
+  vault pos 0 0.97 0 rot -1.45 -2.5 -1.58
+  frame rot 0 0 0.93
+  horn_l rot 0 0 -2
+  horn_r rot 0 0 -2.5
+  vent_l rot 0 0 6
+  vent_r rot 0 0 6
+key 40 linear
+  toe_l pos -2.5 3.73 0
+  rear_r pos -2.5 3.73 0
+key 40 smooth
+  vault pos 0 1.68 0 rot -2.51 -4.33 -2.74
+  frame rot 0 0 1.61
+  horn_l rot 0 0 -3.46
+  horn_r rot 0 0 -4.33
+  vent_l rot 0 0 10.39
+  vent_r rot 0 0 10.39
+key 45 linear
+  toe_l pos -0 4.31 0
+  rear_r pos -0 4.31 0
+key 45 smooth
+  vault pos 0 1.94 0 rot -2.9 -5 -3.16
+  frame rot 0 0 1.86
+  horn_l rot 0 0 -4
+  horn_r rot 0 0 -5
+  vent_l rot 0 0 12
+  vent_r rot 0 0 12
+key 50 linear
+  toe_l pos 2.5 3.73 0
+  rear_r pos 2.5 3.73 0
+key 50 smooth
+  vault pos 0 1.68 0 rot -2.51 -4.33 -2.74
+  frame rot 0 0 1.61
+  horn_l rot 0 0 -3.46
+  horn_r rot 0 0 -4.33
+  vent_l rot 0 0 10.39
+  vent_r rot 0 0 10.39
+key 55 linear
+  toe_l pos 4.33 2.15 0
+  rear_r pos 4.33 2.15 0
+key 55 smooth
+  vault pos 0 0.97 0 rot -1.45 -2.5 -1.58
+  frame rot 0 0 0.93
+  horn_l rot 0 0 -2
+  horn_r rot 0 0 -2.5
+  vent_l rot 0 0 6
+  vent_r rot 0 0 6
+key 60 linear
+  toe_l pos 5 0 0
+  toe_r pos -5 0 0
+  rear_l pos -5 0 0
+  rear_r pos 5 0 0
+key 60 smooth
+  vault pos 0 0 0 rot -0 -0 -0
+  frame rot 0 0 0
+  horn_l rot 0 0 -0
+  horn_r rot 0 0 -0
+  vent_l rot 0 0 0
+  vent_r rot 0 0 0
+  root scale 1.74
+
+clip rage
+length 48
+loop
+key 0 smooth
+  vault pos 0 0 0 rot 0 0 0 scale 1 1 1
+  frame scale 1 1 1
+  vent_l rot 0 0 0
+  vent_r rot 0 0 0
+  brow_l rot 0 0 0
+  brow_r rot 0 0 0
+  horn_l rot 0 0 0
+  horn_r rot 0 0 0
+  steam_l pos 0 0 0 scale 0
+  steam_r pos 0 0 0 scale 0
+  root scale 1.74
+key 6 smooth
+  vault pos 0 0.72 0 rot 0.85 0 1.31 scale 1.02 1.01 1
+  frame scale 0.96 1.07 1
+  vent_l rot 0 0 -13
+  vent_r rot 0 0 13
+  brow_l rot 0 0 -5
+  brow_r rot 0 0 5
+  horn_l rot 0 0 -5
+  horn_r rot 0 0 5
+  steam_l pos 0 0 0 scale 0.62
+key 12 smooth
+  vault pos 0 1.43 0 rot 1.7 0 1.85 scale 1.04 1.02 1
+  frame scale 0.92 1.15 1
+  vent_l rot 0 0 -26
+  vent_r rot 0 0 26
+  brow_l rot 0 0 -10
+  brow_r rot 0 0 10
+  horn_l rot 0 0 -10
+  horn_r rot 0 0 10
+key 14 smooth
+  steam_l pos -1.76 4 0 scale 0.86
+key 18 smooth
+  vault pos 0 0.72 0 rot 0.85 0 1.31 scale 1.02 1.01 1
+  frame scale 0.96 1.07 1
+  vent_l rot 0 0 -13
+  vent_r rot 0 0 13
+  brow_l rot 0 0 -5
+  brow_r rot 0 0 5
+  horn_l rot 0 0 -5
+  horn_r rot 0 0 5
+key 23 smooth
+  steam_l pos -4.4 10 0 scale 0
+key 24 smooth
+  vault pos 0 0 0 rot 0 0 0 scale 1 1 1
+  frame scale 1 1 1
+  vent_l rot 0 0 -0
+  vent_r rot 0 0 0
+  brow_l rot 0 0 -0
+  brow_r rot 0 0 0
+  horn_l rot 0 0 -0
+  horn_r rot 0 0 0
+  steam_r pos 0 0 0 scale 0
+key 30 smooth
+  vault pos 0 0.71 0 rot 0.85 0 -1.31 scale 1.02 1.01 1
+  frame scale 0.96 1.07 1
+  vent_l rot 0 0 -13
+  vent_r rot 0 0 13
+  brow_l rot 0 0 -5
+  brow_r rot 0 0 5
+  horn_l rot 0 0 -5
+  horn_r rot 0 0 5
+  steam_r pos 0 0 0 scale 0.62
+key 36 smooth
+  vault pos 0 1.43 0 rot 1.7 0 -1.85 scale 1.04 1.02 1
+  frame scale 0.92 1.15 1
+  vent_l rot 0 0 -26
+  vent_r rot 0 0 26
+  brow_l rot 0 0 -10
+  brow_r rot 0 0 10
+  horn_l rot 0 0 -10
+  horn_r rot 0 0 10
+key 38 smooth
+  steam_r pos 1.76 4 0 scale 0.86
+key 42 smooth
+  vault pos 0 0.72 0 rot 0.85 0 -1.31 scale 1.02 1.01 1
+  frame scale 0.96 1.07 1
+  vent_l rot 0 0 -13
+  vent_r rot 0 0 13
+  brow_l rot 0 0 -5
+  brow_r rot 0 0 5
+  horn_l rot 0 0 -5
+  horn_r rot 0 0 5
+key 47 smooth
+  steam_r pos 4.4 10 0 scale 0
+key 48 smooth
+  vault pos 0 0 0 rot 0 0 -0 scale 1 1 1
+  frame scale 1 1 1
+  vent_l rot 0 0 -0
+  vent_r rot 0 0 0
+  brow_l rot 0 0 -0
+  brow_r rot 0 0 0
+  horn_l rot 0 0 -0
+  horn_r rot 0 0 0
+  steam_l pos 0 0 0 scale 0
+  steam_r pos 0 0 0 scale 0
+  root scale 1.74
+
+clip kiln_coal
+length 72
+event release 36
+key 0 smooth
+  vault pos 0 0 0 rot 0 0 0 scale 1
+  frame pos 0 0 0 rot 0 0 0 scale 1
+  brow_l rot 0 0 0
+  brow_r rot 0 0 0
+  horn_l rot 0 0 0
+  horn_r rot 0 0 0
+  vent_l rot 0 0 0
+  vent_r rot 0 0 0
+  cinder pos 0 0 0 rot 0 0 0 scale 0
+  steam_l pos 0 0 0 scale 0
+  steam_r pos 0 0 0 scale 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.74
+key 11 smooth
+  vault pos 0.68 -1 0 rot 1.44 5 -1.44 scale 0.96 0.97 1
+  frame pos 0 -0.11 -0.65 rot 0 2.1 0 scale 0.96 0.96 1
+  brow_l rot 0 0 6.24
+  brow_r rot 0 0 -6.24
+  horn_l rot 0 0 -5.28
+  horn_r rot 0 0 5.28
+  vent_l rot 0 0 -8.64
+  vent_r rot 0 0 8.64
+key 20 smooth
+  cinder pos -2 -1 3 rot 0 0 0 scale 0
+key 22 smooth
+  vault pos -0.87 1.72 0 rot -1.83 -4 1.83 scale 1.05 1.03 1
+  frame pos 0 0.13 0.83 rot 0 -1.68 0 scale 1.05 1.05 1
+  brow_l rot 0 0 -7.93
+  brow_r rot 0 0 7.93
+  horn_l rot 0 0 6.71
+  horn_r rot 0 0 -6.71
+  vent_l rot 0 0 10.98
+  vent_r rot 0 0 -10.98
+key 28 smooth
+  cinder pos -2 0 3 rot 0 0 42 scale 0.49
+key 30 smooth
+  vault pos -1.42 1.79 0 rot -3 -9 3 scale 1.08 1.06 1
+  frame pos 0 0.22 1.36 rot 0 -3.78 0 scale 1.09 1.09 1
+  brow_l rot 0 0 -13
+  brow_r rot 0 0 13
+  horn_l rot 0 0 11
+  horn_r rot 0 0 -11
+  vent_l rot 0 0 18
+  vent_r rot 0 0 -18
+key 31 smooth
+  steam_l pos 0 0 0 scale 0
+  steam_r pos 0 0 0 scale 0
+key 33 smooth
+  cinder pos 6.5 1.58 3 rot 0 0 84 scale 0.86
+key 34 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 36 in
+  vault pos 0.45 -0.53 0 rot 0.96 7 -0.96 scale 0.97 0.98 1
+  frame pos 0 -0.07 -0.44 rot 0 2.94 0 scale 0.97 0.97 1
+  brow_l rot 0 0 4.16
+  brow_r rot 0 0 -4.16
+  horn_l rot 0 0 -3.52
+  horn_r rot 0 0 3.52
+  vent_l rot 0 0 -5.76
+  vent_r rot 0 0 5.76
+key 36 linear
+  cinder pos 18 3 3 rot 0 0 130 scale 1
+key 37 smooth
+  steam_l pos -0.27 1 0 scale 0.82
+  steam_r pos 0.27 1 0 scale 0.82
+key 37 step
+  cinder scale 0
+key 38 smooth
+  eye_l scale 1 0.15 1
+  eye_r scale 1 0.15 1
+key 41 smooth
+  vault pos 0.17 0.45 0 rot 0.36 9 -0.36 scale 0.99 0.99 1
+  frame pos 0 -0.03 -0.16 rot 0 3.78 0 scale 0.99 0.99 1
+  brow_l rot 0 0 1.56
+  brow_r rot 0 0 -1.56
+  horn_l rot 0 0 -1.32
+  horn_r rot 0 0 1.32
+  vent_l rot 0 0 -2.16
+  vent_r rot 0 0 2.16
+key 43 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 44 smooth
+  steam_l pos -1.62 6 0 scale 0.94
+  steam_r pos 1.62 6 0 scale 0.94
+key 52 smooth
+  vault pos -0.45 0.92 0 rot -0.96 -3 0.96 scale 1.03 1.02 1
+  frame pos 0 0.07 0.44 rot 0 -1.26 0 scale 1.03 1.03 1
+  brow_l rot 0 0 -4.16
+  brow_r rot 0 0 4.16
+  horn_l rot 0 0 3.52
+  horn_r rot 0 0 -3.52
+  vent_l rot 0 0 5.76
+  vent_r rot 0 0 -5.76
+key 58 smooth
+  steam_l pos -2.97 11 0 scale 0
+  steam_r pos 2.97 11 0 scale 0
+key 60 smooth
+  vault pos 0.13 0.02 0 rot 0.27 1 -0.27 scale 0.99 0.99 1
+  frame pos 0 -0.02 -0.12 rot 0 0.42 0 scale 0.99 0.99 1
+  brow_l rot 0 0 1.17
+  brow_r rot 0 0 -1.17
+  horn_l rot 0 0 -0.99
+  horn_r rot 0 0 0.99
+  vent_l rot 0 0 -1.62
+  vent_r rot 0 0 1.62
+key 72 smooth
+  vault pos 0 0 0 rot 0 0 0 scale 1
+  frame pos 0 0 0 rot 0 0 0 scale 1
+  brow_l rot 0 0 0
+  brow_r rot 0 0 0
+  horn_l rot 0 0 0
+  horn_r rot 0 0 0
+  vent_l rot 0 0 0
+  vent_r rot 0 0 0
+  cinder pos 0 0 0 rot 0 0 0 scale 0
+  steam_l pos 0 0 0 scale 0
+  steam_r pos 0 0 0 scale 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.74
+
+clip kiln_draft
+length 84
+event release 38
+key 0 smooth
+  vault pos 0 0 0 rot 0 0 0 scale 1
+  frame pos 0 0 0 rot 0 0 0 scale 1
+  horn_l rot 0 0 0
+  horn_r rot 0 0 0
+  brow_l rot 0 0 0
+  brow_r rot 0 0 0
+  vent_l rot 0 0 0
+  vent_r rot 0 0 0
+  steam_l pos 0 0 0 scale 0
+  gust_l pos 0 0 0 rot 0 0 0 scale 0
+  steam_r pos 0 0 0 scale 0
+  gust_r pos 0 0 0 rot 0 0 0 scale 0
+  root scale 1.74
+key 10 smooth
+  vault pos 0 -0.36 0 rot 1.92 0 0 scale 1.03 0.97 1
+  frame pos 0 0.29 0.51 rot 0 0 0 scale 1.03 1.06 1
+  horn_l rot -2.88 0 4.48
+  horn_r rot -2.88 0 -4.48
+  brow_l rot 0 0 -4.48
+  brow_r rot 0 0 4.48
+  vent_l rot 0 0 -14.72
+  vent_r rot 0 0 14.72
+key 21 smooth
+  vault pos 0 0.51 0 rot -2.7 0 0 scale 0.96 1.04 1
+  frame pos 0 -0.41 -0.72 rot 0 0 0 scale 0.96 0.91 1
+  horn_l rot 4.05 0 -6.3
+  horn_r rot 4.05 0 6.3
+  brow_l rot 0 0 6.3
+  brow_r rot 0 0 -6.3
+  vent_l rot 0 0 20.7
+  vent_r rot 0 0 -20.7
+key 31 smooth
+  vault pos 0 0.94 0 rot -4.98 0 0 scale 0.92 1.07 1
+  frame pos 0 -0.75 -1.33 rot 0 0 0 scale 0.93 0.84 1
+  horn_l rot 7.47 0 -11.62
+  horn_r rot 7.47 0 11.62
+  brow_l rot 0 0 11.62
+  brow_r rot 0 0 -11.62
+  vent_l rot 0 0 38.18
+  vent_r rot 0 0 -38.18
+key 34 smooth
+  steam_l pos 0 0 0 scale 0
+  gust_l pos 5 0 0 rot 0 0 0 scale 0
+  steam_r pos 0 0 0 scale 0
+  gust_r pos -5 0 0 rot 0 0 0 scale 0
+key 38 in
+  vault pos 0 -1.13 0 rot 6 0 0 scale 1.1 0.92 1
+  frame pos 0 0.9 1.6 rot 0 0 0 scale 1.08 1.19 1
+  horn_l rot -9 0 14
+  horn_r rot -9 0 -14
+  brow_l rot 0 0 -14
+  brow_r rot 0 0 14
+  vent_l rot 0 0 -46
+  vent_r rot 0 0 46
+key 38 smooth
+  gust_l pos 2 0 0 rot 0 0 0 scale 0.72
+  gust_r pos -2 0 0 rot 0 0 0 scale 0.72
+key 39 smooth
+  steam_l pos -0.16 0.3 0 scale 1.05
+  steam_r pos 0.16 0.3 0 scale 1.05
+key 44 smooth
+  vault pos 0 -0.43 0 rot 2.28 0 0 scale 1.04 0.97 1
+  frame pos 0 0.34 0.61 rot 0 0 0 scale 1.03 1.07 1
+  horn_l rot -3.42 0 5.32
+  horn_r rot -3.42 0 -5.32
+  brow_l rot 0 0 -5.32
+  brow_r rot 0 0 5.32
+  vent_l rot 0 0 -17.48
+  vent_r rot 0 0 17.48
+  gust_l pos -3 -2 0 rot 0 0 4 scale 1.02
+  gust_r pos 3 -2 0 rot 0 0 -4 scale 1.02
+key 51 smooth
+  vault pos 0 -0.95 0 rot 5.04 0 0 scale 1.08 0.93 1
+  frame pos 0 0.76 1.34 rot 0 0 0 scale 1.07 1.16 1
+  horn_l rot -7.56 0 11.76
+  horn_r rot -7.56 0 -11.76
+  brow_l rot 0 0 -11.76
+  brow_r rot 0 0 11.76
+  vent_l rot 0 0 -38.64
+  vent_r rot 0 0 38.64
+  steam_l pos -3.12 6 0 scale 0.87
+  steam_r pos 3.12 6 0 scale 0.87
+key 52 smooth
+  gust_l pos -11 0 0 rot 0 0 0 scale 0.63
+  gust_r pos 11 0 0 rot 0 0 0 scale 0.63
+key 56 smooth
+  gust_l pos -14 4 0 rot 0 0 -8 scale 0
+  gust_r pos 14 4 0 rot 0 0 8 scale 0
+key 57 smooth
+  gust_l pos 4 1 0 rot 0 0 -2 scale 0
+  gust_r pos -4 1 0 rot 0 0 2 scale 0
+key 60 smooth
+  vault pos 0 -0.32 0 rot 1.68 0 0 scale 1.03 0.98 1
+  frame pos 0 0.25 0.45 rot 0 0 0 scale 1.02 1.05 1
+  horn_l rot -2.52 0 3.92
+  horn_r rot -2.52 0 -3.92
+  brow_l rot 0 0 -3.92
+  brow_r rot 0 0 3.92
+  vent_l rot 0 0 -12.88
+  vent_r rot 0 0 12.88
+key 62 smooth
+  gust_l pos -1 0 0 rot 0 0 0 scale 0.68
+  gust_r pos 1 0 0 rot 0 0 0 scale 0.68
+key 64 smooth
+  steam_l pos -6.76 13 0 scale 0
+  steam_r pos 6.76 13 0 scale 0
+key 68 smooth
+  vault pos 0 0.12 0 rot -0.66 0 0 scale 0.99 1.01 1
+  frame pos 0 -0.1 -0.18 rot 0 0 0 scale 0.99 0.98 1
+  horn_l rot 0.99 0 -1.54
+  horn_r rot 0.99 0 1.54
+  brow_l rot 0 0 1.54
+  brow_r rot 0 0 -1.54
+  vent_l rot 0 0 5.06
+  vent_r rot 0 0 -5.06
+key 70 smooth
+  gust_l pos -9 -1 0 rot 0 0 2 scale 0.52
+  gust_r pos 9 -1 0 rot 0 0 -2 scale 0.52
+key 76 smooth
+  vault pos 0 -0.1 0 rot 0.54 0 0 scale 1.01 0.99 1
+  frame pos 0 0.08 0.14 rot 0 0 0 scale 1.01 1.02 1
+  horn_l rot -0.81 0 1.26
+  horn_r rot -0.81 0 -1.26
+  brow_l rot 0 0 -1.26
+  brow_r rot 0 0 1.26
+  vent_l rot 0 0 -4.14
+  vent_r rot 0 0 4.14
+key 77 smooth
+  gust_l pos -14 -1 0 rot 0 0 2 scale 0
+  gust_r pos 14 -1 0 rot 0 0 -2 scale 0
+key 84 smooth
+  vault pos 0 0 0 rot 0 0 0 scale 1
+  frame pos 0 0 0 rot 0 0 0 scale 1
+  horn_l rot 0 0 0
+  horn_r rot 0 0 0
+  brow_l rot 0 0 0
+  brow_r rot 0 0 0
+  vent_l rot 0 0 0
+  vent_r rot 0 0 0
+  steam_l pos 0 0 0 scale 0
+  gust_l pos 0 0 0 rot 0 0 0 scale 0
+  steam_r pos 0 0 0 scale 0
+  gust_r pos 0 0 0 rot 0 0 0 scale 0
+  root scale 1.74
+
+clip spawn
+length 72
+key 0 smooth
+  vault pos 0 -18.27 0 rot 0 0 0 scale 0.13 0.13 0.13
+  toe_l pos 13.57 -7.83 -6.09 scale 0.13
+  toe_r pos -13.57 -7.83 -6.09 scale 0.13
+  rear_l pos 11.22 -7.83 6.09 scale 0.13
+  rear_r pos -11.22 -7.83 6.09 scale 0.13
+  horn_l scale 0
+  vent_l scale 0
+  horn_r scale 0
+  vent_r scale 0
+  eye_l scale 1 0.13 1
+  eye_r scale 1 0.13 1
+  root scale 1.74
+key 12 smooth
+  vault pos 0 -10.93 0 rot 0 0 6 scale 0.43 0.43 0.43
+  toe_l pos 8.89 -4.09 -3.99 scale 0.43
+  toe_r pos -8.89 -4.09 -3.99 scale 0.43
+  rear_l pos 7.35 -4.09 3.99 scale 0.43
+  rear_r pos -7.35 -4.09 3.99 scale 0.43
+key 16 smooth
+  horn_l scale 0.12
+  vent_l scale 0.12
+  horn_r scale 0.12
+  vent_r scale 0.12
+key 29 smooth
+  vault pos 0 4.84 0 rot 0 0 -4 scale 1.04 1.04 1.04
+  toe_l pos -0.62 4.36 0.28 scale 1.04
+  toe_r pos 0.62 4.36 0.28 scale 1.04
+  rear_l pos -0.52 4.36 -0.28 scale 1.04
+  rear_r pos 0.52 4.36 -0.28 scale 1.04
+key 31 smooth
+  horn_l scale 1
+  vent_l scale 1
+  horn_r scale 1
+  vent_r scale 1
+key 34 smooth
+  eye_l scale 1 0.18 1
+  eye_r scale 1 0.18 1
+key 37 smooth
+  horn_l scale 0.88
+  vent_l scale 0.88
+  horn_r scale 0.88
+  vent_r scale 0.88
+key 38 smooth
+  vault pos 0 -2.68 0 rot 0 0 0 scale 0.98 0.87 0.98
+  toe_l pos 0.31 -0.18 -0.14 scale 0.98
+  toe_r pos -0.31 -0.18 -0.14 scale 0.98
+  rear_l pos 0.26 -0.18 0.14 scale 0.98
+  rear_r pos -0.26 -0.18 0.14 scale 0.98
+key 45 smooth
+  vault pos 0 0.42 0 rot 0 0 0 scale 1.02 1.02 1.02
+  toe_l pos -0.31 0.18 0.14 scale 1.02
+  toe_r pos 0.31 0.18 0.14 scale 1.02
+  rear_l pos -0.26 0.18 -0.14 scale 1.02
+  rear_r pos 0.26 0.18 -0.14 scale 1.02
+key 47 smooth
+  eye_l scale 1
+  eye_r scale 1
+key 49 smooth
+  horn_l scale 1
+  vent_l scale 1
+  horn_r scale 1
+  vent_r scale 1
+key 54 smooth
+  vault pos 0 0 0 rot 0 0 0 scale 1 1 1
+  toe_l pos 0 0 0 scale 1
+  toe_r pos 0 0 0 scale 1
+  rear_l pos 0 0 0 scale 1
+  rear_r pos 0 0 0 scale 1
+key 72 smooth
+  vault pos 0 0 0 rot 0 0 0 scale 1
+  toe_l pos 0 0 0 scale 1
+  toe_r pos 0 0 0 scale 1
+  rear_l pos 0 0 0 scale 1
+  rear_r pos 0 0 0 scale 1
+  horn_l scale 1
+  vent_l scale 1
+  horn_r scale 1
+  vent_r scale 1
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.74
+
+clip hurt
+length 30
+key 0 smooth
+  vault pos 0 0 0 rot 0 0 0 scale 1
+  frame scale 1
+  horn_l rot 0 0 0
+  horn_r rot 0 0 0
+  vent_l rot 0 0 0
+  vent_r rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.74
+key 2 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 5 out
+  vault pos -1.57 -1.29 0 rot -3 4 4.9 scale 1.02 0.92 1
+  frame scale 1 0.81 1
+  horn_l rot 0 0 14
+  horn_r rot 0 0 19
+  vent_l rot 0 0 -34
+  vent_r rot 0 0 28
+key 6 smooth
+  eye_l scale 1 0.15 1
+  eye_r scale 1 0.15 1
+key 11 smooth
+  eye_l scale 1 1 1
+  eye_r scale 1 1 1
+key 13 smooth
+  vault pos 0.66 0.54 0 rot 1.26 -1.68 -2.06 scale 0.99 1.03 1
+  frame scale 1 1.08 1
+  horn_l rot 0 0 -5.88
+  horn_r rot 0 0 -7.98
+  vent_l rot 0 0 14.28
+  vent_r rot 0 0 -11.76
+key 20 smooth
+  vault pos -0.3 -0.25 0 rot -0.57 0.76 0.93 scale 1 0.98 1
+  frame scale 1 0.96 1
+  horn_l rot 0 0 2.66
+  horn_r rot 0 0 3.61
+  vent_l rot 0 0 -6.46
+  vent_r rot 0 0 5.32
+key 30 smooth
+  vault pos 0 0 0 rot 0 0 0 scale 1
+  frame scale 1
+  horn_l rot 0 0 0
+  horn_r rot 0 0 0
+  vent_l rot 0 0 0
+  vent_r rot 0 0 0
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.74
+
+clip down
+length 74
+key 0 smooth
+  vault pos 0 0 0 rot 0 0 0 scale 1
+  frame pos 0 0 0 scale 1
+  horn_l rot 0 0 0
+  horn_r rot 0 0 0
+  vent_l rot 0 0 0
+  vent_r rot 0 0 0
+  brow_l rot 0 0 0
+  brow_r rot 0 0 0
+  toe_l pos 0 0 0 scale 1
+  toe_r pos 0 0 0 scale 1
+  rear_l pos 0 0 0 scale 1
+  rear_r pos 0 0 0 scale 1
+  eye_l scale 1
+  eye_r scale 1
+  root scale 1.74
+key 9 smooth
+  vault pos 0 1.31 0 rot 0 0 5 scale 1 1.06 1
+  frame pos 0 -0.19 0 scale 1 1.07 1
+  horn_l rot 0 0 -4.76
+  horn_r rot 0 0 4.76
+  vent_l rot 0 0 -3.92
+  vent_r rot 0 0 3.92
+  brow_l rot 0 0 -3.08
+  brow_r rot 0 0 3.08
+  toe_l pos 0 0.63 0 scale 1 1.07 1
+  toe_r pos 0 0.63 0 scale 1 1.07 1
+  rear_l pos 0 0.63 0 scale 1 1.07 1
+  rear_r pos 0 0.63 0 scale 1 1.07 1
+key 16 smooth
+  eye_l scale 1 0.15 1
+  eye_r scale 1 0.15 1
+key 21 smooth
+  vault pos 0 -2.06 0 rot 0 0 -6 scale 1 0.91 1
+  frame pos 0 0.3 0 scale 1 0.89 1
+  horn_l rot 0 0 7.48
+  horn_r rot 0 0 -7.48
+  vent_l rot 0 0 6.16
+  vent_r rot 0 0 -6.16
+  brow_l rot 0 0 4.84
+  brow_r rot 0 0 -4.84
+  toe_l pos 0 -0.99 0 scale 1 0.89 1
+  toe_r pos 0 -0.99 0 scale 1 0.89 1
+  rear_l pos 0 -0.99 0 scale 1 0.89 1
+  rear_r pos 0 -0.99 0 scale 1 0.89 1
+key 32 smooth
+  vault pos 0 -4.49 0 rot 0 0 3 scale 1.01 0.8 1
+  frame pos 0 0.66 0 scale 1 0.76 1
+  horn_l rot 0 0 16.32
+  horn_r rot 0 0 -16.32
+  vent_l rot 0 0 13.44
+  vent_r rot 0 0 -13.44
+  brow_l rot 0 0 10.56
+  brow_r rot 0 0 -10.56
+  toe_l pos 0 -2.16 0 scale 1 0.76 1
+  toe_r pos 0 -2.16 0 scale 1 0.76 1
+  rear_l pos 0 -2.16 0 scale 1 0.76 1
+  rear_r pos 0 -2.16 0 scale 1 0.76 1
+key 45 smooth
+  vault pos 0 -9.16 0 rot 0 0 0 scale 1.02 0.6 1
+  frame pos 0 1.35 0 scale 1 0.5 1
+  horn_l rot 0 0 33.32
+  horn_r rot 0 0 -33.32
+  vent_l rot 0 0 27.44
+  vent_r rot 0 0 -27.44
+  brow_l rot 0 0 21.56
+  brow_r rot 0 0 -21.56
+  toe_l pos 0 -4.41 0 scale 1 0.51 1
+  toe_r pos 0 -4.41 0 scale 1 0.51 1
+  rear_l pos 0 -4.41 0 scale 1 0.51 1
+  rear_r pos 0 -4.41 0 scale 1 0.51 1
+key 54 smooth
+  vault pos 0 -7.67 0 rot 0 0 0 scale 1.02 0.66 1
+  frame pos 0 1.13 0 scale 1 0.58 1
+  horn_l rot 0 0 27.88
+  horn_r rot 0 0 -27.88
+  vent_l rot 0 0 22.96
+  vent_r rot 0 0 -22.96
+  brow_l rot 0 0 18.04
+  brow_r rot 0 0 -18.04
+  toe_l pos 0 -3.69 0 scale 1 0.59 1
+  toe_r pos 0 -3.69 0 scale 1 0.59 1
+  rear_l pos 0 -3.69 0 scale 1 0.59 1
+  rear_r pos 0 -3.69 0 scale 1 0.59 1
+key 66 smooth
+  vault pos 0 -9.35 0 rot 0 0 0 scale 1.02 0.59 1
+  frame pos 0 1.38 0 scale 1 0.49 1
+  horn_l rot 0 0 34
+  horn_r rot 0 0 -34
+  vent_l rot 0 0 28
+  vent_r rot 0 0 -28
+  brow_l rot 0 0 22
+  brow_r rot 0 0 -22
+  toe_l pos 0 -4.5 0 scale 1 0.5 1
+  toe_r pos 0 -4.5 0 scale 1 0.5 1
+  rear_l pos 0 -4.5 0 scale 1 0.5 1
+  rear_r pos 0 -4.5 0 scale 1 0.5 1
+key 74 smooth
+  vault pos 0 -9.35 0 rot 0 0 0 scale 1.02 0.59 1
+  frame pos 0 1.38 0 scale 1 0.49 1
+  horn_l rot 0 0 34
+  horn_r rot 0 0 -34
+  vent_l rot 0 0 28
+  vent_r rot 0 0 -28
+  brow_l rot 0 0 22
+  brow_r rot 0 0 -22
+  toe_l pos 0 -4.5 0 scale 1 0.5 1
+  toe_r pos 0 -4.5 0 scale 1 0.5 1
+  rear_l pos 0 -4.5 0 scale 1 0.5 1
+  rear_r pos 0 -4.5 0 scale 1 0.5 1
+
+clip soft
+length 72
+loop
+key 0 smooth
+  gate scale 1 1 1
+  pilot rot 0 0 5 scale 0.95 0.94 1
+  blaze_l rot 0 0 4.25 scale 0
+  blaze_mid rot 0 0 2.24 scale 0
+  blaze_r rot 0 0 -0.44 scale 0
+  root scale 1.74
+key 6 smooth
+  gate scale 1 1 1
+  pilot rot 0 0 0 scale 0.99 1.07 1
+  blaze_l rot 0 0 2.63 scale 0
+  blaze_mid rot 0 0 4.47 scale 0
+  blaze_r rot 0 0 4.98 scale 0
+key 12 smooth
+  gate scale 1 1 1
+  pilot rot 0 0 -5 scale 1.03 0.88 1
+  blaze_l rot 0 0 -4.25 scale 0
+  blaze_mid rot 0 0 -2.24 scale 0
+  blaze_r rot 0 0 0.44 scale 0
+key 18 smooth
+  gate scale 1 1 1
+  pilot rot 0 0 -0 scale 0.99 0.86 1
+  blaze_l rot 0 0 -2.63 scale 0
+  blaze_mid rot 0 0 -4.47 scale 0
+  blaze_r rot 0 0 -4.98 scale 0
+key 24 smooth
+  gate scale 1 1 1
+  pilot rot 0 0 5 scale 0.95 1 1
+  blaze_l rot 0 0 4.25 scale 0
+  blaze_mid rot 0 0 2.24 scale 0
+  blaze_r rot 0 0 -0.44 scale 0
+key 30 smooth
+  gate scale 1 1 1
+  pilot rot 0 0 0 scale 0.99 0.96 1
+  blaze_l rot 0 0 2.63 scale 0
+  blaze_mid rot 0 0 4.47 scale 0
+  blaze_r rot 0 0 4.98 scale 0
+key 36 smooth
+  gate scale 1 1 1
+  pilot rot 0 0 -5 scale 1.03 0.94 1
+  blaze_l rot 0 0 -4.25 scale 0
+  blaze_mid rot 0 0 -2.24 scale 0
+  blaze_r rot 0 0 0.44 scale 0
+key 42 smooth
+  gate scale 1 1 1
+  pilot rot 0 0 0 scale 0.99 0.92 1
+  blaze_l rot 0 0 -2.63 scale 0
+  blaze_mid rot 0 0 -4.47 scale 0
+  blaze_r rot 0 0 -4.98 scale 0
+key 48 smooth
+  gate scale 1 1 1
+  pilot rot 0 0 5 scale 0.95 0.88 1
+  blaze_l rot 0 0 4.25 scale 0
+  blaze_mid rot 0 0 2.24 scale 0
+  blaze_r rot 0 0 -0.44 scale 0
+key 54 smooth
+  gate scale 1 1 1
+  pilot rot 0 0 0 scale 0.99 1.02 1
+  blaze_l rot 0 0 2.63 scale 0
+  blaze_mid rot 0 0 4.47 scale 0
+  blaze_r rot 0 0 4.98 scale 0
+key 60 smooth
+  gate scale 1 1 1
+  pilot rot 0 0 -5 scale 1.03 1 1
+  blaze_l rot 0 0 -4.25 scale 0
+  blaze_mid rot 0 0 -2.24 scale 0
+  blaze_r rot 0 0 0.44 scale 0
+key 66 smooth
+  gate scale 1 1 1
+  pilot rot 0 0 0 scale 0.99 0.81 1
+  blaze_l rot 0 0 -2.63 scale 0
+  blaze_mid rot 0 0 -4.47 scale 0
+  blaze_r rot 0 0 -4.98 scale 0
+key 72 smooth
+  gate scale 1 1 1
+  pilot rot 0 0 5 scale 0.95 0.94 1
+  blaze_l rot 0 0 4.25 scale 0
+  blaze_mid rot 0 0 2.24 scale 0
+  blaze_r rot 0 0 -0.44 scale 0
+  root scale 1.74
+
+clip hard
+length 72
+loop
+key 0 smooth
+  gate scale 1.54 1 1
+  pilot rot 0 0 5 scale 0
+  blaze_l rot 0 0 4.25 scale 0.96 0.72 1
+  blaze_mid rot 0 0 2.24 scale 0.97 0.88 1
+  blaze_r rot 0 0 -0.44 scale 0.99 0.61 1
+  root scale 1.74
+key 6 smooth
+  gate scale 1.54 1 1
+  pilot rot 0 0 0 scale 0
+  blaze_l rot 0 0 2.63 scale 0.97 0.74 1
+  blaze_mid rot 0 0 4.47 scale 0.95 0.89 1
+  blaze_r rot 0 0 4.98 scale 0.95 0.69 1
+key 12 smooth
+  gate scale 1.54 1 1
+  pilot rot 0 0 -5 scale 0
+  blaze_l rot 0 0 -4.25 scale 1.02 0.7 1
+  blaze_mid rot 0 0 -2.24 scale 1.01 1.02 1
+  blaze_r rot 0 0 0.44 scale 0.99 0.81 1
+key 18 smooth
+  gate scale 1.54 1 1
+  pilot rot 0 0 -0 scale 0
+  blaze_l rot 0 0 -2.63 scale 1.01 0.7 1
+  blaze_mid rot 0 0 -4.47 scale 1.03 0.91 1
+  blaze_r rot 0 0 -4.98 scale 1.03 0.67 1
+key 24 smooth
+  gate scale 1.54 1 1
+  pilot rot 0 0 5 scale 0
+  blaze_l rot 0 0 4.25 scale 0.96 0.66 1
+  blaze_mid rot 0 0 2.24 scale 0.97 0.79 1
+  blaze_r rot 0 0 -0.44 scale 0.99 0.64 1
+key 30 smooth
+  gate scale 1.54 1 1
+  pilot rot 0 0 0 scale 0
+  blaze_l rot 0 0 2.63 scale 0.97 0.72 1
+  blaze_mid rot 0 0 4.47 scale 0.95 0.99 1
+  blaze_r rot 0 0 4.98 scale 0.95 0.74 1
+key 36 smooth
+  gate scale 1.54 1 1
+  pilot rot 0 0 -5 scale 0
+  blaze_l rot 0 0 -4.25 scale 1.02 0.78 1
+  blaze_mid rot 0 0 -2.24 scale 1.01 1.01 1
+  blaze_r rot 0 0 0.44 scale 0.99 0.72 1
+key 42 smooth
+  gate scale 1.54 1 1
+  pilot rot 0 0 0 scale 0
+  blaze_l rot 0 0 -2.63 scale 1.01 0.64 1
+  blaze_mid rot 0 0 -4.47 scale 1.03 0.83 1
+  blaze_r rot 0 0 -4.98 scale 1.03 0.7 1
+key 48 smooth
+  gate scale 1.54 1 1
+  pilot rot 0 0 5 scale 0
+  blaze_l rot 0 0 4.25 scale 0.96 0.64 1
+  blaze_mid rot 0 0 2.24 scale 0.97 0.89 1
+  blaze_r rot 0 0 -0.44 scale 0.99 0.69 1
+key 54 smooth
+  gate scale 1.54 1 1
+  pilot rot 0 0 0 scale 0
+  blaze_l rot 0 0 2.63 scale 0.97 0.8 1
+  blaze_mid rot 0 0 4.47 scale 0.95 0.98 1
+  blaze_r rot 0 0 4.98 scale 0.95 0.66 1
+key 60 smooth
+  gate scale 1.54 1 1
+  pilot rot 0 0 -5 scale 0
+  blaze_l rot 0 0 -4.25 scale 1.02 0.72 1
+  blaze_mid rot 0 0 -2.24 scale 1.01 0.93 1
+  blaze_r rot 0 0 0.44 scale 0.99 0.76 1
+key 66 smooth
+  gate scale 1.54 1 1
+  pilot rot 0 0 0 scale 0
+  blaze_l rot 0 0 -2.63 scale 1.01 0.62 1
+  blaze_mid rot 0 0 -4.47 scale 1.03 0.92 1
+  blaze_r rot 0 0 -4.98 scale 1.03 0.75 1
+key 72 smooth
+  gate scale 1.54 1 1
+  pilot rot 0 0 5 scale 0
+  blaze_l rot 0 0 4.25 scale 0.96 0.72 1
+  blaze_mid rot 0 0 2.24 scale 0.97 0.88 1
+  blaze_r rot 0 0 -0.44 scale 0.99 0.61 1
+  root scale 1.74

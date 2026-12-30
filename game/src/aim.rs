@@ -34,6 +34,7 @@ impl Keys {
         h.angle = (h.angle + change as f64).clamp(r.angle[0] as f64, r.angle[1] as f64);
         if k.just_pressed(KeyF) {
             h.plane = !h.plane;
+            h.flare = false;
         }
         if k.just_pressed(Space) {
             h.charge = Some(0.);

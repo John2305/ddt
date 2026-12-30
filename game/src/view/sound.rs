@@ -6,6 +6,7 @@ use ddt_core::DT;
 use std::{collections::HashMap, io::Write, path::Path, sync::Arc};
 #[cfg(windows)]
 mod device;
+mod expedition;
 mod orchard;
 pub const RATE: u32 = 24000;
 type Frame = [f32; 2];
@@ -72,6 +73,7 @@ pub struct Mixer {
     offline: bool,
     rest: f64,
     frames: u64,
+    journey: expedition::Journey,
     turn: Option<u64>,
     actor: Option<(usize, f64)>,
     walk: f32,
@@ -186,6 +188,7 @@ impl Mixer {
                 fade_out: if self.quick_volley
                     && !looped
                     && (key.starts_with("shoot_")
+                        || key.starts_with("hit_")
                         || matches!(key, "stone" | "earth" | "hit" | "ice" | "heal" | "dive"))
                 {
                     Some(0.18 * RATE as f64 * clip.speed * rate)
@@ -219,6 +222,20 @@ impl Mixer {
             }
         }
         let h = &client.h;
+        if h.tribute > 0. {
+            // No loop, queued effect or delayed victory cue under the dedication.
+            self.voices.clear();
+            self.finished = true;
+            return;
+        }
+        if h.journal {
+            if self.journey.page != Some(h.journal_page) {
+                self.once("flip", 0.40, 0.);
+                self.journey.page = Some(h.journal_page);
+            }
+            return;
+        }
+        self.journey.page = None;
         if h.paused != self.paused {
             self.once(if h.paused { "back" } else { "confirm" }, 0.59, 0.);
             self.paused = h.paused;
@@ -227,6 +244,7 @@ impl Mixer {
             return;
         }
         let Some(mode) = &client.mode else {
+            self.journey = default();
             if let Some(sound) = client.menu.cue {
                 if sound == "menu" {
                     self.play(sound, 0.66, -0.22, 1.28, 0., false, false);
@@ -246,7 +264,15 @@ impl Mixer {
             self.was_playing = false;
             self.actor = None;
             self.entering = None;
-            self.music("title");
+            let trip = matches!(
+                client.menu.page,
+                crate::Page::Expedition | crate::Page::Curses
+            ) || client.menu.page == crate::Page::Seats && client.menu.trip.enabled;
+            self.music(if trip && self.library.contains_key("expedition") {
+                "expedition"
+            } else {
+                "title"
+            });
             return;
         };
         if self.menu.take().is_some() {
@@ -260,7 +286,17 @@ impl Mixer {
         };
         let a = g.actor();
         let side = pan(a.x);
+        let trip = g.data.expedition.is_some();
         if let Some(won) = g.result {
+            // The result can arrive one frame before the dedication is set.
+            if won == 0
+                && g.data
+                    .expedition
+                    .as_deref()
+                    .is_some_and(|e| e.theme == "letters")
+            {
+                self.finished = true;
+            }
             if !self.finished {
                 let cue = if !g.duel {
                     if won == 0 { "win" } else { "lose" }
@@ -281,6 +317,9 @@ impl Mixer {
         }
         if !client.report.playing() {
             self.finished = false;
+        }
+        if trip && self.journey_room(g, h, show, pan) {
+            return;
         }
         let key = client.menu.dungeon();
         let boss = !matches!(g.map().name.as_str(), "brothers" | "crown")
@@ -310,13 +349,17 @@ impl Mixer {
         } else {
             key.to_owned()
         };
-        self.music(&theme);
-        self.continuous(
-            "wind",
-            0.13 + 0.07 * (g.wind.abs() / g.r().wind_limit.max(0.1)) as f32,
-            1.,
-            0.,
-        );
+        if !trip {
+            self.music(&theme);
+        }
+        if !trip || g.wind.abs() > 0.55 * g.r().wind_limit.max(0.1) {
+            self.continuous(
+                "wind",
+                0.13 + 0.07 * (g.wind.abs() / g.r().wind_limit.max(0.1)) as f32,
+                1.,
+                0.,
+            );
+        }
         if let Some(t) = h.entry {
             let beat = (t * 5.1) as usize;
             if self.entering != Some(beat) && (1..=8).contains(&beat) {
@@ -421,7 +464,7 @@ impl Mixer {
             && id == g.current
         {
             self.walk += (a.x - x).abs() as f32;
-            if self.walk > 0.31 && show.is_none() && a.alive() {
+            if self.walk > 0.31 && show.is_none() && a.alive() && (!trip || a.human()) {
                 self.walk %= 0.31;
                 self.once("step", 0.32, side);
             }
@@ -450,6 +493,13 @@ impl Mixer {
             self.last_fall = false;
             return;
         };
+        if trip {
+            self.quick_volley = h.fast || show.rate >= 3.;
+            self.journey_action(show, h, pan);
+            self.quick_volley = false;
+            self.was_playing = true;
+            return;
+        }
         self.quick_volley = g.duel && show.rate >= 4. && show.finish.is_none();
         if g.retries() {
             self.orchard(show, pan);
@@ -803,6 +853,7 @@ impl Mixer {
         self.quick_volley = false;
     }
     fn mix(&mut self, n: usize, vol: [f32; 3]) -> Vec<i16> {
+        self.frames = self.frames.saturating_add(n as u64);
         let mut out = vec![[0f32; 2]; n];
         for v in &mut self.voices {
             let samples = &*v.clip.data;
@@ -858,6 +909,15 @@ impl Mixer {
             .map(|v| ((v * 1.5).tanh() * 31900.) as i16)
             .collect()
     }
+    // A segmented film must keep its music and any lingering cues in phase.
+    // Advance the same mixer during a seek without keeping the discarded PCM.
+    pub(crate) fn render_step(&mut self, client: &Client, dt: f64) -> Vec<i16> {
+        self.events(client);
+        self.rest += dt * RATE as f64;
+        let n = self.rest.round().max(0.) as usize;
+        self.rest -= n as f64;
+        self.mix(n, client.h.volume)
+    }
     pub fn export(&self, path: &Path, from: f64, seconds: f64) -> std::io::Result<()> {
         let n = (seconds * RATE as f64).round() as usize * 2;
         let offset = (from * RATE as f64).round() as usize * 2;
@@ -897,12 +957,7 @@ pub fn update(
         return;
     }
     let client = state.0.lock().unwrap();
-    mixer.events(&client);
-    mixer.rest += dt * RATE as f64;
-    let n = mixer.rest.round().max(0.) as usize;
-    mixer.rest -= n as f64;
-    mixer.frames += n as u64;
-    let pcm = mixer.mix(n, client.h.volume);
+    let pcm = mixer.render_step(&client, dt);
     if mixer.offline {
         mixer.captured.extend_from_slice(&pcm);
     }

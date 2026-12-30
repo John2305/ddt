@@ -461,7 +461,7 @@ fn pointer_uses_the_drawn_buttons_and_releases_after_a_click() {
             .unwrap();
         assert_eq!(expected, c.menu.page);
     };
-    click(180., 438., Page::Settings);
+    click(180., 460., Page::Settings);
     click(382., 198., Page::Settings);
     click(867., 501., Page::Keys);
     click(635., 601., Page::Settings);
@@ -518,7 +518,7 @@ fn saved_controls_reconstruct_press_hold_release_and_preserve_unique_keys() {
 fn keyboard_access_to_every_setting_and_help() {
     let _ = duel();
     let mut c = Client::load_front();
-    for k in [ArrowDown, ArrowDown, ArrowDown, Enter] {
+    for k in [ArrowDown, ArrowDown, ArrowDown, ArrowDown, Enter] {
         tap(&mut c, k)
     }
     assert_eq!(c.menu.page, Page::Settings);
@@ -1570,4 +1570,109 @@ fn a_keyboard_turn_preserves_the_countdown_during_pause_and_explains_conflicts()
     assert!(!c.h.returning(g));
     c.h.charge = Some(g.r().charge_time * 1.1);
     assert!(c.h.returning(g));
+}
+
+fn fresh_solo(seed: u64) -> Client {
+    let _ = duel();
+    let (mut c, _, _) = capture::scene("lobby", "jungle", 0).unwrap();
+    c.menu.next_seed = Some(seed);
+    let none = c.menu.bots.len() + 1;
+    c.menu.slots = [0, none, none];
+    tap(&mut c, Enter);
+    assert_eq!(c.mode.as_ref().unwrap().game().seats, 1);
+    c
+}
+
+#[test]
+fn reload_does_not_reroll_the_opening_or_heal_a_completed_stage_twice() {
+    let mut c = fresh_solo(1);
+    let initial = c.mode.as_ref().unwrap().game().options.clone();
+    tap(&mut c, F5);
+    assert_eq!(c.mode.as_ref().unwrap().game().options, initial);
+    let Some(Mode::Live(mut live)) = c.mode.take() else {
+        panic!()
+    };
+    let mut tape = live.tape.clone();
+    tape.actions.push(Input::Choose { index: 0 });
+    tape.actions.push(Input::play(Action::Skip));
+    for (index, power) in [46, 4, 36, 34, 4, 4].into_iter().enumerate() {
+        tape.actions.push(Input::play(Action::Item {
+            id: "damage".into(),
+        }));
+        if index == 1 || index == 4 {
+            tape.actions.push(Input::play(Action::Turn));
+        }
+        tape.actions.push(Input::play(Action::Shoot {
+            facing: if (1..4).contains(&index) {
+                Facing::Left
+            } else {
+                Facing::Right
+            },
+            angle: 35,
+            power,
+        }));
+    }
+    let game = tape.start().unwrap();
+    live.tape = tape.clone();
+    c.mode = Some(Mode::Replay {
+        game: Box::new(game),
+        tape,
+        index: 1,
+    });
+    c.h.replay = true;
+    for _ in 0..500 {
+        if c.mode.as_ref().unwrap().game().stage == 1 {
+            break;
+        }
+        c.delay = 0.;
+        tap(&mut c, KeyP);
+    }
+    let g = c.mode.as_ref().unwrap().game().clone();
+    assert_eq!(g.stage, 1);
+    assert_eq!(g.units[0].hp, 969);
+    assert_eq!(c.h.last[0], 4);
+    assert!(c.show.is_some());
+    tap(&mut c, KeyP);
+    assert_eq!(c.h.last[0], 0);
+    live.game = g.clone();
+    c.mode = Some(Mode::Live(live));
+    c.h.replay = false;
+    for _ in 0..2 {
+        tap(&mut c, F5);
+        let Some(Mode::Live(s)) = &c.mode else {
+            panic!()
+        };
+        assert_eq!(s.game.units[0].hp, 969);
+        assert_eq!(s.game.options, g.options);
+        let (replayed, _) = Report::rebuild(&s.tape, s.tape.actions.len(), Some(1)).unwrap();
+        assert_eq!(replayed.units[0].hp, s.game.units[0].hp);
+        assert_eq!(replayed.wind, s.game.wind);
+    }
+}
+
+#[test]
+fn pause_suppresses_signals_and_number_bindings_have_one_owner() {
+    let mut c = fresh_solo(1);
+    tap(&mut c, Enter);
+    assert!(c.menu.prefs.keys.set(13, KeyB));
+    tap(&mut c, Escape);
+    assert!(c.h.paused);
+    for key in [KeyZ, KeyX, KeyC, KeyV, KeyB] {
+        tap(&mut c, key);
+        assert!(c.h.toast.is_none());
+        assert!(c.mode.as_ref().unwrap().game().signals.is_empty());
+    }
+    tap(&mut c, Escape);
+    tap(&mut c, KeyZ);
+    assert!(c.h.toast.is_none());
+    tap(&mut c, KeyB);
+    assert_eq!(c.h.toast.as_ref().unwrap().0, "help");
+    assert!(c.menu.prefs.keys.set(13, Digit1));
+    let mut raw = ButtonInput::default();
+    raw.press(Digit1);
+    raw.press(Digit2);
+    let mapped = c.menu.prefs.keys.map(&raw, true);
+    assert!(mapped.just_pressed(KeyZ));
+    assert!(!mapped.just_pressed(Digit1));
+    assert!(mapped.just_pressed(Digit2));
 }

@@ -1,0 +1,52 @@
+# Card centre, 18 by 28 by 2. Roll 90 degrees for a bridge. Face +Z.
+model card_face
+
+part body
+joint 0 0 0
+pivot 9 14 1
+size 18 28 2
+layer 0-1
+wwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwww
+layer 2-3
+wwwwwwwwwwwwMMMMww
+wwwwwwwwwwwwMMMMww
+layer 4
+wwwwwwwwwwwwwMMwww
+wwwwwwwwwwwwwMMwww
+layer 5-8
+wwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwww
+layer 9
+wwwwwwwwMMwwwwwwww
+wwwwwwwwMMwwwwwwww
+layer 10
+wwwwwwwMMMMwwwwwww
+wwwwwwwMMMMwwwwwww
+layer 11
+wwwwwwMMMMMMwwwwww
+wwwwwwMMMMMMwwwwww
+layer 12-13
+wwwwwMMMMMMMMwwwww
+wwwwwMMMMMMMMwwwww
+layer 14
+wwwwMMMMMMMMMMwwww
+wwwwMMMMMMMMMMwwww
+layer 15-18
+wwwMMMMMMMMMMMMwww
+wwwMMMMMMMMMMMMwww
+layer 19
+wwwwMMMMwwMMMMwwww
+wwwwMMMMwwMMMMwwww
+layer 20-22
+wwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwww
+layer 23
+wwwMMwwwwwwwwwwwww
+wwwMMwwwwwwwwwwwww
+layer 24-25
+wwMMMMwwwwwwwwwwww
+wwMMMMwwwwwwwwwwww
+layer 26-27
+wwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwww

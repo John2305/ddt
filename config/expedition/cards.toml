@@ -1,0 +1,503 @@
+[[cards]]
+id = "short_cycle"
+rarity = "common"
+title = "短机簧"
+description = "连发少耗 12 体力，每颗命中多打 4 点。"
+school = "volley"
+effects = { double_cost = -12, hit = 4 }
+
+[[cards]]
+id = "split_quill"
+rarity = "common"
+title = "燕尾翎"
+description = "三叉少耗 15 体力，爆炸半径加 0.1 距。"
+school = "volley"
+effects = { fork_cost = -15, blast = 10 }
+
+[[cards]]
+id = "red_ink"
+rarity = "uncommon"
+title = "朱砂点"
+description = "每颗命中多叠 2 印，满 15 印引爆。炮伤减 10%。"
+school = "volley"
+effects = { mark = 2, damage_pct = -10 }
+
+[[cards]]
+id = "pocket_sand"
+rarity = "common"
+title = "满把砂"
+description = "每颗命中多打 16 点，单发炮伤减 15%。"
+school = "volley"
+effects = { hit = 16, single_pct = -15 }
+
+[[cards]]
+id = "paper_belt"
+rarity = "rare"
+title = "纸弹链"
+description = "每次连发多打一轮，每回合少 10 体力。"
+school = "volley"
+effects = { double_extra = 1, stamina = -10 }
+
+[[cards]]
+id = "five_prongs"
+rarity = "uncommon"
+title = "五股叉"
+description = "每次三叉多出一对弹，三叉多耗 8 体力。"
+school = "volley"
+effects = { fork_extra = 1, fork_cost = 8 }
+
+[[cards]]
+id = "long_fuse"
+rarity = "common"
+title = "长引线"
+description = "每回合多 18 体力，生命上限减 10%。"
+school = "volley"
+effects = { stamina = 18, hp_pct = -10 }
+
+[[cards]]
+id = "pepper_cloud"
+rarity = "common"
+title = "胡椒云"
+description = "三叉少耗 8 体力，爆炸前向中心拉怪 0.35 距。"
+school = "volley"
+effects = { fork_cost = -8, pull = 35 }
+
+[[cards]]
+id = "woven_rain"
+title = "织雨成帘"
+description = "每次连发多打一轮，每次三叉多出一对弹。"
+school = "volley"
+major = true
+effects = { double_extra = 1, fork_extra = 1 }
+
+[[cards]]
+id = "sinkhole"
+rarity = "common"
+title = "收口袋"
+description = "爆炸前向中心拉怪 0.85 距。"
+school = "blast"
+effects = { pull = 85 }
+
+[[cards]]
+id = "round_moon"
+rarity = "common"
+title = "满月弹"
+description = "单发炮伤加 35%，爆炸半径加 0.25 距。"
+school = "blast"
+effects = { single_pct = 35, blast = 25 }
+
+[[cards]]
+id = "loose_barrel"
+rarity = "common"
+title = "松炮箍"
+description = "爆炸半径加 0.7 距，炮伤减 10%。"
+school = "blast"
+effects = { blast = 70, damage_pct = -10 }
+
+[[cards]]
+id = "long_mortar"
+rarity = "uncommon"
+title = "仰天筒"
+description = "开炮仰角至少 50°，炮伤加 45%。"
+school = "blast"
+effects = { lob = 50, damage_pct = 45 }
+
+[[cards]]
+id = "crooked_sight"
+rarity = "uncommon"
+title = "歪准星"
+description = "每第三炮打偏，伤害变为 5 倍。连发、三叉合算一炮。"
+school = "blast"
+effects = { wild = 5 }
+
+[[cards]]
+id = "thin_glass"
+rarity = "rare"
+title = "薄玻璃"
+description = "炮伤加 100%，生命上限减 50%。"
+school = "blast"
+effects = { damage_pct = 100, hp_pct = -50 }
+
+[[cards]]
+id = "deep_charge"
+rarity = "uncommon"
+title = "沉底雷"
+description = "炮弹钻土 0.35 距再炸，爆炸半径加 0.35 距。"
+school = "blast"
+effects = { drill = 35, blast = 35 }
+
+[[cards]]
+id = "twin_fuse"
+rarity = "common"
+title = "双捻芯"
+description = "增伤少耗 15 体力，单发炮伤加 15%。"
+school = "blast"
+effects = { damage_cost = -15, single_pct = 15 }
+
+[[cards]]
+id = "maelstrom"
+title = "万钧涡"
+description = "爆炸前先向中心拉怪 1.5 距，怪倒下再炸 130 点。"
+school = "blast"
+major = true
+effects = { pull = 150, death = 130 }
+
+[[cards]]
+id = "hook_shield"
+rarity = "common"
+title = "搭肩盾"
+description = "替队友扛 25% 伤害，每关开场得 150 盾。"
+school = "guard"
+effects = { guard_pct = 25, shield = 150 }
+
+[[cards]]
+id = "ratchet"
+rarity = "rare"
+title = "棘轮甲"
+description = "把自己所受伤害的 30% 存进下一炮。"
+school = "guard"
+effects = { return_pct = 30 }
+
+[[cards]]
+id = "thick_braid"
+rarity = "common"
+title = "粗绳结"
+description = "生命上限加 25%，每回合少 5 体力。"
+school = "guard"
+effects = { hp_pct = 25, stamina = -5 }
+
+[[cards]]
+id = "tin_roof"
+rarity = "common"
+title = "铁皮檐"
+description = "每关开场得 240 盾，炮伤减 5%。"
+school = "guard"
+effects = { shield = 240, damage_pct = -5 }
+
+[[cards]]
+id = "back_spring"
+rarity = "uncommon"
+title = "弓背簧"
+description = "把受伤的 20% 存进下一炮，命中后外推 0.5 距。"
+school = "guard"
+effects = { return_pct = 20, push = 50 }
+
+[[cards]]
+id = "marching_wall"
+rarity = "common"
+title = "移墙"
+description = "替队友扛 15% 伤害，每回合多 12 体力。"
+school = "guard"
+effects = { guard_pct = 15, stamina = 12 }
+
+[[cards]]
+id = "patch_armor"
+rarity = "common"
+title = "补甲匠"
+description = "生命上限加 10%，治疗时给目标 90 盾。"
+school = "guard"
+effects = { hp_pct = 10, ward = 90 }
+
+[[cards]]
+id = "counterweight"
+rarity = "uncommon"
+title = "重秤砣"
+description = "把受伤的 15% 存进下一炮，单发炮伤加 25%。"
+school = "guard"
+effects = { return_pct = 15, single_pct = 25 }
+
+[[cards]]
+id = "breakwater"
+title = "挡潮堤"
+description = "替队友扛 35% 伤害，把受伤的 60% 存进下一炮。"
+school = "guard"
+major = true
+effects = { guard_pct = 35, return_pct = 60 }
+
+[[cards]]
+id = "broad_spade"
+rarity = "common"
+title = "阔口铲"
+description = "坑半径加 0.35 距，爆炸半径加 0.15 距。"
+school = "dig"
+effects = { crater = 35, blast = 15 }
+
+[[cards]]
+id = "auger"
+rarity = "rare"
+title = "螺旋钻"
+description = "炮弹钻土 0.6 距再炸，坑半径加 0.15 距。"
+school = "dig"
+effects = { drill = 60, crater = 15 }
+
+[[cards]]
+id = "ramrod"
+rarity = "common"
+title = "推山杆"
+description = "命中后向外推怪 1.1 距。"
+school = "dig"
+effects = { push = 110 }
+
+[[cards]]
+id = "measuring_line"
+rarity = "common"
+title = "墨斗线"
+description = "怪脚下的沟每宽 1 距，命中多打 28 点。"
+school = "dig"
+effects = { trench = 28 }
+
+[[cards]]
+id = "loose_gravel"
+rarity = "uncommon"
+title = "碎石坡"
+description = "怪掉进沟里再挨 140 点，坑半径加 0.1 距。"
+school = "dig"
+effects = { fall_hit = 140, crater = 10 }
+
+[[cards]]
+id = "stone_sink"
+rarity = "common"
+title = "石坠"
+description = "怪每陷深 1 距，命中多打 45 点。"
+school = "dig"
+effects = { depth = 45 }
+
+[[cards]]
+id = "ditch_wings"
+rarity = "common"
+title = "飞越壕沟"
+description = "每关多飞 1 次，落地炸 100 点。"
+school = "dig"
+effects = { planes = 1, landing = 100 }
+
+[[cards]]
+id = "furrow"
+rarity = "uncommon"
+title = "犁双沟"
+description = "连发少耗 10 体力，坑半径加 0.2 距。"
+school = "dig"
+effects = { double_cost = -10, crater = 20 }
+
+[[cards]]
+id = "buried_thunder"
+title = "地底惊雷"
+description = "弹落沟底埋炮，怪踩中挨 220 点。怪掉进沟里另挨 80 点。"
+school = "dig"
+major = true
+effects = { mine = 220, fall_hit = 80 }
+
+[[cards]]
+id = "ice_shavings"
+rarity = "common"
+title = "刨冰"
+description = "冰弹少耗 18 体力。"
+school = "frost"
+effects = { ice_cost = -18 }
+
+[[cards]]
+id = "cold_bowl"
+rarity = "common"
+title = "冰盏"
+description = "冰弹冻结半径加 0.9 距。"
+school = "frost"
+effects = { ice_radius = 90 }
+
+[[cards]]
+id = "hailstone"
+rarity = "rare"
+title = "硬雹"
+description = "击中冻住的怪多打 180 点，单发炮伤加 10%。"
+school = "frost"
+effects = { shatter = 180, single_pct = 10 }
+
+[[cards]]
+id = "ice_picks"
+rarity = "common"
+title = "冰镐"
+description = "击中冻住的怪多打 120 点，坑半径加 0.2 距。"
+school = "frost"
+effects = { shatter = 120, crater = 20 }
+
+[[cards]]
+id = "icy_mist"
+rarity = "uncommon"
+title = "碎霜雾"
+description = "三叉少耗 10 体力，冰弹冻结半径加 0.45 距。"
+school = "frost"
+effects = { fork_cost = -10, ice_radius = 45 }
+
+[[cards]]
+id = "snowbank"
+rarity = "common"
+title = "堆雪墙"
+description = "冰弹少耗 8 体力，每关开场得 130 盾。"
+school = "frost"
+effects = { ice_cost = -8, shield = 130 }
+
+[[cards]]
+id = "frozen_seal"
+rarity = "common"
+title = "冻印"
+description = "每颗命中多叠 1 印，满 15 印引爆，冰弹少耗 5 体力。"
+school = "frost"
+effects = { mark = 1, ice_cost = -5 }
+
+[[cards]]
+id = "rime_hook"
+rarity = "uncommon"
+title = "霜钩"
+description = "爆炸前向中心拉怪 0.5 距，冰弹冻结半径加 0.4 距。"
+school = "frost"
+effects = { pull = 50, ice_radius = 40 }
+
+[[cards]]
+id = "whiteout"
+title = "封冻千里"
+description = "冰弹冻结半径加 1.5 距，击中冻住的怪多打 240 点。"
+school = "frost"
+major = true
+effects = { ice_radius = 150, shatter = 240 }
+
+[[cards]]
+id = "fold_again"
+rarity = "common"
+title = "再折一架"
+description = "每关多飞 2 次，每回合多 5 体力。"
+school = "flight"
+effects = { planes = 2, stamina = 5 }
+
+[[cards]]
+id = "tailwind"
+rarity = "uncommon"
+title = "顺风折"
+description = "飞机冷却减 1 回合，增伤少耗 8 体力。"
+school = "flight"
+effects = { interval = -1, damage_cost = -8 }
+
+[[cards]]
+id = "lead_nose"
+rarity = "common"
+title = "铅笔头"
+description = "落地炸 210 点，每回合少 5 体力。"
+school = "flight"
+effects = { landing = 210, stamina = -5 }
+
+[[cards]]
+id = "paper_canopy"
+rarity = "common"
+title = "纸伞"
+description = "每关多飞 1 次，开场得 140 盾。"
+school = "flight"
+effects = { planes = 1, shield = 140 }
+
+[[cards]]
+id = "flip_wing"
+rarity = "uncommon"
+title = "反折翼"
+description = "炮弹逆风飞，每关多飞 1 次。"
+school = "flight"
+effects = { reverse = 1, planes = 1 }
+
+[[cards]]
+id = "skipping_wing"
+rarity = "rare"
+title = "掠水翼"
+description = "炮弹触地多弹 1 次，单发炮伤加 25%。"
+school = "flight"
+effects = { bounce = 1, single_pct = 25 }
+
+[[cards]]
+id = "airdrop"
+rarity = "common"
+title = "空投袋"
+description = "落地炸 90 点，爆炸半径加 0.25 距。"
+school = "flight"
+effects = { landing = 90, blast = 25 }
+
+[[cards]]
+id = "air_mail"
+rarity = "common"
+title = "飞递"
+description = "每关多飞 1 次，治疗弹少耗 15 体力。"
+school = "flight"
+effects = { planes = 1, heal_cost = -15 }
+
+[[cards]]
+id = "thunderbird"
+title = "惊雷纸鸢"
+description = "飞机冷却减 1 回合，每关多飞 2 次，落地炸 220 点。"
+school = "flight"
+major = true
+effects = { interval = -1, planes = 2, landing = 220 }
+
+[[cards]]
+id = "light_satchel"
+rarity = "common"
+title = "轻药囊"
+description = "治疗弹少耗 18 体力，每次少回 25 血。"
+school = "heal"
+effects = { heal_cost = -18, heal = -25 }
+
+[[cards]]
+id = "herbal_tea"
+rarity = "common"
+title = "浓药茶"
+description = "治疗弹多回 150 血，多耗 5 体力。"
+school = "heal"
+effects = { heal = 150, heal_cost = 5 }
+
+[[cards]]
+id = "shell_bandage"
+rarity = "uncommon"
+title = "裹甲布"
+description = "治疗时给目标 130 盾。"
+school = "heal"
+effects = { ward = 130 }
+
+[[cards]]
+id = "shared_flask"
+rarity = "common"
+title = "分水壶"
+description = "三叉少耗 10 体力，治疗弹多回 65 血。"
+school = "heal"
+effects = { fork_cost = -10, heal = 65 }
+
+[[cards]]
+id = "reserved_seat"
+rarity = "uncommon"
+title = "留个座"
+description = "替队友扛 10% 伤害，治疗时给目标 100 盾。"
+school = "heal"
+effects = { guard_pct = 10, ward = 100 }
+
+[[cards]]
+id = "field_bed"
+rarity = "common"
+title = "行军床"
+description = "生命上限加 15%，治疗弹多回 60 血。"
+school = "heal"
+effects = { hp_pct = 15, heal = 60 }
+
+[[cards]]
+id = "two_doses"
+rarity = "rare"
+title = "分两服"
+description = "连发少耗 10 体力，治疗弹少耗 8 体力。"
+school = "heal"
+effects = { double_cost = -10, heal_cost = -8 }
+
+[[cards]]
+id = "hot_compress"
+rarity = "common"
+title = "热敷包"
+description = "每关开场得 120 盾，治疗弹少耗 10 体力。"
+school = "heal"
+effects = { shield = 120, heal_cost = -10 }
+
+[[cards]]
+id = "second_skin"
+title = "再生甲"
+description = "治疗时给目标 200 盾，治疗弹少耗 20 体力。"
+school = "heal"
+major = true
+effects = { ward = 200, heal_cost = -20 }

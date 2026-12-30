@@ -399,6 +399,8 @@ mod tests {
             let cap = g.units[seats].value("damage_cap") as i32;
             let shield = g.units[seats].value("harden_shield") as i32;
             let pulse = g.units[seats].next_value;
+            let targets = g.units[..seats].iter().map(Unit::feet).collect::<Vec<_>>();
+            assert_eq!(g.units[seats].shadows, targets);
             assert_eq!(cap, [450, 720, 900][seats - 1]);
             assert_eq!(shield, [180, 300, 400][seats - 1]);
             for u in &mut g.units[..seats] {
@@ -408,6 +410,11 @@ mod tests {
             }
             activate(&mut g, "heartbeat");
             assert!(g.units[..seats].iter().all(|u| u.hp == 3000 - pulse));
+            assert_eq!(g.units[seats].shadows.len(), 1);
+            assert_eq!(
+                g.events.iter().filter(|e| e["kind"] == "damage" && e["warned"] == true).count(),
+                seats
+            );
             let spike = g.units[seats].next_value;
             if seats > 1 {
                 g.units[1].x += 1.49;
@@ -432,6 +439,8 @@ mod tests {
             activate(&mut g, "harden");
             assert_eq!(g.units[seats].shield, shield);
             assert_eq!(g.units[seats].next_move, "heartbeat");
+            let targets = g.units[..seats].iter().map(Unit::feet).collect::<Vec<_>>();
+            assert_eq!(g.units[seats].shadows, targets);
             assert!(
                 g.events
                     .iter()
