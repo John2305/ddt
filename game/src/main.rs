@@ -13,6 +13,7 @@ mod land;
 mod language;
 use language::Language;
 mod lens;
+mod pad;
 pub mod props;
 mod scene;
 mod scenery;
@@ -71,6 +72,8 @@ struct Hud {
     journal: bool,
     journal_page: usize,
     hand: usize,
+    tool: usize,
+    pad: bool,
     seed: u64,
     tribute: f64,
     speed: u32,
@@ -113,6 +116,8 @@ impl Hud {
             journal: false,
             journal_page: 0,
             hand: 0,
+            tool: 0,
+            pad: false,
             seed: 0,
             tribute: 0.,
             speed: 1,
@@ -134,7 +139,12 @@ impl Hud {
         if self.replay {
             c.word("replay")
         } else if self.controllers[seat].is_empty() {
-            c.word("keyboard")
+            c.local_player(
+                self.controllers[..seat]
+                    .iter()
+                    .filter(|s| s.is_empty())
+                    .count(),
+            )
         } else {
             c.word(&self.controllers[seat])
         }
@@ -157,6 +167,7 @@ impl Hud {
         self.landed = 0.;
         self.card = 0;
         self.hand = 0;
+        self.tool = 0;
         self.limit_angle(g);
     }
     fn limit_angle(&mut self, g: &Game) {
@@ -186,6 +197,7 @@ impl Mode {
     }
 }
 struct Client {
+    pads: pad::Pads,
     menu: Menu,
     pointer: Pointer,
     report: Report,
@@ -252,6 +264,7 @@ impl Client {
     }
     fn new(r: &Rules) -> Self {
         Self {
+            pads: pad::Pads::default(),
             menu: Menu::new(r),
             pointer: Pointer::default(),
             report: Report::default(),
@@ -324,6 +337,7 @@ fn update(
     mouse: Res<AccumulatedMouseMotion>,
     scroll: Res<AccumulatedMouseScroll>,
     mut windows: Query<&mut Window>,
+    mut reader: bevy::prelude::Local<pad::Reader>,
     opening: Option<Res<scene::Opening>>,
     mut quality: bevy::prelude::ResMut<scene::Quality>,
     mut exit: bevy::prelude::MessageWriter<bevy::app::AppExit>,
@@ -335,6 +349,7 @@ fn update(
     let mut scale = 1.;
     if let Some(mut window) = windows.iter_mut().next() {
         if !window.focused {
+            client.pads.blur();
             client.h.charge = None;
             client.h.keys = Default::default();
             if client
@@ -350,6 +365,7 @@ fn update(
             client.pointer = Pointer::default();
             return;
         }
+        client.pads.ports = reader.read(time.delta_secs_f64());
         let screen = Vec2::new(window.width(), window.height()).max(Vec2::ONE);
         scale = screen.x / W as f32;
         let at = window

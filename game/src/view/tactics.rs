@@ -211,7 +211,7 @@ fn jungle(c: &Canvas, g: &Game, h: &Hud, p: Option<&Playback>) -> Option<Hint> {
                 urgent = true;
                 icon = "item/ice".into();
                 head = c.word("light_ready");
-                c.word("ice_stop").replace("{0}", &h.bindings.key(11))
+                c.word("ice_stop").replace("{0}", &h.key(11))
             } else {
                 c.word(match skill {
                     "summon" => "buds",

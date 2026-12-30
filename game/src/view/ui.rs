@@ -1,6 +1,7 @@
 //! Shared controls. Hit regions use the same logical coordinates as the art.
 use super::*;
 mod duel;
+mod gamepad;
 mod results;
 mod settings;
 mod trip;
@@ -78,6 +79,7 @@ pub(super) fn menu(c: &mut Canvas, m: &Menu, clock: f32) {
         Page::Curses => trip::curses(c, m),
         Page::Seats => seats(c, m),
         Page::Settings => settings::page(c, m),
+        Page::Keys if c.pads.active && m.binding.is_none() => gamepad::diagram(c),
         Page::Keys => settings::bindings(c, m),
         Page::Help => settings::guide(c, m),
         Page::Archive => results::archive(c, m),
@@ -141,7 +143,14 @@ fn title(c: &mut Canvas, m: &Menu, clock: f32) {
             &c.word(text),
         );
     }
-    c.round(68, 642, 334, 42, 20, 0x142029);
+    c.round(
+        68,
+        642,
+        334,
+        42,
+        20,
+        if c.pads.active { 0x103c40 } else { 0x142029 },
+    );
     c.centered(235, 651, 309, 16, 0xcde0cf, &c.word("title_keys"));
 }
 fn atlas(c: &mut Canvas, m: &Menu) {
@@ -318,7 +327,7 @@ fn seats(c: &mut Canvas, m: &Menu) {
         let ai = if empty {
             c.word("empty")
         } else if m.slots[i] == 0 {
-            c.word("keyboard")
+            c.local_player(m.slots[..i].iter().filter(|&&s| s == 0).count())
         } else {
             c.word(&m.bots[m.slots[i] - 1].name)
         };
@@ -377,5 +386,17 @@ fn seats(c: &mut Canvas, m: &Menu) {
         62,
         if watch { "watch_game" } else { "start" },
     );
-    footer(c, if m.duel { "arena_hint" } else { "seats_hint" });
+    let joined = c.pads.active
+        && c.pads.connected == [true; 2]
+        && m.slots[..m.places()].iter().filter(|&&s| s == 0).count() >= 2;
+    footer(
+        c,
+        if joined {
+            "pad_joined"
+        } else if m.duel {
+            "arena_hint"
+        } else {
+            "seats_hint"
+        },
+    );
 }

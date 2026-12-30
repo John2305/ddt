@@ -78,7 +78,7 @@ wherever they go.
 
 ## Running it (Windows)
 
-Download `DDT-v0.4.0-windows.zip` from the [Releases page](../../releases), unzip it and double-click `ddt-game.exe`. On
+Download `DDT-v0.5.0-windows.zip` from the [Releases page](../../releases), unzip it and double-click `ddt-game.exe`. On
 the title choose Adventures, take a dungeon, then Pick a Team and Start. The first seat is you, the other two are computer
 players. The very first stage may take up to ten seconds to begin, while Windows looks at the new files.
 
@@ -112,6 +112,10 @@ target/release/ddt-game.exe
 - The closer a shell lands, the more it hurts. It digs a crater either way, and whoever loses the ground falls.
 - When you are down you float on as a ghost and can carry boxes to the living.
 - The language and all keys can be changed under Settings, and menus also work with the mouse.
+- Gamepads work too, two at once: point the right stick where you want to shoot, hold RT and let go to fire, LB and RB choose
+  an item and X takes it. The second player joins with Start. All buttons are shown under Settings, Gamepad Controls.
+
+![The buttons of a gamepad](docs/images/gamepad.jpg)
 
 The numbers are in [config/rules.toml](config/rules.toml), every monster and every dungeon is a file of its own in
 [config](config).

@@ -102,8 +102,8 @@ pub(super) fn hint(c: &Canvas, g: &Game, h: &Hud) -> String {
     if h.plane {
         return c
             .word("plane_ready")
-            .replace("{0}", &h.bindings.key(4))
-            .replace("{1}", &h.bindings.key(5));
+            .replace("{0}", &h.key(4))
+            .replace("{1}", &h.key(5));
     }
     let mut key = if v["kind"] == "escape" {
         "xp_escape_guide"
@@ -119,7 +119,7 @@ pub(super) fn hint(c: &Canvas, g: &Game, h: &Hud) -> String {
     if v["cage"].is_null() && g.dark() && g.actor().status("trapped") > 0 {
         key = "xp_guide";
     }
-    let keycap = h.bindings.key(if key == "xp_guide" { 18 } else { 17 });
+    let keycap = h.key(if key == "xp_guide" { 18 } else { 17 });
     let normal = c.word(key).replace("{0}", &keycap);
     if let Some((heading, body)) = variant(c, &v) {
         return format!("{heading}  ·  {body}");
@@ -426,14 +426,14 @@ pub(super) fn notice(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>)
         } else {
             "enemy_eclipse"
         });
-        desc = c.word(flare_guide(&v)).replace("{0}", &h.bindings.key(17));
+        desc = c.word(flare_guide(&v)).replace("{0}", &h.key(17));
         color = GOLD;
     } else if let Some((head, body)) = variant(c, &v) {
         heading = head;
         desc = body;
         color = GOLD;
     } else if g.dark() {
-        desc = c.word(flare_guide(&v)).replace("{0}", &h.bindings.key(17));
+        desc = c.word(flare_guide(&v)).replace("{0}", &h.key(17));
     } else if v["strata"]["deep"] == true || g.stage == 0 {
         desc = hint(c, g, h);
     }
@@ -564,7 +564,7 @@ pub(super) fn belt(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>) {
             (488, y)
         };
         c.round(x, y, 217, 39, 11, if h.flare { 0x8a511e } else { NIGHT });
-        let w = c.key(x + 9, y + 6, &h.bindings.key(17));
+        let w = c.key(x + 9, y + 6, &h.key(17));
         let mut title = c.word("xp_flare");
         if !ready && g.actor().human() {
             let state = if v["flared"] == true {
@@ -614,7 +614,7 @@ pub(super) fn belt(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>) {
     ] {
         let wide = if key == 18 { 173 } else { 202 };
         c.round(x, y, wide, 39, 12, if on { 0x75451b } else { NIGHT });
-        let w = c.key(x + 11, y + 6, &h.bindings.key(key));
+        let w = c.key(x + 11, y + 6, &h.key(key));
         c.words_fit(
             x + 21 + w,
             y + 8,
@@ -706,7 +706,7 @@ pub(super) fn wave_panel(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playba
             &c.word(["xp_prompt", "xp_move", "xp_strike", "xp_after"][ix]),
         );
     }
-    c.key(1177, 627, &h.bindings.key(6));
+    c.key(1177, 627, &h.key(6));
     c.zone(1168, 600, 75, 84, Hit::Key(KeyCode::KeyP));
     true
 }

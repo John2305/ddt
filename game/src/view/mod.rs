@@ -72,6 +72,7 @@ struct Mark {
     rot: i32,
 }
 pub struct Canvas {
+    pub pads: pad::Hints,
     pub hot: Vec<([i32; 4], Hit)>,
     marks: Vec<Mark>,
     pub(crate) layer: Layer,
@@ -88,6 +89,7 @@ pub struct Canvas {
 impl Canvas {
     pub fn new() -> Self {
         Self {
+            pads: default(),
             hot: vec![],
             marks: vec![],
             layer: default(),
@@ -132,7 +134,20 @@ impl Canvas {
             .cloned()
             .unwrap_or_else(|| original.to_owned())
     }
+    pub fn local_player(&self, rank: usize) -> String {
+        if self.pads.connected.get(rank) == Some(&true) {
+            self.word("pad_player")
+                .replace("{0}", &(rank + 1).to_string())
+        } else {
+            self.word("keyboard")
+        }
+    }
     pub fn word(&self, id: &str) -> String {
+        if self.pads.active
+            && let Some(s) = self.words.get(&format!("pad_tip_{id}"))
+        {
+            return s.clone();
+        }
         self.words.get(id).cloned().unwrap_or_else(|| id.into())
     }
     pub fn fill(&mut self, x: i32, y: i32, w: i32, h: i32, ink: u32) {
@@ -400,7 +415,7 @@ impl Canvas {
             self.fill(0, 0, W, H, 0x08121c);
             self.center(640, 337, 26, 0xffebbc, &self.word("xp_tribute"));
             self.panel("slot", 1020, 642, 222, 46);
-            self.key(1034, 653, "Enter");
+            self.key(1034, 653, if self.pads.active { "A" } else { "Enter" });
             self.centered(1162, 653, 134, 16, LIGHT, &self.word("xp_summary"));
             self.zone(0, 0, W, H, Hit::Key(KeyCode::Enter));
         } else if g.data.expedition.is_some() && h.journal {

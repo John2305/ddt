@@ -29,6 +29,16 @@ fn inspect(c: &mut Canvas, scene: &str, errors: &mut BTreeSet<String>) {
 
 #[test]
 fn catalogs_fit_the_real_menus_cards_encounters_and_ruler() {
+    inspect_catalogs(false);
+}
+
+#[test]
+fn pad_prompts_fit_all_languages_and_follow_the_same_placeholders() {
+    inspect_catalogs(true);
+    inspect_trip(true);
+}
+
+fn inspect_catalogs(pad: bool) {
     let _ = crate::tests::duel();
     let mut client = Client::load_front();
     client.menu.load_arenas().unwrap();
@@ -38,6 +48,23 @@ fn catalogs_fit_the_real_menus_cards_encounters_and_ruler() {
     for lang in Language::ALL {
         m.prefs.language = lang;
         c.change_language(lang);
+        c.pads.active = pad;
+        c.pads.connected = [pad; 2];
+        if pad {
+            for (key, value) in &c.words {
+                if let Some(base) = key.strip_prefix("pad_tip_") {
+                    let original = &c.words[base];
+                    for i in ["{0}", "{1}", "{2}"] {
+                        assert_eq!(
+                            original.matches(i).count(),
+                            value.matches(i).count(),
+                            "{base}"
+                        );
+                    }
+                    assert_eq!(c.word(base), *value);
+                }
+            }
+        }
         for page in [
             Page::Title,
             Page::Settings,
@@ -72,6 +99,7 @@ fn catalogs_fit_the_real_menus_cards_encounters_and_ruler() {
                     g.reload(data.clone());
                 }
                 let mut h = Hud::new(g.r(), 20);
+                h.pad = pad;
                 h.reset(&g);
                 let mut offer = cards::Offer::default();
                 offer.draw(c, &g, &h, 1.);
@@ -107,7 +135,62 @@ fn catalogs_fit_the_real_menus_cards_encounters_and_ruler() {
 }
 
 #[test]
+fn second_player_join_and_keyboard_takeover_update_the_visible_controls() {
+    let g = crate::tests::duel();
+    let mut c = Canvas::new();
+    let mut m = Menu::new(g.r());
+    m.load_arenas().unwrap();
+    m.duel = true;
+    m.open(Page::Seats, 7);
+    m.slots[..2].fill(0);
+    let mut errors = BTreeSet::new();
+    for language in Language::ALL {
+        c.change_language(language);
+        c.pads.active = true;
+        c.pads.connected = [true; 2];
+        c.menu(&m, 0.);
+        assert!(
+            c.marks
+                .iter()
+                .any(|label| label.text.as_ref() == Some(&c.word("pad_joined")))
+        );
+        inspect(&mut c, "second pad joined", &mut errors);
+        c.pads.active = false;
+        c.pads.lost = Some(0);
+        let mut h = Hud::new(g.r(), 20);
+        h.paused = true;
+        for (connected, ready, key) in [
+            (false, false, "pad_lost"),
+            (true, false, "pad_neutral"),
+            (true, true, "pad_ready"),
+        ] {
+            c.pads.connected[0] = connected;
+            c.pads.ready[0] = ready;
+            c.battle(&g, &h, None, 1. / 60., 0.);
+            let message = c.word(key).replace("{0}", "1");
+            assert!(
+                c.marks
+                    .iter()
+                    .any(|label| label.text.as_ref() == Some(&message))
+            );
+            assert!(
+                c.marks
+                    .iter()
+                    .any(|label| label.text.as_ref() == Some(&c.word("pause_hint")))
+            );
+            inspect(&mut c, key, &mut errors);
+        }
+        c.pads.lost = None;
+    }
+    assert!(errors.is_empty(), "{errors:?}");
+}
+
+#[test]
 fn expedition_departure_risk_table_drafts_inventory_and_result_fit_in_all_languages() {
+    inspect_trip(false);
+}
+
+fn inspect_trip(pad: bool) {
     let _ = crate::tests::duel();
     let mut client = Client::load_front();
     let (c, m) = (&mut client.canvas, &mut client.menu);
@@ -117,6 +200,8 @@ fn expedition_departure_risk_table_drafts_inventory_and_result_fit_in_all_langua
     for lang in Language::ALL {
         m.prefs.language = lang;
         c.change_language(lang);
+        c.pads.active = pad;
+        c.pads.connected = [pad; 2];
         for i in 0..=m.trip.curses.len() {
             m.open(Page::Curses, i);
             if let Some((key, _)) = m.trip.curses.get(i) {
@@ -137,6 +222,7 @@ fn expedition_departure_risk_table_drafts_inventory_and_result_fit_in_all_langua
             inspect(c, "team", &mut errors);
             let mut g = Game::new(m.trip.draw(17230).unwrap(), false, 3, 17230);
             let mut h = Hud::new(g.r(), 0);
+            h.pad = pad;
             h.seed = u64::MAX;
             crate::expedition::invalidate();
             for _ in 0..12 {

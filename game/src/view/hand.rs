@@ -183,7 +183,7 @@ pub(super) fn draw(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, c
             jokers::panel(c, g, boss, false, crossing);
             jokers::target(c, g, boss, clock);
         } else if deck["remaining"].is_array() {
-            table::compact(c, deck, &h.bindings.key(7));
+            table::compact(c, deck, &h.key(7));
         }
     }
     c.layer = previous;

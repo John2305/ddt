@@ -647,10 +647,16 @@ impl Client {
         } else if front && scroll.abs() > 0.1 {
             keys.press(if scroll > 0. { ArrowUp } else { ArrowDown });
         }
+        let desktop = raw.get_just_pressed().next().is_some()
+            || pointer.click
+            || scroll.abs() > 0.1
+            || delta.length_squared() > 2.;
+        self.pad_input(&mut keys, desktop, dt);
         let result = self.tick(&keys, pointer.held && hit.is_none(), delta, scroll, dt);
         // Input can finish a turn or hand the cards to a different seat.
         self.h.watching = self.mode.as_ref().is_some_and(|m| !m.human());
         self.menu.prefs.apply(&mut self.h, &mut self.canvas);
+        self.sync_pad_hints();
         result
     }
 }

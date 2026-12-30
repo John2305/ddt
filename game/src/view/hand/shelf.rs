@@ -89,15 +89,7 @@ fn discard(c: &mut Canvas, v: &Value, h: &Hud, local: bool, x: i32, y: i32, sele
     let count = list(&v["cards"]).len();
     let title = word(c, "discard").replace("{0}", &n.to_string());
     if local {
-        key_button(
-            c,
-            x,
-            y + 6,
-            &h.bindings.key(20),
-            &title,
-            WARN,
-            KeyCode::KeyH,
-        );
+        key_button(c, x, y + 6, &h.key(20), &title, WARN, KeyCode::KeyH);
         if count > VISIBLE {
             let marker = format!("{} / {count}", selected + 1);
             c.centered(x + 78, y + 36, 86, 15, BONE, &marker);
@@ -110,7 +102,7 @@ fn discard(c: &mut Canvas, v: &Value, h: &Hud, local: bool, x: i32, y: i32, sele
                 c.zone(x + dx, y + 34, 33, 25, Hit::Key(key));
             }
         } else {
-            let arrows = format!("{}  {}", h.bindings.key(0), h.bindings.key(1));
+            let arrows = format!("{}  {}", h.key(0), h.key(1));
             let hint = word(c, "choose").replace("{0}", &arrows);
             c.centered(x + 78, y + 36, BUTTON, 14, BONE, &hint);
         }
@@ -170,14 +162,14 @@ pub(super) fn overflow(c: &mut Canvas, v: &Value, h: &Hud) {
         c.zone(at, 600, 41, 87, Hit::Key(code));
     }
     c.fill(798, 601, 1, 87, EDGE);
-    let hkey = h.bindings.key(20);
+    let hkey = h.key(20);
     let title = word(c, "discard").replace("{0}", &number(&v["discard"]).to_string());
     key_button(c, 820, 598, &hkey, &title, WARN, KeyCode::KeyH);
     if let Some(card) = cards.get(selected).and_then(Card::read) {
         let label = format!("{}  ·  {} / {}", card.name(c), selected + 1, cards.len());
         c.centered(1110, 599, 245, 17, BRASS, &label);
     }
-    let arrows = format!("{}  {}", h.bindings.key(0), h.bindings.key(1));
+    let arrows = format!("{}  {}", h.key(0), h.key(1));
     let hint = word(c, "drop_hint")
         .replace("{0}", &arrows)
         .replace("{1}", &hkey);
@@ -229,7 +221,7 @@ fn controls(c: &mut Canvas, v: &Value, h: &Hud, local: bool, x: i32, y: i32, sel
     } else if !ready.is_empty() {
         let kind = pattern(c, ready);
         if local {
-            let key = h.bindings.key(20);
+            let key = h.key(20);
             let label = word(c, "play").replace("{0}", &kind);
             let room = BUTTON - (c.width(&key, 14) + 12).clamp(24, 56) - 6;
             let caption = if c.width(&label, 12) <= room {
@@ -249,7 +241,7 @@ fn controls(c: &mut Canvas, v: &Value, h: &Hud, local: bool, x: i32, y: i32, sel
             .replace("{1}", &number(&v["limit"]).max(1).to_string());
         c.centered(x + 78, y + 7, BUTTON, 17, BONE, &caption);
         if local && !h.ruler && v["paint"] == true && target.is_some() {
-            word(c, "focus").replace("{0}", &h.bindings.key(7))
+            word(c, "focus").replace("{0}", &h.key(7))
         } else {
             word(c, if count == 0 { "collect" } else { "pair_hint" })
         }
@@ -260,7 +252,7 @@ fn controls(c: &mut Canvas, v: &Value, h: &Hud, local: bool, x: i32, y: i32, sel
         && let Some(s) = target
     {
         let next = preview(c, v, selected, "play_after_paint");
-        let key = &h.bindings.key(21);
+        let key = &h.key(21);
         if h.ruler {
             let release = word(c, "release").replace("{0}", key);
             c.centered(x + 78, y + 63, BUTTON, 14, BRASS, &release);
@@ -288,11 +280,11 @@ fn ruler_note(c: &mut Canvas, v: &Value, h: &Hud, local: bool, x: i32, y: i32, s
     panel(c, x, y + 100, 390, 63);
     let dropping = number(&v["discard"]) > 0;
     let paint = !dropping && v["paint"] == true && suit(&v["paint_options"][selected]).is_some();
-    let arrows = format!("{}  {}", h.bindings.key(0), h.bindings.key(1));
+    let arrows = format!("{}  {}", h.key(0), h.key(1));
     let note = if local && dropping {
         word(c, "drop_hint")
             .replace("{0}", &arrows)
-            .replace("{1}", &h.bindings.key(20))
+            .replace("{1}", &h.key(20))
     } else if local && paint {
         word(c, "pick_hint").replace("{0}", &arrows)
     } else {

@@ -61,7 +61,7 @@ impl Interface {
                     }),
                 );
             }
-            let w = c.key(1144, 655, &h.bindings.key(6));
+            let w = c.key(1144, 655, &h.key(6));
             c.text(1149 + w, 655, 16, LIGHT, &c.word("skip"));
             c.zone(1128, 620, 150, 94, Hit::Key(KeyCode::KeyP));
             if h.paused {
@@ -530,13 +530,13 @@ fn weather(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f3
             }),
         );
     }
-    let w = c.key(1108, 47, &h.bindings.key(7));
+    let w = c.key(1108, 47, &h.key(7));
     if w <= 52 {
         c.words_fit(1114 + w, 48, 85 - w, 14, 0xffedac, &c.word("hints"));
     }
     c.zone(1099, 44, 96, 33, Hit::Key(KeyCode::Tab));
     c.zone(1195, 44, 64, 33, Hit::Key(KeyCode::Escape));
-    c.key(1202, 47, "Esc");
+    c.key(1202, 47, if h.pad { "Start" } else { "Esc" });
 }
 
 fn bar(c: &mut Canvas, x: i32, y: i32, w: i32, h: i32, fill: f64, col: Ink) {
@@ -683,7 +683,7 @@ fn directions(c: &mut Canvas, h: &Hud, x: i32, y: i32) {
     for i in 0..4 {
         let left = x + 40 * i as i32;
         c.panel("key", left, y, 37, 31);
-        c.centered(left + 18, y + 4, 31, 16, 0x43251f, &h.bindings.key(i));
+        c.centered(left + 18, y + 4, 31, 16, 0x43251f, &h.key(i));
         c.zone(left, y - 4, 40, 39, Hit::Hold(front::DEFAULTS[i]));
     }
 }
@@ -935,8 +935,9 @@ fn power(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32)
             } else {
                 c.word("auto")
             };
-            c.words_fit(x, 669, 220, 15, CREAM, &format!("{s}   ·   1 / 2 / 4 ×"));
-            let width = c.key(x + 223, 666, &h.bindings.key(6));
+            let rate = if h.pad { "LB / RB ×" } else { "1 / 2 / 4 ×" };
+            c.words_fit(x, 669, 220, 15, CREAM, &format!("{s}   ·   {rate}"));
+            let width = c.key(x + 223, 666, &h.key(6));
             c.words_fit(
                 x + 229 + width,
                 669,
@@ -954,11 +955,58 @@ fn power(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32)
                 16,
                 CREAM,
                 &format!(
-                    "{}   1 / 2 / 4 ×     ·     Esc  {}",
+                    "{}   {}  {}",
                     c.word("auto"),
+                    if h.pad {
+                        "LB / RB ×   ·   Start"
+                    } else {
+                        "1 / 2 / 4 ×     ·     Esc"
+                    },
                     c.word("pause_action")
                 ),
             );
+        }
+    } else if h.pad {
+        let note = if h.flare {
+            c.word("xp_flare_aim")
+        } else if h.plane {
+            c.word("plane_tip").replace("{0}", "RT")
+        } else if active {
+            c.word("pad_launch")
+        } else {
+            c.word("pad_rail")
+        };
+        let space = if active || h.flare || h.plane {
+            226
+        } else {
+            159
+        };
+        c.centered(x + space / 2, 669, space, 15, CREAM, &note);
+        if space == 159 {
+            c.round(x + 164, 665, 91, 30, 8, 0x75451b);
+            c.centered(
+                x + 209,
+                669,
+                85,
+                15,
+                GOLD,
+                &format!("RT {}", c.word("xp_charge_button")),
+            );
+        }
+        let label = c.word(if active { "pad_cancel_fire" } else { "skip" });
+        c.centered(
+            x + (if space == 159 { 296 } else { 281 }),
+            669,
+            if space == 159 { 70 } else { 100 },
+            15,
+            LIGHT,
+            &format!("B {label}"),
+        );
+        if manual {
+            c.zone(x + 162, 661, 94, 40, Hit::Hold(KeyCode::Space));
+            if !active {
+                c.zone(x + 260, 661, 70, 40, Hit::Key(KeyCode::KeyP));
+            }
         }
     } else if manual {
         directions(c, h, x, 665);
@@ -982,7 +1030,7 @@ fn power(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32)
             104,
             15,
             CREAM,
-            &format!("{} {}", h.bindings.key(4), c.word("xp_charge_button")),
+            &format!("{} {}", h.key(4), c.word("xp_charge_button")),
         );
         c.zone(x + 162, 661, 114, 40, Hit::Hold(KeyCode::Space));
         c.round(x + 280, 665, 52, 31, 8, 0x38241f);
@@ -992,7 +1040,7 @@ fn power(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32)
             48,
             14,
             LIGHT,
-            &format!("{} {}", h.bindings.key(6), c.word("skip")),
+            &format!("{} {}", h.key(6), c.word("skip")),
         );
         c.zone(x + 278, 661, 57, 40, Hit::Key(KeyCode::KeyP));
     } else if h.flare {
@@ -1005,8 +1053,8 @@ fn power(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32)
             16,
             0xafe6fc,
             &c.word(if active { "plane_tip" } else { "plane_ready" })
-                .replace("{0}", &h.bindings.key(4))
-                .replace("{1}", &h.bindings.key(5)),
+                .replace("{0}", &h.key(4))
+                .replace("{1}", &h.key(5)),
         );
     } else if h.landed > 0. {
         c.words_fit(
@@ -1015,7 +1063,7 @@ fn power(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32)
             w,
             16,
             0xb6f7c0,
-            &c.word("plane_landed").replace("{0}", &h.bindings.key(4)),
+            &c.word("plane_landed").replace("{0}", &h.key(4)),
         );
     } else {
         for (i, dx, w, label) in [
@@ -1024,9 +1072,9 @@ fn power(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32)
             (4, 184, 148, "fire_hold"),
         ] {
             let key = if i == 4 {
-                h.bindings.key(i)
+                h.key(i)
             } else {
-                format!("{} {}", h.bindings.key(i), h.bindings.key(i + 1))
+                format!("{} {}", h.key(i), h.key(i + 1))
             };
             let width = (c.width(&key, 14) + 12).clamp(23, w - 37);
             c.panel("key", x + dx, 668, width, 24);
@@ -1110,6 +1158,10 @@ fn inventory(c: &mut Canvas, g: &Game, h: &Hud, wait: bool) {
         let plane = i == 5;
         let n = a.count(id);
         let selected = if plane { h.plane } else { n > 0 };
+        let focus = h.pad && !wait && h.tool == i;
+        if focus {
+            c.round(x - 2, 590, 88, 110, 11, 0x89f7e7);
+        }
         let available = !wait
             && if plane {
                 !g.plane_locked()
@@ -1150,7 +1202,17 @@ fn inventory(c: &mut Canvas, g: &Game, h: &Hud, wait: bool) {
             },
             255,
         );
-        let val = h.bindings.key(if plane { 5 } else { 8 + i });
+        let val = if !h.pad {
+            h.key(if plane { 5 } else { 8 + i })
+        } else if focus {
+            "X".into()
+        } else if i == control::cycle(h.tool, -1, 6) {
+            "LB".into()
+        } else if i == control::cycle(h.tool, 1, 6) {
+            "RB".into()
+        } else {
+            String::new()
+        };
         if !wait {
             c.zone(
                 x,
@@ -1160,10 +1222,23 @@ fn inventory(c: &mut Canvas, g: &Game, h: &Hud, wait: bool) {
                 Hit::Key(front::DEFAULTS[if plane { 5 } else { 8 + i }]),
             );
         }
-        if !wait {
-            let width = (c.width(&val, 14) + 10).clamp(23, if n > 0 || plane { 34 } else { 75 });
-            c.panel("key", x + 3, 596, width, 24);
-            c.words_fit(x + 8, 597, width - 8, 14, 0x43251f, &val);
+        if !wait && !val.is_empty() {
+            let width = (c.width(&val, 14) + 10).clamp(
+                23,
+                if n > 0 {
+                    25
+                } else if plane {
+                    34
+                } else {
+                    75
+                },
+            );
+            if focus {
+                c.round(x + 3, 596, width, 24, 6, 0x8ee5ff);
+            } else {
+                c.panel("key", x + 3, 596, width, 24);
+            }
+            c.centered(x + 3 + width / 2, 597, width - 4, 14, 0x43251f, &val);
         }
         if n > 0 {
             c.round(x + 29, 595, 52, 21, 10, GOLD);
@@ -1378,7 +1453,7 @@ fn deck(c: &mut Canvas, g: &Game, h: &Hud, play: Option<&Playback>, clock: f32) 
             directions(c, h, 972, 602);
         }
         c.words_fit(355, 646, 787, 18, CREAM, &desc);
-        c.key(1187, 610, &h.bindings.key(6));
+        c.key(1187, 610, &h.key(6));
         c.zone(1175, 600, 76, 82, Hit::Key(KeyCode::KeyP));
         c.center(1206, 649, 16, LIGHT, &c.word("skip"));
     }
@@ -1389,6 +1464,18 @@ fn pause(c: &mut Canvas, g: &Game, h: &Hud) {
     c.layer = Layer::Overlay;
     c.hot.clear();
     c.dim(142);
+    if let Some(i) = c.pads.lost {
+        let label = if !c.pads.connected[i] {
+            "pad_lost"
+        } else if c.pads.ready[i] {
+            "pad_ready"
+        } else {
+            "pad_neutral"
+        };
+        let text = c.word(label).replace("{0}", &(i + 1).to_string());
+        c.round(251, 92, 778, 45, 15, 0x1e3038);
+        c.centered(W / 2, 101, 740, 19, GOLD, &text);
+    }
     c.panel("slate", 439, 181, 402, 358);
     c.panel("wood", 532, 160, 216, 67);
     c.center(W / 2, 175, 26, CREAM, &c.word("paused"));

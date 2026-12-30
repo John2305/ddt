@@ -61,6 +61,32 @@ The results panel lists each controller and reads damage, healing and downs from
 
 For inspection, the `tour` scene navigates from the title to a game using keyboard input. `mouse` follows screen-space hit targets without a system cursor. `preferences` exercises control assignment, camera options, the three quality modes and help. `result --replay replays/dungeon-57.json` accepts a local tape, advances it to the score page and selects the best shot. Each scene takes the same capture arguments as a battle. Captures use separate in-memory preferences unless you explicitly request `--save` on a supported walkthrough.
 
+## Windows gamepads
+
+The focused game window reads up to two XInput controllers. Open **Settings → Gamepad Controls** with a pad to see the diagram. Use a key or move the mouse to restore the desktop prompts and keyboard binding editor. The two layouts are independent.
+
+In the team lobby, press Start on pad 1 to take the first seat or Start on pad 2 to make both seats local. Pads follow the first two human players in order, skipping bots and empty seats. For a keyboard and pad duel, set the second seat to a human and leave the second pad disconnected. The keyboard and mouse can operate any local turn. A third human can use the keyboard.
+
+| Control | Action |
+| --- | --- |
+| D-pad or left stick, A, B | Browse menus, confirm, go back |
+| Right stick | Point toward the target to choose a side and elevation. Release to keep the angle. |
+| Left stick | Move horizontally or fine-tune the angle vertically. A smaller tilt adjusts more slowly. |
+| D-pad up or down | Tap to change elevation by one degree |
+| RT | Hold to charge, release to fire. Press B while charging to cancel. |
+| LB / RB, then X | Highlight an item or the plane and use it. Another press can stack an item. |
+| LT | Hold for the ruler and unit information |
+| B, Start | Skip a turn or animation, pause or resume |
+| LB / RB during playback | Change speed |
+| View, left or right | Hold View for the expedition journal and move between pages |
+| Y, L3 | Select a flare when available, hold the left stick button to speed up an expedition |
+| A, LT + X | Play a hand or confirm a mandatory discard. Hold LT, pick a card with left or right and press X to change its suit. |
+| Hold R3 and press A / X / Y / B | Signal for help, attack, crate or wait |
+
+Disconnecting an assigned pad pauses a live match and clears any pending charge. Continue with the keyboard or reconnect, center both sticks and release all buttons before resuming. The other pad keeps its player number. Input devices stay out of replay data.
+
+For silent inspection, use `--film pads --switch --frames 2250 --until-result --raw` for a two-pad match with a disconnect, a keyboard adjustment and a mouse hold. Use `--film pads --solo --frames 2400 --until-result --raw` to face Basic or `--film pads --guide --frames 527 --raw` for the controls and help pages. These scenes feed virtual samples to the client at 60 Hz. They use the real menus and game rules. Example shots use a separate simulation to choose the aim and hold duration. The checks cover input handling and presentation. Physical controllers and their drivers still need a hands-on check.
+
 ## Languages
 
 On first launch the game uses the Windows display language, with English as the fallback for unsupported languages. On other systems it checks the locale. In **Settings → Language**, click the arrows, press Left or Right, or press Enter. The current screen updates immediately. The selection is stored with the existing controls, levels and scores in `ddt.local.json`. Older settings keep those values and start in the system language. The client preserves unknown fields from the settings file. Unreadable settings are left untouched for that session. Completed games can still save replays.

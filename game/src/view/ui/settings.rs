@@ -136,10 +136,22 @@ pub(super) fn guide(c: &mut Canvas, m: &Menu) {
             DARK,
             &format!("{}   {}", i + 1, c.word(id)),
         );
-        let keys = (*a..=*b2)
-            .map(|j| b.key(j))
-            .collect::<Vec<_>>()
-            .join(if i == 3 { "   " } else { "  /  " });
+        let keys = if c.pads.active {
+            [
+                "L ← →",
+                "R   /   L ↑ ↓",
+                "RT",
+                "LB / RB  +  X",
+                "LB / RB  +  X",
+                "LT",
+            ][i]
+                .to_owned()
+        } else {
+            (*a..=*b2)
+                .map(|j| b.key(j))
+                .collect::<Vec<_>>()
+                .join(if i == 3 { "   " } else { "  /  " })
+        };
         c.round(x + 118, y + 59, 183, 34, 8, 0x21383a);
         centered(c, x + 209, y + 64, 168, 16, GOLD, &keys);
         let line = c.word(text).replace("{0}", &keys);
@@ -149,7 +161,14 @@ pub(super) fn guide(c: &mut Canvas, m: &Menu) {
         }
     }
     let chat = (13..17)
-        .map(|i| format!("{}  {}", b.key(i), c.word(front::COMMANDS[i])))
+        .map(|i| {
+            let key = if c.pads.active {
+                ["R3+A", "R3+X", "R3+Y", "R3+B"][i - 13].to_owned()
+            } else {
+                b.key(i)
+            };
+            format!("{key}  {}", c.word(front::COMMANDS[i]))
+        })
         .collect::<Vec<_>>()
         .join("      ");
     centered(

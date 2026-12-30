@@ -54,7 +54,7 @@ pub(super) fn hint(c: &Canvas, g: &Game, h: &Hud, p: Option<&Playback>) -> Optio
                     g.map().limit
                 );
                 let body = if hurt {
-                    c.word("repair").replace("{0}", &h.bindings.key(12))
+                    c.word("repair").replace("{0}", &h.key(12))
                 } else {
                     c.word("clear_road")
                 };
@@ -98,7 +98,7 @@ pub(super) fn hint(c: &Canvas, g: &Game, h: &Hud, p: Option<&Playback>) -> Optio
                     u.status("heal_limit")
                 );
                 let body = if left > 0 {
-                    c.word("water").replace("{0}", &h.bindings.key(12))
+                    c.word("water").replace("{0}", &h.key(12))
                 } else {
                     c.word("saturated")
                 };
@@ -176,7 +176,7 @@ pub(super) fn hint(c: &Canvas, g: &Game, h: &Hud, p: Option<&Playback>) -> Optio
                     Some((
                         "item/ice".into(),
                         c.word("fire_soon"),
-                        c.word("fire_help").replace("{0}", &h.bindings.key(11)),
+                        c.word("fire_help").replace("{0}", &h.key(11)),
                         true,
                     ))
                 };

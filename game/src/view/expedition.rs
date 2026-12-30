@@ -236,7 +236,7 @@ pub(super) fn journal_button(c: &mut Canvas, h: &Hud, x: i32, y: i32, open: bool
     } else {
         c.localized("xp_journal_hold", &word(c, "hold"))
     }
-    .replace("{0}", &h.bindings.key(18));
+    .replace("{0}", &h.key(18));
     c.panel(if open { "active" } else { "slot" }, x, y, 376, 46);
     for page in [x + 18, x + 32] {
         c.round(page, y + 14, 13, 17, 2, PAPER);
@@ -257,15 +257,17 @@ fn footer(c: &mut Canvas, h: &Hud, hint: &str, journal_pages: Option<usize>) {
     match journal_pages {
         None => {
             c.panel("slot", 34, 662, 164, 46);
-            c.key(49, 673, "Esc");
+            c.key(49, 673, if h.pad { "Start" } else { "Esc" });
             c.centered(136, 672, 94, 17, PAPER, &c.word("pause_action"));
             c.zone(34, 662, 164, 46, Hit::Key(KeyCode::Escape));
             c.centered(525, 672, 614, 17, PAPER, hint);
         }
         Some(n) if n > 1 => {
-            c.round(45, 671, 20, 28, 10, MINT);
-            c.round(47, 673, 16, 24, 8, NIGHT);
-            c.round(53, 676, 4, 8, 2, MINT);
+            if !h.pad {
+                c.round(45, 671, 20, 28, 10, MINT);
+                c.round(47, 673, 16, 24, 8, NIGHT);
+                c.round(53, 676, 4, 8, 2, MINT);
+            }
             c.centered(164, 673, 174, 16, MINT, &c.word("xp_page_wheel"));
             c.fill(267, 670, 1, 29, 0x426175);
             c.centered(566, 672, 552, 17, PAPER, hint);
@@ -276,7 +278,7 @@ fn footer(c: &mut Canvas, h: &Hud, hint: &str, journal_pages: Option<usize>) {
 }
 
 fn arrows(h: &Hud) -> String {
-    format!("{}  {}", h.bindings.key(0), h.bindings.key(1))
+    format!("{}  {}", h.key(0), h.key(1))
 }
 
 pub(super) fn offer(c: &mut Canvas, g: &Game, h: &Hud, clock: f32) {

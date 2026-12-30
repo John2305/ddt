@@ -115,8 +115,12 @@ impl Offer {
             if !b.is_empty() {
                 c.centered(center, y + line + 21, width - 34, 17, 0x62422d, b);
             }
-            if local {
-                let key = h.bindings.key(8 + j.min(4));
+            if local && (!h.pad || h.card == j) {
+                let key = if h.pad {
+                    "A".into()
+                } else {
+                    h.key(8 + j.min(4))
+                };
                 c.key(center - (c.width(&key, 14) + 12).max(23) / 2, y + 248, &key);
             }
         }
@@ -141,10 +145,8 @@ impl Offer {
         }
         c.round(390, 640, 500, 41, 20, 0x13252b);
         let tip = if local {
-            c.word("boost_tip").replace(
-                "{0}",
-                &format!("{} {}", h.bindings.key(0), h.bindings.key(1)),
-            )
+            c.word("boost_tip")
+                .replace("{0}", &format!("{} {}", h.key(0), h.key(1)))
         } else if h.replay {
             c.word("replay_choice")
         } else {

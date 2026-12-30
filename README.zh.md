@@ -64,7 +64,7 @@ Windows 的语言。DDT 是暂时的名字。
 
 ## 怎么玩起来（Windows）
 
-到 [Releases](../../releases) 下载 `DDT-v0.4.0-windows.zip`，解压，双击 `ddt-game.exe`。标题里选「挑战副本」，挑一个，再点「选择队员」和
+到 [Releases](../../releases) 下载 `DDT-v0.5.0-windows.zip`，解压，双击 `ddt-game.exe`。标题里选「挑战副本」，挑一个，再点「选择队员」和
 「开始」。第一个位子是你，另外两个是电脑队友。头一次进关可能要等十秒左右，Windows 在检查新文件。
 
 自己编译：装好 [Rust](https://rustup.rs/) 1.100.1（MSVC 工具链），在仓库文件夹里用 PowerShell 运行：
@@ -95,6 +95,10 @@ target/release/ddt-game.exe
 - 炮弹落得越近越疼。打不打得中都会炸出坑，脚下空了就会掉下去。
 - 倒下以后变成鬼魂接着飘，可以把箱子带给活着的人。
 - 语言和所有的键都能在「游戏设置」里改，菜单也能用鼠标点。
+- 手柄也能用，两个一起：右摇杆朝哪儿就瞄哪儿，按住 RT 蓄力，松开开炮，LB、RB 挑道具，X 用。第二个人按 Start 加进来。
+  所有的按键在「游戏设置」的「手柄按键」里有图。
+
+![手柄的按键](docs/images/gamepad.jpg)
 
 数字都在 [config/rules.toml](config/rules.toml)，每只怪、每个副本在 [config](config) 里各有一个文件。
 

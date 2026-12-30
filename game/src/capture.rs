@@ -34,6 +34,7 @@ type Script = Vec<(f64, KeyCode, f64)>;
 
 #[derive(Resource)]
 struct Film {
+    pads: Option<crate::pad::demo::Demo>,
     journey: journey::Journey,
     album: Option<trail::Album>,
     mouse: bool,
@@ -884,6 +885,13 @@ fn press(
     *step = TimeUpdateStrategy::ManualDuration(Duration::from_secs_f64(dt));
     film.clock += dt;
     let now = film.clock;
+    let index = film.shown - WARM;
+    if let Some(pads) = &mut film.pads
+        && let Some(code) = pads.step(&mut state.0.lock().unwrap(), index)
+    {
+        film.script
+            .extend([(now, code, true), (now + dt * 0.5, code, false)]);
+    }
     if let Some(album) = &film.album
         && (film.shown - WARM) % trail::STRIDE == 0
         && film.ordered < film.frames
@@ -1132,6 +1140,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
     };
     let (mut session, mut script, from) = if album.is_some() {
         (Client::new(&ddt_core::Rules::default()), Vec::new(), 0.)
+    } else if name == "pads" {
+        (Client::load_front(), Vec::new(), 0.)
     } else if name == "expedition" {
         let mut client = Client::load_front();
         let seed = option("--seed")
@@ -1301,6 +1311,11 @@ pub fn run(args: &[String]) -> Result<(), String> {
     if matches!(name.as_str(), "languages" | "survey") && args.iter().any(|v| v == "--save") {
         session.restore_settings();
     }
+    let pads = if name == "pads" {
+        Some(crate::pad::demo::Demo::new(&mut session, args)?)
+    } else {
+        None
+    };
     if let Some(code) = option("--lang") {
         let lang = crate::Language::parse(&code).ok_or("Expected --lang zh, en or ja")?;
         session.menu.prefs.language = lang;
@@ -1369,7 +1384,10 @@ pub fn run(args: &[String]) -> Result<(), String> {
         .transpose()
         .map_err(|_| "Expected a frame number")?
         .unwrap_or(0);
-    let rate = number("--rate").unwrap_or(30.);
+    let rate = number("--rate").unwrap_or(if pads.is_some() { 60. } else { 30. });
+    if pads.is_some() && rate != 60. {
+        return Err("The gamepad scene uses a 60 Hz script".into());
+    }
     if jump > 0
         && (name != "replay"
             || !script.is_empty()
@@ -1382,6 +1400,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
     }
     let omitted = jump.saturating_sub((5. * rate) as u32);
     let mut film = Film {
+        pads,
         omitted,
         album,
         journey: journey::Journey {
